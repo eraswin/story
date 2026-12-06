@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A classical temple drawn in sepia ink on notebook paper, held up by three coloured columns, blue, green and violet, inside a compass circle and square, on a floor drawn in perspective">
+<defs>
+<radialGradient id="pg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fbf1da"/><stop offset=".7" stop-color="#efdcb2"/><stop offset="1" stop-color="#d9b77a"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cd98"/><stop offset="1" stop-color="#c99f5c"/></linearGradient>
+<linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#1f4384"/><stop offset=".45" stop-color="#5b86cc"/><stop offset="1" stop-color="#244a8c"/></linearGradient>
+<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#265a26"/><stop offset=".45" stop-color="#5f9f5c"/><stop offset="1" stop-color="#2c632c"/></linearGradient>
+<linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-color="#5a2758"/><stop offset=".45" stop-color="#a35ea0"/><stop offset="1" stop-color="#62295f"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#pg)"/>
+<path d="M0,318H640V400H0Z" fill="url(#fl)"/>
+<g stroke="#8a6534" stroke-width="1.2" opacity=".55">
+<path d="M320,190L-200,400M320,190L-40,400M320,190L120,400M320,190L250,400M320,190L390,400M320,190L520,400M320,190L680,400M320,190L840,400"/>
+<path d="M0,334H640M0,354H640M0,378H640"/>
+</g>
+<path d="M0,318H640" stroke="#6b4a22" stroke-width="2"/>
+<g fill="none" stroke="#9a7444" stroke-width="2" opacity=".6">
+<circle cx="320" cy="196" r="168"/><rect x="172" y="48" width="296" height="296"/>
+<path d="M320,28V364M152,196H488" stroke-dasharray="4 7"/>
+</g>
+<g fill="none" stroke="#a88356" stroke-width="1.6" opacity=".55">
+<path d="M34,52H128M34,64H112M34,76H122M512,52H606M528,64H606M518,76H606"/>
+<path d="M40,262q14,-24 28,0t28,0M548,262q14,-24 28,0t28,0"/>
+</g>
+<g stroke="#4a3220" stroke-width="3" stroke-linejoin="round">
+<path d="M170,112L320,56L470,112Z" fill="#f6e8c8"/>
+<path d="M206,104L320,66L434,104Z" fill="none" stroke-width="1.6"/>
+<circle cx="320" cy="91" r="11" fill="#e2b648"/>
+<rect x="160" y="112" width="320" height="22" fill="#efdcb2"/>
+<rect x="168" y="134" width="304" height="14" fill="#f6e8c8"/>
+<path d="M176,141h.1M196,141h.1M216,141h.1M236,141h.1M256,141h.1M276,141h.1M296,141h.1M316,141h.1M336,141h.1M356,141h.1M376,141h.1M396,141h.1M416,141h.1M436,141h.1M456,141h.1" stroke-width="5" stroke-linecap="round"/>
+<g>
+<rect x="188" y="148" width="52" height="12" fill="#efdcb2"/>
+<rect x="196" y="160" width="36" height="130" fill="url(#cb)"/>
+<rect x="188" y="290" width="52" height="12" fill="#efdcb2"/>
+<path d="M205,164V286M214,164V286M223,164V286" stroke="#0e2650" stroke-width="1.4" opacity=".6"/>
+</g>
+<g>
+<rect x="294" y="148" width="52" height="12" fill="#efdcb2"/>
+<rect x="302" y="160" width="36" height="130" fill="url(#cg)"/>
+<rect x="294" y="290" width="52" height="12" fill="#efdcb2"/>
+<path d="M311,164V286M320,164V286M329,164V286" stroke="#123612" stroke-width="1.4" opacity=".6"/>
+</g>
+<g>
+<rect x="400" y="148" width="52" height="12" fill="#efdcb2"/>
+<rect x="408" y="160" width="36" height="130" fill="url(#cv)"/>
+<rect x="400" y="290" width="52" height="12" fill="#efdcb2"/>
+<path d="M417,164V286M426,164V286M435,164V286" stroke="#3a1238" stroke-width="1.4" opacity=".6"/>
+</g>
+<rect x="150" y="302" width="340" height="10" fill="#e6cd98"/>
+<rect x="136" y="312" width="368" height="10" fill="#d9bd85"/>
+<rect x="122" y="322" width="396" height="10" fill="#c9a86c"/>
+</g>
+</svg>

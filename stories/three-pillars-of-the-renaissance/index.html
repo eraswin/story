@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Pillars of the Renaissance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>Three Pillars of the Renaissance</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="paperG" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#f7efdc"/><stop offset=".75" stop-color="#f1e4c8"/><stop offset="1" stop-color="#e6d3ac"/></radialGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v7" stroke="#6b4a2a" stroke-width="1.2" opacity=".45"/></pattern>
+    <pattern id="punch" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#d9ab3c"/><circle cx="11" cy="11" r="1.6" fill="#b98a22"/><circle cx="0" cy="0" r="1.6" fill="#b98a22"/><circle cx="22" cy="0" r="1.6" fill="#b98a22"/><circle cx="0" cy="22" r="1.6" fill="#b98a22"/><circle cx="22" cy="22" r="1.6" fill="#b98a22"/></pattern>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f8f"/><stop offset="1" stop-color="#3f63b4"/></linearGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+    <pattern id="ghostP" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f1e2bf" opacity=".55"/><path d="M0 0v8" stroke="#a8641a" stroke-width="1.4"/></pattern>
+    <marker id="arrInk" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--hot)"/></marker>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s1" aria-label="Pillars">
+ <div class="in">
+  <div class="hd"><p class="kick">How to read the Renaissance</p><h2 class="say">Three pillars that changed how Europe saw the world</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="temple" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="A classical temple front on three columns, labelled Humanism, Secular outlook and Individualism, holding up a beam inscribed Rinascita, rebirth. Switched to the Middle Ages, the same three supports become Gothic piers labelled Dogma, Piety and Hierarchy"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Seen from</b><span class="opts" role="group" aria-label="Seen from" id="age1"><button aria-pressed="true" data-v="ren">The Renaissance</button><button aria-pressed="false" data-v="mid">The Middle Ages</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"><h3>Three pillars</h3><p>Tap a numbered pillar to see its core idea. Then switch to <b>The Middle Ages</b> to compare.</p></div>
+  <div class="txt">
+   <p class="say drop">To understand the Renaissance without getting overwhelmed by names and dates, anchor everything to three core pillars that transformed Europe’s worldview:</p>
+   <div class="legend">
+    <p class="small">Every slide is tagged with the pillars it shows.</p>
+    <p class="tags"><span class="tg h">Humanism</span><span class="tg s">Secular outlook</span><span class="tg i">Individualism</span></p>
+    <p class="small">Humanism’s two tools get tags of their own: <span class="tg r">Rationalism</span> critical thinking, and <span class="tg e">Empiricism</span> evidence.</p>
+   </div>
+   <details class="table">
+    <summary>The three pillars side by side</summary>
+    <div class="pl" style="--c:var(--hum)"><h3>Humanism</h3><p><b>Core idea</b> Rooted in Greco-Roman Humanitas (“Man is the measure of all things”). Focused on human potential, studia humanitatis (history, literature, philosophy), critical thinking (rationalism), and evidence (empiricism).</p><p><b>Contrast with the Middle Ages</b> Medieval scholars subordinated classics to Christian dogma and saw history as God’s will; Humanists valued classics for living well now and divided history into Ancient, Medieval (“Dark Ages”), and Modern.</p></div>
+    <div class="pl" style="--c:var(--sec)"><h3>Secular outlook</h3><p><b>Core idea</b> A “this-worldly” focus celebrating earthly life, material wealth, and practical morality—not anti-religious, just excited by life on Earth.</p><p><b>Contrast with the Middle Ages</b> Shifted away from the medieval obsession with piety, asceticism, and waiting for a promised heaven.</p></div>
+    <div class="pl" style="--c:var(--ind)"><h3>Individualism</h3><p><b>Core idea</b> Celebrating unique personal genius, emotional expression, and winning fame and glory through meritorious deeds.</p><p><b>Contrast with the Middle Ages</b> Broke free from feudal hierarchy and religious conformity, birthing the ideal of the “Universal Man” (Renaissance Man).</p></div>
+   </details>
+   <dl class="facts">
+    <dt>Humanitas</dt><dd>Cicero’s word for the learning and kindness that make us fully human. On it Renaissance teachers built the studia humanitatis: grammar, rhetoric, poetry, history and moral philosophy, read in the Latin and Greek classics.</dd>
+    <dt>Why “Renaissance”?</dt><dd>It is French for rebirth. Giorgio Vasari wrote of the <i>rinascita</i> of the arts in 1550; the historians Jules Michelet (1855) and Jacob Burckhardt (1860) made Renaissance the name of a whole age.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="Giotto">
+ <div class="in">
+  <div class="hd"><p class="kick">The Dawn: lifelike art and the birth of humanism · 1270–1374</p><h2 class="say">Giotto paints people with weight and feeling</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="giotto" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="The same scene, the mourning over the dead Christ, painted two ways. Before Giotto: a gold background, a row of stiff figures all facing us, the same size, with two matching angels. Giotto: a blue sky and a rocky ridge, mourners bending and weeping, two seen from behind, and angels twisting in grief"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Painted</b><span class="opts" role="group" aria-label="Painted" id="look2"><button aria-pressed="true" data-v="med">Before Giotto</button><button aria-pressed="false" data-v="gio">By Giotto</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Art — Giotto (about 1270–1337)</b> The first major Florentine Renaissance painter. In his masterpiece frescoes at the Scrovegni Chapel in Padua (Life of the Virgin and Life of Christ), he painted figures with natural, lifelike postures rather than flat medieval symbols.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg s">Secular outlook</span></p>
+   <p class="hint">Switch between <b>Before Giotto</b> and <b>By Giotto</b> under the picture, and tap the numbered points.</p>
+   <dl class="facts">
+    <dt>The banker’s chapel</dt><dd>Enrico Scrovegni, son of a rich moneylender of Padua, paid for the chapel, and Giotto covered its walls around 1305. Dante put Enrico’s father among the usurers in Hell.</dd>
+    <dt>Famous in his lifetime</dt><dd>“Cimabue thought he held the field in painting, and now Giotto has the cry,” wrote Dante. In 1334 Florence made Giotto master of works for its cathedral; his bell tower still stands beside it.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Writers">
+ <div class="in">
+  <div class="hd"><p class="kick">The Dawn: lifelike art and the birth of humanism · 1270–1374</p><h2 class="say">Writers who put people at the centre</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="books" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="Three pictures, one for each writer. Dante: the world of the Divine Comedy, with Hell as a funnel under the Earth, the mountain of Purgatory and the heavens of Paradise. Petrarch: two timelines of history, one as God’s plan and one split into light, darkness and a new age. Boccaccio: ten young people in a villa garden outside Florence, and a grid of their hundred stories, ten for each day"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Writer</b><span class="opts" role="group" aria-label="Writer" id="writer"><button aria-pressed="true" data-v="dan">Dante</button><button aria-pressed="false" data-v="pet">Petrarch</button><button aria-pressed="false" data-v="boc">Boccaccio</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Literature — Dante &amp; Petrarch (1304–1374)</b> Dante championed individual expression, while Petrarch became the Father of Humanism. Petrarch rediscovered Cicero’s letters (igniting the revival of classical antiquity), coined the term “Dark Ages” for the medieval period, and wrote famous 14-line sonnets (in his Songbook) and the Triumphs, alongside Latin essays.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <p class="say item"><b class="lab">Literature — Boccaccio</b> Wrote the Decameron, a collection of realistic stories capturing both the tragic and comic sides of everyday human life.</p>
+   <p class="tags"><span class="tg s">Secular outlook</span></p>
+   <p class="hint">Choose a writer under the picture, then tap the numbered points or, for Boccaccio, a day.</p>
+   <div class="sonnet" aria-label="A sonnet: 8 lines, then 6">
+    <div><b>8 lines</b><span>the octave sets up a thought</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div><b>6 lines</b><span>the sestet turns it</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="small">A Petrarchan sonnet. Petrarch wrote 317 of them, most for a woman he called Laura, in Italian rather than Latin.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Perspective">
+ <div class="in">
+  <div class="hd"><p class="kick">Classical revival, secular morality and critical enquiry · 1400–1459</p><h2 class="say">Brunelleschi turns seeing into geometry</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="persp" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="A street in Florence drawn in perspective: a tiled pavement, an arcade of round arches on columns on the left, houses on the right and the cathedral dome at the far end. A gold eye marks the vanishing point; moving it redraws the whole scene"></svg><div class="ov"></div></div>
+   <div class="pick"><div><button class="tog" id="lines4" aria-pressed="false">Show the lines</button><button class="tog" id="reset4">Eye back to the centre</button></div></div>
+  </div>
+  <div class="cap note say" id="cap4" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Art &amp; Architecture — Filippo Brunelleschi (1377–1446) &amp; Donatello</b> Conducted the first archaeological study of Roman ruins. Brunelleschi designed the Dome of the Cathedral of Florence on classical models and invented mathematical linear perspective, linking art directly to geometry and science.</p>
+   <p class="tags"><span class="tg h">Humanism</span></p>
+   <p class="hint">Drag the gold eye on the picture. Then press <b>Show the lines</b>, and tap the numbered points.</p>
+   <dl class="facts">
+    <dt>Digging in Rome</dt><dd>His early biographer Antonio Manetti tells how the young Brunelleschi and the sculptor Donatello went to Rome, measured the ancient buildings and dug for buried pieces, so that the Romans took them for treasure hunters.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Forgery">
+ <div class="in">
+  <div class="hd"><p class="kick">Classical revival, secular morality and critical enquiry · 1400–1459</p><h2 class="say">Questioning old authorities: wealth, pleasure and a forgery</h2></div>
+  <div class="pic">
+   <div class="parch" id="doc">
+    <p class="dh">The Donation of Constantine<small>Said to be written by the Emperor Constantine for Pope Sylvester I (pope 314–335)</small></p>
+    <p class="dt">“…We, together with all our <button class="clue" data-i="0" aria-pressed="false">satraps</button> and the whole senate, decree that the holy Roman Church shall rule over the four chief seats of the Church, <button class="clue" data-i="1" aria-pressed="false">Antioch, Alexandria, Constantinople and Jerusalem</button>… To the blessed Sylvester, the universal pope, we hand over the city of Rome and <button class="clue" data-i="2" aria-pressed="false">all the provinces, places and cities of Italy and the western regions</button>… and we have decided to move our empire to the East, and to build a city in our name in the province of Byzantia.”</p>
+    <div class="stamp" id="stamp" aria-hidden="true">Forgery<small>about 400 years too late</small></div>
+   </div>
+   <p class="under" id="found" aria-live="polite">Clues found: 0 of 3</p>
+  </div>
+  <div class="cap note say" id="cap5" aria-live="polite"><h3>Find the clues</h3><p>This document gave the popes their claim to rule Rome and the West. Tap the words that Lorenzo Valla said gave it away.</p></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Secular Ethics — Poggio (1380–1459) &amp; Lorenzo Valla (1406–1457)</b> Poggio defended the acquisition of wealth and usury (both condemned by the Church). Valla’s On Pleasure challenged Christian injunctions against earthly enjoyment.</p>
+   <p class="tags"><span class="tg s">Secular outlook</span></p>
+   <div class="two">
+    <div><h3>Wealth</h3><p>The Church called lending at interest usury, a sin. In Poggio’s dialogue <i>On Avarice</i> (1428) one speaker argues that the love of money builds cities and keeps trade alive.</p></div>
+    <div><h3>Pleasure</h3><p>Monks taught that the body must be denied to save the soul. In Valla’s <i>On Pleasure</i> (1431) a speaker argues that the wish for pleasure is natural and good.</p></div>
+   </div>
+   <p class="say item"><b class="lab">Religion — Lorenzo Valla (1440)</b> In On the Donation of Constantine, Valla used linguistic and historical analysis to prove that the document granting the Western Roman Empire to the Pope was an 8th-century forgery—undermining papal temporal authority through critical enquiry.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg r">Rationalism</span></p>
+   <p class="say item"><b class="lab">Science — Nicholas Cusanus (1450)</b> This German thinker anticipated the heliocentric worldview nearly a century before Copernicus.</p>
+   <p class="tags"><span class="tg e">Empiricism</span></p>
+   <dl class="facts">
+    <dt>A moving Earth</dt><dd>In <i>On Learned Ignorance</i> (1440) Cusanus argued that the Earth is not the fixed centre of the universe and that it moves, like every other star. He later became a cardinal.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Dignity">
+ <div class="in">
+  <div class="hd"><p class="kick">Human dignity and expanding horizons · 1486–1492</p><h2 class="say">Pico: the creature that chooses what to become</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="chain" style="aspect-ratio:1000/700"><svg viewBox="0 0 1000 700" role="img" aria-label="The great chain of being, a golden chain of seven links from God at the top through angels, the heavens, humans, animals and plants down to stones. Every creature is locked to its link except the human, who stands beside the chain and moves up or down it"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Cultivate</b><span class="opts wrap" role="group" aria-label="Cultivate" id="seed"><button aria-pressed="true" data-v="free">Nothing yet</button><button aria-pressed="false" data-v="grow">Growth</button><button aria-pressed="false" data-v="sense">The senses</button><button aria-pressed="false" data-v="reason">Reason</button><button aria-pressed="false" data-v="mind">Intellect</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Philosophy &amp; Religion — Giovanni Pico della Mirandola (1486)</b> Wrote the Oration on the Dignity of Man, known as the Manifesto of the Renaissance. Pico argued that God placed humans outside the fixed “chain of being” with free will—allowing humanity to ascend through intellectual effort or vegetate by choice.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <p class="hint">Choose what the human cultivates, under the picture, and watch where it takes him.</p>
+   <dl class="facts">
+    <dt>A speech never given</dt><dd>Pico, aged 23, wrote it to open a public debate in Rome on 900 theses drawn from Greek, Arabic, Jewish and Christian thinkers. The Pope stopped the debate, and the speech was printed only in 1496, two years after Pico’s death.</dd>
+    <dt>The chain of being</dt><dd>An idea from Plato and Aristotle, taken up by medieval scholars: every creature has its fixed place in one great ladder, from stones up to God.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="New world">
+ <div class="in">
+  <div class="hd"><p class="kick">Human dignity and expanding horizons · 1486–1492</p><h2 class="say">1492: lands the ancients never knew</h2></div>
+  <div class="pic">
+   <div class="fig" id="atl"><svg role="img" aria-label="Map of the Atlantic Ocean. Ptolemy’s world: Europe and Africa, with the edge of the known world at the Canary Islands. What Columbus expected: Japan and China across a narrow ocean. What he found: the Americas, and his route from Palos by the Canaries to the Bahamas, Cuba and Hispaniola"></svg><div class="ov"></div></div>
+   <div class="pick"><div><span class="opts wrap" role="group" aria-label="Map" id="view7"><button aria-pressed="true" data-v="ptol">Ptolemy’s world</button><button aria-pressed="false" data-v="exp">What Columbus expected</button><button aria-pressed="false" data-v="found">What he found</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap7" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Geography — Christopher Columbus (1492)</b> His discovery of the Americas shattered the classical geographic worldview, encouraging Europeans to question old truths and seek new answers.</p>
+   <p class="tags"><span class="tg e">Empiricism</span></p>
+   <p class="hint">Switch between the three maps under the picture.</p>
+   <dl class="facts">
+    <dt>Round, but how big?</dt><dd>Educated Europeans had known since ancient Greece that the Earth is round. Experts doubted Columbus because they thought, rightly, that Asia was much too far away to reach by sailing west.</dd>
+    <dt>A New World named America</dt><dd>Amerigo Vespucci, a Florentine, argued after his own voyages that these lands were a new continent. In 1507 a map by Martin Waldseemüller named it America after him.</dd>
+    <dt>Already home to millions</dt><dd>The Americas were not empty. For the peoples who lived there, Columbus’s arrival began centuries of conquest, enslavement and deadly new diseases.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Leonardo">
+ <div class="in">
+  <div class="hd"><p class="kick">The High Renaissance: universal genius and secular politics · 1490s–1530s</p><h2 class="say">Leonardo: the universal man</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="nb" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="Two pages of a notebook in brown ink: a man inside a circle and a square; a bird’s wing and a flying machine; swirling water; a heart; a woman’s face; and a long table with thirteen figures. The notes are in mirror writing"></svg><div class="ov"></div></div>
+   <div class="slider"><span>Sharp outlines</span><input type="range" id="smoke" min="0" max="100" value="0" aria-label="Sfumato: from sharp outlines to smoky edges"><span>Sfumato<small>“gone up in smoke”</small></span></div>
+   <div class="pick"><div><button class="tog" id="mirror" aria-pressed="false">Hold up a mirror</button></div></div>
+  </div>
+  <div class="cap note say" id="cap8" aria-live="polite"><h3>A page from Leonardo’s notebooks</h3><p>Tap the numbered points. Drag the <b>Sfumato</b> slider, and hold up a mirror to read his notes.</p></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Art &amp; Science — Leonardo da Vinci (1452–1519)</b> The ultimate Universal Genius (Renaissance Man)—painter, engineer, and scientist. He painted The Last Supper (capturing disciples’ individual psychology) and the Mona Lisa (La Gioconda, using his smoky blending technique, sfumato). He drew the Vitruvian Man (ideal nude beauty) and ran controlled experiments in medical dissection, water flow, and aerodynamics.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <dl class="facts">
+    <dt>A job letter</dt><dd>Writing to the Duke of Milan around 1482, Leonardo listed the bridges, cannons and war machines he could build, and only near the end added that he could also sculpt and paint.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Marble">
+ <div class="in">
+  <div class="hd"><p class="kick">The High Renaissance: universal genius and secular politics · 1490s–1530s</p><h2 class="say">Michelangelo: heroic people in marble and paint</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="block" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="A sculptor’s yard with a tall block of white marble, a mallet and chisels. Carving the block frees a standing young man, the David, his sling over his shoulder"></svg><div class="ov"></div></div>
+   <div class="cargo"><b>His works</b><div class="chips" id="works"></div></div>
+  </div>
+  <div class="cap note say" id="cap9" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Art — Michelangelo Buonarroti (1475–1564)</b> Celebrated heroic human grandeur in marble—David (symbol of Florence’s civil liberties), Moses, Pietà, and Dying Slave. He designed the dome of St. Peter’s Basilica and painted the Sistine Chapel frescoes—The Creation of Adam (God Giving Life to Adam) and The Last Judgment—infusing religious themes with human dignity.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <p class="hint">Tap the block to carve it, then choose a work under the picture.</p>
+   <dl class="facts">
+    <dt>The figure inside the stone</dt><dd>In one of his poems Michelangelo wrote that even the best artist has no idea that a single block of marble does not already hold within it: the hand only removes what is too much.</dd>
+    <dt>“Divine”</dt><dd>He was the first artist to have his life written while he was still alive, twice, by Giorgio Vasari (1550) and by his pupil Ascanio Condivi (1553).</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="Reformers">
+ <div class="in">
+  <div class="hd"><p class="kick">The High Renaissance: universal genius and secular politics · 1490s–1530s</p><h2 class="say">Back to the sources: Erasmus and the reformers</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="lect" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="A Bible on a lectern buried under layers of paper: scholastic questions, glosses and commentaries, and the Latin translation. Peeling them back reveals the Greek text of the Gospel of John. Beside the lectern, Folly in a jester’s cap"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note say" id="cap10" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Religion — Erasmus &amp; Humanist Reformers</b> Erasmus (“Prince of the Humanists”) satirized superstition in In Praise of Folly, inspiring the Protestant Reformation. Humanism also shaped theologians Thomas More, Martin Luther, and John Calvin, who stressed direct Bible study over scholasticism.</p>
+   <p class="tags"><span class="tg h">Humanism</span></p>
+   <p class="hint">Press <b>Peel back a layer</b> on the picture, and tap Folly.</p>
+   <ol class="line">
+    <li><b>1511</b> Erasmus, <i>In Praise of Folly</i></li>
+    <li><b>1516</b> Erasmus prints the Greek New Testament. Thomas More, <i>Utopia</i></li>
+    <li><b>1517</b> Martin Luther’s 95 Theses against the sale of pardons</li>
+    <li><b>1536</b> John Calvin, <i>Institutes of the Christian Religion</i></li>
+   </ol>
+   <dl class="facts">
+    <dt>“Erasmus laid the egg that Luther hatched”</dt><dd>So people said at the time. Erasmus answered that he had laid a hen’s egg and Luther had hatched a very different bird: he stayed in the Catholic Church. So did his friend Thomas More, who was executed in 1535 for refusing to accept Henry VIII as head of the Church in England.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="Rulers">
+ <div class="in">
+  <div class="hd"><p class="kick">The High Renaissance: universal genius and secular politics · 1490s–1530s</p><h2 class="say">Two handbooks: The Prince and The Courtier</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="court" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="Two pictures. The Prince: a fox and a lion on either side of an empty throne. The Courtier: a gentleman and a lady at the court of Urbino, surrounded by the skills they should master: books, music, dancing, riding, arms and conversation"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Book</b><span class="opts" role="group" aria-label="Book" id="book11"><button aria-pressed="true" data-v="prince">The Prince, 1513</button><button aria-pressed="false" data-v="court">The Courtier, 1528</button></span></div></div>
+   <div class="cargo"><b id="ask11">Ask Machiavelli</b><div class="chips" id="chips11"></div></div>
+  </div>
+  <div class="cap note say" id="cap11" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Politics — Niccolò Machiavelli (1469–1527)</b> In The Prince (1513), he separated politics from theology and morality, advising rulers to do what is politically effective. By observing how rulers actually behave, he became a prototype of the modern empirical scientist.</p>
+   <p class="tags"><span class="tg s">Secular outlook</span><span class="tg e">Empiricism</span></p>
+   <p class="say item"><b class="lab">Society — Baldassare Castiglione (1528)</b> In The Courtier, he defined the ideal Renaissance Man (educated in classics, music, dance, riding, wrestling) and Renaissance Woman (charming and well-versed in classics).</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <dl class="facts">
+    <dt>Written in exile</dt><dd>Machiavelli had served the Florentine republic for 14 years. When the Medici returned in 1512 he lost his post, was tortured, and wrote The Prince on his farm outside Florence. It was printed in 1532, after his death.</dd>
+    <dt>Evenings in Urbino</dt><dd>Castiglione set The Courtier at the court of the Duke of Urbino in 1507, as four evenings of conversation among real lords and ladies, led by the Duchess.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="1543">
+ <div class="in">
+  <div class="hd"><p class="kick">The Scientific Renaissance and new voices · 1543–1600s</p><h2 class="say">1543: two books that looked again</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="sky" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="Two pictures. The heavens: the planets circling either the Earth, as Ptolemy taught, or the Sun, as Copernicus proposed, with the path Mars seems to trace. The body: a skeleton standing in a landscape, as in the woodcuts of Vesalius, beside a book on a pedestal"></svg><div class="ov"></div></div>
+   <div class="pick">
+    <div><span class="opts" role="group" aria-label="Book" id="topic12"><button aria-pressed="true" data-v="sky">The heavens</button><button aria-pressed="false" data-v="body">The body</button></span></div>
+    <div id="skyCtl"><span class="opts" role="group" aria-label="Centre" id="model12"><button aria-pressed="true" data-v="geo">Earth at the centre</button><button aria-pressed="false" data-v="helio">Sun at the centre</button></span><button class="play" id="play12" aria-pressed="false" aria-label="Set the planets moving"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button></div>
+   </div>
+  </div>
+  <div class="cap note say" id="cap12" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Astronomy — Nicolaus Copernicus (1543)</b> Published On the Revolutions of the Heavenly Spheres, proposing the heliocentric theory to overturn Ptolemy’s medieval geocentric model.</p>
+   <p class="say item"><b class="lab">Anatomy — Andreas Vesalius (16th century)</b> Founder of modern human anatomy; published On the Fabric of the Human Body, detailing the brain and organs through direct observation.</p>
+   <p class="tags"><span class="tg e">Empiricism</span></p>
+   <p class="hint">Choose the heavens or the body under the picture. For the heavens, press play and switch the centre.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="New voices">
+ <div class="in">
+  <div class="hd"><p class="kick">The Scientific Renaissance and new voices · 1543–1600s</p><h2 class="say">New voices, and new knowledge</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="voices" style="aspect-ratio:1000/560"><svg viewBox="0 0 1000 560" role="img" aria-label="A timeline from 1530 to 1630, shading from recovering ancient wisdom on the left to making new knowledge on the right. Above it: the poet Vittoria Colonna, the painter Sofonisba Anguissola, the essayist Montaigne and the painter Artemisia Gentileschi. Below it: the astronomers Tycho Brahe, Johannes Kepler and Galileo Galilei, and the physician William Harvey"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note say" id="cap13" aria-live="polite"><h3>From recovering to discovering</h3><p>For two centuries humanists had tried to win back what the ancients knew. By 1600 people were finding out things the ancients never knew. Tap a medallion.</p></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Women &amp; Literature</b> Despite social restrictions, women excelled—Sofonisba Anguissola (painted her sisters and King Philip II of Spain; first woman artist with an international reputation), Artemisia Gentileschi, and poet Vittoria Colonna. In literature, Montaigne’s essays elevated personal reflection and intellectual freedom.</p>
+   <p class="tags"><span class="tg i">Individualism</span></p>
+   <p class="say item"><b class="lab">Bridge to the Scientific Revolution (late 16th–17th century)</b> Astronomers Tycho Brahe (Denmark), Johannes Kepler (Germany), and Galileo Galilei (Italy), alongside English physician William Harvey (first systematic description of the circulatory system), shifted science from recovering ancient wisdom to innovating new knowledge.</p>
+   <p class="tags"><span class="tg r">Rationalism</span><span class="tg e">Empiricism</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Athens">
+ <div class="in">
+  <div class="hd"><p class="kick">How it all fits together</p><h2 class="say">The School of Athens: the Renaissance in one picture</h2></div>
+  <div class="pic">
+   <div class="fig plan" id="athens" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="A simple drawing of Raphael’s fresco The School of Athens: a vast Roman hall of coffered arches, statues of Apollo and Athena in niches, Plato and Aristotle walking at the centre, and around them on the steps Heraclitus, Diogenes, Pythagoras, Euclid, Ptolemy, Zoroaster and Raphael himself"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts" role="group" aria-label="Show" id="faces"><button aria-pressed="true" data-v="old">Ancient thinkers</button><button aria-pressed="false" data-v="new">Renaissance faces</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap14" aria-live="polite"><h3>The School of Athens, 1509–1511</h3><p>Raphael’s fresco in the Pope’s palace in the Vatican, drawn simply here. Tap the numbered points, then switch to <b>Renaissance faces</b>.</p></div>
+  <div class="txt">
+   <p class="say item"><b class="lab">Art — Raphael (1483–1520)</b> Known for his serene Madonna paintings (Madonna and the Child, Madonna of the Pinks) and The School of Athens, which immortalized Leonardo, Michelangelo, and himself as classical philosophers.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg i">Individualism</span></p>
+   <p class="say drop">Raphael’s The School of Athens visually sums up this entire era: it places Renaissance masters right inside a grand Roman architectural space alongside ancient Greek thinkers, proving that the Renaissance was not just a copy of antiquity, but a bold new celebration of human reason and individuality.</p>
+   <p class="tags"><span class="tg h">Humanism</span><span class="tg s">Secular outlook</span><span class="tg i">Individualism</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide full" id="s15" aria-label="Quick recall">
+ <div class="in">
+  <h2 class="say">Quick recall</h2>
+  <div class="pic"><div class="qa" id="qa"></div></div>
+  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 15</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

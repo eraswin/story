@@ -2,7 +2,9 @@
    The home page draws its timeline and covers from this list, and each deck uses it to link
    to the story before and after it.
    slug = folder in stories/; from, to = years shown on the timeline (negative = BC);
-   when = the same span in words; c = the story's own colour; parts = its slide titles. */
+   when = the same span in words; c = the story's own colour; parts = its slide titles.
+   fileAt (optional) = the year to file the story under instead of `from`, for a story that
+   starts early but mostly follows on from another; its timeline bar still starts at `from`. */
 window.STORIES = [
   {
     slug: 'rise-and-fall-of-rome', title: 'Rise and Fall of Rome', from: -753, to: 476,
@@ -27,5 +29,11 @@ window.STORIES = [
     when: '1300 to 1453', c: '#6b2d8e',
     blurb: 'How the Ottoman Turks took the last of the Roman Empire, and how Greek scholars fleeing the city carried the classics to Italy and helped start the Renaissance.',
     parts: ['Anatolia slips away', 'The fall: 29 May 1453', 'Greek scholars flee to Italy', 'The classics come back to life', 'Quick recall']
+  },
+  {
+    slug: 'three-pillars-of-the-renaissance', title: 'Three Pillars of the Renaissance', from: 1270, to: 1630, fileAt: 1453,
+    when: '1270 to the 1600s', c: '#a8641a',
+    blurb: 'Humanism, a secular outlook and individualism, traced from Giotto and Petrarch through Valla, Pico, Leonardo, Michelangelo, Machiavelli and Copernicus to Galileo and The School of Athens.',
+    parts: ['Three pillars that changed how Europe saw the world', 'Giotto paints people with weight and feeling', 'Writers who put people at the centre', 'Brunelleschi turns seeing into geometry', 'Questioning old authorities', 'Pico: the creature that chooses', '1492: lands the ancients never knew', 'Leonardo: the universal man', 'Michelangelo: heroic people in marble and paint', 'Back to the sources: Erasmus and the reformers', 'The Prince and The Courtier', '1543: two books that looked again', 'New voices, and new knowledge', 'The School of Athens', 'Quick recall']
   }
-].sort((a, b) => a.from - b.from);
+].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));
