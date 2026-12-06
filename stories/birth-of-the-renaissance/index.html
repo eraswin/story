@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birth of the Renaissance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;0,800;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>Birth of the Renaissance</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landMed"/><clipPath id="clipMed"><use href="#landMed"/></clipPath>
+    <path id="landIt"/><clipPath id="clipIt"><use href="#landIt"/></clipPath>
+    <path id="landEu"/>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+    <pattern id="lostP" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--land)"/><path d="M0 0v6" style="stroke:var(--crus)" stroke-width="1.6"/></pattern>
+    <marker id="arrSea" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--route)"/></marker>
+    <marker id="arrLand" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--road)"/></marker>
+    <marker id="arrCru" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--crus)"/></marker>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s1" aria-label="Ruins">
+ <div class="in">
+  <h2 class="say">Two gifts: the past…</h2>
+  <div class="pic"><div class="fig plan" id="ruins" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="An Italian town square around 1350: houses built into the curve of a Roman amphitheatre, a striped church with Roman columns at its door, a Roman coffin used as a fountain, a Roman arch in the town wall with a straight road running through it towards the sea, and a scholar reading in a library window"></svg><div class="ov"></div></div>
+   <p class="under">Not one real town but a picture of what many Italian towns were like around 1350.</p></div>
+  <div class="cap note say" id="cap1" aria-live="polite"><h3>A town square in about 1350</h3><p>Press <b>Show the Roman past</b>, then tap the numbered points.</p></div>
+  <div class="txt">
+   <p class="say drop">While much of Europe remained locked in rural feudalism, the Italian peninsula was quietly set on a different course by two permanent advantages: its historical past and its geography. Across Italy, cities stood directly among the ruins of ancient Roman monuments, connected by Roman roads and surrounded by surviving artifacts and classical manuscripts.</p>
+   <dl class="facts">
+    <dt>A different course</dt><dd>North of the Alps most people lived in villages under a lord, as in the last story. In northern and central Italy the towns had never quite died, and from about 1000 they grew again faster than anywhere else in the West.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="Crossroads">
+ <div class="in">
+  <h2 class="say">…and the place: at the crossroads of the sea, 1095–1300s</h2>
+  <div class="pic">
+   <div class="fig" id="map2"><svg role="img" aria-label="Map of the Mediterranean from 1095 to the 1300s: the First Crusade and the crusader states, the sea routes of Venice and Genoa to Constantinople, the Black Sea, Acre and Alexandria, all ending in Venice, Genoa and Pisa, and the roads and sea lanes onward to Germany, Champagne, Bruges and London"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play2" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track2"></div></div>
+   <div class="cargo"><b>What came to Italy</b><span class="opts" role="group" aria-label="Goods or ideas" id="mode2"><button aria-pressed="true" data-m="goods">Goods</button><button aria-pressed="false" data-m="ideas">Ideas</button></span><div class="chips" id="chips"></div></div>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Sitting at the crossroads of the Eastern and Western worlds, Italy was uniquely positioned when the Crusades (1095–1291) reopened the Mediterranean to commerce and travel. Main trade routes from the East converged on the Italian port cities of Genoa, Pisa, and Venice. Luxury goods from the East flowed into these harbors to be resold across Europe, turning Italian towns into the richest urban centers on the continent. Just as importantly, these trade routes acted as conduits of culture and knowledge, bringing fresh ideas alongside silk and spices.</p>
+   <p class="hint">Step through the years under the map. Then switch between <b>Goods</b> and <b>Ideas</b> and tap each one to see where it came from.</p>
+   <div class="key"><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--route)" stroke-width="2.5"/><path d="M16 1l7 5-7 5z" fill="var(--route)"/></svg>Sea route</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--road)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M16 1l7 5-7 5z" fill="var(--road)"/></svg>Overland</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--crus)" stroke-width="2.5" stroke-dasharray="1 3" stroke-linecap="round"/><path d="M16 1l7 5-7 5z" fill="var(--crus)"/></svg>First Crusade</span><span><i style="--c:var(--crus)"></i>Crusader states</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="City-states">
+ <div class="in">
+  <h2 class="say">Many cities, no king</h2>
+  <div class="pic">
+   <div class="fig" id="map3"><svg role="img" aria-label="Map of Italy around 1350: in the north, independent city-states such as Florence, Venice, Genoa and Siena, and cities ruled by lords such as Milan, Verona and Mantua; in the centre the Papal States; in the south the kingdoms of Naples and Sicily"></svg><div class="ov"></div></div>
+   <p class="under">Around 1350. Borders are approximate: they moved often, and many small states are left out.</p>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"><h3>Italy around 1350</h3><p>Tap a city to see who governed it.</p></div>
+  <div class="txt">
+   <p class="say drop">By the 13th and 14th centuries (1200s–1300s), this commercial surge reshaped Italy’s political and social landscape. Unlike France or England, Italy did not unite into a single kingdom; instead, it remained divided into smaller, fiercely independent city-states, particularly in Northern Italy, with Florence leading the way.</p>
+   <div class="key"><span><i style="--c:var(--rep)"></i>Republic</span><span><i style="--c:var(--lord)"></i>Ruled by a lord</span><span><i style="--c:var(--pope)"></i>The Church</span><span><i style="--c:var(--king)"></i>Kingdom</span></div>
+   <div class="crowns" aria-label="One crown or many cities">
+    <div><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 26L2 8l10 8 8-12 8 12 10-8-2 18z" fill="var(--gold)"/></svg><b>France</b><span>One king, in Paris</span></div>
+    <div><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 26L2 8l10 8 8-12 8 12 10-8-2 18z" fill="var(--gold)"/></svg><b>England</b><span>One king, in London</span></div>
+    <div class="many"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 4h12v10c0 6-6 9-6 9s-6-3-6-9zM18 4h12v10c0 6-6 9-6 9s-6-3-6-9zM34 4h12v10c0 6-6 9-6 9s-6-3-6-9zM50 4h12v10c0 6-6 9-6 9s-6-3-6-9z" fill="var(--rep)"/></svg><b>Italy</b><span>Dozens of states, each with its own laws, coins and army</span></div>
+   </div>
+   <dl class="facts">
+    <dt>Why no king?</dt><dd>The German emperors claimed northern Italy and the popes claimed the centre, and neither let the other unite it. Meanwhile the rich cities paid for their own walls and soldiers to stay independent of both.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Who rules">
+ <div class="in">
+  <h2 class="say">Citizens in charge: drawing lots in Florence</h2>
+  <div class="pic"><div class="fig plan" id="palace" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="The Palace of the Priors in Florence, a stone fortress with a tall tower and a banner reading Libertas, and beside it a table with five leather bags full of name slips, one for each quarter of the city and one for the chief magistrate"></svg><div class="ov"></div></div>
+   <ol class="seats" id="seats" aria-live="polite"></ol></div>
+  <div class="cap note say" id="cap4" aria-live="polite"><h3>Who will govern Florence?</h3><p>Every two months, nine names were drawn from leather bags. Press <b>Draw the names</b>.</p></div>
+  <div class="txt">
+   <p class="say drop">Many of these city-states developed republican or oligarchic self-government centered around the office of a chief magistrate. While these republics bore little resemblance to modern democracies, they successfully held both monarchs and the Church at bay, cultivating a devotion to liberty that became an essential condition for cultural rebirth.</p>
+   <h3 class="sub">How Florence chose its government, after 1328</h3>
+   <ol class="method">
+    <li><b>Who could be chosen</b> Men over 30 who belonged to a guild and owed the city no taxes.</li>
+    <li><b>The check</b> A large committee voted on every name; the approved names went into bags, one for each quarter of the city.</li>
+    <li><b>The draw</b> Every two months nine names were drawn by lot: eight priors and their head, the Gonfaloniere of Justice, the city’s chief magistrate.</li>
+    <li><b>Two months in the palace</b> The nine lived and ate together in the palace for their whole term, then went home and could not serve again for a while.</li>
+   </ol>
+   <dl class="facts">
+    <dt>The podestà</dt><dd>In the 1200s most Italian cities hired their chief magistrate, the podestà, from another city, for six months or a year, so that he would judge without favouring any family. Florence’s lived in the palace now called the Bargello.</dd>
+    <dt>Not a democracy</dt><dd>Only a few thousand men, in a city of tens of thousands, ever had their names in the bags. Women, labourers and the old nobility were all left out.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="New values">
+ <div class="in">
+  <h2 class="say">Talent over birth</h2>
+  <div class="pic">
+   <div class="fig plan" id="scale" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="A balance: on the left the feudal values of noble birth, military power and the bond of lord and vassal; on the right the values of the Italian city, wealth from trade, talent, assertion and achievement. Over the years the balance tips to the right"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play5" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track5"></div></div>
+  </div>
+  <div class="cap note say" id="cap5" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Because urban life and commerce dominated, Italy had effectively exited feudalism by the 14th century. The old feudal values of noble birth, military power, and the lord-vassal hierarchy faded, replaced by a leading business class that prized individual talent, assertion, and achievement. Walking daily among ancient Roman ruins, these newly self-conscious 14th-century Italians felt an intensified yearning to revive their classical past.</p>
+   <p class="hint">Step through the years under the picture and watch the balance tip.</p>
+   <div class="who">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="var(--panel)" stroke="var(--gold)" stroke-width="3"/><path d="M14 30c6-14 46-14 52 0" fill="none" stroke="#3f7a3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M28 62c0-14 4-22 12-22s12 8 12 22z" fill="#8a2a1d"/><circle cx="40" cy="32" r="9" fill="#e2b48c"/><path d="M30 28c2-8 18-8 20 0" fill="#8a2a1d"/></svg>
+    <div><h3>Petrarch, 1304–1374</h3><p>The son of a Florentine notary, he hunted for lost Roman books, wrote letters to Cicero as if to a friend, and called the centuries since Rome’s fall a time of darkness. In 1341 he was crowned with laurel in Rome, like the poets of antiquity.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="The bank">
+ <div class="in">
+  <h2 class="say">The Medici Bank, 1397–1452</h2>
+  <div class="pic">
+   <div class="fig" id="map6"><svg role="img" aria-label="Map of western Europe showing the branches of the Medici Bank as they opened: Florence and Rome in 1397, then Venice, Geneva, Basel, Bruges, Pisa, London, Avignon and Milan, and a courier road from Florence to London"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play6" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track6"></div></div>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">As the 15th century (1400s) unfolded, Italy became one of the most urbanized regions in Europe, and its accumulated wealth transformed its culture. In Florence, the establishment of the Medici Bank—the largest bank in Europe at the time—brought unprecedented prosperity to the city.</p>
+   <p class="hint">Step through the years to see the branches open, then press <b>Send money by letter</b> on the map.</p>
+   <div class="key"><span><i class="kd hq"></i>Head office</span><span><i class="kd"></i>Branch</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h22" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="4 3"/></svg>Courier road</span></div>
+   <dl class="facts">
+    <dt>The gold florin</dt><dd>Florence first struck its gold coin, the florin, in 1252. It kept the same weight of pure gold for centuries, so merchants all over Europe trusted it.</dd>
+    <dt>Why “bank”?</dt><dd>Italian money-changers did business at a bench, a <i>banco</i>, in the market square. A banker who could not pay was <i>banca rotta</i>, a broken bench: our word bankrupt.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Patrons">
+ <div class="in">
+  <h2 class="say">Art for the city’s glory</h2>
+  <div class="pic">
+   <div class="fig plan" id="city" style="aspect-ratio:1000/560"><svg viewBox="0 0 1000 560" role="img" aria-label="Florence seen from across the river Arno: the cathedral and its dome, the bell tower, the Baptistery, Orsanmichele, the Palace of the Priors, the churches of San Lorenzo, San Marco and Santa Maria Novella, and the palaces of the Medici, Rucellai and Pitti families"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play7" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track7"></div></div>
+  </div>
+  <div class="cap note say" id="cap7" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Wealthy merchant and banking families began competing with one another to sponsor artists and scholars, turning art into a symbol of civic pride and patriotism. Cosimo de’ Medici set a new standard for this patronage, giving a massive boost to the movement.</p>
+   <p class="hint">Step through the years under the picture to see who paid for what.</p>
+   <div class="key"><span><i style="--c:var(--rep)"></i>Paid by a guild, for the city</span><span><i style="--c:var(--med)"></i>Paid by the Medici</span><span><i style="--c:var(--riv)"></i>Paid by rival families</span></div>
+   <dl class="facts">
+    <dt>Cosimo de’ Medici, 1389–1464</dt><dd>He ran the bank from 1429 and, from 1434, guided Florence from behind the scenes without holding a title. He paid for buildings, collected ancient books and supported scholars who translated Plato from Greek.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="This world">
+ <div class="in">
+  <h2 class="say">Life in this world</h2>
+  <div class="pic">
+   <div class="fig plan" id="paint" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="An altarpiece that changes from a medieval painting, with a gold background, a huge Virgin and Child and a tiny kneeling donor, to a painting of about 1430, with the Virgin and Child in a stone loggia drawn in perspective, a landscape behind, and the donor couple kneeling at life size"></svg><div class="ov"></div></div>
+   <div class="slider"><span>Heaven first<small>about 1300</small></span><input type="range" id="age" min="0" max="100" value="0" aria-label="From about 1300 to about 1430"><span>This world too<small>about 1430</small></span></div>
+  </div>
+  <div class="cap note say" id="cap8" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Amid this thriving urban environment, a new secular outlook emerged. These city dwellers were neither atheists nor anti-religious, but they were deeply excited by the opportunities of living a full life in this world, making the medieval preoccupation with heavenly salvation a secondary concern.</p>
+   <p class="hint">Drag the slider under the painting.</p>
+   <div class="two">
+    <div><h3>About 1195</h3><p><i>On the Misery of the Human Condition</i>, by the future Pope Innocent III: man is born in sin, lives in toil and dies to feed the worms.</p></div>
+    <div><h3>1452</h3><p><i>On the Dignity and Excellence of Man</i>, by Giannozzo Manetti of Florence: man is the finest of God’s works, made to understand and to shape the world.</p></div>
+   </div>
+   <dl class="facts">
+    <dt>Still Christians</dt><dd>They built churches, joined religious brotherhoods and left money to the poor in their wills. But they also wrote about how to run a family, a business and a city well, like Leon Battista Alberti in <i>On the Family</i> (1430s).</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Genius">
+ <div class="in">
+  <h2 class="say">From craftsman to genius</h2>
+  <div class="pic"><div class="fig plan" id="portrait" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="A portrait on an easel in a painter’s workshop, beside a shelf of colour jars, a pot of brushes, a mortar for grinding colours, eggs and a book of gold leaf"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Sitter</b><span class="opts" role="group" aria-label="Sitter" id="sitter"><button aria-pressed="true" data-s="merchant">Merchant</button><button aria-pressed="false" data-s="lady">Bride</button><button aria-pressed="false" data-s="pope">Pope</button></span></div><div><b>Pose</b><span class="opts" role="group" aria-label="Pose" id="pose"><button aria-pressed="true" data-v="profile">Profile</button><button aria-pressed="false" data-v="three">Three-quarter</button></span></div></div>
+   <p class="under" id="who"></p></div>
+  <div class="cap note say" id="cap9" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">This 15th-century urban climate also nurtured individualism—the belief that a person could stand apart from the crowd through unique, superior creative genius rather than conforming to what was common to all. Freed from feudal and rigid religious constraints, talented people sought fame and glory. Consequently, the social standing of artists changed dramatically: no longer dismissed as lowly medieval craftsmen performing manual labor, artists were now held in high esteem. Money and art went hand in hand. Artists depended on wealthy patrons, while rich patricians—and even Church authorities like the Popes—commissioned works to be glorified and memorialized, giving rise to portraiture as a distinct artistic genre.</p>
+   <p class="hint">Choose a sitter and a pose under the picture, and tap the numbered points in the workshop.</p>
+   <h3 class="sub">The artist’s rise</h3>
+   <ol class="method rise">
+    <li><b>About 1300: a craftsman</b> In Florence painters belonged to the guild of doctors and apothecaries, who sold them their colours. Contracts priced a picture by its size and its materials, like gold leaf and ultramarine blue.</li>
+    <li><b>1435: a learned art</b> Leon Battista Alberti’s <i>On Painting</i> argued that a painter needs geometry, history and poetry: painting is work of the mind, not just the hand.</li>
+    <li><b>About 1450: an artist’s own story</b> Lorenzo Ghiberti, maker of the Baptistery doors, wrote the first autobiography by an artist, in his <i>Commentaries</i>.</li>
+    <li><b>1550: the genius</b> Giorgio Vasari’s <i>Lives of the Artists</i> told painters’ and sculptors’ lives like the lives of heroes. Michelangelo, still alive, was called “divine”.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="slide full" id="s10" aria-label="Quick recall">
+ <div class="in">
+  <h2 class="say">Quick recall</h2>
+  <div class="pic"><div class="qa" id="qa"></div></div>
+  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 10</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

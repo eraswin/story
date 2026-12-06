@@ -17,6 +17,12 @@ window.STORIES = [
     parts: ['After Rome', 'An Earth-centred cosmos', 'Raiders from the sea and the steppe', 'Land for loyalty: the feudal pyramid', 'Words for God and for the lord', 'Reason as the buttress of faith', 'The Black Death', 'Fewer hands, higher wages', 'Quick recall']
   },
   {
+    slug: 'birth-of-the-renaissance', title: 'Birth of the Renaissance', from: 1095, to: 1500,
+    when: '1095 to the 1400s', c: '#1d6b5a',
+    blurb: 'Why it began in Italy: Roman ruins and a sea full of trade, city-states that kept their freedom, a business class that prized talent, the Medici Bank, and patrons who made artists famous.',
+    parts: ['Living among the ruins', 'At the crossroads of the sea', 'Many cities, no king', 'Citizens in charge', 'Talent over birth', 'The Medici Bank', 'Art for the city’s glory', 'Life in this world', 'From craftsman to genius', 'Quick recall']
+  },
+  {
     slug: 'fall-of-constantinople', title: 'Fall of Constantinople', from: 1300, to: 1453,
     when: '1300 to 1453', c: '#6b2d8e',
     blurb: 'How the Ottoman Turks took the last of the Roman Empire, and how Greek scholars fleeing the city carried the classics to Italy and helped start the Renaissance.',
