@@ -1,0 +1,93 @@
+/* VOICE everyday study notes: calm and clear, with the weight of an inscription
+   IDEA a Roman engineer's atlas: Pompeian red territory on a lapis sea, travertine drawings of the works
+   PICTURE each slide's own: the empire growing by year, an aqueduct at work, the Pantheon cut in half,
+           a courier on the roads, the empire pulled apart, the West breaking up
+   COLOUR white or night ground, lapis sea, Pompeian red = Rome and the West, purple = the East, gold = anything to tap
+   TYPE Cinzel (Roman inscription capitals) + Alegreya Sans
+   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+:root{--bg:light-dark(#fff,#15110f);--ink:light-dark(#1f1a17,#f1ebe6);--mute:light-dark(#615750,#b9aea6);--line:light-dark(#ebe3dc,#352c27);--panel:light-dark(#f8f4f0,#201a17);--sh:light-dark(rgba(31,26,23,.14),rgba(0,0,0,.45));--sea:light-dark(#223f7d,#0d1a3a);--sea2:light-dark(#3460a8,#18306a);--land:light-dark(#efe5cf,#3b3430);--coast:light-dark(#b9a47a,#6b6058);--rom:light-dark(#b3261e,#e2574c);--east:light-dark(#6b2d8e,#ad7ddb);--gold:light-dark(#c99419,#e2b648);--lost:light-dark(#d8cbb0,#4a423c);--lost2:light-dark(#a8966f,#7b6d60);--migc:light-dark(#2b2116,#f3e6cf);--river:light-dark(#5f86c4,#4f73b5);--pri:var(--rom);--acc:var(--gold);--onAcc:#2a1c00;--hot:var(--rom);--display:Cinzel,Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
+
+/* maps (the shared look is in deck.css) */
+.rg.r{fill:var(--rom)}
+.rg.t{fill:color-mix(in srgb,var(--rom) 34%,var(--land))}
+.rg.e{fill:var(--east)}
+.rg.x{fill:url(#hatch)}
+.riv path{fill:none;stroke:var(--river);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lb.k{font-family:var(--display);font-weight:700;font-size:15px;color:var(--migc);text-shadow:0 0 3px var(--land),0 0 6px var(--land),0 0 8px var(--land)}
+@container (max-width:520px){.lb.k{font-size:11px}}
+.mk i{background:#1f1a17;box-shadow:0 0 0 2px #fff}
+.mk.cap i{background:var(--gold);box-shadow:0 0 0 3px #fff,0 0 0 4.5px #1f1a17}
+.mk.cap.a-r em{left:17px}
+.key .kw{width:20px;height:14px}
+.key i.hat{background:repeating-linear-gradient(45deg,var(--lost) 0 3px,var(--lost2) 3px 5px)}
+#map1 .mk:not(.new):not(.cap) em,#map6 .mk:not(.new):not(.cap):not(.keep) em{display:none}
+
+/* a pill button laid over a picture */
+.act{transform:translate(-50%,-50%);border:0;border-radius:22px;min-height:40px;padding:0 16px;background:var(--gold);color:var(--onAcc);font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 0 0 3px #fff9,0 6px 14px -4px #0008}
+.act::before{content:"";position:absolute;inset:-4px -2px}
+.act[aria-pressed=true]{background:#fff;color:var(--rom)}
+
+/* slide 2: the aqueduct */
+.wtr{fill:none;stroke:#3d8fd6;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s linear}
+.wtr.thin{stroke-width:4}
+.on .w1{stroke-dashoffset:0;transition-duration:2.4s}
+.on .w2{stroke-dashoffset:0;transition-duration:.8s;transition-delay:2.4s}
+.on .w3{stroke-dashoffset:0;transition-duration:1.2s;transition-delay:2.6s}
+.on .w4{stroke-dashoffset:0;transition-duration:1s;transition-delay:3.4s}
+.shim{fill:none;stroke:#e8f6ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 18;opacity:0;transition:opacity .4s}
+.on .shim{opacity:.85;transition-delay:2.6s;animation:run 1.1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-24}}
+.jet,.steam,.pool{opacity:0;transition:opacity .6s}
+.on .jet,.on .pool{opacity:1;transition-delay:3.2s}
+.on .steam{opacity:.75;transition-delay:3.4s}
+.steam circle{animation:rise 3s ease-in infinite}
+.steam circle:nth-child(2){animation-delay:1s}
+.steam circle:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-40px);opacity:0}}
+
+/* slide 3: the Pantheon */
+.plan [data-k]{transition:opacity .3s}
+.plan.focus svg [data-k]:not(.hi){opacity:.45}
+.halo{opacity:0;transition:opacity .3s}
+.hi .halo{opacity:.85}
+.sph,.dim{opacity:0;transition:opacity .6s}
+.sphere .sph{opacity:1}
+.sphere .dim{opacity:1}
+.ov .dim{font-weight:700;background:color-mix(in srgb,#fff 85%,transparent);color:#2b2116;padding:0 6px;border-radius:4px}
+.band{opacity:0;transition:opacity .3s;font-size:13px;background:color-mix(in srgb,#fff 85%,transparent);color:#2b2116;padding:0 6px;border-radius:4px}
+.layersOn .band{opacity:1}
+
+/* slide 4: roads */
+.road{fill:none;stroke:light-dark(#4d3220,#f1dfc0);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.seaway{fill:none;stroke:light-dark(#fff,#f1dfc0);stroke-width:1.8;stroke-dasharray:3 4;transition:opacity .3s}
+.picked .road,.picked .seaway{opacity:.3}
+.picked .road.on,.picked .seaway.on{opacity:1}
+.trail{fill:none;stroke:var(--gold);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.lb.via{font-size:12px;font-style:italic;color:var(--ink);background:color-mix(in srgb,var(--land) 80%,transparent);padding:0 4px;border-radius:3px}
+.dest{transform:translate(-50%,12px);border:2px solid var(--gold);border-radius:20px;min-height:36px;padding:0 12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 4px 10px -4px #0008}
+.dest::before{content:"";position:absolute;inset:-5px -2px}
+.dest::after{content:"";position:absolute;left:50%;top:-17px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1f1a17;box-shadow:0 0 0 2px #fff}
+.dest[aria-pressed=true]{background:var(--gold);color:var(--onAcc)}
+.courier{width:34px;height:26px;margin:-22px 0 0 -17px;pointer-events:none}
+.courier.west svg{transform:scaleX(-1)}
+.layers{display:grid;margin:14px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.layers span{background:var(--c);color:var(--t,#fff);font-size:15px;padding:7px 12px;line-height:1.3}
+.layers span:first-child{border-radius:0;box-shadow:inset 0 3px 0 #fff3}
+
+/* slides 5 and 6: the split */
+/* will-change makes each half clip as one layer, so no sea shows along the seam */
+.half{transition:transform 1s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.split .hw{transform:translate(-7px,0)}
+.split .he{transform:translate(7px,0)}
+.ov .w,.ov .e{transition:translate 1s cubic-bezier(.3,.7,.2,1)}
+.split .ov .w{translate:calc(var(--k,1) * -7px) 0}
+.split .ov .e{translate:calc(var(--k,1) * 7px) 0}
+.cut{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s .3s}
+.split .cut{stroke-dashoffset:0}
+.halfname{opacity:0;transition:opacity .6s .8s}
+.split .halfname{opacity:1}
+.lb.halfname{font-family:var(--display);font-weight:700;font-size:16px;color:#fff;text-shadow:0 1px 3px #0009}
+.mig{fill:none;stroke:var(--migc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.4s ease-out,opacity .3s}
+.mig.seen{opacity:1;stroke-dashoffset:0}
+.mig.sea{stroke-dasharray:.02 .015;stroke-dashoffset:0}
+.note a{color:var(--rom);font-weight:700}

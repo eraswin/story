@@ -165,5 +165,5 @@ const QA=[
  ['What did the revived classics lead to?','Humanism and the Renaissance, read alongside Latin authors such as Cicero.']];
 
 Story.onLeave(stopPlay);
-Story.start({names:['Anatolia','The fall','Scholars flee','Classics revived','Recall'],recall:QA});
+Story.start({slug:'fall-of-constantinople',names:['Anatolia','The fall','Scholars flee','Classics revived','Recall'],recall:QA});
 }

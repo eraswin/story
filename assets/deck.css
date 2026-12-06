@@ -55,6 +55,36 @@ button:focus-visible,a:focus-visible,.hs:focus-visible span{outline:3px solid va
 .lb.reg{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink);text-shadow:0 0 3px var(--land,var(--bg)),0 0 6px var(--land,var(--bg))}
 @container (max-width:520px){.lb{font-size:12px}.lb.reg{font-size:12px}.opt{display:none}}
 
+/* maps: a story sets --land, --coast, --sea, --sea2 and draws regions with class .rg */
+.land{fill:var(--land)}
+.coast{fill:none;stroke:var(--coast);stroke-width:1.3}
+.rg{fill:transparent;stroke:var(--land);stroke-width:1.6;transition:fill .7s,fill-opacity .7s}
+.mk{width:0;height:0;pointer-events:none}
+.mk i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--land)}
+.mk.cap i{left:-9px;top:-9px;width:18px;height:18px;background:var(--pri);box-shadow:0 0 0 3px var(--acc)}
+.mk.war i{background:none;box-shadow:none;left:-10px;top:-10px;width:20px;height:20px}
+.mk em{position:absolute;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:0 6px;border-radius:4px;line-height:1.4}
+.mk em b{color:var(--hot)}
+.a-r em{left:12px;top:-11px}
+.a-l em{right:12px;top:-11px}
+.a-t em{left:0;bottom:12px;transform:translateX(-50%)}
+.a-b em{left:0;top:10px;transform:translateX(-50%)}
+.mk.cap.a-t em{bottom:15px;font-weight:700}
+.mk.new i{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+@container (max-width:520px){.mk em{font-size:12px}}
+
+/* a year track under a picture: play button + one button per year */
+.years{display:flex;gap:6px;align-items:center;margin-top:12px}
+.years .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center}
+.play .i-pause,.play[aria-pressed=true] .i-play{display:none}
+.play[aria-pressed=true] .i-pause{display:block}
+.track{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;position:relative}
+.track button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:0;line-height:1.1}
+.track button small{display:block;font-size:11px;font-weight:500}
+.track button.past{background:color-mix(in srgb,var(--hot) 12%,var(--bg))}
+.track button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+
 /* numbered tap points */
 .hs{width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:50%}
 .hs span{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onAcc);font-weight:700;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 3px #fff8;position:relative}
@@ -102,6 +132,8 @@ dd{margin:0 0 10px;font-size:16px}
 .qa button[aria-expanded=true] span{color:var(--ink);font-size:17px;border-top:2px solid var(--acc);padding-top:8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .ghost{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg)}
+a.ghost{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+a.ghost.go{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
 
 /* Back / Next bar */
 .nav{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}

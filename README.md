@@ -1,6 +1,6 @@
 # Story Library
 
-Short, illustrated, interactive history lessons. Each story is a deck of a few slides: a picture to explore on every slide (a map that changes by year, a plan with points to tap, a voyage to play), notes beside it that can be read aloud, and recall cards at the end. Pages work on phones and laptops, in light and dark mode.
+Short, illustrated, interactive history lessons, kept in the order the events happened. Each story is a deck of a few slides: a picture to explore on every slide (a map that changes by year, a plan with points to tap, a voyage to play), notes beside it that can be read aloud, and recall cards at the end. Pages work on phones and laptops, in light and dark mode.
 
 Open `index.html` in a browser to see the library, or turn on GitHub Pages for this repository (Settings → Pages → deploy from the `main` branch) to get a public link.
 
@@ -8,27 +8,29 @@ Open `index.html` in a browser to see the library, or turn on GitHub Pages for t
 
 | # | Story | Period | Slides |
 |---|-------|--------|--------|
-| 1 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300–1453 | 5 |
+| 1 | [Rise and Fall of Rome](stories/rise-and-fall-of-rome/index.html) | 753 BC to AD 476 | 7 |
+| 2 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300 to 1453 | 5 |
 
 ## How it is built
 
 Plain HTML, CSS and JavaScript, with no build step.
 
 ```
-index.html                     the library home page (its STORIES list names every story)
-assets/deck.css                shared look of every deck: header, progress steps, slides, notes, tap points, recall cards, Back/Next bar
-assets/deck.js                 shared deck engine: slide navigation, keyboard arrows, read aloud, recall cards, plus drawing helpers
+index.html                     the library home page: a timeline drawn to scale, then the covers in date order
+assets/stories.js              the list of stories, sorted by date; the home page and the "Before this / Next story" links read it
+assets/deck.css                shared look of every deck: header, progress steps, slides, notes, maps and markers, tap points, recall cards, Back/Next bar
+assets/deck.js                 shared deck engine: slide navigation, keyboard arrows, read aloud, recall cards, links to the stories before and after, plus drawing helpers
 stories/<name>/index.html      the story's slides
 stories/<name>/style.css       the story's colours, typefaces and the styles of its pictures
 stories/<name>/script.js       draws the story's pictures and what tapping them does, then calls Story.start(...)
 stories/<name>/cover.svg       the cover shown in the library
 ```
 
-A story may add its own data files (the Constantinople story keeps its map geometry in `map-data.js`).
+A story may add its own data files: both stories keep their map geometry in `map-data.js` (the Rome map is drawn from Natural Earth coastlines, which are public domain).
 
 ### Adding a story
 
-1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing story: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads.
-2. In `script.js`, draw the pictures, then call `Story.start({names: [...], recall: [[question, answer], ...]})`. Use `Story.onLeave(fn)` to stop animations when the reader changes slide.
+1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing stories: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads.
+2. Load `../../assets/stories.js` and `../../assets/deck.js` before the story's own scripts. In `script.js`, draw the pictures, then call `Story.start({slug: '<name>', names: [...], recall: [[question, answer], ...]})`. Use `Story.onLeave(fn)` to stop animations when the reader changes slide.
 3. Set the story's colours in `style.css` on `:root`: `--pri` (buttons and progress), `--acc` (anything to tap), `--onAcc`, `--hot` (years and highlights), `--display` and `--text` (typefaces).
-4. Add an entry to `STORIES` in `index.html` and a row to the table above.
+4. Add an entry to `assets/stories.js` (with `from` and `to` years, negative for BC) and a row to the table above, in date order. The home page timeline and the links between stories update themselves.

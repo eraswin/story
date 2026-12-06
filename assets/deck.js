@@ -1,10 +1,12 @@
 /* Shared deck engine for every story.
    A story's script.js draws its own pictures with the helpers below, then calls
      Story.onLeave(fn)                    stop anything running when the reader changes slide
-     Story.start({names, recall})         names: short label per slide for the progress bar
+     Story.start({slug, names, recall})   slug: the story's folder, to link the stories before and after
+                                          it (from assets/stories.js) beside the recall cards
+                                          names: short label per slide for the progress bar
                                           recall: [[question, answer], ...] for the #qa cards
    It expects the markup in stories/<name>/index.html: #steps, #deck > .slide, #back, #next,
-   #count, #nextName, optional #say, #qa, #revealAll and #restart. */
+   #count, #nextName, optional #say, #qa, #revealAll, #restart and .tools. */
 window.Story = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -29,7 +31,7 @@ window.Story = (() => {
   const leave = [];
   const onLeave = fn => leave.push(fn);
 
-  function start({ names, recall } = {}) {
+  function start({ slug, names, recall } = {}) {
     const deck = $('#deck'), slides = $$('.slide', deck);
     names = names || slides.map(s => s.getAttribute('aria-label'));
 
@@ -70,6 +72,15 @@ window.Story = (() => {
         $$('button', qa).forEach(b => flip(b, !open));
         all.textContent = open ? 'Show all answers' : 'Hide all answers';
       });
+    }
+
+    /* links to the stories before and after this one, in time order */
+    const list = window.STORIES || [], at = list.findIndex(s => s.slug === slug), tools = $('.tools');
+    if (tools && at >= 0) {
+      const link = (s, label, cls) => `<a class="ghost ${cls}" href="../${s.slug}/index.html">${label}: ${s.title}</a>`;
+      tools.insertAdjacentHTML('beforeend',
+        (list[at - 1] ? link(list[at - 1], 'Before this', 'prev') : '') +
+        (list[at + 1] ? link(list[at + 1], 'Next story', 'go') : ''));
     }
 
     /* navigation */

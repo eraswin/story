@@ -6,40 +6,13 @@
    LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
 :root{--bg:light-dark(#fff,#12101b);--ink:light-dark(#1c1726,#efebf5);--mute:light-dark(#5c5570,#b4adc5);--line:light-dark(#e6e1ee,#2e2942);--panel:light-dark(#f6f3fa,#1c1829);--sh:light-dark(rgba(28,23,38,.14),rgba(0,0,0,.45));--sea:light-dark(#223f7d,#0d1a3a);--sea2:light-dark(#3460a8,#18306a);--land:light-dark(#efe5cf,#3a3448);--coast:light-dark(#b9a47a,#62597a);--wall:light-dark(#8a7658,#b9a580);--ott:light-dark(#c4122f,#e5465d);--byz:light-dark(#6b2d8e,#ad7ddb);--gold:light-dark(#c99419,#e2b648);--onGold:#2a1c00;--pri:var(--byz);--acc:var(--gold);--onAcc:var(--onGold);--hot:var(--ott);--display:Cinzel,Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
 
-/* maps */
-.land{fill:var(--land)}
-.coast{fill:none;stroke:var(--coast);stroke-width:1.3}
-.rg{fill:transparent;stroke:var(--land);stroke-width:1.6;transition:fill .7s}
+/* maps (the shared look is in deck.css): Ottoman crimson against Byzantine purple */
 .rg.o{fill:var(--ott)}
 .rg.b{fill:var(--byz)}
 .tent{fill:light-dark(#d9c7a1,#8d7c62)}
-.mk{width:0;height:0;pointer-events:none}
-.mk i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ott);box-shadow:0 0 0 2px var(--land)}
 .mk.b i{background:var(--byz)}
-.mk.cap i{left:-9px;top:-9px;width:18px;height:18px;background:var(--byz);box-shadow:0 0 0 3px var(--gold)}
 .mk.cap.o i{background:var(--ott)}
-.mk.war i{background:none;box-shadow:none;left:-10px;top:-10px;width:20px;height:20px}
-.mk em{position:absolute;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:0 6px;border-radius:4px;line-height:1.4}
-.mk em b{color:var(--ott)}
-.a-r em{left:12px;top:-11px}
-.a-l em{right:12px;top:-11px}
-.a-t em{left:0;bottom:12px;transform:translateX(-50%)}
-.a-b em{left:0;top:10px;transform:translateX(-50%)}
-.mk.cap.a-t em{bottom:15px;font-weight:700}
 #map1 .mk:not(.new):not(.cap):not([data-k=mistra]) em{display:none}
-.mk.new i{animation:pop .5s ease-out}
-@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
-@container (max-width:520px){.mk em{font-size:12px}}
-
-/* slide 1: year track */
-.years{display:flex;gap:6px;align-items:center;margin-top:12px}
-.years .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--byz);color:#fff;display:grid;place-items:center}
-.play .i-pause,.play[aria-pressed=true] .i-play{display:none}
-.play[aria-pressed=true] .i-pause{display:block}
-.track{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;position:relative}
-.track button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
-.track button.past{background:color-mix(in srgb,var(--ott) 12%,var(--bg))}
-.track button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
 
 /* slide 2: siege plan */
 .assault{transform:translate(-50%,-50%);border:0;border-radius:20px;min-height:36px;padding:0 12px;background:var(--ott);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 0 0 3px #fff9,0 6px 14px -4px #0008}

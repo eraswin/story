@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rise and Fall of Rome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>Rise and Fall of Rome</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landPath"/>
+    <clipPath id="landClip"><use href="#landPath"/></clipPath>
+    <clipPath id="cw"><path/></clipPath>
+    <clipPath id="ce"><path/></clipPath>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--lost)"/><path d="M0 0v7" style="stroke:var(--lost2)" stroke-width="3"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--migc)"/></marker>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s1" aria-label="From village to empire">
+ <div class="in">
+  <h2 class="say">From village to empire, 753 BC – AD 117</h2>
+  <div class="pic">
+   <div class="fig" id="map1"><svg role="img" aria-label="Map of the Mediterranean world showing the lands Rome ruled at each date"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play1" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track1"></div></div>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say">It began as a cluster of mud-brick huts overlooking the Tiber River, a modest kingdom that threw off its kings to become a fiercely ambitious Republic. For centuries, Rome’s legions marched outward, swallowing rivals from the hills of Italy to the sands of Carthage. Yet conquest bred wealth, and wealth bred civil war. Out of the ashes of the Republic stepped Octavian—reborn as Augustus in 27 BC—who gathered the fractured provinces under a single crown. Thus began the Roman Empire, ushering in two centuries of relative peace known as the Pax Romana.</p>
+   <p class="hint">Step through the years under the map, or press play.</p>
+   <div class="key"><span><i style="--c:var(--rom)"></i>Ruled by Rome</span><span><i style="--c:var(--land);box-shadow:inset 0 0 0 1px var(--coast)"></i>Other peoples</span><span><svg class="kw" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l11 11M17 3L6 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Battle or siege</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="Water for a million people">
+ <div class="in">
+  <h2 class="say">Water for a million people</h2>
+  <div class="pic"><div class="fig" id="aqua" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="An aqueduct carrying water from a hill spring over arches into a Roman city, its fountains, baths and sewer"></svg><div class="ov"></div></div>
+   <p class="under say">Rome, a city of about a million people, was fed by 11 aqueducts, from the Aqua Appia of 312 BC to the Aqua Alexandrina of AD 226. The slope is exaggerated here: real channels fell only a few centimetres every hundred metres.</p></div>
+  <div class="cap note say" id="cap2" aria-live="polite"><h3>Follow the water</h3><p>Press <b>Open the spring</b>, then tap the numbered points from the hills down to the river.</p></div>
+  <div class="txt">
+   <p class="say">With stability came a golden age of engineering and practical science. Across mountains and valleys, stone aqueducts carried millions of gallons of fresh water into bustling cities, feeding public baths and underground sewers.</p>
+   <div class="flow" aria-label="The path of the water"><span>Spring</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Channel and arches</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Distribution tank</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Fountains, baths, houses</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="end">Sewer to the river</span></div>
+   <p class="small">Gravity did all the work: no pumps, just a channel that kept falling gently all the way from the hills.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Concrete and the Pantheon dome">
+ <div class="in">
+  <h2 class="say">Concrete and the Pantheon dome</h2>
+  <div class="pic"><div class="fig plan" id="dome" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="Cross-section of the Pantheon in Rome: portico, round walls and the concrete dome with its open oculus"></svg><div class="ov"></div></div>
+   <p class="under say">The Pantheon, Rome, built under Emperor Hadrian about AD 113–125, cut in half and drawn to scale. Its dome is still the largest of unreinforced concrete in the world.</p></div>
+  <div class="cap note say" id="cap3" aria-live="polite"><h3>A dome with no steel inside</h3><p>Tap the numbered points, then press <b>Fit the sphere</b>.</p></div>
+  <div class="txt">
+   <p class="say">Roman builders perfected hydraulic concrete, a volcanic-ash mixture so durable it could harden underwater, allowing them to raise massive harbors and the soaring, unreinforced dome of the Pantheon.</p>
+   <dl>
+    <dt>The recipe</dt><dd>Lime, water and pozzolana, a volcanic ash from Puteoli (Pozzuoli) near Naples, packed around chunks of stone or brick. The ash reacts with the lime to make a stone-like binder.</dd>
+    <dt>Harbours in the open sea</dt><dd>At Caesarea in Judaea, built for King Herod in 22–10 BC, builders lowered wooden frames into the sea and filled them with this concrete, shipping the ash from Italy.</dd>
+    <dt>Still in use</dt><dd>The Pantheon has been in use for about 1,900 years; it became a church in AD 609.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Roads that stitched an empire">
+ <div class="in">
+  <h2 class="say">Roads that stitched an empire</h2>
+  <div class="pic"><div class="fig" id="map4"><svg role="img" aria-label="Map of the main Roman roads from Rome to Londinium, Gades and Antioch"></svg><div class="ov"></div></div>
+   <p class="under">Pick a city to send an imperial courier from Rome. Distances are measured along the roads drawn, sea crossings included.</p></div>
+  <div class="cap note say" id="cap4" aria-live="polite"><h3>Send a message</h3><p>Imperial couriers of the state post, the cursus publicus, changed horses at relay stations and covered about 80 km a day. Tap <b>Londinium</b>, <b>Gades</b> or <b>Antioch</b>.</p></div>
+  <div class="txt">
+   <p class="say">A web of fifty thousand miles of paved roads stitched Europe, North Africa, and the Near East into a single marketplace, while Roman physicians refined battlefield surgery and astronomers aligned the empire to the Julian calendar. Rome did not merely conquer the Mediterranean; it engineered it.</p>
+   <div class="layers" aria-label="A Roman road cut open, top layer first">
+    <span style="--c:#8b8f95">Paving stones, curved so rain runs off to the ditches</span>
+    <span style="--c:#d4c29c;--t:#2b2116">Fine gravel and lime (nucleus)</span>
+    <span style="--c:#a98d63">Rubble set in lime (rudus)</span>
+    <span style="--c:#6f604d">Large flat stones (statumen)</span>
+   </div>
+   <dl>
+    <dt>Army doctors</dt><dd>Each legion had its own doctors and a hospital inside the fort. Their steel scalpels, forceps and bone levers survive at Pompeii; the doctor Galen learned surgery treating gladiators at Pergamum.</dd>
+    <dt>The Julian calendar</dt><dd>In 46 BC Julius Caesar, advised by the astronomer Sosigenes of Alexandria, set the year at 365 days with a leap day every fourth year. Europe used it until 1582.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Too big for one ruler">
+ <div class="in">
+  <h2 class="say">Too big for one ruler</h2>
+  <div class="pic"><div class="fig plan" id="map5"><svg role="img" aria-label="Map of the Roman Empire around AD 395, split into a western and an eastern half"></svg><div class="ov"></div></div>
+   <p class="under say">Around AD 300 the empire stretched about 4,000 km as the crow flies, from Hadrian’s Wall in Britain to the Euphrates, with the Rhine and the Danube as its long northern frontier.</p></div>
+  <div class="cap note say" id="cap5" aria-live="polite"><h3>An empire too large to hold</h3><p>Tap the numbered points, then press <b>Split in 395</b> on the map.</p></div>
+  <div class="txt">
+   <p class="say">Yet the empire’s greatest triumph became its heaviest burden. Stretching from the misty walls of Scotland to the Euphrates River, the realm grew too vast for one ruler to govern or defend. In the late third century, Emperor Diocletian split the administration in two, a fracture that deepened when Constantine built a gleaming new capital in the east—Constantinople. By 395 AD, the division became permanent. The Eastern Roman Empire, anchored by rich trade routes and fortified cities, pulsed with wealth and vitality. The Western Roman Empire, burdened by vast, porous borders and a shrinking treasury, began to fray.</p>
+   <div class="duel">
+    <div class="ruler" style="--c:var(--rom)">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#f4dcd6"/><path d="M12 120c4-24 22-34 48-34s44 10 48 34z" fill="#8f1d17"/><path d="M30 96c10-6 50-6 60 0l-2 6c-14-4-42-4-56 0z" fill="#d4a62a"/><circle cx="60" cy="98" r="5" fill="#e8c14b"/><path d="M52 70h16v18H52z" fill="#d8a47a"/><ellipse cx="60" cy="63" rx="15" ry="17" fill="#e6b890"/><path d="M73 60l7 8-7 2z" fill="#d9a27a"/><circle cx="67" cy="60" r="1.8" fill="#2a1a12"/><path d="M45 60c-3-15 26-19 31-4l-2 3c-6-6-20-6-26 3z" fill="#5a3b26"/><rect x="44" y="49" width="32" height="6" rx="3" fill="#e8c14b"/><g fill="#fff"><circle cx="49" cy="52" r="1.5"/><circle cx="55" cy="52" r="1.5"/><circle cx="61" cy="52" r="1.5"/><circle cx="67" cy="52" r="1.5"/></g></svg>
+     <div class="side">Western Empire</div>
+     <h3>Honorius, aged 10</h3>
+     <p>Long, open frontiers on the Rhine and Danube and a shrinking treasury. Capital: Milan, then Ravenna from 402.</p>
+    </div>
+    <div class="vs">vs</div>
+    <div class="ruler" style="--c:var(--east)">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7dcf0"/><path d="M12 120c4-24 22-34 48-34s44 10 48 34z" fill="#5a2378"/><path d="M30 96c10-6 50-6 60 0l-2 6c-14-4-42-4-56 0z" fill="#d4a62a"/><circle cx="60" cy="98" r="5" fill="#e8c14b"/><path d="M52 70h16v18H52z" fill="#d8a47a"/><ellipse cx="60" cy="62" rx="15" ry="18" fill="#e0b088"/><path d="M47 59l-7 8 7 2z" fill="#d39c74"/><circle cx="53" cy="59" r="1.8" fill="#2a1a12"/><path d="M75 59c3-15-26-19-31-4l2 3c6-6 20-6 26 3z" fill="#3b2a20"/><path d="M48 72c4 6 20 6 24 0" stroke="#3b2a20" stroke-width="2" fill="none"/><rect x="44" y="48" width="32" height="6" rx="3" fill="#e8c14b"/><g fill="#fff"><circle cx="49" cy="51" r="1.5"/><circle cx="55" cy="51" r="1.5"/><circle cx="61" cy="51" r="1.5"/><circle cx="67" cy="51" r="1.5"/></g></svg>
+     <div class="side">Eastern Empire</div>
+     <h3>Arcadius, aged 17</h3>
+     <p>Rich trade routes and taxes, walled cities and a shorter frontier. Capital: Constantinople.</p>
+    </div>
+   </div>
+   <p class="small facts">Both were sons of Theodosius I, the last emperor to rule the whole empire. He died in January 395.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="The West falls">
+ <div class="in">
+  <h2 class="say">The West falls, AD 376–476</h2>
+  <div class="pic">
+   <div class="fig" id="map6"><svg role="img" aria-label="Map of the fifth century: Huns, Goths, Vandals and Franks move into the Western Empire, which shrinks away while the East survives"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play6" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track6"></div></div>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say">In the West, the fifth century arrived like a slow winter. Relentless taxation hollowed out the countryside, while corrupt politics and civil wars drained the legions of their strength. Driven westward by the encroaching Huns, Germanic tribes—Goths, Vandals, and Franks—poured across the frozen Rhine and Danube. In 410 AD, the unthinkable happened: the Visigoths breached the gates and sacked Rome, the Eternal City, for the first time in eight hundred years. Decades of slow collapse followed until, in 476 AD, the Germanic general Odoacer quietly deposed the teenage emperor Romulus Augustulus. There was no grand final battle—only the quiet handing over of the imperial regalia to the East. The Western Empire was gone, yet its roads, its laws, and its concrete arches remained, standing like stone skeletons of a world that had reshaped history.</p>
+   <p class="hint">Step through the years under the map, or press play.</p>
+   <div class="key"><span><i style="--c:var(--rom)"></i>Western Empire</span><span><i style="--c:var(--east)"></i>Eastern Empire</span><span><i class="hat"></i>Taken by newcomers</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--migc)" stroke-width="2.5"/><path d="M16 1l7 5-7 5z" fill="var(--migc)"/></svg>Migration</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide full" id="s7" aria-label="Quick recall">
+ <div class="in">
+  <h2 class="say">Quick recall</h2>
+  <div class="pic"><div class="qa" id="qa"></div></div>
+  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 7</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

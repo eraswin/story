@@ -8,45 +8,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a calm library shelf of illustrated history lessons
-   IDEA a bookshop table: the newest story laid face up, the rest as covers on the shelf
-   PICTURE each story's own cover, the newest one large
-   COLOUR white or night ground, ink, each story's own colour on its spine and button, gold for focus
+   IDEA a timeline on the wall above a shelf: each story is a span of years, then its cover
+   PICTURE a true-scale timeline with one bar per story, then each story's own cover
+   COLOUR white or night ground, ink, each story's own colour on its bar and button, gold for focus
    TYPE Cinzel (inscription capitals) + Alegreya Sans
-   LAYOUT laptop: title, then the newest story as cover left and text right, the shelf below; phone: stacked */
+   LAYOUT laptop: title, timeline across the page, covers two to a row in date order; phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121218);--ink:light-dark(#1b1b22,#eeeef3);--mute:light-dark(#5a5a68,#b0b0c0);--line:light-dark(#e4e4ec,#2c2c3a);--panel:light-dark(#f6f5f9,#1b1b26);--sh:light-dark(rgba(20,20,30,.16),rgba(0,0,0,.5));--gold:light-dark(#c99419,#e2b648)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
 p{margin:0 0 .7em}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:28px 0 18px}
+header{padding:28px 0 8px}
 h1{font-size:clamp(32px,4.4vw,48px)}
 .lede{color:var(--mute);max-width:46em;margin:8px 0 0}
-.feat{display:grid;gap:20px 40px;align-items:center;padding-bottom:40px}
-@media(min-width:900px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
-.cover{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:var(--c);box-shadow:0 1px 0 var(--line),0 14px 34px -20px var(--sh)}
+h2.sec{font-size:22px;margin:0 0 14px}
+
+/* timeline: years to scale, one bar per story, labels kept clear of each other in lanes */
+.tl{padding:26px 0 34px;border-bottom:1px solid var(--line)}
+.band{position:relative;margin:0 4px}
+.lanes{position:relative}
+.span{position:absolute;display:block;text-decoration:none;color:var(--ink)}
+.span .bar{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:6px;background:var(--c);box-shadow:0 0 0 2px var(--bg)}
+.span .t{position:absolute;bottom:18px;white-space:nowrap;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;line-height:1.2}
+.span .t small{display:block;font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
+.span:hover .bar{filter:brightness(1.12)}
+.span::before{content:"";position:absolute;inset:-6px -4px}
+.axis{position:relative;height:30px;border-top:2px solid var(--ink);margin-top:10px}
+.axis i{position:absolute;top:-2px;width:1px;height:6px;background:var(--mute)}
+.axis i.big{height:10px;width:2px;margin-left:-.5px;background:var(--ink)}
+.axis b{position:absolute;top:11px;transform:translateX(-50%);font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .note{font-size:14px;color:var(--mute);margin:6px 0 0}
+
+/* stories: covers in the order the events happened */
+.shelf{padding:30px 0 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:36px 32px}
+.card{display:grid;align-content:start;gap:6px;text-decoration:none}
+.cover{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:var(--c);box-shadow:0 1px 0 var(--line),0 14px 34px -20px var(--sh);margin-bottom:10px;transition:transform .25s}
 .cover img{display:block;width:100%;height:100%;object-fit:cover}
-.num{font-size:15px;color:var(--mute);margin:0 0 6px}
-.feat h2{font-size:clamp(30px,3.6vw,44px)}
-.when{font-weight:700;color:var(--mute);margin:6px 0 10px;font-variant-numeric:tabular-nums}
-.parts{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px}
-.parts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;font-size:16px}
-.parts li::before{content:"";height:5px;border-radius:3px;background:color-mix(in srgb,var(--c) 70%,var(--line))}
-.go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
-.go svg{width:18px;height:18px}
-.shelf{padding:28px 0 48px;border-top:1px solid var(--line)}
-.shelf h2{font-size:24px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
-.card{display:grid;gap:10px;text-decoration:none}
-.card .cover{transition:transform .25s}
 .card:hover .cover{transform:translateY(-3px)}
-.card h3{font-size:20px}
-.card p{font-size:16px;color:var(--mute);margin:0}
+.num{font-size:15px;color:var(--mute);margin:0;font-variant-numeric:tabular-nums}
+.num b{color:var(--ink)}
+.card h3{font-size:clamp(24px,2.4vw,30px)}
+.card p.b{color:var(--mute);margin:2px 0 10px}
+.go{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:23px;background:var(--c);color:#fff;font-weight:700}
+.go svg{width:18px;height:18px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -54,39 +65,69 @@ h1{font-size:clamp(32px,4.4vw,48px)}
 <div class="wrap">
  <header>
   <h1>Story Library</h1>
-  <p class="lede">Short illustrated history lessons. Tap through maps, scenes and timelines, listen to the notes read aloud, then test yourself with the recall cards at the end.</p>
+  <p class="lede">Short illustrated history lessons, in the order the events happened. Tap through maps, scenes and timelines, listen to the notes read aloud, then test yourself with the recall cards at the end.</p>
  </header>
  <main>
-  <section class="feat" id="feat" aria-label="Newest story"></section>
-  <section class="shelf" id="shelf" hidden><h2>All stories</h2><div class="grid" id="grid"></div></section>
+  <section class="tl" aria-labelledby="tlh">
+   <h2 class="sec" id="tlh">Timeline</h2>
+   <div class="band"><div class="lanes" id="lanes"></div><div class="axis" id="axis" aria-hidden="true"></div></div>
+   <p class="note">Drawn to scale. Tap a bar to open its story.</p>
+  </section>
+  <section class="shelf" aria-labelledby="shh">
+   <h2 class="sec" id="shh">Stories</h2>
+   <div class="grid" id="grid"></div>
+  </section>
  </main>
 </div>
+<script src="assets/stories.js"></script>
 <script>
 {
-/* One entry per story, in the order they were added. The newest is shown large at the top.
-   slug = its folder in stories/; c = its own colour, used for its button and spine. */
-const STORIES=[
- {slug:'fall-of-constantinople',title:'Fall of Constantinople',when:'1300–1453',c:'#6b2d8e',
-  blurb:'How the Ottoman Turks took the last of the Roman Empire, and how Greek scholars fleeing the city carried the classics to Italy and helped start the Renaissance.',
-  parts:['Anatolia slips away, 1300–1450','The fall: 29 May 1453','Greek scholars flee to Italy','The classics come back to life','Quick recall']}
-];
-const $=s=>document.querySelector(s);
+const S=window.STORIES,$=s=>document.querySelector(s);
 const href=s=>`stories/${s.slug}/index.html`;
-const cover=s=>`<span class="cover" style="--c:${s.c}"><img src="stories/${s.slug}/cover.svg" alt="" loading="lazy"></span>`;
-const n=STORIES.length,f=STORIES[n-1];
-$('#feat').innerHTML=`<a href="${href(f)}" tabindex="-1" aria-hidden="true">${cover(f)}</a>
- <div style="--c:${f.c}">
-  <p class="num">Story ${n}${n>1?', the newest':''}</p>
-  <h2>${f.title}</h2>
-  <p class="when">${f.when}</p>
-  <p>${f.blurb}</p>
-  <ol class="parts">${f.parts.map(p=>`<li>${p}</li>`).join('')}</ol>
-  <a class="go" href="${href(f)}">Start the story<svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
- </div>`;
-if(n>1){
-  $('#shelf').hidden=false;
-  $('#grid').innerHTML=STORIES.map((s,i)=>`<a class="card" href="${href(s)}">${cover(s)}<h3>${s.title}</h3><p>Story ${i+1}, ${s.when}. ${s.parts.length} slides.</p></a>`).join('');
+const yr=y=>y<0?`${-y} BC`:y<1000?`AD ${y}`:`${y}`;
+const ARROW='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+/* the years shown: from just before the first story to just after the last */
+const lo=Math.floor((Math.min(...S.map(s=>s.from))-50)/100)*100;
+const hi=Math.ceil((Math.max(...S.map(s=>s.to))+50)/100)*100;
+const x=y=>(y-lo)/(hi-lo)*100;
+const step=hi-lo>1500?500:hi-lo>600?200:100;
+let ax='';
+for(let y=lo;y<=hi;y+=100)ax+=`<i class="${y%step===0?'big':''}" style="left:${x(y)}%"></i>`;
+for(let y=Math.ceil(lo/step)*step;y<=hi;y+=step)ax+=`<b style="left:${x(y)}%">${y===0?'AD 1':yr(y)}</b>`;
+$('#axis').innerHTML=ax;
+
+const lanes=$('#lanes');
+lanes.innerHTML=S.map((s,i)=>`<a class="span" href="${href(s)}" style="--c:${s.c};left:${x(s.from)}%;width:${x(s.to)-x(s.from)}%" aria-label="Story ${i+1}: ${s.title}, ${s.when}"><span class="bar"></span><span class="t">${s.title}<small>${s.when}</small></span></a>`).join('');
+
+/* put each label at the start of its bar, or end it at the bar's end near the right edge,
+   then stack stories in lanes so that no two labels touch */
+const LANE=54;
+function layout(){
+  const W=lanes.clientWidth,used=[];
+  [...lanes.children].forEach(a=>{
+    const t=a.querySelector('.t'),L=a.offsetLeft,w=t.offsetWidth,bw=a.offsetWidth;
+    const right=L+w>W;
+    t.style.left=right?'auto':'0';t.style.right=right?'0':'auto';
+    const x0=right?L+bw-w:L,x1=Math.max(x0+w,L+bw);
+    let k=used.findIndex(end=>end+16<x0);
+    if(k<0){k=used.length;used.push(0)}
+    used[k]=x1;a.dataset.lane=k;
+  });
+  const n=used.length;
+  lanes.style.height=n*LANE+'px';
+  [...lanes.children].forEach(a=>{const k=+a.dataset.lane;a.style.top=(k*LANE)+'px';a.style.height=LANE+'px';a.style.bottom='auto'});
 }
+new ResizeObserver(layout).observe(lanes);
+document.fonts?.ready.then(layout);
+
+$('#grid').innerHTML=S.map((s,i)=>`<a class="card" href="${href(s)}" style="--c:${s.c}">
+  <span class="cover"><img src="stories/${s.slug}/cover.svg" alt="" loading="lazy"></span>
+  <p class="num"><b>Story ${i+1}</b> · ${s.when} · ${s.parts.length} slides</p>
+  <h3>${s.title}</h3>
+  <p class="b">${s.blurb}</p>
+  <span class="go">Start the story${ARROW}</span>
+ </a>`).join('');
 }
 </script>
 </body>
