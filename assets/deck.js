@@ -1,0 +1,128 @@
+/* Shared deck engine for every story.
+   A story's script.js draws its own pictures with the helpers below, then calls
+     Story.onLeave(fn)                    stop anything running when the reader changes slide
+     Story.start({names, recall})         names: short label per slide for the progress bar
+                                          recall: [[question, answer], ...] for the #qa cards
+   It expects the markup in stories/<name>/index.html: #steps, #deck > .slide, #back, #next,
+   #count, #nextName, optional #say, #qa, #revealAll and #restart. */
+window.Story = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f1 = v => Math.round(v * 10) / 10;
+
+  /* a smooth Catmull-Rom curve through points, as SVG "C" segments (prefix it with "M" + the first point) */
+  const smooth = p => {
+    let d = '';
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${f1(b[0] + (c[0] - a[0]) / 6)},${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)},${f1(c[1] - (e[1] - b[1]) / 6)} ${c[0]},${c[1]}`;
+    }
+    return d;
+  };
+  /* a point in a viewBox [x, y, w, h] as % of the picture, to place HTML over an svg */
+  const pct = (vb, [x, y]) => [(x - vb[0]) / vb[2] * 100, (y - vb[1]) / vb[3] * 100];
+  const place = (el, vb, pt) => { const [x, y] = pct(vb, pt); el.style.left = x + '%'; el.style.top = y + '%'; };
+  /* fill a note box with a heading and a paragraph (the story's own text) */
+  const note = (el, o) => { el.innerHTML = `<h3>${o.h}</h3><p>${o.p}</p>`; };
+
+  const leave = [];
+  const onLeave = fn => leave.push(fn);
+
+  function start({ names, recall } = {}) {
+    const deck = $('#deck'), slides = $$('.slide', deck);
+    names = names || slides.map(s => s.getAttribute('aria-label'));
+
+    /* read aloud: every .say element on the current slide */
+    const sayBtn = $('#say'), synth = window.speechSynthesis;
+    function hush() {
+      try { synth && synth.cancel(); } catch (e) {}
+      if (!sayBtn) return;
+      sayBtn.setAttribute('aria-pressed', 'false');
+      $('span', sayBtn).textContent = 'Listen';
+    }
+    if (sayBtn && synth && window.SpeechSynthesisUtterance) {
+      sayBtn.hidden = false;
+      sayBtn.addEventListener('click', () => {
+        try {
+          if (sayBtn.getAttribute('aria-pressed') === 'true') { hush(); return; }
+          const txt = $$('.say', slides[cur]).map(e => e.textContent.replace(/\s+/g, ' ').trim()).join('. ');
+          const u = new SpeechSynthesisUtterance(txt), vs = synth.getVoices();
+          u.voice = vs.find(v => /en[-_]IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+          u.rate = .95;
+          u.onend = u.onerror = hush;
+          synth.cancel(); synth.speak(u);
+          sayBtn.setAttribute('aria-pressed', 'true');
+          $('span', sayBtn).textContent = 'Stop';
+        } catch (e) { sayBtn.hidden = true; }
+      });
+    }
+
+    /* recall cards */
+    const qa = $('#qa');
+    if (qa && recall) {
+      qa.innerHTML = recall.map(([q], i) => `<button aria-expanded="false" data-i="${i}"><b>${q}</b><span>Tap to check</span></button>`).join('');
+      const flip = (b, on) => { b.setAttribute('aria-expanded', on); $('span', b).textContent = on ? recall[+b.dataset.i][1] : 'Tap to check'; };
+      qa.addEventListener('click', e => { const b = e.target.closest('button'); if (b) flip(b, b.getAttribute('aria-expanded') !== 'true'); });
+      const all = $('#revealAll');
+      if (all) all.addEventListener('click', () => {
+        const open = $$('button', qa).every(b => b.getAttribute('aria-expanded') === 'true');
+        $$('button', qa).forEach(b => flip(b, !open));
+        all.textContent = open ? 'Show all answers' : 'Hide all answers';
+      });
+    }
+
+    /* navigation */
+    const steps = $('#steps');
+    steps.innerHTML = names.map((n, i) => `<button data-i="${i}"><span>${n}</span></button>`).join('');
+    let cur = 0;
+    const fitHeight = () => { deck.style.height = slides[cur].offsetHeight + 'px'; };
+    const ro = new ResizeObserver(fitHeight);
+    slides.forEach(s => ro.observe(s));
+    function setCur(i) {
+      if (i !== cur) { leave.forEach(fn => fn()); hush(); }
+      cur = i; fitHeight();
+      $$('button', steps).forEach((b, j) => {
+        if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.classList.toggle('done', j < i);
+      });
+      slides.forEach((s, j) => { s.inert = j !== i; });
+      $('#count').textContent = `${i + 1} / ${slides.length}`;
+      $('#back').disabled = i === 0;
+      $('#nextName').textContent = i < slides.length - 1 ? ': ' + names[i + 1] : '';
+      $('#next').firstChild.textContent = i < slides.length - 1 ? 'Next ' : 'Finish ';
+    }
+    let target = null, tt = 0;
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      target = i; clearTimeout(tt); tt = setTimeout(() => { target = null; }, 1200);
+      deck.scrollTo({ left: i * deck.clientWidth, behavior: RM ? 'auto' : 'smooth' });
+      setCur(i);
+      const top = $('.top').getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top, behavior: RM ? 'auto' : 'smooth' });
+    }
+    let raf = 0;
+    deck.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const i = Math.round(deck.scrollLeft / deck.clientWidth);
+        if (target !== null) { if (i !== target) return; target = null; }
+        if (i !== cur) setCur(i);
+      });
+    });
+    addEventListener('resize', () => { deck.scrollLeft = cur * deck.clientWidth; });
+    $('#back').addEventListener('click', () => go(cur - 1));
+    $('#next').addEventListener('click', () => go(cur < slides.length - 1 ? cur + 1 : 0));
+    const restart = $('#restart');
+    if (restart) restart.addEventListener('click', () => go(0));
+    steps.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+    addEventListener('keydown', e => {
+      if (e.target.closest('input,textarea,select')) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+    setCur(0);
+  }
+
+  return { $, $$, RM, f1, smooth, pct, place, note, onLeave, start };
+})();

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall of Constantinople</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>Fall of Constantinople</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landPath"/>
+    <clipPath id="landClip"><use href="#landPath"/></clipPath>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+    <symbol id="gal" viewBox="0 0 40 22"><path d="M1 13h38l-7 7H9z" fill="#4e3220"/><path d="M19 1v12" stroke="#4e3220" stroke-width="2"/><path d="M20 2l11 9H20z" fill="#f2ead8"/><path d="M5 20l-3 2M13 20l-2 2M21 20l-1 2M29 20v2" stroke="#4e3220"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s1" aria-label="Anatolia slips away">
+ <div class="in">
+  <h2 class="say">Anatolia slips away, 1300–1450</h2>
+  <div class="pic">
+   <div class="fig" id="map1"><svg role="img" aria-label="Map of Anatolia and the Balkans showing Ottoman and Byzantine lands"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track"></div></div>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say">The Byzantine Empire, the eastern half of the old Roman Empire, ruled from Constantinople for over a thousand years (330–1453). From about 1300 a small Turkish state, the Ottomans, began to take its lands: first in Anatolia (Asia Minor), then across the straits in Europe.</p>
+   <p class="hint">Step through the years under the map, or press play.</p>
+   <div class="key"><span><i style="--c:var(--ott)"></i>Ottoman Turks</span><span><i style="--c:var(--byz)"></i>Byzantine Empire</span><span><i style="--c:var(--land);box-shadow:inset 0 0 0 1px var(--coast)"></i>Other states</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="The fall">
+ <div class="in">
+  <h2 class="say">The fall: 29 May 1453</h2>
+  <div class="pic"><div class="fig plan" id="plan" style="aspect-ratio:1000/680"><svg viewBox="0 0 1000 680" role="img" aria-label="Plan of the siege of Constantinople"></svg><div class="ov"></div></div><p class="under say">Siege: 6 April to 29 May 1453. Tens of thousands of Ottoman troops, with the largest cannons yet seen, against about 7,000 defenders.</p></div>
+  <div class="cap note say" id="cap2" aria-live="polite"><h3>A city that had stood for 1,000 years</h3><p>Tap the numbered points to see how Mehmed broke it, then press <b>29 May 1453</b> on the walls.</p></div>
+  <div class="txt">
+   <div class="duel">
+    <div class="ruler" style="--c:var(--ott)">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#f6d9d2"/><path d="M12 120c4-24 22-34 48-34s44 10 48 34z" fill="#9b1b2a"/><path d="M40 88c6 10 34 10 40 0l-3 13c-9 6-25 6-34 0z" fill="#7a5532"/><path d="M52 70h16v18H52z" fill="#d8a47a"/><ellipse cx="60" cy="63" rx="15" ry="17" fill="#e0b088"/><path d="M73 60l8 9-8 2z" fill="#d39c74"/><path d="M46 67c0 16 14 22 26 12l2-8c-8 5-20 4-28-4z" fill="#3a2418"/><circle cx="68" cy="61" r="1.8" fill="#2a1a12"/><ellipse cx="57" cy="44" rx="26" ry="15" fill="#f6f2e9"/><path d="M33 46c15-6 33-6 48 0M35 39c13-5 31-5 44 0" stroke="#d8d0bf" stroke-width="2" fill="none"/><path d="M46 33c1-15 21-15 22 0z" fill="#c4122f"/></svg>
+     <div class="side">Ottoman Turks</div>
+     <h3>Sultan Mehmed II</h3>
+     <p>Ruler of the Ottomans, aged 21. Remembered as Fatih, “the Conqueror”.</p>
+    </div>
+    <div class="vs">vs</div>
+    <div class="ruler" style="--c:var(--byz)">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7dcf0"/><path d="M12 120c4-24 22-34 48-34s44 10 48 34z" fill="#5a2378"/><path d="M30 92l46 28h13L42 87z" fill="#d4a62a"/><g fill="#9b1b2a"><circle cx="45" cy="95" r="2"/><circle cx="57" cy="102" r="2"/><circle cx="69" cy="110" r="2"/></g><path d="M52 70h16v18H52z" fill="#d8a47a"/><ellipse cx="60" cy="63" rx="15" ry="17" fill="#e0b088"/><path d="M70 50c9 6 9 17 5 23l-5-2c2-6 2-12-2-16z" fill="#4b3b31"/><path d="M47 60l-8 9 8 2z" fill="#d39c74"/><path d="M74 67c0 19-15 27-29 14l-2-10c8 6 23 5 31-4z" fill="#4b3b31"/><circle cx="52" cy="61" r="1.8" fill="#2a1a12"/><path d="M42 47c0-15 36-15 36 0v3H42z" fill="#d4a62a"/><rect x="40" y="45" width="40" height="8" rx="2" fill="#e8c14b"/><g fill="#fff"><circle cx="48" cy="49" r="1.6"/><circle cx="60" cy="49" r="1.6"/><circle cx="72" cy="49" r="1.6"/></g><path d="M58 23h4v6h4v3h-4v6h-4v-6h-4v-3h4z" fill="#d4a62a"/><path d="M43 53v14M77 53v14" stroke="#d4a62a" stroke-width="1.5"/><circle cx="43" cy="68" r="2" fill="#fff"/><circle cx="77" cy="68" r="2" fill="#fff"/></svg>
+     <div class="side">Byzantine Empire</div>
+     <h3>Emperor Constantine XI Palaiologos</h3>
+     <p>The last Byzantine emperor. He died fighting on the walls.</p>
+    </div>
+   </div>
+   <p class="small facts">The Byzantine ruler was an emperor (basileus), the “king” of the empire. Its people called themselves Romans.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Greek scholars flee to Italy">
+ <div class="in">
+  <h2 class="say">Greek scholars flee to Italy</h2>
+  <div class="pic"><div class="fig" id="map3"><svg role="img" aria-label="Map of the sea route from Constantinople to Venice and Florence"></svg><div class="ov"></div></div>
+   <div class="cargo"><span class="ctl">In their luggage</span><div class="mini" style="--c:#1f3f7a"><b>Homer</b><span>the Iliad and the Odyssey, the great Greek epics</span></div><div class="mini" style="--c:#2d5b4b"><b>Plato</b><span>the Republic and his other dialogues</span></div></div>
+   <p class="under">It had begun earlier: Manuel Chrysoloras taught Greek in Florence from 1397. After 1453 the trickle became a flood.</p></div>
+  <div class="cap note say" id="cap3" aria-live="polite"><h3>Press Set sail</h3><p>Follow the scholars from Constantinople, round Greece and up the Adriatic, to Venice and Florence.</p></div>
+  <div class="txt">
+   <p class="say">As the Ottomans closed in, and above all after 1453, Greek scholars sailed west to Italy. They took what they valued most: manuscripts of the ancient Greek authors, many of them unread in the West for centuries.</p>
+   <dl>
+    <dt>Cardinal Bessarion</dt><dd>Collected Greek manuscripts and in 1468 gave his library, 746 books (482 in Greek), to Venice: the start of the Marciana library.</dd>
+    <dt>John Argyropoulos</dt><dd>Taught Greek and Greek philosophy in Florence from 1456.</dd>
+    <dt>Demetrios Chalkokondyles</dt><dd>Taught Greek in Padua and Florence, and printed the first edition of Homer in Florence in 1488.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="The classics come back to life">
+ <div class="in">
+  <h2 class="say">The classics come back to life</h2>
+  <div class="pic">
+   <div class="fig" id="dawn" style="aspect-ratio:1000/560;border-radius:14px 14px 0 0">
+    <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Florence at dawn; the sun rises as each book is opened">
+     <defs>
+      <linearGradient id="dayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6ea"/><stop offset=".55" stop-color="#f7dc9e"/><stop offset="1" stop-color="#f0a057"/></linearGradient>
+      <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1230"/><stop offset="1" stop-color="#2c2453"/></linearGradient>
+      <radialGradient id="sunG"><stop offset=".55" stop-color="#fff3c4"/><stop offset=".7" stop-color="#ffd36a"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+     </defs>
+     <rect width="1000" height="560" fill="url(#dayG)"/>
+     <rect id="night" width="1000" height="560" fill="url(#nightG)"/>
+     <g id="stars" fill="#fff"></g>
+     <g id="sun"><circle cx="500" cy="470" r="120" fill="url(#sunG)"/></g>
+     <path d="M0 330C120 280 230 300 330 270S560 250 660 280 860 260 1000 300V560H0z" fill="#3c3a5a" opacity=".55"/>
+     <g fill="#22192e">
+      <path d="M0 430V380h40v-20h50v30h40v-40h60v50h30v-30h50v40h30V360h40v30h40v40z"/>
+      <path d="M600 430V380h40v-30h50v40h40v-50h30v50h50v-20h60v30h40v-30h50v20h40v60z"/>
+      <path d="M560 410V255h30v155zM555 255l20-18 20 18z"/>
+      <path d="M640 420V330h100v90zM668 330V190h26v140zM662 190h38v-20h-38z"/>
+      <path d="M655 170h6v-10h8v10h8v-10h8v10h8v-10h8v10h6v6h-52z"/>
+      <path d="M360 430V350h260v80z"/>
+     </g>
+     <g class="dome-g"><path class="dome" d="M410 352c4-74 50-104 70-110 20 6 66 36 70 110z"/><path class="dome" d="M404 350h152v14H404z"/><path class="dome" d="M472 242h16v-22h-16zM476 220l4-14 4 14z"/></g>
+     <path d="M0 430h1000v130H0z" fill="#2a3e63"/>
+     <path d="M0 445h1000M60 470h300M520 470h380M180 500h260M600 505h300" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+     <g id="rays"><polygon class="ray"/><polygon class="ray"/><polygon class="ray"/></g>
+    </svg>
+    <div class="ov"><div class="reborn"><b>Renaissance</b><span>“re-birth” of classical learning</span></div></div>
+   </div>
+   <div class="desk" id="desk">
+    <button class="book" style="--c:#1f3f7a" data-b="homer" aria-pressed="false"><span class="shut"><b>Homer</b></span><small class="shut">Greek</small><span class="open"><q lang="grc">Μῆνιν ἄειδε, θεά</q><small>Iliad, line 1: “Sing, goddess, the wrath…”</small></span></button>
+    <button class="book" style="--c:#2d5b4b" data-b="plato" aria-pressed="false"><span class="shut"><b>Plato</b></span><small class="shut">Greek</small><span class="open"><q lang="grc">Πολιτεία</q><small>Politeia: the Republic</small></span></button>
+    <button class="book" style="--c:#7a2e1d" data-b="cicero" aria-pressed="false"><span class="shut"><b>Cicero</b></span><small class="shut">Roman</small><span class="open"><q lang="la">O tempora, o mores!</q><small>“Oh the times, oh the customs!”</small></span></button>
+   </div>
+  </div>
+  <div class="cap note say" id="cap4" aria-live="polite"><h3>Open the three books</h3><p>Each one brings the dawn closer.</p></div>
+  <div class="txt">
+   <p class="say">The classics are the books of ancient Greece and Rome. Italy had always kept some of the Latin ones; the Greek scholars brought the Greek half back. Together they started a new way of learning.</p>
+   <div class="flow" aria-label="From the classics to the Renaissance"><span>Greek: Homer, Plato</span><span class="plus">+</span><span>Latin: Cicero</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Humanism</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="end">Renaissance</span></div>
+   <dl>
+    <dt>Humanism</dt><dd class="say">Studying grammar, rhetoric, poetry, history and moral philosophy from these books (the studia humanitatis), with the focus on human life in this world.</dd>
+    <dt>Renaissance</dt><dd class="say">The “re-birth” of classical learning that spread from Italy into art, science and ideas.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide full" id="s5" aria-label="Quick recall">
+ <div class="in">
+  <h2 class="say">Quick recall</h2>
+  <div class="pic"><div class="qa" id="qa"></div></div>
+  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 5</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

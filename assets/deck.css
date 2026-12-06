@@ -1,0 +1,116 @@
+/* Shared shell for every story deck: header with progress steps, sideways slides,
+   a sticky Back/Next bar, notes beside each picture, numbered tap points and recall cards.
+   A story's own style.css loads after this file and sets its look on :root:
+   --display and --text (typefaces), --pri (buttons and progress), --acc (anything to tap),
+   --onAcc (text on --acc) and --hot (years and highlights), plus its own neutrals if it wants. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121218);--ink:light-dark(#1b1b22,#eeeef3);--mute:light-dark(#5a5a68,#b0b0c0);--line:light-dark(#e4e4ec,#2c2c3a);--panel:light-dark(#f5f5f9,#1b1b26);--sh:light-dark(rgba(20,20,30,.14),rgba(0,0,0,.45));--pri:light-dark(#2f4fa8,#7d9bec);--acc:light-dark(#c99419,#e2b648);--onAcc:#2a1c00;--hot:light-dark(#c4122f,#e5465d);--display:Georgia,serif;--text:system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;text-wrap:balance}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .7em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.hs:focus-visible span{outline:3px solid var(--acc);outline-offset:2px}
+
+/* header */
+.top{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.bar{display:flex;align-items:center;gap:12px}
+.bar h1{font-size:20px;flex:1}
+.home{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center}
+.home svg{width:20px;height:20px}
+.say-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+.say-btn svg{width:20px;height:20px}
+.say-btn[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:10px}
+.steps button{border:0;background:none;padding:6px 0 4px;text-align:left;font-size:14px;color:var(--mute);min-height:44px}
+.steps button::before{content:"";display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.steps button.done::before{background:color-mix(in srgb,var(--pri) 45%,var(--line))}
+.steps button[aria-current=step]{color:var(--ink);font-weight:700}
+.steps button[aria-current=step]::before{background:var(--pri)}
+
+/* slides */
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;align-items:flex-start;transition:height .35s}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:18px max(4vw,16px) 28px}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:16px 36px;grid-template-areas:"h" "pic" "cap" "txt"}
+.in>h2{grid-area:h}
+.pic{grid-area:pic}
+.cap{grid-area:cap}
+.txt{grid-area:txt}
+@media(min-width:900px){.in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"pic h" "pic cap" "pic txt"}.full .in{grid-template-columns:1fr;grid-template-areas:"h" "pic" "txt"}}
+
+/* pictures: an svg filling .fig, with HTML labels and buttons in .ov placed in % */
+.fig{position:relative;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--sh)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov>*{position:absolute;pointer-events:auto}
+.lb{transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;pointer-events:none}
+.lb.la{transform:translate(0,-50%)}
+.lb.sea{font-style:italic;color:#d9e6ff;letter-spacing:.02em}
+.lb.reg{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink);text-shadow:0 0 3px var(--land,var(--bg)),0 0 6px var(--land,var(--bg))}
+@container (max-width:520px){.lb{font-size:12px}.lb.reg{font-size:12px}.opt{display:none}}
+
+/* numbered tap points */
+.hs{width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:50%}
+.hs span{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onAcc);font-weight:700;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 3px #fff8;position:relative}
+.hs:not(.seen) span::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:ring 1.8s ease-out infinite}
+.hs.seen span{background:#fff;color:var(--onAcc);box-shadow:0 0 0 3px var(--acc)}
+.hs[aria-pressed=true] span{background:var(--hot);color:#fff;box-shadow:0 0 0 3px #fff}
+@keyframes ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
+/* notes and text */
+.note{background:var(--panel);border-radius:12px;padding:14px 16px;border-left:4px solid var(--acc);min-height:120px}
+.note .yr{font-family:var(--display);font-size:30px;line-height:1;color:var(--hot);display:block;margin-bottom:6px}
+.note h3{margin-bottom:4px}
+.note p{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.hint{font-size:15px;color:var(--mute)}
+.under{font-size:15px;color:var(--mute);margin:10px 0 0}
+.small{font-size:15px;color:var(--mute)}
+.facts{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+dl{margin:0}
+dt{font-weight:700}
+dd{margin:0 0 10px;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.flow span{padding:6px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.flow .plus{background:none;border:0;padding:0;font-weight:700}
+.flow .end{background:var(--acc);color:var(--onAcc);border-color:var(--acc);font-weight:700}
+.flow svg{width:18px;height:18px;flex:none;color:var(--mute)}
+
+/* two sides facing each other */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}
+.vs{font-family:var(--display);font-weight:700;color:var(--mute);padding-top:44px}
+.ruler{text-align:center}
+.ruler svg{width:min(112px,100%);aspect-ratio:1;border-radius:50%;display:block;margin:0 auto 6px;box-shadow:0 0 0 4px var(--c)}
+.ruler .side{font-size:14px;font-weight:700;color:var(--c)}
+.ruler h3{font-size:17px;margin:2px 0 4px}
+.ruler p{font-size:15px;color:var(--mute);margin:0}
+
+/* recall cards */
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.qa button{text-align:left;min-height:120px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;display:grid;align-content:start;gap:10px}
+.qa button b{font-size:18px;line-height:1.3}
+.qa button span{color:var(--mute);font-size:15px}
+.qa button[aria-expanded=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+.qa button[aria-expanded=true] span{color:var(--ink);font-size:17px;border-top:2px solid var(--acc);padding-top:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ghost{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg)}
+
+/* Back / Next bar */
+.nav{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.nav .in2{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+.nav .count{flex:1;text-align:center;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:var(--bg);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.next{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg{width:18px;height:18px}
+.btn .nm{font-weight:400;opacity:.85}
+@media(max-width:600px){.btn .nm,.steps button span{display:none}.bar h1{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

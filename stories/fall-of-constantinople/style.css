@@ -1,0 +1,97 @@
+/* VOICE everyday study notes: calm and clear, a little ceremonial
+   IDEA a Byzantine mosaic atlas: lapis sea, gold tesserae, imperial purple against Ottoman crimson
+   PICTURE each slide's own: a map that changes with the year, a siege plan, the voyage west, Florence at dawn
+   COLOUR white or night ground, lapis sea, purple = Byzantium, crimson = Ottomans, gold = anything to tap
+   TYPE Cinzel (Roman inscription capitals) + Alegreya Sans
+   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+:root{--bg:light-dark(#fff,#12101b);--ink:light-dark(#1c1726,#efebf5);--mute:light-dark(#5c5570,#b4adc5);--line:light-dark(#e6e1ee,#2e2942);--panel:light-dark(#f6f3fa,#1c1829);--sh:light-dark(rgba(28,23,38,.14),rgba(0,0,0,.45));--sea:light-dark(#223f7d,#0d1a3a);--sea2:light-dark(#3460a8,#18306a);--land:light-dark(#efe5cf,#3a3448);--coast:light-dark(#b9a47a,#62597a);--wall:light-dark(#8a7658,#b9a580);--ott:light-dark(#c4122f,#e5465d);--byz:light-dark(#6b2d8e,#ad7ddb);--gold:light-dark(#c99419,#e2b648);--onGold:#2a1c00;--pri:var(--byz);--acc:var(--gold);--onAcc:var(--onGold);--hot:var(--ott);--display:Cinzel,Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
+
+/* maps */
+.land{fill:var(--land)}
+.coast{fill:none;stroke:var(--coast);stroke-width:1.3}
+.rg{fill:transparent;stroke:var(--land);stroke-width:1.6;transition:fill .7s}
+.rg.o{fill:var(--ott)}
+.rg.b{fill:var(--byz)}
+.tent{fill:light-dark(#d9c7a1,#8d7c62)}
+.mk{width:0;height:0;pointer-events:none}
+.mk i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ott);box-shadow:0 0 0 2px var(--land)}
+.mk.b i{background:var(--byz)}
+.mk.cap i{left:-9px;top:-9px;width:18px;height:18px;background:var(--byz);box-shadow:0 0 0 3px var(--gold)}
+.mk.cap.o i{background:var(--ott)}
+.mk.war i{background:none;box-shadow:none;left:-10px;top:-10px;width:20px;height:20px}
+.mk em{position:absolute;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:0 6px;border-radius:4px;line-height:1.4}
+.mk em b{color:var(--ott)}
+.a-r em{left:12px;top:-11px}
+.a-l em{right:12px;top:-11px}
+.a-t em{left:0;bottom:12px;transform:translateX(-50%)}
+.a-b em{left:0;top:10px;transform:translateX(-50%)}
+.mk.cap.a-t em{bottom:15px;font-weight:700}
+#map1 .mk:not(.new):not(.cap):not([data-k=mistra]) em{display:none}
+.mk.new i{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+@container (max-width:520px){.mk em{font-size:12px}}
+
+/* slide 1: year track */
+.years{display:flex;gap:6px;align-items:center;margin-top:12px}
+.years .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--byz);color:#fff;display:grid;place-items:center}
+.play .i-pause,.play[aria-pressed=true] .i-play{display:none}
+.play[aria-pressed=true] .i-pause{display:block}
+.track{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;position:relative}
+.track button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
+.track button.past{background:color-mix(in srgb,var(--ott) 12%,var(--bg))}
+.track button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
+
+/* slide 2: siege plan */
+.assault{transform:translate(-50%,-50%);border:0;border-radius:20px;min-height:36px;padding:0 12px;background:var(--ott);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 0 0 3px #fff9,0 6px 14px -4px #0008}
+.assault::before{content:"";position:absolute;inset:-6px -2px}
+.plan [data-k]{transition:opacity .3s}
+.plan.focus [data-k]:not(.hi){opacity:.35}
+.halo{opacity:0;transition:opacity .3s}
+.hi .halo{opacity:.85}
+.fx{opacity:0;transition:opacity .9s}
+.fallen .fx{opacity:1}
+#cityFill{fill:var(--byz);fill-opacity:.16;transition:fill .9s,fill-opacity .9s}
+.fallen #cityFill{fill:var(--ott);fill-opacity:.42}
+.flag{fill:var(--byz);transition:fill .9s}
+.fallen .flag{fill:var(--ott)}
+.fallen .assault{background:#fff;color:var(--ott)}
+
+/* slide 3: the voyage */
+.ship{width:46px;height:30px;margin:-24px 0 0 -23px;pointer-events:none;transition:none}
+.ship.west svg{transform:scaleX(-1)}
+.arrived .ship{opacity:0;transition:opacity .5s .9s}
+.sail{transform:translate(-100%,14px);border:0;border-radius:22px;min-height:44px;padding:0 16px;background:var(--gold);color:var(--onGold);font-weight:700;white-space:nowrap;box-shadow:0 6px 14px -6px #000a}
+.route{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2.5;stroke-dasharray:6 7}
+.trail{fill:none;stroke:var(--gold);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.branch{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s .2s}
+.arrived .branch{stroke-dashoffset:0}
+.dest i{background:var(--gold)!important;box-shadow:0 0 0 2px #fff!important}
+.arrived .dest i{animation:glow 1.6s ease-out 2}
+@keyframes glow{0%{box-shadow:0 0 0 2px #fff,0 0 0 0 var(--gold)}100%{box-shadow:0 0 0 2px #fff,0 0 0 16px transparent}}
+.cargo{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;margin-top:12px}
+.ctl{font-size:14px;font-weight:700;color:var(--mute);align-self:center;max-width:5.5em;line-height:1.2}
+.mini{border-radius:3px 9px 9px 3px;padding:8px 10px 8px 16px;color:#f6ecd2;background:linear-gradient(90deg,#0003 0 7px,transparent 7px),var(--c);display:grid;gap:2px;font-size:14px;line-height:1.3}
+.mini b{font-family:var(--display);font-size:17px}
+@media(max-width:420px){.cargo{grid-template-columns:1fr 1fr}.ctl{grid-column:1/-1;max-width:none}}
+
+/* slide 4: Florence at dawn */
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,28px);padding:14px clamp(10px,4vw,40px) 16px;background:linear-gradient(#6b4529,#4c2f1b)}
+.book{min-height:120px;border:0;border-radius:3px 10px 10px 3px;padding:10px 10px 12px 18px;display:grid;align-content:space-between;text-align:left;color:#f6ecd2;background:linear-gradient(90deg,#0003 0 8px,#fff2 8px 10px,transparent 10px),var(--c);box-shadow:0 8px 14px -8px #000c;transition:transform .3s,background .3s}
+.book b{font-family:var(--display);font-size:clamp(15px,2.4vw,21px);line-height:1.1}
+.book small{font-size:13px;opacity:.85}
+.book .open{display:none}
+.book[aria-pressed=true]{background:linear-gradient(90deg,#f3e7c9 0 49%,#cdbb92 49.5% 50.5%,#f6ecd4 51%);color:#2b2116;border-radius:4px;transform:translateY(-4px)}
+.book[aria-pressed=true] .shut{display:none}
+.book[aria-pressed=true] .open{display:grid;gap:4px}
+.book .open q{quotes:none;font-size:clamp(14px,2.2vw,18px);font-style:italic;line-height:1.2}
+.book:hover{transform:translateY(-3px)}
+#sun{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#night,#stars{transition:opacity 1s}
+.ray{fill:url(#rayG);opacity:0;transition:opacity .8s}
+.ray.on{opacity:.55}
+.dome{fill:#22192e;transition:fill 1s}
+.lit .dome{fill:#b4552f}
+.reborn{left:50%;top:9%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity 1s .4s;pointer-events:none}
+.lit .reborn{opacity:1}
+.reborn b{display:block;font-family:var(--display);font-size:clamp(24px,6cqw,48px);color:#3a1c0c;line-height:1}
+.reborn span{font-size:clamp(13px,2.4cqw,17px);color:#4d2a14}
