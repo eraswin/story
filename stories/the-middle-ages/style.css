@@ -1,0 +1,177 @@
+/* VOICE everyday study notes: calm and clear, with the warmth of a monastery book
+   IDEA an illuminated manuscript: ultramarine and vermilion on parchment, gold leaf for anything to tap
+   PICTURE each slide's own: a town before and after, the cosmos in spheres, raids by year, the feudal pyramid,
+           a painted page of Roland, a cathedral cut open, the plague by year, a village after the plague
+   COLOUR white or night ground, ultramarine = buttons and the Franks, vermilion = dates and danger, gold = anything to tap
+   TYPE Alegreya (a book face drawn from old calligraphy) + Alegreya Sans
+   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+:root{--bg:light-dark(#fff,#14120f);--ink:light-dark(#1f1b16,#f0ebe3);--mute:light-dark(#5f574d,#b8aea2);--line:light-dark(#ece5da,#342e27);--panel:light-dark(#f8f4ec,#1f1b16);--sh:light-dark(rgba(31,27,22,.14),rgba(0,0,0,.45));
+ --blue:light-dark(#2b4c9b,#4f6fd0);--verm:light-dark(#c0392b,#ee6d5b);--gold:light-dark(#c99419,#e2b648);--parch:#f4ead2;--parch2:#e8d9b5;
+ --sea:light-dark(#223f7d,#0d1a3a);--sea2:light-dark(#3460a8,#18306a);--land:light-dark(#efe5cf,#3b3630);--coast:light-dark(#b9a47a,#6b6058);--river:light-dark(#5f86c4,#4f73b5);
+ --fr:light-dark(#9fb1dc,#4f5f8f);--fr1:light-dark(#7e98d4,#5c6fa8);--fr2:light-dark(#b7c6e6,#46557f);--fr3:light-dark(#5876bd,#7085c2);
+ --vik:light-dark(#22304f,#e8eefc);--vikf:light-dark(#c9cfdc,#4a5063);--normf:light-dark(#e3e6ee,#3b3630);--mag:light-dark(#a8501a,#f0a060);--magf:light-dark(#e7c9a8,#6a4a32);
+ --pl:light-dark(#4a1010,#e05a4a);--ship:light-dark(#1f1b16,#f3e6cf);
+ --pri:var(--blue);--acc:var(--gold);--onAcc:#2a1c00;--hot:var(--verm);--display:Alegreya,Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:800}
+
+/* the story text opens with an illuminated capital */
+.drop::first-letter{float:left;font-family:var(--display);font-weight:800;font-size:3.1em;line-height:.82;padding:.08em .12em .02em;margin:.06em .14em 0 0;color:#fff;background:var(--blue);border-radius:4px;box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* a pill button laid over a picture, and a two-way switch */
+.act{transform:translate(-50%,-50%);border:0;border-radius:22px;min-height:40px;padding:0 16px;background:var(--gold);color:var(--onAcc);font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 0 0 3px #fff9,0 6px 14px -4px #0008}
+.act::before{content:"";position:absolute;inset:-4px -2px}
+.act[aria-pressed=true]{background:#fff;color:#7a1d12}
+.seg{display:flex;border-radius:22px;background:#fff;box-shadow:0 0 0 3px #fff9,0 6px 14px -4px #0008;padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:19px;font-weight:700;font-size:15px;color:#3b2a10}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--onAcc)}
+@container (max-width:520px){.act,.seg button{font-size:13px;padding:0 11px;min-height:36px}}
+
+/* tap-point pictures: everything not picked fades back */
+.plan [data-k]{transition:opacity .3s}
+.plan.focus svg [data-k]:not(.hi){opacity:.45}
+.halo{opacity:0;transition:opacity .3s}
+.hi .halo{opacity:.85}
+.lbx{font-family:var(--display);font-weight:800;font-size:15px;color:#2b2116;text-shadow:0 0 3px #fffc,0 0 6px #fffc}
+.lbx.terms{font-size:14px}
+@container (max-width:520px){.lbx{font-size:12px}.lbx.terms{font-size:10px}}
+
+/* slide 1: a town in 400 and in 600 */
+.then,.now{transition:opacity .9s}
+.now{opacity:0}
+.later .then{opacity:0}
+.later .now{opacity:1}
+.ages{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));margin:14px 0 4px;font-size:15px;line-height:1.3;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ages>div{display:contents}
+.ages>div>*{padding:8px 10px;border-top:1px solid var(--line)}
+.ages>div:first-child>*{border-top:0;font-size:14px}
+.ages [role=rowheader]{font-weight:700;color:var(--mute);font-size:14px}
+.ages .mid{background:color-mix(in srgb,var(--gold) 16%,var(--bg));font-weight:700}
+@media(max-width:600px){.ages{font-size:14px}.ages>div>*{padding:6px}}
+
+/* slide 2: the cosmos */
+.ring{fill:none;stroke:light-dark(#8a7a5a,#b9a780);stroke-width:1.3;transition:stroke .3s,stroke-width .3s,opacity .3s}
+.zband{fill:var(--gold);fill-opacity:0;stroke:#fff3c4;stroke-width:3;stroke-opacity:0;transition:fill-opacity .35s,stroke-opacity .35s;pointer-events:none}
+.zband.hi{fill-opacity:.32;stroke-opacity:1}
+.ld,.zl{transition:opacity .3s}
+#cosmos.pick .ld:not(.hi),#cosmos.pick .zl:not(.hi){opacity:.35}
+.cz [data-z].hi .ring{stroke:var(--gold);stroke-width:3.5}
+.orbit{transform-box:fill-box;transform-origin:50% 50%;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.soul{opacity:0;transition:opacity .4s}
+.rising .soul{opacity:1}
+.zl{font-size:14px;transform:translate(0,-50%);white-space:nowrap;color:var(--ink);transition:opacity .3s}
+.zl b{font-family:var(--display);font-weight:800;font-size:15px}
+.zl span{color:var(--mute)}
+.zl.hi b{color:var(--hot)}
+.zones button{font-size:13px}
+@container (max-width:560px){.zl{display:none}}
+@media(max-width:600px){.zones{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* slides 3 and 7: maps */
+.rg{stroke-width:1}
+.rg.f{fill:var(--fr)}
+.rg.f1{fill:var(--fr1)}
+.rg.f2{fill:var(--fr2)}
+.rg.f3{fill:var(--fr3)}
+.rg.n{fill:var(--vikf)}
+.rg.m{fill:var(--magf)}
+.rg.nm{fill:url(#hatch)}
+.riv path{fill:none;stroke:var(--river);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.raid{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.4s ease-out,opacity .3s}
+.raid.v{stroke:var(--vik)}
+.raid.m{stroke:var(--mag)}
+.raid.seen{opacity:1;stroke-dashoffset:0}
+.raid.sea.seen{stroke-dasharray:.018 .012}
+.raid.old{opacity:.45}
+.lb.k{font-family:var(--display);font-weight:800;font-size:16px;color:var(--vik);text-shadow:0 0 3px var(--land),0 0 6px var(--land),0 0 8px var(--land)}
+.lb.k.mg{color:var(--mag)}
+@container (max-width:520px){.lb.k{font-size:12px}}
+.mk i{background:#1f1b16;box-shadow:0 0 0 2px #fff}
+.mk.cap i{background:var(--gold);box-shadow:0 0 0 3px #fff,0 0 0 4.5px #1f1b16}
+.mk.cap.a-r em{left:17px}
+.mk.cap.a-l em{right:17px}
+#map3 .mk:not(.new):not(.cap) em,#map7 .mk:not(.new):not(.cap) em{display:none}
+@container (max-width:520px){#map3 .mk.cap em{display:none}}
+.key .kw{width:20px;height:14px}
+.front{fill:var(--pl);fill-opacity:.3;stroke:none;transition:fill-opacity .6s}
+.front.off{fill-opacity:0}
+.front.edge{stroke:var(--verm);stroke-width:1.6;stroke-opacity:.9}
+.key i.pl1{background:color-mix(in srgb,var(--pl) 75%,var(--land))}
+.key i.pl2{background:color-mix(in srgb,var(--pl) 30%,var(--land))}
+.ship{fill:none;stroke:var(--ship);stroke-width:2;stroke-dasharray:.012 .01;stroke-linecap:round;opacity:0;transition:opacity .6s}
+.ships .ship{opacity:1}
+
+/* slide 4: the pyramid */
+.tier{transition:opacity .4s,filter .4s}
+.god .tier{filter:saturate(.25) brightness(.92)}
+.light{opacity:0;transition:opacity .9s}
+.god .light{opacity:1}
+.ov .tl{font-family:var(--display);font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 3px #0008;text-align:center;line-height:1.1;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.ov .tl small{display:block;font-family:var(--text);font-weight:500;font-size:13px}
+.ov .side{font-size:14px;font-weight:700;color:var(--ink);transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;pointer-events:none}
+.ov .side.dn{transform:translate(-50%,-50%) rotate(90deg)}
+.godline{opacity:0;transition:opacity .9s;font-family:var(--display);font-weight:800;font-size:17px;color:#5a3d00;text-align:center;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.god .godline{opacity:1}
+@container (max-width:520px){.ov .tl{font-size:12px}.ov .tl small{display:none}.ov .side{font-size:11px}.godline{font-size:12px}}
+
+/* slide 5: Roland */
+.wave{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0}
+.blown .wave{animation:wave 1.6s ease-out 3}
+.blown .wave:nth-of-type(2){animation-delay:.25s}
+.blown .wave:nth-of-type(3){animation-delay:.5s}
+@keyframes wave{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(60px,-10px) scale(1.4)}}
+.wave{transform-box:fill-box;transform-origin:0 50%}
+.turn{transition:transform 1.2s}
+.blown .turn{transform:translateX(-40px)}
+.verse{margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--panel);border-left:4px solid var(--verm)}
+.verse blockquote{margin:10px 0 6px;font-family:var(--display);font-style:italic;font-weight:500;font-size:19px;line-height:1.4}
+.verse blockquote p{margin:0 0 .5em}
+.verse figcaption{font-size:14px;color:var(--mute)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:20px;padding:2px;background:var(--bg)}
+.lang button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:700;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.two>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.two h3{font-size:17px;margin-bottom:4px}
+.two p{font-size:15px;margin:0}
+
+/* slide 6: the cathedral */
+.faith{transition:opacity .8s}
+.alone .faith{opacity:.08}
+.alone .faith.keep{opacity:.25}
+.glass{animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.75}}
+.sub{font-size:18px;margin:14px 0 6px}
+.method{list-style:none;margin:0 0 10px;padding:0;counter-reset:m;display:grid;gap:6px}
+.method li{counter-increment:m;position:relative;padding:8px 12px 8px 44px;border-radius:10px;background:var(--panel);font-size:15px;line-height:1.35}
+.method li::before{content:counter(m);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.method li b{display:block;font-size:15px}
+.method li small{display:block;color:var(--mute);font-size:13px}
+.method li.r{box-shadow:inset 4px 0 0 var(--blue)}
+.method li.f{box-shadow:inset 4px 0 0 var(--gold)}
+.method li.r::before{background:var(--blue);color:#fff}
+.method li.f::before{background:var(--gold);color:var(--onAcc)}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;font-weight:700;font-size:13px}
+.tag.r{background:var(--blue);color:#fff}
+.tag.f{background:var(--gold);color:var(--onAcc)}
+
+/* slide 8: the village */
+.pp{transition:opacity 1s}
+.pp.gone{opacity:0}
+.grave{opacity:0;transition:opacity .6s}
+.grave.on{opacity:1}
+.strip{transition:fill 1.2s}
+.strip.weed{fill:#9c8f5a}
+.coin,.rentbag,.chain,.chainx{transition:opacity .5s,transform .5s}
+.coin.extra{opacity:0;transform:translateY(-10px)}
+.wage .coin.extra{opacity:1;transform:none}
+.rent .rentbag{transform:scale(.55)}
+.rentbag{transform-box:fill-box;transform-origin:50% 100%}
+.chainx{opacity:0}
+.free .chain{opacity:0}
+.free .chainx{opacity:1}
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--gold);background:var(--bg);font-weight:700}
+.ask svg{width:20px;height:20px}
+.ask[aria-pressed=true]{background:var(--gold);color:var(--onAcc)}
+.ask:disabled{opacity:.45;border-color:var(--line);cursor:default}

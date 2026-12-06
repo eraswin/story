@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Middle Ages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;0,800;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>The Middle Ages</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landPath"/>
+    <clipPath id="landClip"><use href="#landPath"/></clipPath>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea2)"/><stop offset="1" style="stop-color:var(--sea)"/></linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--normf)"/><path d="M0 0v7" style="stroke:var(--vik)" stroke-width="2.6"/></pattern>
+    <marker id="arrV" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--vik)"/></marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--mag)"/></marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--ship)"/></marker>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s1" aria-label="After Rome">
+ <div class="in">
+  <h2 class="say">After Rome: a world turned towards God</h2>
+  <div class="pic"><div class="fig plan" id="ruin" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="A Roman town in AD 400, busy and whole, and the same place in AD 600: broken road, ruined temple and empty houses, with only the church still standing and a monastery on the hill"></svg><div class="ov"></div></div>
+   <p class="under">Not one real town but a picture of what happened to many in the West between about 400 and 600.</p></div>
+  <div class="cap note say" id="cap1" aria-live="polite"><h3>Two hundred years later</h3><p>Switch between <b>AD 400</b> and <b>AD 600</b> on the picture, then tap the numbered points.</p></div>
+  <div class="txt">
+   <p class="say drop">When the Western Roman Empire collapsed in 476 AD, the marble roads fell into disrepair, cities emptied, and the old certainty of imperial law vanished. In the fractured centuries that followed, Western Europe turned away from the ancient Greco-Roman celebration of earthly glory and human intellect, forging a worldview entirely distinct from both antiquity and the modern scientific-secular age. With emperors gone, the Catholic Church emerged as the sole pillar of order, placing God at the absolute center of existence—a philosophy known as theocentrism.</p>
+   <div class="ages" role="table" aria-label="Three ways of seeing the world">
+    <div role="row"><span role="columnheader"></span><b role="columnheader">Ancient Greece and Rome</b><b role="columnheader" class="mid">Middle Ages</b><b role="columnheader">Modern age</b></div>
+    <div role="row"><span role="rowheader">At the centre</span><span role="cell">Human beings and their city</span><span role="cell" class="mid">God</span><span role="cell">Nature, studied by science; the individual</span></div>
+    <div role="row"><span role="rowheader">The goal of life</span><span role="cell">Glory and a good life here</span><span role="cell" class="mid">Salvation in the life to come</span><span role="cell">Progress and happiness here</span></div>
+    <div role="row"><span role="rowheader">Truth comes from</span><span role="cell">Human reason</span><span role="cell" class="mid">God’s word: the Bible and the Church</span><span role="cell">Experiment and evidence</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="The cosmos">
+ <div class="in">
+  <h2 class="say">An Earth-centred cosmos</h2>
+  <div class="pic">
+   <div class="fig" id="cosmos"><svg role="img" aria-label="The medieval cosmos: the Earth at the centre, wrapped in water, air and fire, then the spheres of the Moon, Mercury, Venus, the Sun, Mars, Jupiter, Saturn and the fixed stars, and beyond them heaven"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play2" aria-pressed="false" aria-label="Rise from the Earth to heaven"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track zones" id="track2"></div></div>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Under this outlook, the universe was understood through the geocentric theory, which placed the Earth at the center of creation, sharply divided between a flawed, imperfect earthly realm below and a higher realm of grace and perfection above. This earth-centered cosmos fit seamlessly with the Christian belief that God had created the universe for humanity, whose sole purpose was not to seek perfection in this world, but to achieve union with God in the next.</p>
+   <p class="hint">Tap a sphere under the picture, or press play to rise from the Earth to heaven.</p>
+   <p class="small facts">The model came from the Greeks: Aristotle in the 300s BC and the astronomer Ptolemy of Alexandria around AD 150. Educated people knew the Earth was a ball; the textbook <i>On the Sphere</i>, written in Paris around 1230, taught it in universities for 400 years.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Raiders">
+ <div class="in">
+  <h2 class="say">Raiders from the sea and the steppe, 793–955</h2>
+  <div class="pic">
+   <div class="fig" id="map3"><svg role="img" aria-label="Map of Europe from 793 to 955: the Frankish empire splits in three, Viking raids come by sea and river from Scandinavia, Magyar raids by horse from the Hungarian plain"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play3" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track3"></div></div>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">As waves of Vikings, Magyars, and rival warlords raided the countryside between the eighth and tenth centuries, survival demanded local protection.</p>
+   <p class="hint">Step through the years under the map, or press play.</p>
+   <div class="key"><span><i style="--c:var(--fr)"></i>Frankish kingdoms</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--vik)" stroke-width="2.5"/><path d="M16 1l7 5-7 5z" fill="var(--vik)"/></svg>Viking raid</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--mag)" stroke-width="2.5"/><path d="M16 1l7 5-7 5z" fill="var(--mag)"/></svg>Magyar raid</span><span><svg class="kw" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l11 11M17 3L6 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Attack or battle</span></div>
+   <dl class="facts">
+    <dt>Rival warlords</dt><dd>With kings far away and weak, counts and dukes kept the taxes and soldiers for themselves and fought one another. Their armed horsemen, and the wooden and then stone castles they built from the 900s, became the only defence most villages had.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Feudalism">
+ <div class="in">
+  <h2 class="say">Land for loyalty: the feudal pyramid</h2>
+  <div class="pic"><div class="fig plan" id="pyr" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="The feudal pyramid: the king at the top, then lords, then knights, and at the base the peasants and serfs. Land and protection pass down; loyalty, service and work pass up"></svg><div class="ov"></div></div>
+   <p class="under">The pyramid is a simplification: a lord could hold land from several overlords, and bishops and abbots were great landholders too.</p></div>
+  <div class="cap note say" id="cap4" aria-live="polite"><h3>Who owed what to whom</h3><p>Tap the numbered points, then press <b>Before God</b>.</p></div>
+  <div class="txt">
+   <p class="say drop">Out of this insecurity grew feudalism. Kings, unable to defend vast territories alone, granted estates of land to noble lords in exchange for military loyalty, creating a rigid pyramid of vassals bound by sacred oaths. This system spread across Europe, anchored at its base by serfdom. Millions of peasants surrendered their freedom to local lords, becoming tied to the land they farmed in exchange for shelter behind castle walls. This harsh, subservient existence mirrored the medieval view of the individual: human beings were seen as weak, wretched, and inherently sinful creatures. Unable to save themselves through their own merit, they could only hope to wash away their sin and attain salvation through God’s love and grace alone.</p>
+   <div class="flow" aria-label="What passed down and up the pyramid"><span>Down: land (a fief) and protection</span><span class="plus">⇅</span><span class="end">Up: loyalty, soldiers, food and work</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Words">
+ <div class="in">
+  <h2 class="say">Words for God and for the lord</h2>
+  <div class="pic"><div class="fig plan" id="roland" style="aspect-ratio:1000/620"><svg viewBox="0 0 1000 620" role="img" aria-label="A manuscript painting of the Song of Roland: Roland in the pass of Roncevaux blows his horn, Charlemagne’s army far away on the road home, and the angel Gabriel coming down to take Roland’s glove"></svg><div class="ov"></div></div>
+   <p class="under">In 778 the Basques ambushed the rearguard of Charlemagne’s army in the Pyrenees, at the pass of Roncevaux. Three hundred years later the poem turned that small defeat into an epic of faith and loyalty.</p></div>
+  <div class="cap note say" id="cap5" aria-live="polite"><h3>The Song of Roland</h3><p>Tap the numbered points, then press <b>Blow the horn</b>.</p></div>
+  <div class="txt">
+   <p class="say drop">By the eleventh through thirteenth centuries, Europe stabilized, and this salvation-oriented culture reached its full expression. Literature—composed in both scholarly Latin and everyday vernacular tongues—consisted largely of religious hymns and dramas portraying the lives of Christ and the saints. Around the late eleventh century, the French epic <i>The Song of Roland</i> captured the twin ideals of the age: a Christian’s fierce devotion to his faith and a vassal’s unbreakable loyalty to his lord.</p>
+   <figure class="verse">
+    <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="of">Old French</button></div>
+    <blockquote data-l="en"><p>“For his lord a man must suffer hardship,<br>and endure great heat and great cold,<br>and he must lose both skin and hair.”</p><p>He held out his right glove to God;<br>Saint Gabriel took it from his hand.</p></blockquote>
+    <blockquote data-l="of" lang="fro" hidden><p>“Pur sun seignur deit hom susfrir destreiz<br>E endurer e granz chalz e granz freiz,<br>Sin deit hom perdre e del quir e del peil.”</p><p>Sun destre guant a Deu en puroffrit;<br>Seint Gabriel de sa main l’ad pris.</p></blockquote>
+    <figcaption>Roland to his friend Oliver before the battle (loyalty), and at his death (faith). The poem is in Old French and dates from about 1100.</figcaption>
+   </figure>
+   <div class="two">
+    <div><h3>In Latin</h3><p>Hymns sung in church, like the <i>Dies irae</i> (Day of Wrath), and short Easter plays acted by monks at the empty tomb, from the 900s.</p></div>
+    <div><h3>In everyday languages</h3><p>Epics like Roland, plays of Adam and Eve in French from the 1100s, and Saint Francis’s <i>Canticle of the Sun</i> (1225), one of the first poems in Italian.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Reason">
+ <div class="in">
+  <h2 class="say">Reason as the buttress of faith</h2>
+  <div class="pic"><div class="fig plan" id="cath" style="aspect-ratio:1000/640"><svg viewBox="0 0 1000 640" role="img" aria-label="A Gothic cathedral cut across: the tall nave and its vault, held up from outside by flying buttresses, with stained-glass windows high in the walls"></svg><div class="ov"></div></div>
+   <p class="under">Gothic cathedrals rose in the same towns and the same centuries as the schools: Notre-Dame in Paris was begun in 1163, Chartres rebuilt from 1194. Here the building stands for the way scholars thought.</p></div>
+  <div class="cap note say" id="cap6" aria-live="polite"><h3>A building of faith, held up by reason</h3><p>Tap the numbered points, then press <b>Reason alone</b>.</p></div>
+  <div class="txt">
+   <p class="say drop">Meanwhile, in the newly founded cathedral schools and universities of the twelfth and thirteenth centuries, thinkers developed scholasticism, the hallmark method of medieval critical thinking. To these scholars, reason had no independent existence; reason unsupported by divine revelation was considered inadequate or outright wrong. Scholasticism therefore intertwined logic with ecclesiastical and scriptural knowledge, applying reason not to challenge faith, but to buttress and clarify what was already held to be true.</p>
+   <h3 class="sub">How a question was argued</h3>
+   <ol class="method">
+    <li><b>The question</b> Does God exist?<small>Thomas Aquinas, <i>Summa Theologiae</i>, about 1270</small></li>
+    <li class="r"><b>Objections</b> It seems not: if God were infinite goodness, there would be no evil, yet there is evil in the world.</li>
+    <li class="f"><b>On the contrary</b> The Bible has God say, “I am who am” (Exodus 3:14).</li>
+    <li class="r"><b>I answer that</b> It can be proved in five ways. One: everything that moves is moved by something else, so there must be a first mover, moved by nothing, and this all call God.</li>
+    <li class="f"><b>Replies</b> Saint Augustine says God allows evil only because He can bring good even out of evil.</li>
+   </ol>
+   <p class="small"><span class="tag r">Reason</span> logic, much of it from the newly translated works of Aristotle. <span class="tag f">Faith</span> the Bible and the writers of the early Church. The answer was never in doubt; reason was there to defend and explain it.</p>
+   <p class="small facts">Early universities: Bologna 1088, Paris about 1150, Oxford about 1167, Cambridge 1209, Salamanca 1218.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="The Black Death">
+ <div class="in">
+  <h2 class="say">The Black Death, 1347–1353</h2>
+  <div class="pic">
+   <div class="fig" id="map7"><svg role="img" aria-label="Map of the Black Death spreading across Europe from the Black Sea in 1347 to Russia in 1353; darker shading shows where it arrived earlier"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play7" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track7"></div></div>
+   <p class="under">The shading is approximate: it spreads out from the towns whose chroniclers wrote down when the plague arrived. Blank land had too few records, and some places, like much of Poland, may have escaped lightly.</p>
+  </div>
+  <div class="cap note say" id="cap7" aria-live="polite"></div>
+  <div class="txt">
+   <p class="say drop">Then, in 1347, merchant ships arriving from the East carried a catastrophic turning point: the Black Death. Sweeping across Europe over the next several years, the plague killed between a third and half of the continent’s population.</p>
+   <div class="key"><span><i class="pl1"></i>Reached earlier</span><span><i class="pl2"></i>Reached later</span><span><svg class="kw" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h17" stroke="var(--ship)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M16 1l7 5-7 5z" fill="var(--ship)"/></svg>Ships, 1347</span></div>
+   <dl class="facts">
+    <dt>What it was</dt><dd>Plague, a disease caused by the bacterium <i>Yersinia pestis</i>, carried by fleas on rats and spread between people too. Victims grew black swellings and most died within a week. Nobody at the time knew the cause.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Wages">
+ <div class="in">
+  <h2 class="say">Fewer hands, higher wages</h2>
+  <div class="pic"><div class="fig plan" id="manor" style="aspect-ratio:1000/600"><svg viewBox="0 0 1000 600" role="img" aria-label="A medieval village: the lord’s manor house, the church and its graveyard, cottages and long strips of field with peasants at work"></svg><div class="ov"></div></div>
+   <p class="under" id="tally">36 people work this lord’s land.</p></div>
+  <div class="cap note say" id="cap8" aria-live="polite"><h3>A village before the plague</h3><p>Press <b>The plague comes</b>, then see what the survivors could ask for.</p></div>
+  <div class="txt">
+   <p class="say drop">Amid the devastation, the foundations of the medieval economy began to shift. With entire villages emptied and fields left untended, surviving laborers suddenly found themselves in high demand. Realizing their newfound leverage, peasants demanded higher wages, lower rents, and greater personal freedom. Desperate landlords, competing for scarce workers to keep their estates from collapsing, were forced to grant concessions. Across Western Europe, the iron grip of serfdom began to loosen and break.</p>
+   <div class="asks" role="group" aria-label="What the survivors asked for">
+    <button class="ask" data-a="wage" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Higher wages</button>
+    <button class="ask" data-a="rent" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 15h6" stroke="currentColor" stroke-width="2"/></svg>Lower rents</button>
+    <button class="ask" data-a="free" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="8" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="9" width="8" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-25 18 12)"/></svg>Freedom</button>
+   </div>
+   <p class="small facts">In England the king tried to freeze wages at their old level with the Ordinance of Labourers (1349) and the Statute of Labourers (1351). Lords desperate for workers paid more anyway, and by 1500 serfdom had almost vanished from England and much of the West. In much of eastern Europe, lords did the opposite and tied peasants down harder.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide full" id="s9" aria-label="Quick recall">
+ <div class="in">
+  <h2 class="say">Quick recall</h2>
+  <div class="pic"><div class="qa" id="qa"></div></div>
+  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 9</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

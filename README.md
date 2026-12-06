@@ -9,7 +9,8 @@ Open `index.html` in a browser to see the library, or turn on GitHub Pages for t
 | # | Story | Period | Slides |
 |---|-------|--------|--------|
 | 1 | [Rise and Fall of Rome](stories/rise-and-fall-of-rome/index.html) | 753 BC to AD 476 | 7 |
-| 2 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300 to 1453 | 5 |
+| 2 | [The Middle Ages](stories/the-middle-ages/index.html) | AD 476 to 1353 | 9 |
+| 3 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300 to 1453 | 5 |
 
 ## How it is built
 
@@ -26,7 +27,7 @@ stories/<name>/script.js       draws the story's pictures and what tapping them 
 stories/<name>/cover.svg       the cover shown in the library
 ```
 
-A story may add its own data files: both stories keep their map geometry in `map-data.js` (the Rome map is drawn from Natural Earth coastlines, which are public domain).
+A story may add its own data files: each story keeps its map geometry in `map-data.js`. The Rome and Middle Ages maps are drawn from Natural Earth coastlines, which are public domain. The spread of the Black Death in the Middle Ages story is shaded out from the towns whose arrival dates are recorded, so it is approximate.
 
 ### Adding a story
 

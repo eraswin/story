@@ -114,6 +114,10 @@ window.Story = (() => {
     }
     let raf = 0;
     deck.addEventListener('scroll', () => {
+      /* focusing a control (Tab, scrollIntoView) can scroll the deck itself downwards and hide the
+         top of the slide: move that scroll to the page instead, so the control stays where it is */
+      const t = deck.scrollTop;
+      if (t) { deck.scrollTop = 0; window.scrollBy(0, t); }
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const i = Math.round(deck.scrollLeft / deck.clientWidth);

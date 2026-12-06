@@ -11,6 +11,12 @@ window.STORIES = [
     parts: ['From village to empire', 'Water for a million people', 'Concrete and the Pantheon', 'Roads that stitched an empire', 'Too big for one ruler', 'The West falls', 'Quick recall']
   },
   {
+    slug: 'the-middle-ages', title: 'The Middle Ages', from: 476, to: 1353,
+    when: 'AD 476 to 1353', c: '#2b4c9b',
+    blurb: 'After Rome: a world centred on God, an Earth-centred cosmos, Viking raids and feudal oaths, Roland and the scholars, and the Black Death that loosened serfdom.',
+    parts: ['After Rome', 'An Earth-centred cosmos', 'Raiders from the sea and the steppe', 'Land for loyalty: the feudal pyramid', 'Words for God and for the lord', 'Reason as the buttress of faith', 'The Black Death', 'Fewer hands, higher wages', 'Quick recall']
+  },
+  {
     slug: 'fall-of-constantinople', title: 'Fall of Constantinople', from: 1300, to: 1453,
     when: '1300 to 1453', c: '#6b2d8e',
     blurb: 'How the Ottoman Turks took the last of the Roman Empire, and how Greek scholars fleeing the city carried the classics to Italy and helped start the Renaissance.',
