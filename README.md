@@ -13,6 +13,7 @@ Open `index.html` in a browser to see the library, or turn on GitHub Pages for t
 | 3 | [Birth of the Renaissance](stories/birth-of-the-renaissance/index.html) | 1095 to the 1400s | 10 |
 | 4 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300 to 1453 | 5 |
 | 5 | [Three Pillars of the Renaissance](stories/three-pillars-of-the-renaissance/index.html) | 1270 to the 1600s | 15 |
+| 6 | [The Reformation](stories/the-reformation/index.html) | 1517 to 1648 | 19 |
 
 ## How it is built
 
@@ -29,11 +30,11 @@ stories/<name>/script.js       draws the story's pictures and what tapping them 
 stories/<name>/cover.svg       the cover shown in the library
 ```
 
-A story may add its own data files: each story keeps its map geometry in `map-data.js`. The Rome, Middle Ages and Renaissance maps, and the Atlantic map in Three Pillars of the Renaissance, are drawn from Natural Earth coastlines, which are public domain. The spread of the Black Death in the Middle Ages story is shaded out from the towns whose arrival dates are recorded, so it is approximate. The borders of the Italian states in the Renaissance story are approximate too: they moved often, and many small states are left out. On the Atlantic map, the Cathay and Cipangu that Columbus expected are rough shapes after Martin Behaim's globe of 1492, not traced from it.
+A story may add its own data files: each story keeps its map geometry in `map-data.js`. The Rome, Middle Ages and Renaissance maps, and the Atlantic map in Three Pillars of the Renaissance, are drawn from Natural Earth coastlines, which are public domain. The spread of the Black Death in the Middle Ages story is shaded out from the towns whose arrival dates are recorded, so it is approximate. The borders of the Italian states in the Renaissance story are approximate too: they moved often, and many small states are left out. On the Atlantic map, the Cathay and Cipangu that Columbus expected are rough shapes after Martin Behaim's globe of 1492, not traced from it. In The Reformation, the coasts, lakes and rivers come from Natural Earth too, but the shaded areas are drawn by hand and approximate: the faiths of Europe about 1600, the outline of the Holy Roman Empire, the Huguenot areas of France, the areas of the Peasants' War, and the Dutch and Swiss borders of 1648. The states on its Princes slide are made up, to show how the Empire worked.
 
 ### Adding a story
 
-1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing stories: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads.
+1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing stories: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads. From The Reformation on, stories carry the full text of their chapter and use the portrait layout: put `class="portrait"` on `<body>`, and each slide becomes one column of heading, text, picture and note, at every width.
 2. Load `../../assets/stories.js` and `../../assets/deck.js` before the story's own scripts. In `script.js`, draw the pictures, then call `Story.start({slug: '<name>', names: [...], recall: [[question, answer], ...]})`. Use `Story.onLeave(fn)` to stop animations when the reader changes slide.
 3. Set the story's colours in `style.css` on `:root`: `--pri` (buttons and progress), `--acc` (anything to tap), `--onAcc`, `--hot` (years and highlights), `--display` and `--text` (typefaces).
 4. Add an entry to `assets/stories.js` (with `from` and `to` years, negative for BC) and a row to the table above, in date order. The home page timeline and the links between stories update themselves. A story that starts early but mostly follows on from another can set `fileAt`, the year to file it under: Three Pillars of the Renaissance starts in 1270 but is filed at 1453, after Fall of Constantinople.

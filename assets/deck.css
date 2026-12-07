@@ -43,6 +43,13 @@ button:focus-visible,a:focus-visible,.hs:focus-visible span{outline:3px solid va
 .cap{grid-area:cap}
 .txt{grid-area:txt}
 @media(min-width:900px){.in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"pic h" "pic cap" "pic txt"}.full .in{grid-template-columns:1fr;grid-template-areas:"h" "pic" "txt"}}
+/* portrait stories (<body class="portrait">, story 6 onwards): one tall column at every width,
+   like a page of a book. Each slide is the heading, the full text, then the picture with its
+   controls, then the note. The progress steps drop their labels (too many to fit). */
+.portrait .top,.portrait .nav .in2{max-width:780px}
+.portrait .in{max-width:720px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"h" "txt" "pic" "cap"}
+.portrait .steps{gap:3px}
+.portrait .steps button span{display:none}
 
 /* pictures: an svg filling .fig, with HTML labels and buttons in .ov placed in % */
 .fig{position:relative;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--sh)}

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Reformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Spectral:ital,wght@0,600;0,700;0,800;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portrait">
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>The Reformation</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landPath"/>
+    <clipPath id="landClip"><use href="#landPath"/></clipPath>
+    <pattern id="pMix" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" style="fill:var(--cath)"/><rect width="6" height="12" style="fill:var(--luth)"/></pattern>
+    <pattern id="pHug" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" style="fill:var(--cath)"/><rect width="4" height="10" style="fill:var(--calv)"/></pattern>
+    <pattern id="pWar" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#e9d3a8"/><rect width="3" height="10" fill="#b3261e" opacity=".55"/></pattern>
+    <radialGradient id="paperG" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#f8f0de"/><stop offset=".75" stop-color="#f1e4c6"/><stop offset="1" stop-color="#e3cfa4"/></radialGradient>
+    <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4527"/><stop offset=".5" stop-color="#835631"/><stop offset="1" stop-color="#5e3b20"/></linearGradient>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d9e6"/><stop offset="1" stop-color="#f3ead6"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" style="fill:var(--hot)"/></marker>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" id="s1" aria-label="Introduction">
+ <div class="in">
+  <div class="hd"><p class="kick">Introduction · 1517 to 1648</p><h2 class="say">The Reformation: one Church breaks apart</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Introduction <small>Chapter §1</small></h3>
+   <p class="say">Reformation, also known as the Protestant Reformation refers to the reform efforts in Christianity initiated by Martin Luther, a German monk and professor of theology in the 16th century. The Lutheran rebellion against the authority of the Church shattered irrevocably the religious unity in Christianity and marked the beginning of a new religious outlook. To the Protestants it was a reformation of their religion, to the Catholics–a schism and to the historians–a revolt with larger implications in history.</p>
+   <p class="say">The Reformation started with the publication of the Ninety-Five Theses by Luther in 1517 and dominated the European history throughout the 16th century. In response to the Protestant Reformation the Catholic Church initiated a Counter Reformation leading to a sharp schism in Christendom. As a result of the Reformation, the Northern Europe came under the influence of Protestantism and the Southern Europe remained Catholic, while the Central Europe underwent a period of fierce conflict culminating in the Thirty Years War (1618–48).</p>
+   <div class="howto">
+    <h3>How this story is told</h3>
+    <p>The chapter explains the causes first and the events afterwards. Here every part of it is kept, but put in the order things happened: from the medieval Church, through Luther, the peasants, the princes and the kings, to the Peace of Westphalia in 1648. Each slide gives the chapter’s own text first, then a picture to explore.</p>
+    <p>Five themes come back again and again. Each slide is tagged with the ones at work, and a short box recalls why they matter there:</p>
+    <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg soc">Social</span></p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m1"><svg role="img" aria-label="Map of Europe. Before 1517 the whole of western and central Europe shares one colour, the Catholic Church under the pope in Rome. About 1600 the north is Protestant, the south Catholic, and the Holy Roman Empire in the middle is striped with both"></svg><div class="ov"></div></div>
+   <div class="pick">
+    <div><b>Europe</b><span class="opts" role="group" aria-label="Europe" id="era1"><button aria-pressed="true" data-v="before">Before 1517</button><button aria-pressed="false" data-v="after">About 1600</button></span></div>
+    <div><b>Seen by</b><span class="opts" role="group" aria-label="Seen by" id="view1"><button aria-pressed="true" data-v="pro">Protestants</button><button aria-pressed="false" data-v="cat">Catholics</button><button aria-pressed="false" data-v="his">Historians</button></span></div>
+   </div>
+   <p class="key" id="key1"></p>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" aria-label="Background">
+ <div class="in">
+  <div class="hd"><p class="kick">Background · the Middle Ages</p><h2 class="say">A Church at the centre of medieval life</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Background to the Reformation <small>Chapter §2</small></h3>
+   <p class="say">Though the core reason behind the Reformation had been theological, other factors such as the rise of nationalism and nation-states, erosion of loyalty to the Catholic Church due to the Western Schism in 14th and 15th centuries and the impact of humanism and the ‘New Learning’ of the Renaissance had also been factors that contributed to its origin and development.</p>
+   <p class="say">The church had been absolutely central to the medieval society. The Roman Catholic Church centred in Rome was central to the European life in the Medieval Period and had transcended geographic, ethnic, linguistic boundaries in its power and influence. Though a religious institution, the Catholic Church had many features that could not avoid having implications on social, cultural, economic and political life of Europe. Hence, what Luther did by initiating the reform was to challenge an institution that exercised ideological control on behalf of the whole feudal order. The Reformation in this sense acquired a dual nature one that of moral and the other that of political. In moral sense the Reformation aimed at purging the Christianity of its later innovations and in its political sense depriving the papacy of its political power.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rel">Religious</span> The moral aim: to clear Christianity of the customs added to it over the centuries.</p>
+    <p><span class="tg pol">Political</span> The political aim: to take away the pope’s power over kings, lands and laws.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="web" style="aspect-ratio:1000/980"><svg viewBox="0 0 1000 980" role="img" aria-label="The Church at the centre of a web: lines run from a cathedral under the papal crown to five circles, for faith, learning, land and tithes, law, and kings and emperors"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Reform aimed at</b><span class="opts" role="group" aria-label="Reform aimed at" id="aim2"><button aria-pressed="true" data-v="all">Everything</button><button aria-pressed="false" data-v="moral">The moral side</button><button aria-pressed="false" data-v="pol">Political power</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" aria-label="Early critics">
+ <div class="in">
+  <div class="hd"><p class="kick">Before Luther · the 1170s to 1415</p><h2 class="say">Reformers before the Reformation</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Reformers Before the Reformation <small>Chapter §4</small></h3>
+   <p class="say">Even before Luther, there was a long tradition of criticism against the Roman Catholic Church on issues like corruption, nepotism and other evils within it. Theologians like Peter Waldo (France), John Wycliffe (England) and John Huss also known as Jan Hus (Bohemia) had attacked the church’s authority and its ability to control an individual’s destiny. Many of these people had to work underground or to face punishment for heresy. John Wycliffe had attacked the privileged status of the clergy, the luxury and pomp of the local parishes and had advocated translation of the Bible to the vernaculars so that ordinary people could read and understand directly from it. Wycliffe’s followers known as the Lollards are considered as the precursors to the Protestant Reformation and John Wycliffe is considered as the ‘evening star of scholasticism’ and the ‘morning star of the Reformation’. Similarly, many of the Northern Humanists, such as Erasmus and Thomas More, had added their voices of the growing criticism of Church.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rel">Religious</span> The same complaints Luther made later: a rich, worldly clergy, and a Bible that ordinary people could not read.</p>
+    <p><span class="tg int">Intellectual</span> These critics read the Bible for themselves and judged the Church by it. The Western Schism, when two and then three popes claimed the throne, made that easier.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m3"><svg role="img" aria-label="Map of western and central Europe marking Lyon, Oxford, Avignon, Rome, Prague, Constance and Wittenberg, the places of the critics before Luther"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play3" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track3"></div></div>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" aria-label="Causes">
+ <div class="in">
+  <div class="hd"><p class="kick">Causes · Europe around 1500</p><h2 class="say">Why the time was ripe: five causes</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Causes of the Reformation <small>Chapter §3</small></h3>
+   <h4 class="cause"><span class="tg rel">Religious</span></h4>
+   <p class="say">The Roman Catholic Church’s commitment to holiness in this world and salvation in the next had been waning in its preoccupation with power and wealth. The clergy from the pope to down had been the centre of criticism for their preoccupation with the material world and corrupt practices. For example, the Pope Leo X (1513–21) is alleged to have said ‘since the God has given us the papacy, let us enjoy it’.</p>
+   <p class="say">Similarly, Christianity itself had undergone many changes by this time and many customs and rituals which were alien to its original character had crept into it distorting and corrupting the original teachings of Jesus and the Apostles as expounded in the Bible. Some of these features were indulgences (the documents that absolved people from their sins), intermediation of priests between believers and God, the holding of many bishoprics, sexual indulgences of the clergy (as in the case of Pope Alexander VI, who admitted that he had fathered several children) and worship of Catholic saints through statues and shrines.</p>
+   <h4 class="cause"><span class="tg int">Intellectual</span></h4>
+   <p class="say">The Renaissance had created a background of spirit of enquiry and quest for reform of the static and decaying society. An environment of openness in which questions could be asked and truth could be sought had been one of the impacts of the Renaissance. Though there had been opposition to the corrupt practices of the Roman Catholic Church and attempts to reform, even before, such as those of Peter Waldo (12th century ‘Waldensians’), Jan Hus (15th century ‘Hussitism’) and John Wycliffe (14th century ‘Lollards’), they had not been successful in tearing apart the church and the society in an era of blind faith and superstitions. Now the conditions were changing gradually but definitely. Humanists like Erasmus had denounced worldliness and vulgarity of the clergymen in his book In Praise of Folly. Considering these aspects, it can be said that the Reformation was one of the by-products of the Renaissance.</p>
+   <h4 class="cause"><span class="tg pol">Political</span></h4>
+   <p class="say">It was also a period of increase in the power of the kings in Europe. The existence of the Holy Roman Empire, as a Christian commonwealth led by the emperor under the spiritual authority of the papacy, since the Medieval Period, as a confederation of multi-ethnic states in Central Europe, was against the ambitions of the rulers of the emerging nation-states. The Holy Roman Emperor held sovereignty over these states over which pope enjoyed spiritual control. The interests of the emerging nation-states were also in opposition to that of the papacy, as the kings considered the papal interference as a menace to their authority. This could be better understood from the fact that wherever the reformers enjoyed princely patronage, the Reformation efforts were more successful.</p>
+   <h4 class="cause"><span class="tg eco">Economic</span></h4>
+   <p class="say">This conflict of interests was further aggravated by the issue of taxing the church property. The Church was immensely rich with acres of landed property on which the papacy claimed exemption. Further, the papal authority had been collecting huge wealth from these territories and taking it to the papal treasury in Rome depriving the kings of huge wealth. Hence, as huge monetary losses were involved, the rulers of the nation-states were eager supporters of the Reformation in most of the cases.</p>
+   <aside class="box"><h3>The Holy Roman Empire</h3><p class="say">It was a multi-ethnic and fragmented collection of practically independent states in central Europe. Its titular rulers were known as the Holy Roman Emperors and from the 15th century the House of Hapsburg held this title. This empire that existed from the Middle Ages ended in 1806 when it was dissolved by its last emperor, Francis II, under pressure from the French Emperor Napoleon.</p></aside>
+   <h4 class="cause"><span class="tg soc">Socio-Cultural</span></h4>
+   <p class="say">In an environment of social transformation, resentment of the ordinary clergy against the centralising authority of the pope grew and the right of the pope to discipline the priesthood came under challenge. The middle class which grew larger and larger in the emerging urban centres with their sophistication and the new worldview began to question the authority of the international church, its clergy and the superstitions. Technological changes as that of the printing press ensured reproduction of these ideas faster and wider. Circulation of printed books had also enabled many Europeans to read religious books and form their own opinion about the church.</p>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="town" style="aspect-ratio:1000/1040"><svg viewBox="0 0 1000 1040" role="img" aria-label="A German town around 1500. Far away on the hill road stands Rome, with the new St Peter’s half built. In the town: a prince’s castle, the church with an indulgence seller’s table and chest, a university with a scholar, a printer’s shop with a press, merchants’ houses, and a village priest. Bags of money travel up the road to Rome"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Cause</b><span class="opts wrap" role="group" aria-label="Cause" id="cause4"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="rel">Religious</button><button aria-pressed="false" data-v="int">Intellectual</button><button aria-pressed="false" data-v="pol">Political</button><button aria-pressed="false" data-v="eco">Economic</button><button aria-pressed="false" data-v="soc">Social</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap4" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="Martin Luther">
+ <div class="in">
+  <div class="hd"><p class="kick">Martin Luther · 1483 to 1512</p><h2 class="say">Martin Luther: from law student to doctor of theology</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Martin Luther <small>Chapter §5</small></h3>
+   <p class="say">Martin Luther was born in 1483 in Saxony, in the Holy Roman Empire. He was a dropped out law student at the University of Erfurt. He was attracted towards theology and philosophy and entered St Augustine’s Monastery in Erfurt in 1505 in search of spiritual emancipation. After being awarded his Doctor of Theology in 1512 he was appointed into the senate of the theological faculty of the University of Wittenberg in the German state of Saxony the same year.</p>
+   <p class="say">As a monk Luther sought union with God. He participated in the sacraments of the church rigorously, believing in the Church’s teaching that salvation depended on faith, actions (charity and fasting) and grace. But these methods did not satisfy Luther. In search of salvation he increasingly turned to reading the Bible. Luther found hope for his own salvation in certain passages in the Bible. These passages revealed to Luther that faith, freely given by God through Christ, enables the recipient to receive salvation. This doctrine of justification by faith (Sola fide in Latin) rather than by works was a crucial factor that instilled a reform outlook in Luther.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg int">Intellectual</span> Like the humanists, Luther went back to the source: the Bible itself, rather than what the Church had added to it.</p>
+    <p><span class="tg rel">Religious</span> His question was a personal one: how can a sinner be saved?</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m5"><svg role="img" aria-label="Map of the German lands marking Luther’s places: Eisleben where he was born, Erfurt where he studied and became a monk, and Wittenberg where he taught, with an arrow south towards Rome"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play5" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track5"></div></div>
+   <div class="saved">
+    <div class="pick"><div><b>How is a person saved?</b><span class="opts" role="group" aria-label="How is a person saved?" id="saved5"><button aria-pressed="true" data-v="church">The Church taught</button><button aria-pressed="false" data-v="luther">Luther found</button></span></div></div>
+    <div class="flow" id="flow5" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="cap note say" id="cap5" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" aria-label="Ninety-Five Theses">
+ <div class="in">
+  <div class="hd"><p class="kick">The beginning · 1516 to 1518</p><h2 class="say">1517: the Ninety-Five Theses</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg eco">Economic</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Beginning of the Reformation <small>Chapter §6</small></h3>
+   <p class="say">The Reformation started in 1517 with Luther’s attack on the Church’s practice of selling indulgences. In Roman Catholic Church indulgences were a grant, by the pope, of remission, of the temporal punishment in purgatory (a place or state of suffering inhabited by the souls of sinners who were expiating their sins before going to heaven). The Catholic Church taught that the sinners will go to heaven only after spending time in purgatory. Indulgences were meant to remit portions of that time and were granted to individuals by the church in return for their prayers, attendance at Mass and acts of charity which included monetary offerings to the church.</p>
+   <p class="say">In 1516, the Roman Catholic Church sent Johann Tetzel as papal commissioner for indulgences to Germany to sell indulgences to raise money to rebuild St. Peter’s Basilica in Rome. On 31 October 1517, Luther launched an attack on the sale of indulgences by writing a protest letter to his bishop and by posting on the door of the Wittenberg castle church the ‘Disputation of Martin Luther on the Power and Efficacy of Indulgences’ which came to be known as the Ninety-Five Theses. In the theses Luther questioned many of the practices existed in the Roman Catholic Church. For example, in Thesis 86 he asked ‘Why does the pope, whose wealth today is greater than the wealth of the richest Crassus, build the basilica of St. Peter with the money of the poor believers rather than with his own money?’ Luther argued that, since God alone could grant forgiveness, those who claimed that indulgences absolved buyers from all punishments and granted them salvation were in error. Luther insisted that selling indulgences was not only morally corrupt but also theologically unsound. Basic to Luther’s argument was the doctrine of justification – God’s act of declaring a sinner righteous – by faith alone (sola fide) through God’s grace alone (sola gratia). Luther declared that ‘this one and firm rock, which we call the doctrine of justification is the chief article of the whole Christian doctrine, which comprehends the understanding of all godliness’. Luther also challenged the authority and the office of the Pope by his argument that the Bible as the only source of divinely revealed knowledge from God (sola scriptura).</p>
+   <p class="say">In his propositions Luther differed from the views of the Catholic Church on many aspects. Firstly, Luther believed that an individual achieves salvation through inner religious feeling and by trusting God’s mercy. In contrast, the church held that both faith and good works were required for salvation. Further, Luther insisted that every individual was capable of discovering the meaning of the Bible unaided by the clergy. On the other, the church believed that only the clergy could read and interpret the Bible. Moreover, Luther found no difference between the clergy and the laity, but for the church the clergy were intermediaries between the God and the laity. In short, Luther questioned the church’s claim that it alone provided the way to eternal salvation and argued that clergy and church rituals do not hold the keys to salvation.</p>
+   <aside class="box"><h3>Luther’s teachings</h3>
+    <ol class="say"><li>Salvation is only possible by faith in God’s gift of forgiveness</li><li>Bible as the sole basis for all teachings of the Church</li><li>All people – clergy and layman – are equal and therefore priests need not interpret Bible for people.</li></ol></aside>
+   <p class="say">The Latin Theses were translated into German by the friends of Luther and was circulated widely. Students thronged to Wittenberg to hear Luther speak.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rel">Religious</span> Indulgences were the clearest case of a custom “alien to the original character” of Christianity.</p>
+    <p><span class="tg eco">Economic</span> German money was going to Rome, to build St Peter’s.</p>
+    <p><span class="tg soc">Social</span> The printing press carried the Theses across Germany within weeks.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="door" style="aspect-ratio:1000/1060"><svg viewBox="0 0 1000 1060" role="img" aria-label="The wooden door of the castle church at Wittenberg, with a long printed sheet of theses pinned to it. Beside the door stands an iron-bound indulgence chest with coins. Beside the door are three Latin mottoes: faith alone, grace alone and scripture alone"></svg><div class="ov"></div></div>
+   <div class="pick"><div><button class="tog" id="print6" aria-pressed="false">Print it in German</button></div></div>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" aria-label="Rome answers">
+ <div class="in">
+  <div class="hd"><p class="kick">Rome answers · 1518 to 1521</p><h2 class="say">Pope against monk: the break with Rome</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Response from the Papacy <small>Chapter §7</small></h3>
+   <p class="say">Luther’s confrontation with papal power turned him as an enemy of the pope. Luther had proclaimed the pope as Antichrist and the ‘church as the most lawless den of robbers’. A case of heresy was drafted against Luther and a Cardinal was sent as papal legate to examine Luther. In June 1520, the pope issued a papal bull against Martin Luther warning him excommunication unless he recanted his attack against the Church including the Ninety-Five Theses.</p>
+   <p class="say"><span class="from">From Chapter §6</span> By 1520, Luther published his three more works – To the Christian Nobility of the German Nation, On the Babylonian Captivity of the Church and On the Freedom of a Christian.</p>
+   <p class="say">But Luther publicly set fire to the bull at Wittenberg on 10 December 1520. Luther was excommunicated by Pope Leo X on 3 January 1521.</p>
+   <p class="say"><span class="from">From Chapter §6</span> Lutheran action initiated the Reformation, leading to the founding of Christian churches that discarded the authority of pope.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rel">Religious</span> The quarrel moved from indulgences to the pope’s own authority.</p>
+    <p><span class="tg pol">Political</span> In To the Christian Nobility, Luther asked the German princes, not the pope, to reform the Church.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="rift" style="aspect-ratio:1000/820"><svg viewBox="0 0 1000 820" role="img" aria-label="Wittenberg on the left and Rome on the right, joined by a stone bridge over a gorge. With each step from 1518 to 1521 the bridge cracks more, until it falls"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play7" aria-pressed="false" aria-label="Play the steps"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track7"></div></div>
+  </div>
+  <div class="cap note say" id="cap7" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" aria-label="Worms">
+ <div class="in">
+  <div class="hd"><p class="kick">Worms and the Wartburg · 1521 to 1522</p><h2 class="say">Luther refuses to recant</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg pol">Political</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Response from the Papacy, continued <small>Chapter §7</small></h3>
+   <p class="say">The Diet of Worms, a general assembly of the estates of the Holy Roman Empire, was convened in 1521, at Worms (a city on the Rhine in Germany) under Charles V, the Holy Roman Emperor, to decide the fate of Martin Luther. Here, Luther was to answer to the charge of heresy and was asked to recant. Luther refused to recant and replied ‘Unless I am convinced of error by the testimony of the Scriptures or by clear reason …. I cannot and will not recant anything since it is neither safe nor right to go against conscience’. In order to protect the authority of the Church and the Pope the ecclesiastical officials convinced Charles V that Luther was a threat and demanded his condemnation by the Holy Roman Empire. Consequently, the Diet of Worms issued the Edict of Worms (a decree) on 25 May 1521 declaring Luther an outlaw, made it a crime for anyone in Germany to give food or shelter to Luther, permitted anyone to kill Luther without legal consequences and banned his literature. Luther went in to hiding with the help of Frederick III, a prince and the elector of Saxony, who sheltered Luther in one of his castles. During that one-year period of his hiding at Wartburg, Luther translated the New Testament to German.</p>
+   <p class="say">Luther’s Bible with notes and prefaces by Luther played a major role in the spread of Luther’s doctrine throughout Germany and also contributed to the evolution of the German language and literature. On account of rising public support for Luther among the German people and due to the protection offered to Luther by many German princes, the Edicts of Worms was never enforced and Luther eventually emerged from the Wartburg castle.</p>
+   <p class="say">Luther returned to Wittenberg in 1522 and instead of continuing to seek reforms in the Catholic Church formed a separate group – the Lutherans.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> A prince saved Luther from the emperor. Again and again the Reformation lived where princes protected it.</p>
+    <p><span class="tg soc">Social</span> A Bible in German, printed and sold, let ordinary people read it for themselves.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m8"><svg role="img" aria-label="Map of the German lands tracing Luther’s journey in 1521 and 1522: from Wittenberg to Worms on the Rhine, back east to the Wartburg castle above Eisenach, and home to Wittenberg"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play8" aria-pressed="false" aria-label="Play the journey"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track8"></div></div>
+  </div>
+  <div class="cap note say" id="cap8" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" aria-label="The towns">
+ <div class="in">
+  <div class="hd"><p class="kick">Stage 1: the Urban Reformation · from 1521</p><h2 class="say">The towns take up the new faith</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg soc">Social</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Stages in the Reformation <small>Chapter §8</small></h3>
+   <p class="say">Scholars of the Reformation distinguish three different stages in the German Reformation – an Urban Reformation, a Peasant Reformation and a Princes Reformation.</p>
+   <h3 class="sec">Urban Reformation</h3>
+   <p class="say">The urban phase of the Reformation was centred in cities of Germany once Luther became famous after he defied the emperor at the Diet of Worms in 1521. These cities were run by oligarchies and had their own grievances against the church such as tax exemption claimed by the clergy which meant more burden of tax on others. Apart from rich merchants and aristocrats, the cities had a social layer of a mass of students, craftsmen and smaller traders who were sick of paying to clergy and hence they forced the towns’ ruling bodies to carry through religious changes. It is estimated that the two-thirds of the imperial cities of Germany adopted the new religion and Luther ascribed the success of his doctrine to divine will.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> The clergy’s tax exemption, the same grievance the kings had with Church land.</p>
+    <p><span class="tg soc">Social</span> The growing town middle class, readers of printed books, ready to question the clergy.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="tax" style="aspect-ratio:1000/980"><svg viewBox="0 0 1000 980" role="img" aria-label="A walled German town in cross-section: the town hall of the ruling council, merchants’ houses, a university, craftsmen’s workshops and market stalls, and the church and monastery with their lands. Below, sacks of tax rest on the shoulders of the townspeople; when the clergy pay too, the beam reaches the priest and the load is shared"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Town tax</b><span class="opts" role="group" aria-label="Town tax" id="tax9"><button aria-pressed="true" data-v="exempt">Clergy pay nothing</button><button aria-pressed="false" data-v="pay">Clergy pay too</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap9" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" aria-label="Peasants' War">
+ <div class="in">
+  <div class="hd"><p class="kick">Stage 2: the Peasants’ War · 1524 to 1525</p><h2 class="say">The revolution of the common man</h2>
+   <p class="tags"><span class="tg soc">Social</span><span class="tg eco">Economic</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Peasants War <small>Chapter §8</small></h3>
+   <p class="say">The second stage known as the German Peasant War or the revolution of the common man took place from 1524 to 1525. The war which was both religious and social began with separate insurrections in south-western part of Germany. The war was led by the German peasantry, who were under heavy tax burden, placed at the lowest stratum of the society and were put under generations of servitude. Now they were inspired by Luther’s successful confrontation with the authorities. Impromptu armies comprising thousands sacked monasteries, assaulted castles and tried to win over countryside. The rebels drew up lists of grievances comprising religious demands like the right of local communities to appoint their own pastors and utilisation of tithes and also their livelihood demands such as abolition of serfdom and end to encroachment on common land. The Revolt spread over one-third of Germany and more than three lakh people took up arms against their masters.</p>
+   <p class="say">But the lordly class was unwilling to make concessions that would undermine its own class position. By mobilising mercenary armies they suppressed the revolt. Martin Luther was horrified by the rebellion, was not ready to take the risk of alienating the nobility who supported him and urged the lords to take extreme forms of vengeance-‘knock down, stab and strangle’ the rebels. Luther even wrote a pamphlet Against the Murderous, Thieving Hordes of Peasants. Luther in this instance proved to be a political conservative who hesitated to challenge secular authority. The peasants’ movement which did not have a command structure, artillery or cavalry was put down by the sword by 1525. Though failed, the revolt ‘was the most important mass uprising in pre-modern Europe’ and also the largest and most widespread popular uprising in Europe, prior to the French Revolution.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg soc">Social</span> Serfs at the bottom of the feudal order took Luther’s defiance as their own.</p>
+    <p><span class="tg eco">Economic</span> Tithes, dues and common land: the same money questions, now asked from below.</p>
+    <p><span class="tg pol">Political</span> Luther sided with the lords, and the Reformation came to depend on princes.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m10"><svg role="img" aria-label="Map of the German lands showing where the peasants rose: first in the Black Forest in 1524, then in 1525 in Upper Swabia, Württemberg, Franconia, Alsace and Thuringia, and in the Tyrol and Salzburg, with the battles that crushed them"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play10" aria-pressed="false" aria-label="Play the months"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track10"></div></div>
+   <p class="under">Areas of revolt are approximate.</p>
+  </div>
+  <div class="cap note say" id="cap10" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" aria-label="Princes">
+ <div class="in">
+  <div class="hd"><p class="kick">Stage 3: the Princes’ Reformation · 1525 to 1555</p><h2 class="say">The princes take charge, and a name is born: Protestant</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Princes Reformation <small>Chapter §8</small></h3>
+   <p class="say">One of the most significant implications of crushing the peasants’ revolt was the strengthening of the position of the territorial princes. During the peasant revolt the knights, the urban oligarchies and the urban middle class had supported the princes. The urban middle class though embraced the new religious ideology of Protestantism were not ready to make an assault on the old order and they supported the princes. Similarly Lutheranism had strengthened the position of the princes who sought to use it as a double-edged weapon against the Catholic Holy Roman emperor Charles V, who sought to encroach on their power and on the other against the masses to keep an ideological hold on them. Although some princes were genuine believers in Luther’s ideas, some others saw it as a good opportunity to seize the Church property. As a result, the Reformation of the princes began from 1525 onwards. The first state to formally adopt the Protestant faith was the Duchy of Prussia (1525) which was followed by large number of Princes in the Holy Roman Empire.</p>
+   <p class="say"><span class="from">From Chapter §7</span> In 1529, at the ‘Diet of Speyer’ six princes and representatives of many imperial free cities of the Holy Roman Empire protested against an imperial ban against Martin Luther and proscription of his works and teachings. These states came to be known as the Protestants and in course of time this term came to be applied on those who opposed the Roman Catholic Church.</p>
+   <p class="say">The Holy Roman Emperor, Charles V, fought wars against these Protestant princes. The conflict ended only in 1555 by the Peace of Augsburg by which the princes were given right to determine religion of their subjects.</p>
+   <h3 class="sec">Role of Women in Reformation <small>Chapter §11</small></h3>
+   <p class="say">Though there had been instances of women contributing to the Reformation, they were mostly in supporting roles. Katharina von Bora, wife of Martin Luther, had actively supported Luther in his reform measures. Certain princesses and noblewomen had provided shelters to the reformers during the early years. Once the Protestant branches became formal, the male leaders narrowed down women’s roles. Even Luther had commented ‘God’s highest gift on earth is a pious, cheerful and God-fearing and home-keeping wife’. Looking from this angle, it was no wonder that no woman emerged among the leading reformers in the whole period of the Reformation.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> Exactly as the causes predicted: the Reformation succeeded where princes backed it, against the emperor.</p>
+    <p><span class="tg eco">Economic</span> Church lands and monasteries passed to the princes who closed them.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="realm" style="aspect-ratio:1000/1000"><svg viewBox="0 0 1000 1000" role="img" aria-label="A made-up corner of the Holy Roman Empire, drawn as six small states: a duchy, an electorate, a county, a landgraviate, a prince-bishopric and an imperial city, each with its ruler and its people. Their colours change as rulers turn Lutheran"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play11" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track11"></div></div>
+   <p class="under">The six states are made up, to show how the Empire worked; they are not a real map.</p>
+  </div>
+  <div class="cap note say" id="cap11" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" aria-label="Zwingli and Calvin">
+ <div class="in">
+  <div class="hd"><p class="kick">The Reformation spreads · 1519 to 1564</p><h2 class="say">Beyond Germany: Zwingli, Calvin and the three branches</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span><span class="tg pol">Political</span><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Spread of the Reformation <small>Chapter §10</small></h3>
+   <p class="say">From Germany the Reformation soon spread to other parts of Europe, the printing press acting as the agent for rapid dissemination of religious material in vernaculars. Depending on the country the Reformation had varying causes and background, but in general it could be said that it was an urban phenomenon and prospered where the local rulers supported it and where the distance from Rome was greatest. It was strong in northern Europe–northern Germany, Scandinavia, Switzerland, Hungary, the Netherlands and England and Scotland.</p>
+   <p class="say"><span class="from">From Chapter §7</span> Since the Reformation, Protestantism is a branch of Christianity. Three prominent and distinct branches of Protestantism emerged soon. These were Lutheranism in Germany, Calvinism in Switzerland and Anglicanism in England. In course of time further differences in beliefs and practices gave birth to new denominations in the Protestantism such as the Methodist, which grew out of Anglicanism, and later the Pentecostal.</p>
+   <p class="say">The Reformation was initiated in the Swiss Federation by Huldrych Zwingli. A reformed understanding of the Bible and rationalist, humanist education were the basis of Zwinglian reforms, which was also influenced by the writings of Erasmus. He was killed in a battle between the Swiss Protestants and Catholics in 1531. He is often considered as the ‘Third Man of the Reformation’ after Martin Luther and John Calvin.</p>
+   <p class="say">Calvinism was an important Protestant group. John Calvin, a French scholar and theologian in the 16th century, founded this group. Calvinism emphasised predestination (some are destined for salvation others for damnation) and the absolute sovereignty of God in salvation of the human soul. Calvin exhorted people to rigorously obey God’s law, to pursue social and moral righteousness earnestly and to control human emotions strictly. This stern theology of the Calvinists produced men and women who assumed that unfailing dedication to God’s law alone as sign of salvation.</p>
+   <p class="say">Calvin’s Institutes of the Christian Religion, published in 1536, contained the summary of his views on the Christian theology. Calvin wrote that men and women are sinful by nature and that God chooses a very few people to save. In Geneva, a prosperous Swiss city near the French border, Calvin established a Protestant church closely regulating his followers’ personal and social lives. In the 1540s, under him, Geneva became a theocratic city and the centre of international Protestantism from where the Protestant reformers of many countries carried back these ideas to their homelands.</p>
+   <p class="say">The Calvinists were the first to publish cogent arguments opposing monarchy in modern times. Calvin believed that the ideal government was theocracy. Calvin also taught that if rulers rise up against God, they lose their divine right and must be deposed. For the Calvinists, work was a means to express their gratitude to God and economic success was a visible sign of God’s grace. Calvinists in France began to be known as ‘Huguenots’, in England as ‘Puritans’, in Scotland as ‘Presbyterians’ and in New England in America as ‘Congregationalists’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg int">Intellectual</span> Zwingli was a humanist, a reader of Erasmus. The Renaissance link again.</p>
+    <p><span class="tg pol">Political</span> Calvin’s idea that ungodly rulers may be deposed would feed later revolutions.</p>
+    <p><span class="tg eco">Economic</span> Work as gratitude to God, and success as a sign of grace: an idea that comes back in the impact of the Reformation.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m12"><svg role="img" aria-label="Map of Europe about 1600, shaded by faith: Lutheran in northern Germany, Scandinavia and the Baltic; Calvinist in Scotland, the northern Netherlands, parts of Switzerland and the Palatinate, and among the Huguenots in France; Anglican in England; Catholic in the south; mixed in Bohemia and Hungary"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts wrap" role="group" aria-label="Show" id="br12"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="luth">Lutheran</button><button aria-pressed="false" data-v="calv">Calvinist</button><button aria-pressed="false" data-v="angl">Anglican</button><button aria-pressed="false" data-v="cath">Catholic</button></span></div></div>
+   <p class="key" id="key12"></p>
+   <p class="under">Europe about 1600. The areas are approximate: in many places people of both faiths lived side by side.</p>
+  </div>
+  <div class="cap note say" id="cap12" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" aria-label="England">
+ <div class="in">
+  <div class="hd"><p class="kick">England breaks with Rome · 1529 to 1559</p><h2 class="say">England: a king’s Reformation</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Spread of the Reformation: England <small>Chapter §10</small></h3>
+   <p class="say">In England, the Protestantism was the result more of political and personal issues than of religious. Here, Henry VIII (1509–47) the king himself initiated the Reformation. It largely resulted from the changes in government policy which was accepted by the public gradually.</p>
+   <p class="say">Though the English Reformation was a political act by a self-confident king, there was a long tradition of heresy and anticlericalism in England since the medieval times as in the actions of Wycliffe, a 14th century theologian. But in the 16th century, circumstances were different. The Tudor king Henry VIII wanted a divorce from his wife, the Spanish princess Catherine of Aragon, and to marry Anne Boleyn, a lady at his court in his desire to have a male heir to secure the Tudor dynasty. He and his wife Catherine of Aragon had one living child, Mary, but no woman had succeeded to the English throne till then.</p>
+   <p class="say">The Pope Clement VII refused to grant him an annulment of his marriage, as the pope did not want to offend Catherine’s nephew, the Holy Roman Emperor Charles V. In 1529, Henry called the English parliament into session (known as the Reformation Parliament) which passed a set of laws by which the papal power was removed from the English Church. The Parliament passed a series of Acts including the Act of Appeals (1533) forbidding all appeals to the Pope in Rome on religious or other matters and making the King the final authority in England and the Act of Supremacy in 1534 which made the king supreme head of the Church of England. From 1536, Henry dissolved the monasteries in England and confiscated their property. These properties were distributed or sold to nobles, thus creating vested interest which acted as a powerful force in support of the reforms. By involving the Parliament and the gentry in his rebellion against the papacy, Henry turned the Reformation into a national movement. Meanwhile, Henry married Anne Boleyn in 1533.</p>
+   <p class="say">Henry’s desire for a son did not materialise even after he married Anne Boleyn. As Anne Boleyn gave birth to a daughter, Elizabeth, Henry imprisoned her on charges of treason and she was executed in 1536. In 1536, Henry married another woman, Jane Seymour, who gave birth to a son, Edward, in 1537.</p>
+   <p class="say">Henry VIII was succeeded by his son Edward VI in 1547 under whom the Reformation advanced further. He abolished clerical celibacy and the Mass and imposed compulsory services in English. Edward VI introduced the Book of Common Prayer containing complete forms of service for daily and Sunday worship in English.</p>
+   <p class="say">But under his sister Mary I, (Henry VIII’s daughter by Catherine of Aragon) who succeeded Edward in 1553, aggressive attempts were made to reverse the Reformation. She was the first woman to successfully claim the throne of England. Her five year tenure (1553–58) was marked by her pursuits to restore the Roman Catholicism in England and severe persecutions of the Protestants hence she is called as the ‘Bloody Mary’.</p>
+   <p class="say">In 1558, Elizabeth I, Henry VIII’s second daughter (by Anne Boleyn), became the queen and the last ruler of the Tudor dynasty. As a moderate Protestant she was opposed to Catholicism but not to Catholics. She went for a ‘via media’, a middle way between the Catholic and the Protestant traditions in religious issues which was characterised by a belief in reason, esteem for continuity over the Reformation divide and hospitality towards sacramental modes of thought. Known as the Elizabethan Religious Settlement, it contained two enactments of the Parliament – the Act of Supremacy of 1559 re-established independence of the English Church from Rome (Queen Mary had repealed the earlier Act of Supremacy in 1555) and the Act of Uniformity of 1559 provided the form and method for the English Church. The priests in the Anglican Church could marry and could deliver sermons in English; and to please the Catholics some of the rituals of the Catholic service such as rich robes were continued. In the end the Anglican Church differed to only a limited degree in its customs and ceremonies from the Roman Catholicism it replaced.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> A king who would not accept the pope’s word in his own kingdom.</p>
+    <p><span class="tg eco">Economic</span> The monasteries’ lands, sold to nobles, gave them a stake in the break with Rome.</p>
+    <p><span class="tg rel">Religious</span> Wycliffe’s Lollards had prepared the ground two centuries before.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="tudor" style="aspect-ratio:1000/1080"><svg viewBox="0 0 1000 1080" role="img" aria-label="The Tudor family: Henry VIII at the top, three of his wives below him, Catherine of Aragon, Anne Boleyn and Jane Seymour, and under each the child who later reigned: Mary, Elizabeth and Edward. Below, a dial swings between Catholic and Protestant as each ruler takes the throne"></svg><div class="ov"></div></div>
+   <div class="years"><div class="track" id="track13"></div></div>
+  </div>
+  <div class="cap note say" id="cap13" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" aria-label="Counter Reformation">
+ <div class="in">
+  <div class="hd"><p class="kick">The Catholic answer · 1534 to 1563</p><h2 class="say">The Counter Reformation</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">The Counter Reformation <small>Chapter §9</small></h3>
+   <p class="say">The Counter Reformation or Catholic Reformation was a response by the Catholic Church to the Protestant Reformation. It started with the Council of Trent convened by Paul III (pope from 1534 to 1549), in 1545, and aimed at presenting a theological and material challenge to the Reformation. The Counter Reformation had been characterised by features like defence of Catholic sacraments, ecclesiastical reconfiguration, establishments of religious orders, new emphasis on spiritual movements and also political initiatives.</p>
+   <p class="say">Ignatius of Loyola, a nobleman from Loyola, Spain, founded the Society of Jesus in 1534. Its members were called as Jesuits, which became the backbone of the Catholic Reformation. They mainly focussed on three activities – founding superb schools to impart quality education for the common good, conversion to Christianity and to stop the spread of Protestantism.</p>
+   <p class="say">The Council of Trent was a general council of the Church, called by Pope Paul III with an aim of reforming the Church and defending it from Protestantism. It existed from 1545 to 1563. It defended the basic structure, sacraments and doctrine of the Catholic Church and condemned actions of the Protestants as heresies and issued a decree that the church shall be the final arbiter of the Bible. It also ruled that indulgences as valid, but prohibited false selling of them.</p>
+   <p class="say">Starting with the Council of Trent the Counter Reformation defended the sacramental practices in the church. It reaffirmed the basic tenets of the Roman Catholic Church and upheld ‘salvation by grace through faith and works of that faith’ claiming that ‘faith without works is dead’. By upholding practices like pilgrimages, veneration of saints and relics, the use of venerable images as spiritually commendable practices (all these were the ire of the Protestant reformers), the Counter Reformers also rejected any compromise with Protestantism. Reforms also included proper training of priests, prescriptions given on pastoral care and on the administration of the sacraments.</p>
+   <p class="say">Education was given prime importance in the Counter Reformation, as capable priests were required for educating the faithful. Hence, large numbers of seminaries were established to prepare the clergy for a more austere life in the service of the church. Measures were also taken against luxury of clergy, appointment of relatives to church office and the absence of bishops from their dioceses. Establishment of new religious orders was also fundamental part of the reforms. These orders focussed on aspects like regeneration of clergy, devotion to the traditional works of mercy, checking the spread of heresy, care for the poor and the sick and set examples of Catholic renewal. Orders like Capuchins, Discalced Carmelites and Jesuits were some prominent of these orders.</p>
+   <p class="say">Further, emphasis was also given on mysticism focussing on interior conversion (a life of intimate and friendly relation with and in the presence of God) to Christ, deepening of prayer and commitment to God’s will. Ignatius of Loyola, Teresa of Avila and John of the Cross became major figures of this spiritual revival of the Counter Reformation.</p>
+   <p class="say">A system of tribunals known as the Roman Inquisition was created by the Roman Catholic Church for prosecuting individuals accused of religious crimes (heresy). Methods of persecution and censorship were also resorted to and an ‘Index of Forbidden Books’ was created in 1559 to combat anti-Catholic books. Another major emphasis was on missionary endeavours in newly colonised parts of the world like Asia and the New World. Attempts were also made to reconvert areas such as Sweden and England that were at one time Catholic.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rel">Religious</span> The Church cleaned up the abuses the critics had named, from luxury to absent bishops, but kept its doctrine.</p>
+    <p><span class="tg int">Intellectual</span> Education became the Church’s own weapon: seminaries and Jesuit schools.</p>
+    <p><span class="tg pol">Political</span> The Inquisition and the Index used force and censorship against heresy.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="trent" style="aspect-ratio:1000/460"><svg viewBox="0 0 1000 460" role="img" aria-label="A timeline from 1534 to 1563: the Jesuits, the Roman Inquisition, the three periods of the Council of Trent, the Index of Forbidden Books and Teresa of Ávila’s first reformed convent"></svg><div class="ov"></div></div>
+   <div class="board" id="board14">
+    <div class="bh"><span>The Protestants said</span><span>Trent answered</span></div>
+   </div>
+   <div class="pick"><div><b>Mark the answers that</b><span class="opts" role="group" aria-label="Mark the answers that" id="kind14"><button aria-pressed="true" data-v="none">Show no marks</button><button aria-pressed="false" data-v="def">Defended</button><button aria-pressed="false" data-v="ref">Reformed</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap14" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" aria-label="France">
+ <div class="in">
+  <div class="hd"><p class="kick">France · 1534 to 1598, and after</p><h2 class="say">France: the Huguenots and the Wars of Religion</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Spread of the Reformation: France <small>Chapter §10</small></h3>
+   <p class="say">Protestantism was illegal in France after 1534 but a well-organised underground movement of the Huguenots under the protection of powerful nobles fought against the Catholics. The French Wars of Religion from 1562 to 1598 between Catholics and Protestants were the most brutal religious wars in Europe. By the Edict of Nantes in 1598, Henry IV, the French king permitted substantial religious and political freedom to the Huguenots. But under Louis XIV and Louis XV persecution of the Protestants was revived with new vigour leading to huge emigration of the Protestants to the neighbouring countries. In 1789, the ‘Declaration of the Rights of Man and of the Citizen’ declared the Protestants as equal citizens.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> In France the king stayed Catholic, so the Reformation needed noble protectors, and religion became a fight over the crown itself.</p>
+    <p><span class="tg rel">Religious</span> Calvin’s Geneva, just over the border, sent pastors and books into France.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m15"><svg role="img" aria-label="Map of France showing the areas where Huguenots were strongest, in the west and south, and marking Paris, Wassy, Nantes and La Rochelle"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play15" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track15"></div></div>
+   <p class="under">The Huguenot areas are approximate.</p>
+  </div>
+  <div class="cap note say" id="cap15" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" aria-label="Westphalia">
+ <div class="in">
+  <div class="hd"><p class="kick">The end · 1618 to 1648</p><h2 class="say">The Thirty Years’ War and the Peace of Westphalia</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <aside class="box"><h3>European wars of religion <small>Chapter §14</small></h3><p class="say">European wars of religion were a series of wars waged in Europe in 16th and 17th centuries in the wake of the Protestant Reformation which was intensified with the Counter Reformation initiated by the Catholic Church. Though the root cause of the wars had been religious, other factors like revolts and territorial ambitions of rulers too were factors. The wars caused devastation of the continent and death of more than 10 million people and culminated in the Thirty Years War (1618–48). The Treaty of Westphalia finally ended the conflicts and Catholicism, Lutheranism and Calvinism were recognised as three separate Christian traditions in the Holy Roman Empire.</p></aside>
+   <h3 class="sec">End of the Reformation <small>Chapter §12</small></h3>
+   <p class="say">The Thirty Years War was a series of wars fought from 1618 to 1648. These were fought initially by the Catholic and Protestant states in the Holy Roman Empire but later on were joined by other European powers. The Reformation had caused a division of the Holy Roman Empire, which was a loose federation of largely independent states, into Catholic and Protestant. Now, the Holy Roman Emperor tried to restore Catholicism as the only religion in the Empire igniting the War. France, though was Catholic, joined the War as it was concerned about its encirclement by its powerful neighbours – Spain and the Holy Roman Empire. The War was one of the most violent and bloodiest episodes in history in which an estimated 4.5 to 8 million people are believed to have perished, most of them from disease and hunger rather than in combat. Because of the involvement of many parties, state and non-state actors, regular and irregular armies and for its enormous destruction and also for its lasting impact the Thirty Years War is considered by many as an example of total war and the Peace of Westphalia as the Peace of Exhaustion.</p>
+   <p class="say">The Reformation is considered to have ended with the Peace of Westphalia in 1648. In that year a series of treaties were signed in the cities of Münster and Osnabrück in Westphalia in north-western Germany officially ending the European Wars of Religion. Three treaties were signed in Westphalia, ending one of the most tumultuous periods in the European history and on the other inaugurating the modern international system based on the concept of the sovereign states.</p>
+   <p class="say">By the Peace, the Thirty Years’ War (1618–48) fought in the Holy Roman Empire between the Hapsburgs and their Catholic allies on one side and the Protestant powers (Sweden and Denmark) and France (Catholic but anti-Hapsburg) on the other came to an end. The treaties also ended the Eighty Years’ War (1568–1648) between Spain and the Dutch Republic by which Spain recognised the independence of the Dutch Republic. The signatories were required to recognise the Peace of Augsburg signed in 1555 which had provided for the right of each prince to determine the religion of his own state (in Latin it was termed as cuius regio, eius religio means ‘whose realm their religion’). Apart from that, the treaties also recognised the Catholics and the Protestants as equal before the law and provided legal recognition to Calvinism. The treaty also provided for increased autonomy for the states in the Holy Roman Empire.</p>
+   <p class="say">In two other aspects too, the Peace of Westphalia was significant in world history. The treaties inaugurated a new international system based on the concept of sovereign states and established the precedent of making peace by diplomatic congress. The signatories, by recognising the exclusive sovereignty of each party over its territories and people and by prohibiting interference in another state’s internal affairs, inaugurated the concept of co-existing sovereign states. The treaty also effectively ended the papacy’s pan-European power. The treaty also initiated the first step in making peace by delegates representing various interest groups and states assembled in a congress. As these concepts were formed at a time when the European influence was spreading across the globe, they had ramifications not just in Europe but in international order and in international law in course of time.</p>
+   <aside class="box"><h3>The Peace of Westphalia and the nation-states</h3><p class="say">The Peace of Westphalia is considered as instrumental in giving birth to the concept of modern nation-state. This is mainly for two reasons. Firstly, it demarcated fixed boundaries for the participating countries and recognised the full territorial sovereignty of the member states. Secondly, it decreed that residents of a state as subjects to the laws of that state alone and not to any authority whether secular or religious.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> By the end, Catholic France fought on the Protestant side: states put their own interests before faith.</p>
+    <p><span class="tg rel">Religious</span> Augsburg’s rule of 1555 was confirmed, and Calvinism was added to it.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m16"><svg role="img" aria-label="Map of central Europe with the Holy Roman Empire outlined, marking the stages of the Thirty Years’ War: Prague in 1618, Denmark’s entry in 1625, Sweden’s landing in 1630, France’s entry in 1635, and the peace at Münster and Osnabrück in 1648, when the Dutch Republic and the Swiss Confederation were recognised as independent"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play16" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track16"></div></div>
+   <p class="under">The borders of the Empire, the Dutch Republic and the Swiss Confederation are approximate.</p>
+  </div>
+  <div class="cap note say" id="cap16" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" aria-label="Impact">
+ <div class="in">
+  <div class="hd"><p class="kick">Impact · after 1648</p><h2 class="say">What the Reformation left behind</h2>
+   <p class="tags"><span class="tg rel">Religious</span><span class="tg int">Intellectual</span><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Impact of the Reformation <small>Chapter §13</small></h3>
+   <p class="say">The Reformation had both positive and negative and also direct and indirect consequences. It contributed substantially to the shaping of the modern world by freeing the people from blind religious faith and from the injustice and tyranny of the clergy. It was also significant in its contributions in politics, economy and in individualistic ethics which all became characteristic of the modern world.</p>
+   <p class="say">In religious terms the Reformation weakened the church and reduced its moral and political power considerably as a principal institution of the Middle Ages. With establishment of national churches the power and influence of Rome was considerably reduced. On the other hand, it revitalised Christianity through the Counter-Reformation by which evils were sought to be purged to make it more attractive to the people. At the same time the Reformation divided the Christendom into hostile camps leading to violence, persecutions and wars that destroyed peace and social harmony and the Christian unity of Europe.</p>
+   <p class="say">Political consequences of the Reformation were also significant. It was one of the key factors in the emergence of the modern nation-states which were both free and secular. Protestant rulers repudiated the pope’s claim to temporal power and increased their wealth and power by severing connection with Rome. Though Protestantism did not create the modern secular state, it augmented its emergence by freeing the state from subordination to religious authority. It was also seminal in the development of nationalism which was strengthened by the establishment of national churches. Political liberty was another indirect impact of the Reformation. The Reformation provided a basis for challenging monarchical authority and also religious justification for rebelling against tyrannical authority. The English Revolution of the 17th century and the American Revolution of the 18th century were instances in this regard. It can also be said that the Protestant view which held all as masters of their own destiny was also in conformity with the emerging constitutional government.</p>
+   <p class="say">Protestantism encouraged entrepreneurship and facilitated the growth of capitalism. Though capitalism was in existence in Europe even before, the Reformation gave a new dynamism to it. German sociologist Max Weber was to define the spirit of capitalism as ideas and ‘esprit’ that favour the rational pursuit of economic gain. Belief of The Protestant businessmen that they had a religious obligation to make money and to progress coupled with the Calvinist belief that hard work, diligence, efficiency, frugality and a disdain for hedonism as signs that God was working through them encouraged money making and business a way of life. Thus, the Reformation profoundly affected the view of work, dignifying even the most mundane professions as adding to the common good and thus blessed by God.</p>
+   <p class="say">The Reformation also contributed to the emergence of individualistic ethic – a characteristic feature of the modern life. The Calvinist belief in ‘double predestination’ in which God chooses some people for salvation and others for damnation drove them to believe that God had chosen them to be saved which in turn resulted in inner confidence and assertiveness. The belief that success in this world and salvation in the next is possible through inner faith and self-discipline unaided by the church promoted individualistic ethic or ‘religious individualism’ which emerged as a counterpart of the ‘intellectual individualism’ of the Renaissance. It is also important to note that as both Catholics and Protestants gave emphasis to education in promoting their beliefs, large number of schools, colleges and universities sprang up in Europe. Last but not the least, the tradition of questioning of authority and of the established beliefs continued by these reformers strengthened the groundwork for the Enlightenment.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p>The five causes come back as five kinds of result: a weaker Church <span class="tg rel">Religious</span>, sovereign nation-states <span class="tg pol">Political</span>, a new view of work and money <span class="tg eco">Economic</span>, individualism and schools <span class="tg int">Intellectual</span>, and a society used to questioning authority <span class="tg soc">Social</span>.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="tree" style="aspect-ratio:1000/1000"><svg viewBox="0 0 1000 1000" role="img" aria-label="A tree growing from roots labelled 1517. Its branches carry the results of the Reformation: for religion, politics, the economy and ideas. Thorny stems carry the costs: a divided Christendom and wars"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts wrap" role="group" aria-label="Show" id="area17"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="rel">Religion</button><button aria-pressed="false" data-v="pol">Politics</button><button aria-pressed="false" data-v="eco">Economy</button><button aria-pressed="false" data-v="int">Ideas</button><button aria-pressed="false" data-v="cost">Costs</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap17" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" aria-label="Compared">
+ <div class="in">
+  <div class="hd"><p class="kick">Looking back · the 14th to the 17th century</p><h2 class="say">Renaissance and Reformation compared</h2>
+   <p class="tags"><span class="tg int">Intellectual</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Renaissance and Reformation in Comparison <small>Chapter §14</small></h3>
+   <ul class="cmp">
+    <li class="say">Renaissance revitalised intellectual life, while reformation marked a new outlook in the religious life.</li>
+    <li class="say">The Renaissance aimed at reinvigorating the wisdom of ancient times, while the Reformation wanted to restore the spirit of early Christianity.</li>
+    <li class="say">The Renaissance was not started by any single person, but the Reformation was initiated by a monk – Martin Luther.</li>
+    <li class="say">Renaissance had an elite circle of scholars as its proponents, while the Reformation had ordinary people of religion as its followers.</li>
+    <li class="say">Renaissance had its origin in the 14th century in Italy, while the Reformation started in the 16th century in Germany.</li>
+    <li class="say">The Renaissance did not lead to division of Europe and the society, but the Reformation led to schism in the Christianity, division of Europe on Protestant and Catholic lines and wars of religion.</li>
+    <li class="say">Both had Humanism as a value. Renaissance had facilitated the way for Reformation. It also had evoked a spirit of enquiry which initiated attack on questionable practices including that of religion.</li>
+   </ul>
+  </div>
+  <div class="pic">
+   <p class="xp">Test yourself</p>
+   <div class="quiz" id="quiz18">
+    <p class="qn" id="qn18"></p>
+    <p class="qs" id="qs18" aria-live="polite"></p>
+    <div class="qb" role="group" aria-label="Your answer"><button data-v="ren">Renaissance</button><button data-v="both">Both</button><button data-v="ref">Reformation</button></div>
+    <div class="qf"><span id="score18"></span><button class="tog" id="next18">Next statement</button></div>
+   </div>
+  </div>
+  <div class="cap note say" id="cap18" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" aria-label="Quick recall">
+ <div class="in">
+  <div class="hd"><p class="kick">Revise</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+   <h3 class="sec">Summary <small>Chapter</small></h3>
+   <dl class="sum">
+    <dt>The Reformation</dt><dd class="say">It refers to the efforts to reform Christianity initiated by a German monk, Martin Luther in the 16th century.</dd>
+    <dt>Causes of the Reformation</dt><dd class="say">Religious-corrupt practices and preoccupation with the material world by the Catholic clergy; intellectual-spirit of enquiry and quest for reform initiated by the Renaissance scholars; political-interests of the rulers of the emerging nation states; economic and socio-cultural factors-such as tax exemption to the church property, resentment of the ordinary clergy against the centralising tendency of the Pope, emergence of middle class with a new world view and spread of education and circulation of printed books which enabled people to form their own opinion about their religion and about the church were significant.</dd>
+    <dt>Stages in Reformation</dt><dd class="say">Urban Reformation, Peasants War and The Princes’ Reformation.</dd>
+    <dt>Counter Reformation</dt><dd class="say">It was the response from the Catholic Church to the Protestant Reformation. It started with the Council of Trent. It aimed at defending Catholic sacramental practices and to present a challenge to the Reformation. Education was given importance. Tribunals known as the Roman Inquisition punished people accused of heresy.</dd>
+    <dt>Spread of Reformation</dt><dd class="say">Calvinism based in Geneva, Huguenots in France, Puritans in England, Presbyterians in Scotland, Congregationalists in America and Huldrych Zwingli in the Swiss Federation were different expressions in different countries.</dd>
+    <dt>Impact of the Reformation</dt><dd class="say">It weakened the church which was an important moral and political structure since the Middle Ages, revitalised Christianity, accentuated the emergence of the modern nation-states, facilitated emergence of the concept of nationalism and the rise of national churches, instilled dynamism in capitalist system. It also laid the groundwork for the Enlightenment.</dd>
+   </dl>
+   <h3 class="sec">Questions of Previous Years: Civil Services Examination</h3>
+   <ol class="pyq">
+    <li>‘The Renaissance and the Reformation are the two springs of modern history, rival sources of the intellectual and moral freshening of modern life’ <span>(1995)</span></li>
+    <li>‘Of all forms assumed by the Protestant Reformation, Calvinism has been the most far-reaching in its scope and the most profound in its influence’ <span>(2000)</span></li>
+    <li>‘The Peace of Westphalia ended the reign of theology over the European mind and left the road obstructed but passable for the tentatives of reason’ <span>(1997)</span></li>
+    <li>‘Protestantism contributed substantially to the rise of capitalism’ <span>(1994)</span></li>
+    <li>‘His (Martin Luther’s) rebellion was essentially popular and national’ <span>(1991)</span></li>
+   </ol>
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 19</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

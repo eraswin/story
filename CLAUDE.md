@@ -15,10 +15,11 @@ Stories so far, in library order:
 | 3 | `birth-of-the-renaissance` | 1095 to the 1400s | 10 | `#1d6b5a` | EB Garamond, Alegreya Sans |
 | 4 | `fall-of-constantinople` | 1300 to 1453 | 5 | `#6b2d8e` | Cinzel, Alegreya Sans |
 | 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 15 | `#a8641a` | Crimson Pro, Source Sans 3 |
+| 6 | `the-reformation` | 1517 to 1648 | 19 | `#8a2453` | Spectral, Literata (UnifrakturMaguntia for the theses sheet) |
 
 ## How the owner works with you
 
-1. They paste a **storyline**: headed sections of prose, sometimes a table. You turn it into a new story.
+1. They paste a **storyline**, or point you to a chapter file in `chapters/` (gitignored: the source texts stay out of the repo). It is headed sections of prose, sometimes a table. You turn it into a new story. A chapter file can hold more than one part: build only the part asked for, and each other part becomes its own story later.
 2. Keep the library **chronological**, sorted by the `from` year in `assets/stories.js`. Follow the owner's ordering when they give one. A story that starts early but mostly follows another sets `fileAt`, the year to file it under. Three Pillars starts in 1270 but has `fileAt: 1453`, so it comes after Fall of Constantinople, and its timeline bar still starts at 1270.
 3. Build the story (below), test it on a laptop and a phone in light and dark mode, then **commit to `main` and push**. That has been the workflow so far. Open a pull request only if asked.
 4. Report briefly:
@@ -42,12 +43,28 @@ Then:
 - Add a row to the README table.
 - The home page timeline and the "Before this / Next story" links update themselves.
 
+### Chronological order, themes repeated
+
+From story 6 on, the owner asked for this:
+
+- **Tell the story in date order**, even when the source is not. Source chapters often explain the causes first and then go back and forth between themes. Reorder every paragraph by the period it describes, so the slides run forward in time. Split a paragraph that spans two periods and put each part where it belongs.
+- **Use every paragraph of the source exactly once.** Mark each part with its source section (`h3.sec` with `<small>Chapter §n</small>`), so the owner can find it in the chapter.
+- **Repeat the themes and factors as needed.** When a cause or theme (religious, intellectual, political, economic, social) recurs in a later period, say so again on that slide instead of sending the reader back. Use the theme tags in the heading (`p.tags` of `.tg.rel/.int/.pol/.eco/.soc`) and a short "Themes at work" box (`.themes`) in your own words.
+
+### Full text, portrait layout
+
+From story 6 on, this is the default:
+
+- **The full chapter text goes on the slides**, not a summary of it: first the text, then the picture to explore. Corrections follow the rules below.
+- **Portrait layout:** put `class="portrait"` on `<body>`. The `.portrait` rules in deck.css turn each slide into one column at every width, like a page of a book: the heading, then the text, then the picture with its controls, then the note. The progress steps drop their labels, since there are too many to fit.
+- Stories 1 to 5 keep the older side-by-side layout. Don't convert them unless asked.
+
 ### Slides
 
-- **One slide per storyline section**, or more when a section is long.
+- **One slide per period** (portrait stories) or per storyline section (older stories), or more when a section is long.
 - **Last slide:** "Quick recall" with `#qa`, `#revealAll` and `#restart`.
 - **Slide markup:** `<section class="slide" id="sN" aria-label="Short name">` > `.in`, containing:
-  - the heading: `h2.say`, or in Three Pillars `.hd` holding `p.kick` and `h2.say`;
+  - the heading: `h2.say`, or in Three Pillars and The Reformation `.hd` holding `p.kick` and `h2.say` (and in The Reformation `p.tags`);
   - `.pic`: the picture plus the controls under it;
   - `.cap.note.say#capN`: the note that changes when the reader taps (`aria-live="polite"`);
   - `.txt`: the storyline text.
@@ -99,6 +116,9 @@ The engine also handles:
 - deck.css already uses some class names. Don't reuse `.nm` (the next-slide name in the Next button) or `.ghost` (the story links).
 - deck.css hides `.steps button span` below 600px. Don't override that outside a `min-width` media query, or the phone progress bar fills with ellipses.
 - Playwright cannot click elements with a bobbing animation (`.medal`, for example) without `{force: true}`.
+- A forced Playwright click lands on whatever is on top, and the fixed Back/Next bar covers the bottom of the screen. In tall portrait slides, scroll each control to the middle of the screen (`scrollIntoView({block: 'center'})`) before clicking it.
+- Map regions that overlap show a darker band if each path has its own `fill-opacity`. Put the region paths in one group with the opacity on the group (`.rgns` in The Reformation), and dim individual regions with a paler colour, not opacity.
+- On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.
 
 ## Maps
 
@@ -108,6 +128,8 @@ The engine also handles:
 - simplifies them (Douglas-Peucker);
 - projects each frame as equirectangular, scaled by the cosine of a standard parallel (`x = (lon - lon0) * k * cos(par)`, `y = (lat1 - lat) * k`);
 - writes `const D = {frame: {v: viewBox, paths..., C: {named points}}}`.
+
+The Reformation's `map-data.js` holds a single Europe frame (`D.K` is its scale) with lakes and rivers, named views as viewBox crops (`D.v`), hand-drawn regions (`D.R`) and places (`D.C`). Its script projects any other longitude and latitude with the same formula (`ll(lon, lat)`), so a slide can use its own closer view.
 
 **The generator scripts are not in this repo.** To change a map, write a generator in the same way, or edit `map-data.js` by hand for small changes. Approximate shapes, such as borders of states, plague spread, or Cathay and Cipangu on the 1492 map, must be described as approximate in the README.
 
@@ -119,4 +141,5 @@ Serve the repo root (for example `python3 -m http.server 8765`) and open `index.
 - **Every slide:** click through each slide's controls in turn and take screenshots. Look at them: check labels for overlaps and clipping, and that the pictures read clearly.
 - **Errors:** collect `console` errors and `pageerror`s, and ignore Google Fonts failures when offline.
 - **Overflow:** `document.documentElement.scrollWidth` must equal the viewport width.
+- **Overlaps:** after each click, compare the bounding boxes of the visible labels, markers and tap points (the `.hs span`, not the 44px button) in each `.fig`, and flag any pair that overlaps or any label that pokes out of the picture.
 - **Home page:** check that it lists every story in order, and that each story's prev/next links point at its neighbours.

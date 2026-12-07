@@ -35,5 +35,11 @@ window.STORIES = [
     when: '1270 to the 1600s', c: '#a8641a',
     blurb: 'Humanism, a secular outlook and individualism, traced from Giotto and Petrarch through Valla, Pico, Leonardo, Michelangelo, Machiavelli and Copernicus to Galileo and The School of Athens.',
     parts: ['Three pillars that changed how Europe saw the world', 'Giotto paints people with weight and feeling', 'Writers who put people at the centre', 'Brunelleschi turns seeing into geometry', 'Questioning old authorities', 'Pico: the creature that chooses', '1492: lands the ancients never knew', 'Leonardo: the universal man', 'Michelangelo: heroic people in marble and paint', 'Back to the sources: Erasmus and the reformers', 'The Prince and The Courtier', '1543: two books that looked again', 'New voices, and new knowledge', 'The School of Athens', 'Quick recall']
+  },
+  {
+    slug: 'the-reformation', title: 'The Reformation', from: 1517, to: 1648,
+    when: '1517 to 1648', c: '#8a2453',
+    blurb: 'The full chapter, told in date order: Luther’s Theses and the break with Rome, the towns, the peasants and the princes, Zwingli, Calvin and Henry VIII, the Council of Trent, and the wars that ended at Westphalia.',
+    parts: ['The Reformation: one Church breaks apart', 'A Church at the centre of medieval life', 'Reformers before the Reformation', 'Why the time was ripe: five causes', 'Martin Luther: from law student to doctor of theology', '1517: the Ninety-Five Theses', 'Pope against monk: the break with Rome', 'Luther refuses to recant', 'The towns take up the new faith', 'The revolution of the common man', 'The princes take charge, and a name is born: Protestant', 'Beyond Germany: Zwingli, Calvin and the three branches', 'England: a king’s Reformation', 'The Counter Reformation', 'France: the Huguenots and the Wars of Religion', 'The Thirty Years’ War and the Peace of Westphalia', 'What the Reformation left behind', 'Renaissance and Reformation compared', 'Quick recall']
   }
 ].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));

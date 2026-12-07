@@ -1,0 +1,207 @@
+/* VOICE everyday study notes: calm and clear, the chapter's own words first, then a picture that shows them
+   IDEA a printed pamphlet of 1520: cream paper, black ink, a rubric red for dates and the raspberry of the
+        Luther-rose seal; five small icons tag the five themes (religious, intellectual, political,
+        economic, social) wherever they come back
+   PICTURE each slide's own: Europe before and after, the Church's web, the early critics' map, a German town,
+           Luther's places, the church door, a bridge to Rome that breaks, the road to Worms, a town's tax,
+           the Peasants' War, six made-up states, the faiths about 1600, the Tudors, Trent's answers,
+           France's wars, the Thirty Years' War, a tree of results, a quiz
+   COLOUR white or night ground; raspberry = buttons and progress; gold = anything to tap; red = dates;
+          maps: blue Lutheran, green Calvinist, violet Anglican, terracotta Catholic
+   TYPE Spectral (headings) + Literata (a book face for the long text), UnifrakturMaguntia on the door
+   LAYOUT portrait on every screen: heading, the full text, then the picture and its note */
+:root{--bg:light-dark(#fff,#15121a);--ink:light-dark(#221a22,#f0eaf0);--mute:light-dark(#5f5260,#bdb0be);--line:light-dark(#ece2e6,#352c38);--panel:light-dark(#f9f3f1,#1f1a23);--sh:light-dark(rgba(34,20,30,.14),rgba(0,0,0,.45));
+ --rasp:light-dark(#8a2453,#b0406e);--raspT:light-dark(#8a2453,#ef9cc3);--gold:light-dark(#c99419,#e2b648);--rub:light-dark(#b3261e,#f0806e);
+ --luth:light-dark(#4a63b0,#7f97e0);--calv:light-dark(#2f8a6c,#5fbf9a);--angl:light-dark(#8a4fa6,#c08ee0);--cath:light-dark(#c4603f,#e0805e);
+ --sea:light-dark(#aac4d2,#142a38);--land:light-dark(#f4ead5,#39332c);--coast:light-dark(#a8946c,#6e6252);--riv:light-dark(#79a2bb,#3f6f8f);
+ --pri:var(--rasp);--acc:var(--gold);--onAcc:#2a1c00;--hot:var(--rub);--display:"Spectral",Georgia,serif;--text:"Literata",Georgia,serif}
+h1,h2{font-weight:700}
+h2{font-size:clamp(28px,4.4vw,40px)}
+
+/* heading block: part and years, title, theme tags */
+.in>.hd{grid-area:h}
+.kick{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hot)}
+.hd .tags{margin:12px 0 0}
+
+/* theme tags: one colour, an icon each */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tg{display:inline-flex;align-items:center;gap:6px;font-family:var(--text);font-size:13px;font-weight:700;line-height:1;padding:5px 10px 5px 8px;border-radius:14px;color:var(--raspT);background:color-mix(in srgb,var(--rasp) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--rasp) 40%,transparent);white-space:nowrap;letter-spacing:0;text-transform:none}
+.tg::before{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.tg.rel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.8 1h2.4v4h4v2.4h-4V15H6.8V7.4h-4V5h4z'/%3E%3C/svg%3E")}
+.tg.int{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.2c2.3-1.1 4.7-1 6.3.6v10c-1.6-1.4-4-1.5-6.3-.6zM15 3.2c-2.3-1.1-4.7-1-6.3.6v10c1.6-1.4 4-1.5 6.3-.6z'/%3E%3C/svg%3E")}
+.tg.pol{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 4.5l3.6 3.1L8 2l3.4 5.6L15 4.5 13.6 12H2.4zM2.4 13.2h11.2V15H2.4z'/%3E%3C/svg%3E")}
+.tg.eco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1zm0 2.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM7 5.5h2v5H7z'/%3E%3C/svg%3E")}
+.tg.soc{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='4.6' r='2.6'/%3E%3Ccircle cx='11.2' cy='4.6' r='2.6'/%3E%3Cpath d='M.4 15c0-3.4 2-5.6 4.6-5.6s4.6 2.2 4.6 5.6zM10.6 15c0-2-.5-3.7-1.6-4.9.6-.4 1.4-.7 2.2-.7 2.6 0 4.4 2.2 4.4 5.6z'/%3E%3C/svg%3E")}
+
+/* the text: the chapter's words, set as a page */
+.txt{font-size:18px;line-height:1.68}
+.txt p,.txt ol,.txt ul{margin:0 0 1em}
+.txt .sec{font-size:23px;line-height:1.2;margin:4px 0 10px;color:var(--ink)}
+.txt .sec small,.box h3 small{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-left:8px;white-space:nowrap}
+.cause{margin:22px 0 8px;font-size:inherit}
+.from{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px;line-height:1.4}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 18px 2px;margin:4px 0 1.2em}
+.box h3{font-size:19px;margin-bottom:6px}
+.box ol{padding-left:1.3em}
+.themes,.howto{border-left:4px solid var(--rasp);background:color-mix(in srgb,var(--rasp) 6%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px 4px;margin:6px 0 4px;font-size:16px;line-height:1.5}
+.themes h3,.howto h3{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--raspT);margin-bottom:8px}
+.themes p,.howto p{margin:0 0 10px}
+.themes p .tg{margin-right:6px;vertical-align:1px}
+.howto .tags{margin:0 0 12px}
+.cmp{padding-left:1.2em}
+.cmp li{margin-bottom:.6em}
+.sum{margin:0 0 1.2em}
+.sum dt{font-family:var(--display);font-size:19px;margin-top:10px}
+.sum dd{margin:0 0 4px;font-size:17px}
+.pyq{padding-left:1.4em}
+.pyq li{margin-bottom:.6em;font-style:italic}
+.pyq span{font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:600px){.txt{font-size:17px;line-height:1.62}.txt .sec{font-size:21px}}
+
+/* the explore part: a label, the picture, its controls */
+.xp{display:flex;align-items:center;gap:12px;margin:10px 0 12px;font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--raspT)}
+.xp::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat}
+.xp::after{content:"";flex:1;height:1px;background:var(--line)}
+.pick{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+.pick>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick b{font-size:14px;color:var(--mute)}
+.opts{display:inline-flex;border:1px solid var(--line);border-radius:22px;padding:2px;background:var(--bg)}
+.opts.wrap{flex-wrap:wrap;border-radius:16px}
+.opts button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:20px;font-size:14px;font-weight:700;color:var(--mute)}
+.opts button[aria-pressed=true]{background:var(--rasp);color:#fff}
+.tog{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.tog[aria-pressed=true]{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.under{margin:8px 0 0;font-size:14px}
+.key{margin:10px 0 0}
+.key i{border-radius:3px}
+.note .who{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.note{min-height:130px}
+.years .track button small{font-size:10.5px;font-weight:600;line-height:1.1}
+
+/* maps */
+.fig.map{background:var(--sea)}
+.seaR{fill:var(--sea)}
+.coast{stroke-width:.9;vector-effect:non-scaling-stroke}
+.lake{fill:var(--sea)}
+.riv{fill:none;stroke:var(--riv);stroke-width:1.1;vector-effect:non-scaling-stroke;opacity:.9}
+.rgns{opacity:.62}
+.rgn{transition:fill .6s,opacity .6s,fill-opacity .6s}
+.rgn.gone{opacity:0}
+.rgn.dim{opacity:.18}
+.edge.gone{opacity:0}
+.edge{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;opacity:.65;transition:opacity .6s}
+.route{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-in-out,opacity .5s}
+.route.on{stroke-dashoffset:0}
+.route.done{stroke-dasharray:none;stroke-dashoffset:0;opacity:.45}
+.arrow{fill:none;stroke:var(--hot);stroke-width:2.6;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;transition:opacity .6s}
+.lb.sea{color:light-dark(#4f7187,#86a9c0);font-size:13px}
+.lb.reg{font-size:14px}
+.lb.big{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.02em}
+.lb.tag{font-family:var(--display);font-weight:800;font-style:italic;font-size:15px;color:var(--c,var(--ink));text-shadow:0 0 3px var(--land),0 0 7px var(--land),0 0 10px var(--land)}
+.lb.off{opacity:0;transition:opacity .5s}
+.lb.on{opacity:1;transition:opacity .5s}
+@container (max-width:520px){.lb.big{font-size:13px}.lb.tag{font-size:12px}.lb.sea{font-size:11px}}
+.map .mk{transition:opacity .5s}
+.map .mk.gone{opacity:0}
+.map .mk.past i{background:var(--mute)}
+.mk.war i{background:none;box-shadow:none;left:-10px;top:-10px;width:20px;height:20px}
+.banner{left:14px;top:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:12px;padding:6px 16px 8px;text-align:center;box-shadow:0 6px 18px -8px var(--sh);pointer-events:none;white-space:nowrap}
+.banner small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.banner b{font-family:var(--display);font-size:24px;color:var(--raspT)}
+/* on a phone the map is too small for the banner: the note under the map says the same */
+@container (max-width:520px){.banner{display:none}}
+.offmap{font-size:13px;font-weight:700;color:var(--hot);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:1px 7px;border-radius:5px;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;transition:opacity .5s}
+@container (max-width:520px){.offmap{font-size:11px}}
+
+/* tap-point pictures: everything not picked fades back */
+.plan [data-k]{transition:opacity .35s,filter .35s}
+.plan.focus svg [data-k]:not(.hi){opacity:.32}
+.plan svg .hi{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #e2b648)}
+.lbx{font-family:var(--display);font-weight:800;font-size:16px;line-height:1.1;color:#2b2116;text-shadow:0 0 3px #fffc,0 0 6px #fffc;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;text-align:center;transition:opacity .35s}
+.lbx small{display:block;font-family:var(--text);font-weight:600;font-size:12px;color:#5b4a36}
+.lbx.dk{color:#fff;text-shadow:0 0 3px #0008,0 0 8px #0006}
+.lbx.dk small{color:#f2e6d6}
+@container (max-width:520px){.lbx{font-size:12px}.lbx small{font-size:10px}}
+.lbx.sm{font-size:13px}
+@container (max-width:520px){.lbx.sm{font-size:10px}}
+/* smaller tap points on phones, so they cover less of the picture (the button around them stays 44px) */
+@container (max-width:520px){.hs:not(.pill) span{width:24px;height:24px;font-size:13px}}
+#m16 .mk.past em{transition:opacity .5s}
+@container (max-width:520px){#m16 .mk.past em{opacity:0}}
+.hs[hidden]{display:none}
+.hs.pill{width:auto;height:auto;min-height:38px;margin:0;transform:translate(-50%,-50%);border-radius:20px;padding:0}
+.hs.pill span{width:auto;height:auto;min-height:34px;padding:6px 12px;border-radius:18px;font-family:var(--display);font-size:16px;font-weight:800;line-height:1.1;white-space:nowrap;background:#fffaf0;color:#2b2116;box-shadow:0 0 0 2.5px var(--gold),0 4px 10px -4px #0006}
+.hs.pill:not(.seen) span::after{inset:-4px;border-radius:22px}
+.hs.pill.seen span{background:#fff;box-shadow:0 0 0 2px #c9a24a}
+/* a pressed tap point is a deep red in both modes, so its white text stays readable in dark mode */
+.hs[aria-pressed=true] span{background:#b3261e;color:#fff}
+.hs.pill[aria-pressed=true] span{background:#b3261e;color:#fff;box-shadow:0 0 0 2.5px #fff}
+.hs.pill.dim{opacity:.35}
+@container (max-width:520px){.hs.pill{min-height:30px}.hs.pill span{font-size:11px;padding:5px 8px;min-height:26px}}
+
+/* slide 5: how a person is saved */
+.saved{margin-top:18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.saved .pick{margin-top:0}
+.flow{margin:12px 0 4px}
+.flow span{background:var(--bg)}
+.flow .end{color:var(--onAcc)}
+.flow small{flex-basis:100%;font-size:14px;color:var(--mute)}
+
+/* slide 6: the door */
+.blk{font-family:"UnifrakturMaguntia",Georgia,serif}
+.copy{transition:transform 1.5s cubic-bezier(.3,.7,.3,1),opacity .6s;transform-box:fill-box;transform-origin:center}
+#door:not(.printed) .copy{opacity:0}
+
+/* slide 7: the bridge */
+.crk{opacity:0;transition:opacity .6s}
+.crk.on{opacity:1}
+#span7{transition:transform 1.4s cubic-bezier(.6,0,.9,.6),opacity 1.2s .3s;transform-box:view-box;transform-origin:500px 400px}
+#span7.fall{transform:translate(0,420px) rotate(14deg);opacity:0}
+.fire{opacity:0;transition:opacity .5s}
+.fire.on{opacity:1}
+.fire.on .fl{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.fire.on .fl:nth-child(2){animation-delay:.2s}
+@keyframes flick{from{transform:scaleY(.82)}to{transform:scaleY(1.1)}}
+
+/* slide 9: the tax load */
+.sack{transition:transform .9s cubic-bezier(.4,1.3,.5,1)}
+.bear{transition:transform .9s}
+
+/* slide 11: the made-up states */
+.st{transition:fill .6s}
+.dot{transition:transform 1.2s cubic-bezier(.4,0,.2,1),fill .6s}
+.swd{opacity:0;transition:opacity .5s}
+.swd.on{opacity:1}
+
+/* slide 13: the Tudor dial */
+#needle13{transition:transform 1s cubic-bezier(.4,1.4,.5,1);transform-box:view-box;transform-origin:500px 1000px}
+.med{transition:opacity .4s,filter .4s}
+#tudor.reign .med:not(.hi){opacity:.38}
+
+/* slide 14: Trent's answers */
+.board{display:grid;gap:8px;margin-top:14px}
+.bh{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:56px;font-size:15px;line-height:1.35;position:relative}
+.row .q{font-weight:700}
+.row .a{color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
+.row[aria-expanded=false] .a{font-style:italic}
+.row[aria-expanded=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
+.row[aria-expanded=true] .a{color:var(--ink)}
+.row .mark{position:absolute;right:10px;top:-9px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border-radius:8px;background:var(--rasp);color:#fff;opacity:0;transition:opacity .3s}
+.row.marked .mark{opacity:1}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:6px}.bh{display:none}.row .a{border-left:0;border-top:2px solid var(--gold);padding:6px 0 0}}
+
+/* slide 18: the quiz */
+.quiz{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.qn{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.qs{font-family:var(--display);font-size:24px;line-height:1.25;min-height:2.6em;margin:0 0 14px}
+.qb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qb button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:15px;padding:4px}
+.qb button.right{border-color:#2f8a4a;background:color-mix(in srgb,#2f8a4a 16%,var(--bg))}
+.qb button.wrong{border-color:var(--rub);background:color-mix(in srgb,var(--rub) 12%,var(--bg))}
+.qb button:disabled{cursor:default}
+.qf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:15px;color:var(--mute);flex-wrap:wrap}
+@media(max-width:520px){.qs{font-size:20px}.qb button{font-size:13px}}
+
+/* recall */
+.pic>.tools{margin-top:14px}
