@@ -14,6 +14,7 @@ Open `index.html` in a browser to see the library, or turn on GitHub Pages for t
 | 4 | [Fall of Constantinople](stories/fall-of-constantinople/index.html) | 1300 to 1453 | 5 |
 | 5 | [Three Pillars of the Renaissance](stories/three-pillars-of-the-renaissance/index.html) | 1270 to the 1600s | 15 |
 | 6 | [The Reformation](stories/the-reformation/index.html) | 1517 to 1648 | 19 |
+| 7 | [The Age of Discovery](stories/the-age-of-discovery/index.html) | 1415 to 1750 | 20 |
 
 ## How it is built
 
@@ -30,7 +31,7 @@ stories/<name>/script.js       draws the story's pictures and what tapping them 
 stories/<name>/cover.svg       the cover shown in the library
 ```
 
-A story may add its own data files: each story keeps its map geometry in `map-data.js`. The Rome, Middle Ages and Renaissance maps, and the Atlantic map in Three Pillars of the Renaissance, are drawn from Natural Earth coastlines, which are public domain. The spread of the Black Death in the Middle Ages story is shaded out from the towns whose arrival dates are recorded, so it is approximate. The borders of the Italian states in the Renaissance story are approximate too: they moved often, and many small states are left out. On the Atlantic map, the Cathay and Cipangu that Columbus expected are rough shapes after Martin Behaim's globe of 1492, not traced from it. In The Reformation, the coasts, lakes and rivers come from Natural Earth too, but the shaded areas are drawn by hand and approximate: the faiths of Europe about 1600, the outline of the Holy Roman Empire, the Huguenot areas of France, the areas of the Peasants' War, and the Dutch and Swiss borders of 1648. The states on its Princes slide are made up, to show how the Empire worked.
+A story may add its own data files: each story keeps its map geometry in `map-data.js`. The Rome, Middle Ages and Renaissance maps, and the Atlantic map in Three Pillars of the Renaissance, are drawn from Natural Earth coastlines, which are public domain. The spread of the Black Death in the Middle Ages story is shaded out from the towns whose arrival dates are recorded, so it is approximate. The borders of the Italian states in the Renaissance story are approximate too: they moved often, and many small states are left out. On the Atlantic map, the Cathay and Cipangu that Columbus expected are rough shapes after Martin Behaim's globe of 1492, not traced from it. In The Reformation, the coasts, lakes and rivers come from Natural Earth too, but the shaded areas are drawn by hand and approximate: the faiths of Europe about 1600, the outline of the Holy Roman Empire, the Huguenot areas of France, the areas of the Peasants' War, and the Dutch and Swiss borders of 1648. The states on its Princes slide are made up, to show how the Empire worked. The Age of Discovery uses a world map drawn from Natural Earth in the same way; its shaded areas are approximate too: the Ottoman lands in 1451 and 1520, the Aztec and Inca empires, and the Old and New Worlds. Its voyage routes are simplified, the lines of 1493 and 1494 are drawn where they are usually placed, and the slave-trade numbers by century are estimates from the records of slave voyages.
 
 ### Adding a story
 

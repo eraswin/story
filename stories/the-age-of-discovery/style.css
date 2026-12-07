@@ -1,0 +1,180 @@
+/* VOICE everyday study notes: calm and clear, the chapter's own words first, then a picture that shows them
+   IDEA a sea chart of 1500: pale parchment land, a sea-teal ocean, gold for anything to tap, rust red for
+        routes and dates; six small icons tag the causes and results (economic, religious, political,
+        intellectual, technological, social) wherever they come back
+   PICTURE each slide's own: gold, God and glory on the world map, the pepper route, the navigator's table,
+           Henry's coast, a caravel, the Ottoman lands, the routes of Dias, da Gama, Columbus and Magellan,
+           Tordesillas, Asia, the conquistadors, prices, the Columbian Exchange, the newcomers, the slave trade,
+           why Europe won, one connected world
+   COLOUR white or night ground; sea teal = buttons and progress; gold = anything to tap; red = routes and dates;
+          powers: green Portugal, terracotta Spain, crimson England, blue France, orange the Dutch, violet Ottomans
+   TYPE IM Fell English (headings, like the printed maps of the time) + Source Serif 4 (the long text and labels)
+   LAYOUT portrait on every screen: heading, the full text, then the picture and its note */
+:root{--bg:light-dark(#fff,#10161a);--ink:light-dark(#1b2226,#e9f0f2);--mute:light-dark(#53636b,#a9bac1);--line:light-dark(#dde8ea,#27353b);--panel:light-dark(#f2f7f6,#172126);--sh:light-dark(rgba(15,35,45,.14),rgba(0,0,0,.45));
+ --teal:light-dark(#0b6a83,#1f7f99);--tealT:light-dark(#0b6a83,#8fd6ea);--gold:light-dark(#c99419,#e2b648);--rub:light-dark(#b3261e,#f0806e);
+ --por:light-dark(#2e7d5b,#5fbf93);--spa:light-dark(#c4603f,#e8876a);--eng:light-dark(#b03a48,#e47b88);--fra:light-dark(#3f63b0,#88a4ec);--dut:light-dark(#d9771a,#f0a24e);--ott:light-dark(#8a5aa8,#b996d6);
+ --sea:light-dark(#a9c7d6,#12293a);--land:light-dark(#f3e7cc,#3a332a);--coast:light-dark(#a8946c,#6e6252);--riv:light-dark(#7ba5bd,#3f6f8f);
+ --pri:var(--teal);--acc:var(--gold);--onAcc:#2a1c00;--hot:var(--rub);--display:"IM Fell English",Georgia,serif;--text:"Source Serif 4",Georgia,serif}
+h1,h2,h3{font-weight:400}
+h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
+
+/* heading block: part and years, title, theme tags */
+.in>.hd{grid-area:h}
+.kick{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hot)}
+.hd .tags{margin:12px 0 0}
+
+/* theme tags: one colour, an icon each */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tg{display:inline-flex;align-items:center;gap:6px;font-family:var(--text);font-size:13px;font-weight:700;line-height:1;padding:5px 10px 5px 8px;border-radius:14px;color:var(--tealT);background:color-mix(in srgb,var(--teal) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--teal) 40%,transparent);white-space:nowrap;letter-spacing:0;text-transform:none}
+.tg::before{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.tg.rel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.8 1h2.4v4h4v2.4h-4V15H6.8V7.4h-4V5h4z'/%3E%3C/svg%3E")}
+.tg.int{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.2c2.3-1.1 4.7-1 6.3.6v10c-1.6-1.4-4-1.5-6.3-.6zM15 3.2c-2.3-1.1-4.7-1-6.3.6v10c1.6-1.4 4-1.5 6.3-.6z'/%3E%3C/svg%3E")}
+.tg.pol{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 4.5l3.6 3.1L8 2l3.4 5.6L15 4.5 13.6 12H2.4zM2.4 13.2h11.2V15H2.4z'/%3E%3C/svg%3E")}
+.tg.eco{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1zm0 2.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM7 5.5h2v5H7z'/%3E%3C/svg%3E")}
+.tg.soc{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='4.6' r='2.6'/%3E%3Ccircle cx='11.2' cy='4.6' r='2.6'/%3E%3Cpath d='M.4 15c0-3.4 2-5.6 4.6-5.6s4.6 2.2 4.6 5.6zM10.6 15c0-2-.5-3.7-1.6-4.9.6-.4 1.4-.7 2.2-.7 2.6 0 4.4 2.2 4.4 5.6z'/%3E%3C/svg%3E")}
+.tg.tec{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7 0h2v2.6a5.5 5.5 0 0 1 2.2.9l1.8-1.8 1.4 1.4-1.8 1.8a5.5 5.5 0 0 1 .9 2.2H16v2h-2.5a5.5 5.5 0 0 1-.9 2.2l1.8 1.8-1.4 1.4-1.8-1.8a5.5 5.5 0 0 1-2.2.9V16H7v-2.5a5.5 5.5 0 0 1-2.2-.9L3 14.4 1.6 13l1.8-1.8A5.5 5.5 0 0 1 2.5 9H0V7h2.5a5.5 5.5 0 0 1 .9-2.2L1.6 3 3 1.6l1.8 1.8A5.5 5.5 0 0 1 7 2.5zm1 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'/%3E%3C/svg%3E")}
+
+/* the text: the chapter's words, set as a page */
+.txt{font-size:18px;line-height:1.68}
+.txt p,.txt ol,.txt ul{margin:0 0 1em}
+.txt .sec{font-size:25px;line-height:1.2;margin:4px 0 10px;color:var(--ink)}
+.txt .sec small,.box h3 small{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-left:8px;white-space:nowrap}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 18px 2px;margin:4px 0 1.2em}
+.box h3{font-size:21px;margin-bottom:6px}
+.themes,.howto{border-left:4px solid var(--teal);background:color-mix(in srgb,var(--teal) 6%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px 4px;margin:6px 0 4px;font-size:16px;line-height:1.5}
+.themes h3,.howto h3{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tealT);margin-bottom:8px}
+.themes p,.howto p{margin:0 0 10px}
+.themes p .tg{margin-right:6px;vertical-align:1px}
+.howto .tags{margin:0 0 12px}
+.sum{margin:0 0 1.2em}
+.sum dt{font-family:var(--display);font-size:21px;margin-top:10px}
+.sum dd{margin:0 0 4px;font-size:17px}
+.pyq{padding-left:1.4em}
+.pyq li{margin-bottom:.6em;font-style:italic}
+.pyq span{font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:600px){.txt{font-size:17px;line-height:1.62}.txt .sec{font-size:22px}}
+
+/* the explore part: a label, the picture, its controls */
+.xp{display:flex;align-items:center;gap:12px;margin:10px 0 12px;font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tealT)}
+.xp::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat}
+.xp::after{content:"";flex:1;height:1px;background:var(--line)}
+.pick{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+.pick>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick b{font-size:14px;color:var(--mute)}
+.opts{display:inline-flex;border:1px solid var(--line);border-radius:22px;padding:2px;background:var(--bg)}
+.opts.wrap{flex-wrap:wrap;border-radius:16px}
+.opts button{border:0;background:none;min-height:40px;padding:0 13px;border-radius:20px;font-size:14px;font-weight:700;color:var(--mute)}
+.opts button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tog{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.tog[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.under{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.key{margin:10px 0 0}
+.note .who{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.note{min-height:130px}
+.years .track button small{font-size:10.5px;font-weight:600;line-height:1.1}
+
+/* a bar that fills: prices, numbers carried */
+.meter{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;font-weight:700;color:var(--mute)}
+.meter>span{flex:none;min-width:5.5em}
+.meter i{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;width:var(--w,0%);border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--hot));transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.meter em{flex:none;min-width:6.5em;text-align:right;font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+.prices{margin-top:16px;padding:12px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.prices .ph{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.prices .pick{margin-top:8px}
+
+/* maps */
+.fig.map{background:var(--sea)}
+.seaR{fill:var(--sea)}
+.coast{stroke-width:.9;vector-effect:non-scaling-stroke}
+.lake{fill:var(--sea)}
+.riv{fill:none;stroke:var(--riv);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.85}
+.rgns{opacity:.6}
+.rgn{transition:fill .6s,opacity .6s}
+.rgn.gone{opacity:0}
+.route{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-in-out,opacity .5s}
+.route.on{stroke-dashoffset:0}
+.route.done{stroke-dasharray:none;stroke-dashoffset:0;opacity:.45}
+.route.alt{stroke:var(--c,var(--teal))}
+.route.dash{stroke-dasharray:6 6;stroke-dashoffset:0;opacity:0}
+.route.dash.on,.route.dash.done{opacity:.9}
+.arrow{fill:none;stroke:var(--hot);stroke-width:2.4;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;transition:opacity .6s}
+.tline{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:9 6;vector-effect:non-scaling-stroke;transition:transform .9s cubic-bezier(.4,1.3,.5,1),opacity .5s}
+.lb.sea{color:light-dark(#4b6f84,#86a9c0);font-family:var(--text);font-size:13px}
+.lb.reg{font-family:var(--text);font-weight:700;font-size:14px}
+.lb.big{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.02em}
+.lb.tag{font-family:var(--text);font-weight:700;font-style:italic;font-size:15px;color:var(--c,var(--ink));text-shadow:0 0 3px var(--land),0 0 7px var(--land),0 0 10px var(--land)}
+.lb.off{opacity:0;transition:opacity .5s}
+.lb.on{opacity:1;transition:opacity .5s}
+@container (max-width:520px){.lb.big{font-size:15px}.lb.tag{font-size:12px}.lb.sea{font-size:11px}.lb.reg{font-size:11.5px}}
+.map .mk{transition:opacity .5s}
+.map .mk.gone{opacity:0}
+.map .mk.past i{background:var(--mute)}
+.mk em{font-family:var(--text)}
+.mk.c-gold i{background:#c99419}
+.mk.c-god i{background:var(--ott)}
+.mk.p-por i{background:var(--por)}
+.mk.p-spa i{background:var(--spa)}
+.mk.p-eng i{background:var(--eng)}
+.mk.p-fra i{background:var(--fra)}
+.mk.p-dut i{background:var(--dut)}
+.mk.fort i{border-radius:2px}
+.mk.ghost i{background:none;box-shadow:none;border:2.5px dashed var(--hot);width:30px;height:30px;left:-15px;top:-15px;border-radius:50%}
+.offmap{font-size:13px;font-weight:700;color:var(--hot);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:1px 7px;border-radius:5px;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;transition:opacity .5s}
+@container (max-width:520px){.offmap{font-size:11px}}
+.cargo{width:0;height:0;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+.cargo i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#fffaf0;box-shadow:0 0 0 2.5px var(--hot),0 4px 10px -4px #0008;display:grid;place-items:center;font-style:normal;font-size:15px}
+@container (max-width:520px){.cargo i{width:24px;height:24px;left:-12px;top:-12px;font-size:12px}}
+
+/* minor place names that a phone has no room for: the dot stays */
+@container (max-width:520px){.mk.optl em{display:none}}
+/* slide 1: with all three motives showing, the dots carry no names */
+#m1.nolab .mk em{opacity:0}
+@media(prefers-reduced-motion:reduce){.swell{animation:none}}
+
+/* tap-point pictures: everything not picked fades back */
+.plan [data-k]{transition:opacity .35s,filter .35s}
+.plan.focus svg [data-k]:not(.hi){opacity:.3}
+.plan svg .hi{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #e2b648)}
+.lbx{font-family:var(--text);font-weight:700;font-size:15px;line-height:1.15;color:#22201b;text-shadow:0 0 3px #fffc,0 0 6px #fffc;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;text-align:center;transition:opacity .35s}
+.lbx small{display:block;font-weight:600;font-size:12px;color:#5b4a36}
+.lbx.dk{color:#fff;text-shadow:0 0 3px #0008,0 0 8px #0006}
+.lbx.dk small{color:#e6eef2}
+.lbx.sm{font-size:13px}
+@container (max-width:520px){.lbx{font-size:11.5px}.lbx small{font-size:9.5px}.lbx.sm{font-size:10px}}
+/* smaller tap points on phones, so they cover less of the picture (the button around them stays 44px) */
+@container (max-width:520px){.hs:not(.pill) span{width:24px;height:24px;font-size:13px}}
+.hs[hidden]{display:none}
+.hs.pill{width:auto;height:auto;min-height:38px;margin:0;transform:translate(-50%,-50%);border-radius:20px;padding:0}
+.hs.pill span{width:auto;height:auto;min-height:34px;padding:6px 12px;border-radius:18px;font-family:var(--text);font-size:15px;font-weight:700;line-height:1.1;white-space:nowrap;background:#fffaf0;color:#22201b;box-shadow:0 0 0 2.5px var(--gold),0 4px 10px -4px #0006}
+.hs.pill:not(.seen) span::after{inset:-4px;border-radius:22px}
+.hs.pill.seen span{background:#fff;box-shadow:0 0 0 2px #c9a24a}
+/* a pressed tap point is a deep red in both modes, so its white text stays readable in dark mode */
+.hs[aria-pressed=true] span{background:#b3261e;color:#fff}
+.hs.pill[aria-pressed=true] span{background:#b3261e;color:#fff;box-shadow:0 0 0 2.5px #fff}
+.hs.dim{opacity:.3}
+@container (max-width:520px){.hs.pill{min-height:30px}.hs.pill span{font-size:11px;padding:5px 8px;min-height:26px}}
+
+.lb.tag.am{font-size:21px;letter-spacing:.06em}
+@container (max-width:520px){.lb.tag.am{font-size:14px}}
+
+/* slide 3: the navigator's table */
+.itl{opacity:0;transition:opacity .6s}
+.itl.on{opacity:1}
+.item{opacity:0;transform:translateY(-14px);transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.item.on{opacity:1;transform:none}
+
+/* slide 5: the caravel's sails */
+.rig{transition:opacity .6s}
+#ship.square .rig.lat,#ship:not(.square) .rig.sq{opacity:0}
+.swell{animation:swell 4s ease-in-out infinite alternate;transform-box:view-box;transform-origin:500px 640px}
+@keyframes swell{from{transform:rotate(-1.2deg) translateY(2px)}to{transform:rotate(1.2deg) translateY(-3px)}}
+
+/* slide 15: the exchange */
+.itm{transition:opacity .4s}
+#swap .itm.off{opacity:.15}
+#swap .flow{transition:opacity .4s}
+#swap .flow.off{opacity:.1}
+
+/* recall */
+.pic>.tools{margin-top:14px}

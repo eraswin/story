@@ -16,11 +16,12 @@ Stories so far, in library order:
 | 4 | `fall-of-constantinople` | 1300 to 1453 | 5 | `#6b2d8e` | Cinzel, Alegreya Sans |
 | 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 15 | `#a8641a` | Crimson Pro, Source Sans 3 |
 | 6 | `the-reformation` | 1517 to 1648 | 19 | `#8a2453` | Spectral, Literata (UnifrakturMaguntia for the theses sheet) |
+| 7 | `the-age-of-discovery` | 1415 to 1750 | 20 | `#0b6a83` | IM Fell English, Source Serif 4 |
 
 ## How the owner works with you
 
 1. They paste a **storyline**, or point you to a chapter file in `chapters/` (gitignored: the source texts stay out of the repo). It is headed sections of prose, sometimes a table. You turn it into a new story. A chapter file can hold more than one part: build only the part asked for, and each other part becomes its own story later.
-2. Keep the library **chronological**, sorted by the `from` year in `assets/stories.js`. Follow the owner's ordering when they give one. A story that starts early but mostly follows another sets `fileAt`, the year to file it under. Three Pillars starts in 1270 but has `fileAt: 1453`, so it comes after Fall of Constantinople, and its timeline bar still starts at 1270.
+2. Keep the library **chronological**, sorted by the `from` year in `assets/stories.js`. Follow the owner's ordering when they give one. A story that starts early but mostly follows another sets `fileAt`, the year to file it under. Three Pillars starts in 1270 but has `fileAt: 1453`, so it comes after Fall of Constantinople, and its timeline bar still starts at 1270. The Age of Discovery starts in 1415 but has `fileAt: 1519`, so it follows The Reformation, as in the source chapter (Part B, then Part C).
 3. Build the story (below), test it on a laptop and a phone in light and dark mode, then **commit to `main` and push**. That has been the workflow so far. Open a pull request only if asked.
 4. Report briefly:
    - what the slides are;
@@ -129,7 +130,7 @@ The engine also handles:
 - projects each frame as equirectangular, scaled by the cosine of a standard parallel (`x = (lon - lon0) * k * cos(par)`, `y = (lat1 - lat) * k`);
 - writes `const D = {frame: {v: viewBox, paths..., C: {named points}}}`.
 
-The Reformation's `map-data.js` holds a single Europe frame (`D.K` is its scale) with lakes and rivers, named views as viewBox crops (`D.v`), hand-drawn regions (`D.R`) and places (`D.C`). Its script projects any other longitude and latitude with the same formula (`ll(lon, lat)`), so a slide can use its own closer view.
+The Reformation's `map-data.js` holds a single Europe frame (`D.K` is its scale) with lakes and rivers, named views as viewBox crops (`D.v`), hand-drawn regions (`D.R`) and places (`D.C`). Its script projects any other longitude and latitude with the same formula (`ll(lon, lat)`), so a slide can use its own closer view. The Age of Discovery's `map-data.js` holds one world frame in the Miller projection (`D.top` is its top latitude), with the same parts; its paths use relative coordinates, and coastlines that cross the 180° meridian are unwrapped and drawn on both sides of the map.
 
 **The generator scripts are not in this repo.** To change a map, write a generator in the same way, or edit `map-data.js` by hand for small changes. Approximate shapes, such as borders of states, plague spread, or Cathay and Cipangu on the 1492 map, must be described as approximate in the README.
 

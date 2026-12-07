@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Age of Discovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portrait">
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>The Age of Discovery</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landPath"/>
+    <clipPath id="landClip"><use href="#landPath"/></clipPath>
+    <radialGradient id="paperG" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#f8f0de"/><stop offset=".75" stop-color="#f1e4c6"/><stop offset="1" stop-color="#e3cfa4"/></radialGradient>
+    <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5e3b20"/></linearGradient>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e4"/><stop offset="1" stop-color="#eef3ec"/></linearGradient>
+    <linearGradient id="waveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d93ad"/><stop offset="1" stop-color="#2f5d78"/></linearGradient>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" id="s1" aria-label="Introduction">
+ <div class="in">
+  <div class="hd"><p class="kick">Introduction · 1450 to 1750</p><h2 class="say">The Age of Discovery: gold, God and glory</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg rel">Religious</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Introduction <small>Chapter §6</small></h3>
+   <p class="say">‘To serve God and His Majesty, to give light to those who were in darkness and to grow rich as all men desire to do’. These were the words of Bernal Díaz del Castillo, a Spanish soldier who went with Hernando Cortés to Mexico, explaining the motives of the conquerors in his history of the conquest. It synthesises the spirit of the Age of Discovery–attainment of God’s grace by propagating religion, add to the glory of the nation by establishing colonies and accumulate wealth for oneself.</p>
+   <p class="say">The period from 1450 to 1750 was a period of overseas explorations by the Europeans. This period is known as the Age of Discovery or the Age of Exploration. It marked the beginning of globalisation and also adoption of colonialism and mercantilism as national policies by the European states. Its implications, political-conquest and colonialism of Asia, Africa and the New World; economic-emergence of a world economy based on Eastern spices, African slaves and American silver; social-end of an era of secluded manors and walled towns and the emergence of a capitalist society in its place; and cultural-exchange of new ideas and products worldwide, all were crucial in directing the flow of the history of the world since then. Portugal and Spain were the pioneers in geographical explorations followed by other European powers – Britain, France and others.</p>
+   <div class="howto">
+    <h3>How this story is told</h3>
+    <p>The chapter gives the causes first, then the voyages, then their results. Here every part of it is kept, but put in the order things happened: from the old trade routes and Prince Henry’s first voyages, through Columbus, da Gama and Magellan, to the newcomers of the 1600s and what it all changed. Each slide gives the chapter’s own text first, then a picture to explore.</p>
+    <p>The causes the chapter lists come back again and again, and so do the results. Each slide is tagged with the ones at work, and a short box recalls why they matter there:</p>
+    <p class="tags"><span class="tg eco">Economic</span><span class="tg rel">Religious</span><span class="tg pol">Political</span><span class="tg int">Intellectual</span><span class="tg tec">Technological</span><span class="tg soc">Social</span></p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m1"><svg role="img" aria-label="Map of the world. Markers show what drew Europeans overseas: gold, silver and spices; the missions that spread Christianity; and the line of 1494 by which Spain and Portugal divided the newly found lands"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts" role="group" aria-label="Show" id="mot1"><button aria-pressed="true" data-v="all">All three</button><button aria-pressed="false" data-v="gold">Gold</button><button aria-pressed="false" data-v="god">God</button><button aria-pressed="false" data-v="glory">Glory</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" aria-label="The old trade">
+ <div class="in">
+  <div class="hd"><p class="kick">Before 1450 · the old trade routes</p><h2 class="say">The riches of the East, and the middlemen</h2>
+   <p class="tags"><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Commercial Considerations <small>Chapter §7 iii</small></h3>
+   <p class="say">Another significant force behind geographical explorations had been commercial interest and profit from the Eastern trade. Since time immemorial, trade between Europe, Africa and Asia had been taking place but was through intermediaries (Arabs and the Venetians) which affected profits on the Europeans end. Now the Western Europeans sought to break the monopolies and intermediaries by going directly to the source – to West Africa for gold and slaves and to India for spices and silks. Moreover, by 15th century there was an ever increasing and insatiable demand for Eastern luxuries like spices, silk, precious stones, sandal wood and perfumes from the affluent sections of the European society. Naturally the European merchants desired for direct sea routes to procure these items and to make enormous profit.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> Every merchant on the way took a profit, so pepper that was cheap in India was dear in Europe. Whoever reached the source directly could keep that profit.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the pepper</p>
+   <div class="fig map" id="m2"><svg role="img" aria-label="Map from western Europe to the Spice Islands. A sack of pepper travels from the Malabar coast of India by Arab ship to Aden, up the Red Sea, by camel to Cairo, down the Nile to Alexandria, and by Venetian galley to Venice, growing dearer at each step"></svg><div class="ov"></div></div>
+   <div class="meter" id="price2" aria-hidden="true"><span>Price</span><i><b></b></i><em></em></div>
+   <div class="years"><button class="play" id="play2" aria-pressed="false" aria-label="Play the journey"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track2"></div></div>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" aria-label="What Europe knew">
+ <div class="in">
+  <div class="hd"><p class="kick">1154 to 1492 · maps, books and ideas</p><h2 class="say">What Europe knew, and wanted to know</h2>
+   <p class="tags"><span class="tg int">Intellectual</span><span class="tg tec">Technological</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Increased Geographical Knowledge <small>Chapter §7 v</small></h3>
+   <p class="say">Increased knowledge about geography also gave impetus to the discoveries. In the 12th century, Muhammad al-Idrisi, an Arab geographer, created a world map for the King of Sicily. This work, known as the Tabula Rogeriana, inspired a number of adventurers to undertake explorations. As a result, from the late 13th century many travellers explored Eurasia and beyond mainly using the pre-existing trade routes by land leading to increased knowledge of the world. Further, several books based on travel accounts were also published kindling more interest in explorations. Books like A Merchant’s Handbook (14th century), the Latin translation of Ptolemy’s Geography (15th century), were important in this context.</p>
+   <h3 class="sec">Legacy of the Renaissance <small>Chapter §7 i</small></h3>
+   <p class="say">The Renaissance had liberated men’s mind from medieval ideas and outlook. A Spirit of enquiry was one of the legacies of the Renaissance. Under this spirit, the young men undertook voyages in uncharted seas to discover unknown lands. This spirit of enquiry now turned into spirit of adventure and the European adventurers wanted to test the limits of human ability by exploring the unknown regions. The Spaniards and the Portuguese possessed an adventure craving mind for uncharted distances and everything unknown and dangerous. This desire to surpass the mundane preoccupations of ordinary life and pleasantries was expressed through exploratory missions.</p>
+   <p class="say">Further, it was not the shape of the earth that was in doubt: educated Europeans, the clergy among them, had known since ancient times that the earth is round. What the thinkers of the time disputed was its size, and so how far Asia lay across the ocean to the west, and they wanted to test it, kindling their desire for explorations.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg int">Intellectual</span> Maps, travellers’ tales and rediscovered ancient books told Europeans what lay beyond their seas, and the Renaissance made them want to go and see.</p>
+    <p><span class="tg tec">Technological</span> The compass came into use in Europe in the 13th century, long after China.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the navigator’s table</p>
+   <div class="fig plan" id="desk" style="aspect-ratio:1000/900"><svg viewBox="0 0 1000 900" role="img" aria-label="A navigator’s table that fills up century by century: al-Idrisi’s round world map with south at the top, a compass, a traveller’s book, a merchant’s handbook, Ptolemy’s Geography in Latin, and a globe of 1492"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play3" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track3"></div></div>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" aria-label="Prince Henry">
+ <div class="in">
+  <div class="hd"><p class="kick">1415 to 1460 · Portugal leads</p><h2 class="say">Prince Henry sends ships down Africa</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg rel">Religious</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">During the 15th and 16th centuries Portuguese and Spain pioneered the geographic explorations.</p>
+   <p class="say">At the beginning of the 15th century, it was Prince Henry the Navigator (1394–1460) who initiated voyages of explorations. From 1419, as governor of the Algarve on the southwestern coast of Portugal, Henry gathered navigators, mapmakers and shipbuilders around him to perfect their skills; the story of a formal navigation school at Sagres is a later legend. Initially Portuguese expanded into islands of the Atlantic Ocean like Madeira (1419) and the Azores (1427) in search of farmland. These islands had no people living on them; enslaved Africans were later brought to work the sugar fields of Madeira.</p>
+   <p class="say">For centuries slave and gold trade routes linking West Africa with the Mediterranean had passed through the Western Sahara Desert, controlled by the Moors of North Africa. Now the Portuguese under this young prince wished to trade directly with West Africa by sea and also to probe whether it was possible to reach the Indies, the source of the lucrative spice trade, by sea.</p>
+   <h3 class="sec">Religious Factor <small>Chapter §7 vi</small></h3>
+   <p class="say">The missionary zeal was in many instances supported and strengthened by rulers and merchants who had found a common cause in explorations. For example, Prince Henry the Navigator expected that the Portuguese expansion into Africa would lead to the discovery of gold and the spread of Christianity at the expense of Islam. Thus, explorations to various ‘savage’ lands in order to ‘save’ the natives became an obsession of the missionaries.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> Gold from West Africa, without paying the Saharan traders.</p>
+    <p><span class="tg rel">Religious</span> A crusade against Islam, and Christian allies to be found beyond it.</p>
+    <p><span class="tg pol">Political</span> A prince of a small kingdom, sponsoring voyages for its glory and its treasury.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m4"><svg role="img" aria-label="Map of Portugal, the Atlantic islands and the coast of West Africa. The gold caravan routes cross the Sahara from Timbuktu to Morocco, while Portuguese ships creep further down the coast year by year: Ceuta, Madeira, the Azores, Cape Bojador, Cape Verde and Sierra Leone"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play4" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track4"></div></div>
+  </div>
+  <div class="cap note say" id="cap4" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="Ships">
+ <div class="in">
+  <div class="hd"><p class="kick">The 1400s · new ships and instruments</p><h2 class="say">Ships that could sail the open ocean</h2>
+   <p class="tags"><span class="tg tec">Technological</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Technological Advances <small>Chapter §7 iv</small></h3>
+   <p class="say">It was not just desire to explore new regions but technology needed for such exploration too was in favour of the Europeans. Introduction of the Caravel (a small ship able to sail windward), in the 1400s, advanced the navigation capability by which ships could sail safely on the open seas. The Europeans possessed armed sailing vessels (ships fitted with guns) which were also more manoeuvrable and faster compared to those possessed by the Chinese or the Arabs. Ships were also made with improved hull design which could ride out ocean storms. The voyages were also facilitated by the invention of the Mariner Compass and improvement in map making. Though used in China much early, the Europeans began to use the magnetic compass by 13th century only. Development of better navigational instruments like astrolabe, which could tell north and south of the equator by the position of the stars, expedited the explorations.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technological</span> Ships that could beat back against the wind could sail far down Africa and still come home. Compass and astrolabe told sailors where they were out of sight of land.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the caravel</p>
+   <div class="fig plan" id="ship" style="aspect-ratio:1000/860"><svg viewBox="0 0 1000 860" role="img" aria-label="A caravel at sea, seen from the side, with two or three masts. Its sails can be switched between triangular lateen sails and square sails. Tap points mark the sails, the hull, the rudder, the compass, the astrolabe and the guns"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Sails</b><span class="opts" role="group" aria-label="Sails" id="sail5"><button aria-pressed="true" data-v="lateen">Lateen (triangular)</button><button aria-pressed="false" data-v="square">Square</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap5" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" aria-label="Constantinople falls">
+ <div class="in">
+  <div class="hd"><p class="kick">1453 · the old routes close</p><h2 class="say">Constantinople falls to the Ottoman Turks</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Fall of Constantinople <small>Chapter §7 ii</small></h3>
+   <p class="say">The Europeans had been introduced to spices and other luxury goods from Asia since very early times. Constantinople, the capital of the Eastern Roman Empire, was the conduit of trade between Europe and the East till 1453. In that year Constantinople fell into the hands of the Ottoman Turks and resultant disruption of trade compelled the Europeans to look for alternative trade routes to the Eastern world. Will Durant’s comment that the ‘failure of the Crusades compelled the discovery of the Americas’ makes this point clear.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> A strong Muslim empire now sat across the routes to the East. The story of the city’s fall is told in Fall of Constantinople, story 4 in this library.</p>
+    <p><span class="tg eco">Economic</span> Whoever held the routes could tax the goods on them, and every tax raised the price in Europe.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m6"><svg role="img" aria-label="Map of the Mediterranean and the Middle East. Shading shows the Ottoman lands in 1451 and in 1520, when they had grown to take in Constantinople, Syria and Egypt, where the trade routes from the East reached the sea"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Ottoman lands</b><span class="opts" role="group" aria-label="Ottoman lands" id="yr6"><button aria-pressed="true" data-v="1451">1451</button><button aria-pressed="false" data-v="1520">1520</button></span></div></div>
+   <p class="under">The Ottoman borders are approximate.</p>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" aria-label="Round Africa">
+ <div class="in">
+  <div class="hd"><p class="kick">1482 to 1498 · round Africa</p><h2 class="say">Round Africa to India: Dias and da Gama</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg tec">Technological</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">In the middle decades of the 15th century, they discovered Cape Verde and other remaining islands in the Atlantic and moved down to the west African coast to the mouth of the Congo river and beyond. In 1488, Bartolomeu Dias travelled around the southern tip of Africa, which he named the Cape of Storms and proved that the Indian Ocean was accessible from the Atlantic. The king John II of Portugal renamed the cape as the ‘Cape of Good Hope’ as the discovery offered possibility of a sea route to India. A decade later, Vasco da Gama sailed around the Cape of Good Hope and across the Indian Ocean to India and landed at Calicut (1498). By discovering an all sea route to the East, the Portuguese broke the commercial monopoly enjoyed by Genoa and Venice on Eastern goods.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> The prize Henry had hoped for: the spices of India, bought at the source.</p>
+    <p><span class="tg tec">Technological</span> Da Gama swung far out into the South Atlantic to catch the winds, about three months out of sight of land, a voyage only ocean-going ships and good navigation made possible.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m7"><svg role="img" aria-label="Map of Africa and the Indian Ocean. The routes of Diogo Cão to the Congo, of Bartolomeu Dias round the Cape of Good Hope, and of Vasco da Gama on to East Africa and across the ocean to Calicut appear in turn"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play7" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track7"></div></div>
+   <p class="under">Routes are approximate.</p>
+  </div>
+  <div class="cap note say" id="cap7" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" aria-label="Columbus">
+ <div class="in">
+  <div class="hd"><p class="kick">1492 to 1493 · Spain sails west</p><h2 class="say">Columbus sails west to reach the East</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg int">Intellectual</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Political Motives <small>Chapter §7 vii</small></h3>
+   <p class="say">The ‘Age of Discoveries’ coincides with the emergence of powerful centralised monarchs in Europe and was an important factor in explorations. Apart from the wealth, gold, silver and profit from trade, these rulers looked for extending their control overseas. Excellent examples were Ferdinand and Isabella of Spain (who funded the voyages of Christopher Columbus) and Prince Henry the Navigator of Portugal (son of Portuguese king John I and sponsor of Portuguese voyages).</p>
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">Spain was another European country to engage in elaborate geographical explorations. Christopher Columbus, an Italian explorer, expected to reach India by sailing west across the Atlantic and enlisted support of Isabella, the queen of Spain for the mission. Instead of reaching Asia, he landed on islands of the Caribbean (in 1492): first on one in the Bahamas that he named San Salvador, and then on a larger island that he named Española (the Spanish island), and called the inhabitants, ‘los indios’ or Indians. In 1493, Columbus set out for his second journey not as an explorer but as an empire builder. His aim was to convert the Caribbean islands into colonies.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> In January 1492 Ferdinand and Isabella took Granada, the last Muslim kingdom in Spain. Now a united Spain could look overseas, as Portugal already had.</p>
+    <p><span class="tg int">Intellectual</span> Everyone agreed the Earth was round. Columbus’s mistake was its size: he thought Asia was much closer than it is.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m8"><svg role="img" aria-label="Map of the North Atlantic from the Caribbean to Spain, tracing Columbus’s first voyage in 1492 and 1493: from Palos to the Canary Islands, across to San Salvador, along Cuba and Hispaniola, and home"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play8" aria-pressed="false" aria-label="Play the voyage"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track8"></div></div>
+   <div class="pick"><button class="tog" id="asia8" aria-pressed="false">Where Columbus expected Japan</button></div>
+  </div>
+  <div class="cap note say" id="cap8" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" aria-label="Tordesillas">
+ <div class="in">
+  <div class="hd"><p class="kick">1493 to 1494 · a line across the ocean</p><h2 class="say">Dividing the world at Tordesillas</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">The Treaty of Tordesillas was signed in 1494 between Portugal and Spain to avoid conflict in explorations. The treaty divided the new world between these two powers: Portuguese receiving areas east of a line, known as the Line of Demarcation, an imaginary line that ran 370 leagues west of the Cape Verde islands in the Atlantic Ocean, and Spain receiving areas west of that line.</p>
+   <h3 class="sec">Political Motives <small>Chapter §7 vii</small></h3>
+   <p class="say">There was also competition between various evolving empires of Europe in terms of economy, religion and power (Gold, God and Glory) and this competition accelerated the exploratory missions.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> Two kingdoms shared out lands they had not yet seen. Other rulers never accepted it: Francis I of France is said to have asked to see the clause in Adam’s will that left the world to Spain and Portugal.</p>
+    <p><span class="tg rel">Religious</span> The first line was drawn by the pope, Alexander VI, in 1493, in return for a duty to convert the peoples found there.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m9"><svg role="img" aria-label="Map of the Atlantic with a north–south line dividing it: lands to the west for Spain, to the east for Portugal. In 1493 the pope’s line ran further east; the treaty of 1494 moved it west, so that the eastern bulge of Brazil fell on Portugal’s side"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>The line</b><span class="opts" role="group" aria-label="The line" id="line9"><button aria-pressed="true" data-v="1493">Pope’s line, 1493</button><button aria-pressed="false" data-v="1494">Treaty, 1494</button></span></div></div>
+   <p class="under">Where exactly the lines ran was never agreed: these are the usual readings.</p>
+  </div>
+  <div class="cap note say" id="cap9" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" aria-label="A new continent">
+ <div class="in">
+  <div class="hd"><p class="kick">1500 to 1507 · a new continent</p><h2 class="say">Brazil, and a continent named America</h2>
+   <p class="tags"><span class="tg int">Intellectual</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">In 1500, Pedro Álvares Cabral, a Portuguese explorer, landed in Brazilian coast and claimed the land for his country. Next year, Amerigo Vespucci, an Italian explorer who sailed for both Spain and Portugal, this time for Portugal, conducted voyages to the east coast of South America demonstrating that Columbus had not reached Asia but had found a ‘new’ continent. In 1507, this continent was named ‘America’ by a German mapmaker, Martin Waldseemüller, after Amerigo Vespucci.</p>
+   <aside class="box"><h3>The New World and the Old World</h3><p class="say">The New World refers to the Americas (including nearby islands like Caribbean and Bermuda) and Australia (Oceania). The term originated in 16th century after the Europeans discovered new parts of the world as a result of global explorations. The Old World refers to Africa, Asia and Europe also known as Afro-Eurasia. These regions had contact and cultural exchanges with each other since ancient times.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg int">Intellectual</span> A whole continent missing from Ptolemy’s map: the ancients had not known everything after all.</p>
+    <p><span class="tg pol">Political</span> Brazil lay east of the line of 1494, so it became Portugal’s.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m10"><svg role="img" aria-label="Map of the world. Cabral’s course swings west to Brazil in 1500; Vespucci follows the coast south in 1501 and 1502; in 1507 the name America appears on the new continent. The Old and the New World can be shaded"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play10" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track10"></div></div>
+   <div class="pick"><div><b>Shade</b><span class="opts" role="group" aria-label="Shade" id="ow10"><button aria-pressed="true" data-v="none">Nothing</button><button aria-pressed="false" data-v="old">Old World</button><button aria-pressed="false" data-v="new">New World</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap10" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" aria-label="Portugal in Asia">
+ <div class="in">
+  <div class="hd"><p class="kick">1507 to 1543 · an empire of forts</p><h2 class="say">The Portuguese take the Indian Ocean</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg tec">Technological</span><span class="tg pol">Political</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">To enforce their monopoly on eastern trade the Portuguese conquered Muscat (1507), on the Gulf of Oman, and Hormuz (1515), at the mouth of the Persian Gulf, as they connected the Persian Gulf with the Arabian Sea.</p>
+   <h3 class="sec">Technological Advances <small>Chapter §7 iv</small></h3>
+   <p class="say">The gunned ship gave the Europeans naval superiority against the opposition as demonstrated by the Portuguese victory in the Battle of Diu in 1509 in which a joint fleet of the Sultan of Gujarat, Sultan of Egypt and the Zamorin of Calicut were defeated by the Portuguese.</p>
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">In 1510, the Portuguese captured Goa on India’s western coast. In 1511, Afonso de Albuquerque captured Malacca, then the centre of Asian trade and the gateway to the Spice Islands (the Moluccas), which Portuguese ships reached the next year. In May 1513, Jorge Álvares reached China. In 1543, the Portuguese became the first westerners to reach and trade with Japan.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technological</span> Ships carrying cannon could sink fleets that fought by boarding.</p>
+    <p><span class="tg eco">Economic</span> Forts at the narrow places, Hormuz, Goa and Malacca, let Portugal tax the trade of a whole ocean.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m11"><svg role="img" aria-label="Map from Arabia to Japan. Portuguese forts and landings appear year by year: Muscat and Hormuz, the sea battle off Diu, Goa, Malacca, the Spice Islands, the coast of China and Japan"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play11" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track11"></div></div>
+  </div>
+  <div class="cap note say" id="cap11" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" aria-label="Conquistadors">
+ <div class="in">
+  <div class="hd"><p class="kick">1519 to 1545 · Spain in the Americas</p><h2 class="say">Conquistadors: Mexico, Peru and silver</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg eco">Economic</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">Between 1519 and 1521, Hernando Cortés, a Spaniard, defeated the Aztecs, the native rulers of Mexico, and a decade later Francisco Pizarro captured the mountain kingdom of the Incas in Peru for the Spanish crown. The Spanish became the first Europeans to settle in the Americas for good (Norse settlers from Greenland had lived briefly in Newfoundland around the year 1000). These conquistadors added glory to the Spanish Empire by capturing the gold hoards accumulated over the centuries by the rulers of these regions. The Spaniards also discovered silver at Potosí in Upper Peru and in Mexico, and the annual treasure fleets sailing to Spain became the financial bedrock of the Spanish Empire.</p>
+   <h3 class="sec">Religious Factor <small>Chapter §7 vi</small></h3>
+   <p class="say">Desire to spread Christianity to other parts of the world was another factor behind the sea voyages. In most of the cases, the flag of Christianity followed the flag of explorers in the newly discovered lands with an aim to replace the ‘pagan’ rituals of these lands with Christianity. For example, the early systematic evangelisation in Mexico was known as the ‘Spiritual Conquest of Mexico’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> A few hundred Spaniards toppled two empires, helped by native allies who hated Aztec rule, by a civil war among the Incas, and by smallpox.</p>
+    <p><span class="tg eco">Economic</span> American silver paid for Spain’s wars and flowed on across Europe and to China.</p>
+    <p><span class="tg rel">Religious</span> Friars followed the soldiers: twelve Franciscans arrived in Mexico in 1524.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m12"><svg role="img" aria-label="Map of the Americas with the Aztec lands in Mexico and the Inca empire along the Andes shaded. Cortés’s march from Veracruz to Tenochtitlan, Pizarro’s from Tumbes to Cajamarca and Cuzco, the silver mines of Potosí and Zacatecas, and the treasure fleets’ route to Seville appear in turn"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play12" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track12"></div></div>
+   <p class="key"><span><i style="--c:color-mix(in srgb,var(--gold) 62%,var(--land))"></i>The Aztec lands about 1519 and the Inca empire about 1530 (borders approximate)</span></p>
+  </div>
+  <div class="cap note say" id="cap12" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" aria-label="Round the world">
+ <div class="in">
+  <div class="hd"><p class="kick">1519 to 1522 · the first voyage round the world</p><h2 class="say">Magellan and Elcano: round the world</h2>
+   <p class="tags"><span class="tg int">Intellectual</span><span class="tg tec">Technological</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">During 1519–22 an expedition under Ferdinand Magellan (a Portuguese explorer) was undertaken by the Spaniards to reach the Spice Islands by sailing west, and it became the first voyage round the globe. This expedition travelled west, made an arduous trip through a 600-km strait (now known as the Strait of Magellan), crossed the Pacific and reached the Spice Islands. Though Magellan was killed in a local war in the Philippines in 1521, one ship of the fleet, the Victoria, returned to Spain in 1522 under Juan Sebastián Elcano. This round-the-world voyage produced valuable knowledge of the globe and its oceans which facilitated further explorations and settlements.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg int">Intellectual</span> The voyage proved how big the Earth really is: the Pacific alone took more than three months to cross.</p>
+    <p><span class="tg tec">Technological</span> Five ships and about 270 men set out; one ship and 18 men came home.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m13"><svg role="img" aria-label="Map of the world tracing the voyage of Magellan and Elcano from Spain across the Atlantic to Brazil, south to the strait at the tip of South America, across the Pacific to Guam and the Philippines, to the Spice Islands, and home round Africa"></svg><div class="ov"></div></div>
+   <div class="years"><button class="play" id="play13" aria-pressed="false" aria-label="Play the voyage"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track13"></div></div>
+  </div>
+  <div class="cap note say" id="cap13" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" aria-label="Silver and prices">
+ <div class="in">
+  <div class="hd"><p class="kick">The 1500s · silver and prices</p><h2 class="say">Trade moves west, and prices soar</h2>
+   <p class="tags"><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Impact of the Discoveries <small>Chapter §4</small></h3>
+   <p class="say">In economic field the discoveries shifted the European economic centre from the Mediterranean to Western Europe. Italy lost its prominence as a commercial power. Before the discoveries the Mediterranean was the hub of the European economic activities, Venice and Genoa emporium of its trade and Florence home of its arts and letters. All these were altered permanently.</p>
+   <p class="say">Explorations tremendously boosted trade between Europe and the rest of the world. Extensive trade and wealth from the colonies enabled Western Europe to come out of subsistence economy of the Middle Ages and enter on a course of sustained economic growth. Increase in gold and silver in Europe created price revolution – an unprecedented inflation during the 16th century. These changes also gave birth to a new economic system – mercantile capitalism – which ultimately paved the way for the Industrial Revolution in the 18th century.</p>
+   <aside class="box"><h3>Price Revolution</h3><p class="say">Europe experienced an unprecedented level of inflation especially in foodstuffs during the 16th century. Population growth, which in England almost doubled the number of people during this period, meant more number of mouths to feed than what agriculture sector could produce. Huge influx of silver into Europe from the New World was another factor for the Price Revolution, as it meant too many people with too much money chasing too few goods.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> The ports on the Atlantic, Lisbon, Seville, Antwerp, Amsterdam and London, grew rich; the Italian cities on the inland sea fell behind.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map and the prices</p>
+   <div class="fig map" id="m14"><svg role="img" aria-label="Map of western Europe. In 1450 the great trading cities are Venice, Genoa and Florence on the Mediterranean; by 1600 they are Lisbon, Seville, Antwerp, Amsterdam and London on the Atlantic"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Trading centres</b><span class="opts" role="group" aria-label="Trading centres" id="ctr14"><button aria-pressed="true" data-v="1450">1450</button><button aria-pressed="false" data-v="1600">1600</button></span></div></div>
+   <div class="prices">
+    <p class="ph">Why did prices rise? Switch the causes on and off.</p>
+    <div class="pick"><button class="tog" id="silver14" aria-pressed="false">Silver from America</button><button class="tog" id="people14" aria-pressed="false">More mouths to feed</button></div>
+    <div class="meter" id="price14" aria-hidden="true"><span>Price of bread</span><i><b></b></i><em></em></div>
+   </div>
+  </div>
+  <div class="cap note say" id="cap14" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" aria-label="Columbian Exchange">
+ <div class="in">
+  <div class="hd"><p class="kick">From 1492 · across the ocean, both ways</p><h2 class="say">The Columbian Exchange</h2>
+   <p class="tags"><span class="tg soc">Social</span><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Impact of the Discoveries <small>Chapter §4</small></h3>
+   <p class="say">In cultural sense the geographical discoveries were one of the most significant global events. The geographical discoveries facilitated contact between the Old and New Worlds resulting in the Columbian Exchange in which goods, plants and animals unique to one hemisphere were transferred to another. For example, the Europeans while bringing cattle, horses and sheep to the New World took back tobacco, potato and maize from there. Demographic changes as seen in the emergence of mixed population such as ‘Mestizo’ (offspring of Spanish and Native American) in America was another outcome.</p>
+   <p class="say">On the negative side, the Columbian Exchange led to propagation of communicable diseases that decimated the native population of the newly discovered regions. Malaria, hookworm and smallpox were introduced from Europe and Africa to the newly discovered lands, where the natives had little or no natural resistance. For example, population of one of the native tribes in North America, the Massachusetts, had dropped from 24,000 to less than 700 by 1631. By some estimates, in central Mexico alone the native population fell from more than 20 million to under 2 million between 1500 and 1600. As the native population declined, more and more blacks were imported from Africa to work as slaves in the fields and in the mines. Twelve million Africans had been enslaved during the period 1500–1860. Black slavery produced large scale effects on society, culture and politics that exist to the present day. The discoveries also led to the spread of the European culture – music, art and architecture – throughout the world.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg soc">Social</span> New peoples and mixed peoples, and a catastrophe: whole populations died of diseases they had never met.</p>
+    <p><span class="tg eco">Economic</span> New crops changed what the world ate: maize and potatoes fed growing populations in Europe, Africa and Asia.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the exchange</p>
+   <div class="fig plan" id="swap" style="aspect-ratio:1000/900"><svg viewBox="0 0 1000 900" role="img" aria-label="The Old World on the left and the Americas on the right, with the ocean between. Animals, plants and diseases cross in both directions: horses, cattle, sheep, pigs, wheat, sugar cane and smallpox to the Americas; maize, potatoes, tomatoes, tobacco, cocoa and chilli peppers to Europe, Africa and Asia"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts wrap" role="group" aria-label="Show" id="dir15"><button aria-pressed="true" data-v="all">Everything</button><button aria-pressed="false" data-v="west">To the Americas</button><button aria-pressed="false" data-v="east">To the Old World</button><button aria-pressed="false" data-v="dis">Diseases</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap15" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" aria-label="Newcomers">
+ <div class="in">
+  <div class="hd"><p class="kick">The 1600s · the newcomers</p><h2 class="say">The Dutch, English and French join the race</h2>
+   <p class="tags"><span class="tg eco">Economic</span><span class="tg pol">Political</span><span class="tg rel">Religious</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">By 17th century other European nations the English, French and the Dutch (the Netherland) entered in the race and eroded Portuguese control of the Asian region. The English set up their first trading posts in India at Masulipatnam in 1611 and at Surat in 1613, focussed on trading in Indian cloth and at the same time fought with the French for supremacy in India. Britain went on to build the biggest overseas empire, on which, as they claimed ‘the sun never set’.</p>
+   <p class="say">French, England and the Netherlands also claimed territories in North America. St. Lawrence, Montreal and Quebec (France); Jamestown, Plymouth, Massachusetts Bay and later Hudson Bay and Hudson Strait (England); and the Hudson River and Manhattan (Dutch) were initial settlements of these European powers in America. In the Caribbean the French seized Haiti, Guadeloupe and Martinique and the English took over Barbados and Jamaica. In 1634, the Dutch captured Curaçao, and in 1636 Aruba. On these islands the European colonisers built huge sugar and cotton plantations with the help of enslaved Africans.</p>
+   <h3 class="sec">Religious Factor <small>Chapter §7 vi</small></h3>
+   <p class="say">Further, persecutions during the Reformation, the Counter-Reformation and the European Wars of Religion too compelled many Christian sects to look for safe havens in different corners of the globe.</p>
+   <h3 class="sec">Major Discoveries <small>Chapter §8</small></h3>
+   <p class="say">In 1619, the Dutch captured Batavia in Java and soon captured the port of Malacca and the Spice Islands from Portugal. By 1700, the Dutch controlled much of Indonesia and the Cape of Good Hope in Africa.</p>
+   <p class="say">French acquired some settlements in India such as Chandernagar, Yanam, Karaikal, Mahe and Pondicherry.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economic</span> Trading companies, the English East India Company (1600) and the Dutch East India Company (1602), raised money from investors and sent out fleets.</p>
+    <p><span class="tg rel">Religious</span> The Pilgrims who founded Plymouth in 1620 were English Separatists, Puritans who had broken with the Church of England, looking for freedom to worship: the Reformation story crossing the ocean.</p>
+    <p><span class="tg pol">Political</span> The Protestant newcomers ignored the pope’s line of 1494.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m16"><svg role="img" aria-label="Map of the settlements of the Dutch, English and French in the 1600s, switching between North America with the Caribbean, and Asia with the Cape of Good Hope"></svg><div class="ov"></div></div>
+   <div class="pick">
+    <div><b>Where</b><span class="opts" role="group" aria-label="Where" id="reg16"><button aria-pressed="true" data-v="na">The Americas</button><button aria-pressed="false" data-v="east">Asia and Africa</button></span></div>
+    <div><b>Who</b><span class="opts wrap" role="group" aria-label="Who" id="pow16"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="eng">English</button><button aria-pressed="false" data-v="fra">French</button><button aria-pressed="false" data-v="dut">Dutch</button></span></div>
+   </div>
+   <p class="key" id="key16"></p>
+  </div>
+  <div class="cap note say" id="cap16" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" aria-label="The slave trade">
+ <div class="in">
+  <div class="hd"><p class="kick">The 1500s to the 1860s · across the Atlantic</p><h2 class="say">The Atlantic slave trade</h2>
+   <p class="tags"><span class="tg soc">Social</span><span class="tg eco">Economic</span></p></div>
+  <div class="txt">
+   <aside class="box"><h3>Atlantic Slave Trade <small>Chapter §4</small></h3><p class="say">Transportation of African people as slaves to Americas during 16th–19th centuries was known as the Atlantic Slave Trade. The Portuguese were the first to start the Atlantic slave trade in 16th century and followed by other European countries. These slaves were treated as commodities to be sold in Americas to work in plantations, mines, rice fields, construction sector and so on. By mid-17th century, slavery hardened with offspring of slaves being treated as slaves and as the property of their owners. Between 1500 and 1600, more than three lakh Africans had been taken to the Americas and by the time the Atlantic Slave Trade ended, almost 12 million African slaves had been transported to the Americas. By the end of 18th century, opposition against the slave trade grew and many states ended the slave trade. Denmark became the first country to ban slave trade through legislation in 1792 followed by Britain in 1807, the United States too abolished import of slaves in the same year but its internal slave trade continued up to the 1860s. By the time it ended, the slave trade had devastated African families, cultures and societies while contributing to the economic and cultural development of the Americas.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg soc">Social</span> Millions of people torn from their homes, and many died on the crossing. Their descendants shaped the peoples and cultures of the Americas.</p>
+    <p><span class="tg eco">Economic</span> Sugar, tobacco and cotton grown by enslaved people made fortunes in Europe and the Americas.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m17"><svg role="img" aria-label="Map of the Atlantic between Africa, Europe and the Americas. Century by century, routes carry enslaved Africans from the coasts of West and West-Central Africa to Brazil, the Caribbean and North America, with the numbers carried in each century"></svg><div class="ov"></div></div>
+   <div class="meter wide" id="count17" aria-hidden="true"><span>Carried across, so far</span><i><b></b></i><em></em></div>
+   <div class="years"><button class="play" id="play17" aria-pressed="false" aria-label="Play the centuries"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track17"></div></div>
+   <p class="under">Numbers by century are estimates from the records of slave voyages; routes are simplified.</p>
+  </div>
+  <div class="cap note say" id="cap17" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" aria-label="Why Europe won">
+ <div class="in">
+  <div class="hd"><p class="kick">1500 to 1800 · the reasons</p><h2 class="say">Why Europe won</h2>
+   <p class="tags"><span class="tg tec">Technological</span><span class="tg pol">Political</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Reasons for the European Success <small>Chapter §5</small></h3>
+   <p class="say">One of the principal factors in the success of European expansion had been their supremacy over the oceans, especially in long-range transport. Advances the Europeans made in naval technology, naval artillery and in scientific knowledge facilitated their dominance in the Atlantic, Pacific and Indian oceans.</p>
+   <p class="say">Another factor was the European superiority in warfare and methodology in organised violence. Between 1500 and 1750, a Military Revolution took place in Europe. Emergence of the Siege Warfare (fortress built on scientific basis) and Siege Artillery along with a Revolution in Field Warfare (infantry equipped with armour penetrating firearms) facilitated this Revolution and placed the Europeans much ahead of their enemies. They used gunpowder, steel helmets and fire arms. The Western forces were also trained in tactical discipline which facilitated much cohesion and control in the battlefield than their adversaries.</p>
+   <p class="say">The modern state structures in the forms of centralised monarchy, professional bureaucracy, standing army and emerging socio-economic institutions such as international finance and erosion of feudal elements too were significant positive factors on the European side.</p>
+   <p class="say">In contrast to the technological superiority of the Europeans, the native populations of the conquered territories were followers of lower level technology and believers in religious and magical elements for success in war. For example, the Aztecs of Mexico used arrows and wooden clubs, while the Incas of Peru fought unsuccessfully against the Europeans with clubs and by throwing stones from slings. Import of horse from Europe gave mobility to the Europeans while creating psychological shock to the Native Americans who had never seen horse before. In the culture of warfare too there were differences. While the Europeans aimed at killing the enemy and destruction of their settlements, the natives aimed at capturing the enemy.</p>
+   <p class="say">Another disadvantage to the natives was that they had no immunity against the diseases introduced by the Europeans. For example, the aborigines of Australia died in large numbers infected by smallpox, measles, influenza and tuberculosis. Similarly, the Europeans brought with them measles, mumps and smallpox to the Americas which had devastating effect on the native population such as the Aztecs. On political side it could be said that, as the non-European polities were fragile entities they could be broken easily by using one against the other by the Europeans.</p>
+   <p class="say">Thus, the extension of European hegemony over much of the world – between 1500 and 1800 they had acquired more than 35% of the global land – was caused by a combination of technological, socio-cultural and strategic factors as it was also with political.</p>
+   <aside class="box"><h3>Colonialism and Imperialism</h3><p class="say">Both were forms of conquest and domination aimed at economic and political control. Colonialism is the practice of establishing a colony. The term Colony derives from the Latin word colonus which means ‘farmer’ thus implying domination over the native inhabitants by the settlers (physical control). The term imperialism derives from the Latin word imperium which means ‘to command’. In imperialism one country maintains a command over another either directly or indirectly. Important examples of colonies were that of European settlements in North America, Australia and New Zealand with large number of permanent European residents. Examples of imperialism were territories acquired by the European nations in Africa in the second-half of the 19th century and the American control over Philippines and Puerto Rico in which foreign governments controlled these territories without significant settlements.</p></aside>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the picture</p>
+   <div class="fig plan" id="clash" style="aspect-ratio:1000/900"><svg viewBox="0 0 1000 900" role="img" aria-label="Two sides meet on a shore. On the left the Europeans: a ship with cannon, a star-shaped fortress, a soldier with a steel helmet and a gun, a horse, and a crown over papers for the state. On the right the Native Americans: warriors with wooden clubs edged with stone, and slings. Between them a cloud stands for disease, and some native warriors fight on the European side"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts wrap" role="group" aria-label="Show" id="kind18"><button aria-pressed="true" data-v="all">Everything</button><button aria-pressed="false" data-v="tec">Technological</button><button aria-pressed="false" data-v="soc">Socio-cultural</button><button aria-pressed="false" data-v="str">Strategic</button><button aria-pressed="false" data-v="pol">Political</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap18" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" aria-label="What changed">
+ <div class="in">
+  <div class="hd"><p class="kick">Looking back · 1450 to 1750 and after</p><h2 class="say">What the discoveries changed</h2>
+   <p class="tags"><span class="tg pol">Political</span><span class="tg int">Intellectual</span><span class="tg rel">Religious</span><span class="tg soc">Social</span></p></div>
+  <div class="txt">
+   <h3 class="sec">Impact of the Discoveries <small>Chapter §4</small></h3>
+   <p class="say">The geographical discoveries had profound impact in the history of the world. It altered the political balance of the world, led to the foundation of colonies by the European powers, widened the mental horizons of the people, increased the wealth of nations and diminished the power of the nobles accentuating the decline of feudalism.</p>
+   <p class="say">The geographical discoveries of the 15th and 16th centuries gave birth to the emergence of European hegemony in world politics. The new trans-oceanic links and their domination by the Europeans enabled them to control most of the planet. Soon the Western Europe emerged the lord of the sea lanes and master of the land masses throughout the globe. Overseas explorations essentially led to the founding of the European colonial empires. Starting with Portugal and Spain the European states initiated the process of colonisation of the newly discovered territories. It also inaugurated period of Mercantilism and globalisation and also caused mutual rivalry between the European powers over colonies leading to innumerable wars.</p>
+   <p class="say">The discovery of both America and direct sea route to India widened the European’s view of the world, stimulated further explorations and satisfied European hunger for land by facilitating emigration.</p>
+   <p class="say">The achievements of European explorers by way of circumnavigation of Africa, exploration of two Americas, crossing of the Pacific and Indian Oceans and establishment of a network of bases and colonies throughout the world transformed the history of the world from that of histories of isolated peoples to that of a single integrated human society.</p>
+   <p class="say">In the field of geography, the discoveries brought about changes that revolutionised the understanding of the world, shape and size of the earth and about the dimensions of the continents and the countries. The developments facilitated global mapping resulting into a new world view.</p>
+   <p class="say">Lastly, as observed by a historian ‘Christendom is also the proper perspective from which to view the religious drive behind the justification for empire’. From the very beginning of the colonisation, the Catholic priests had accompanied the explorers in search of converts. Missionary activities expanded the reach of Christianity throughout the world and Christianity emerged as the world’s largest religion.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg pol">Political</span> Gold, God and Glory again: the glory became empires, and the rivalry for them wars.</p>
+    <p><span class="tg int">Intellectual</span> By 1750 maps showed most of the world’s coasts; much of the Pacific, eastern Australia and the poles were still to be charted.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Explore the map</p>
+   <div class="fig map" id="m19"><svg role="img" aria-label="Map of the world. Before 1492 the continents are separate worlds with their own trade; by 1750 European sea lanes join them all: across the Atlantic, round Africa to Asia, and across the Pacific from Mexico to Manila"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>The world</b><span class="opts" role="group" aria-label="The world" id="era19"><button aria-pressed="true" data-v="before">Before 1492</button><button aria-pressed="false" data-v="after">By 1750</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap19" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20" aria-label="Quick recall">
+ <div class="in">
+  <div class="hd"><p class="kick">Revise</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+   <h3 class="sec">Summary <small>Chapter</small></h3>
+   <dl class="sum">
+    <dt>Geographical Discoveries</dt><dd class="say">The period from 1450 to 1750 was a period of overseas explorations by the Europeans and hence known as the Age of Discovery.</dd>
+    <dt>Causes of the Explorations</dt><dd class="say">The Renaissance legacy of the spirit of enquiry, the Fall of Constantinople, commercial requirements, advances in technology, increased knowledge about geography, religious factors and political intentions.</dd>
+    <dt>Major Discoveries</dt><dd class="say">Achievements of Prince Henry the Navigator, exploration of the southern tip of Africa in 1488 by Bartolomeu Dias, discovery of a direct sea route to India from Europe in 1498 by Vasco da Gama, the capture of Malacca, the gateway to the Spice Islands, in 1511 by Afonso de Albuquerque and explorations and discoveries by Christopher Columbus, Pedro Álvares Cabral, Amerigo Vespucci, Hernando Cortés, Ferdinand Magellan were significant.</dd>
+    <dt>Impact of the Discoveries</dt><dd class="say">Boosted trade and commerce of Europe with the rest of the world, shifted the economic balance in favour of Western Europe, caused the Price Revolution, facilitated the emergence of mercantile capitalism, expanded our knowledge about the world, promoted cultural interaction, facilitated the spread of Christianity and to the Columbian Exchange. On the negative side it caused propagation of communicable diseases, decline in the number of native population and strengthening of the Black Slavery.</dd>
+   </dl>
+   <h3 class="sec">Questions of Previous Years: Civil Services Examination</h3>
+   <ol class="pyq">
+    <li>‘The era of discovery and exploration was but another aspect of the Renaissance interest in the world and man’ <span>(1996)</span></li>
+    <li>One great effect of the geographical discoveries of the 15th century was ‘the growing belief that America, Asia and Africa were to be used extensively for the benefit of the Europeans’ <span>(1998)</span></li>
+    <li>‘The sponsors of the overseas exploration of Europe were national monarchies’ <span>(1992)</span></li>
+    <li>Portugal and Spain, the pioneers in world exploration, were also first in the race to conquer overseas countries. <span>(1999)</span></li>
+   </ol>
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 20</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -4,7 +4,8 @@
    slug = folder in stories/; from, to = years shown on the timeline (negative = BC);
    when = the same span in words; c = the story's own colour; parts = its slide titles.
    fileAt (optional) = the year to file the story under instead of `from`, for a story that
-   starts early but mostly follows on from another; its timeline bar still starts at `from`. */
+   starts early but mostly follows on from another; its timeline bar still starts at `from`.
+   The Age of Discovery is filed at 1519 so that it follows The Reformation, as in the source chapter. */
 window.STORIES = [
   {
     slug: 'rise-and-fall-of-rome', title: 'Rise and Fall of Rome', from: -753, to: 476,
@@ -41,5 +42,11 @@ window.STORIES = [
     when: '1517 to 1648', c: '#8a2453',
     blurb: 'The full chapter, told in date order: Luther’s Theses and the break with Rome, the towns, the peasants and the princes, Zwingli, Calvin and Henry VIII, the Council of Trent, and the wars that ended at Westphalia.',
     parts: ['The Reformation: one Church breaks apart', 'A Church at the centre of medieval life', 'Reformers before the Reformation', 'Why the time was ripe: five causes', 'Martin Luther: from law student to doctor of theology', '1517: the Ninety-Five Theses', 'Pope against monk: the break with Rome', 'Luther refuses to recant', 'The towns take up the new faith', 'The revolution of the common man', 'The princes take charge, and a name is born: Protestant', 'Beyond Germany: Zwingli, Calvin and the three branches', 'England: a king’s Reformation', 'The Counter Reformation', 'France: the Huguenots and the Wars of Religion', 'The Thirty Years’ War and the Peace of Westphalia', 'What the Reformation left behind', 'Renaissance and Reformation compared', 'Quick recall']
+  },
+  {
+    slug: 'the-age-of-discovery', title: 'The Age of Discovery', from: 1415, to: 1750, fileAt: 1519,
+    when: '1415 to 1750', c: '#0b6a83',
+    blurb: 'The full chapter, told in date order: the spice routes and Prince Henry, Dias, da Gama, Columbus and Magellan, Tordesillas, the conquistadors, silver and the Price Revolution, the Columbian Exchange, the slave trade, and why Europe won.',
+    parts: ['The Age of Discovery: gold, God and glory', 'The riches of the East, and the middlemen', 'What Europe knew, and wanted to know', 'Prince Henry sends ships down Africa', 'Ships that could sail the open ocean', 'Constantinople falls to the Ottoman Turks', 'Round Africa to India: Dias and da Gama', 'Columbus sails west to reach the East', 'Dividing the world at Tordesillas', 'Brazil, and a continent named America', 'The Portuguese take the Indian Ocean', 'Conquistadors: Mexico, Peru and silver', 'Magellan and Elcano: round the world', 'Trade moves west, and prices soar', 'The Columbian Exchange', 'The Dutch, English and French join the race', 'The Atlantic slave trade', 'Why Europe won', 'What the discoveries changed', 'Quick recall']
   }
 ].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));
