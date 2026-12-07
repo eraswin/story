@@ -1,0 +1,122 @@
+# CLAUDE.md
+
+Context for working on this repository. Read README.md too: it has the story table and the file layout.
+
+## What this is
+
+A library of short, illustrated, interactive history lessons ("stories"), kept in the order the events happened. Plain HTML, CSS and JavaScript with no build step and no dependencies. The home page `index.html` shows a timeline drawn to scale and the story covers; each story is a deck of slides in `stories/<slug>/`.
+
+Stories so far, in library order:
+
+| # | Slug | Period | Slides | Colour | Typefaces |
+|---|------|--------|--------|--------|-----------|
+| 1 | `rise-and-fall-of-rome` | 753 BC to AD 476 | 7 | `#b3261e` | Cinzel, Alegreya Sans |
+| 2 | `the-middle-ages` | AD 476 to 1353 | 9 | `#2b4c9b` | Alegreya, Alegreya Sans |
+| 3 | `birth-of-the-renaissance` | 1095 to the 1400s | 10 | `#1d6b5a` | EB Garamond, Alegreya Sans |
+| 4 | `fall-of-constantinople` | 1300 to 1453 | 5 | `#6b2d8e` | Cinzel, Alegreya Sans |
+| 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 15 | `#a8641a` | Crimson Pro, Source Sans 3 |
+
+## How the owner works with you
+
+1. They paste a **storyline**: headed sections of prose, sometimes a table. You turn it into a new story.
+2. Keep the library **chronological**, sorted by the `from` year in `assets/stories.js`. Follow the owner's ordering when they give one. A story that starts early but mostly follows another sets `fileAt`, the year to file it under. Three Pillars starts in 1270 but has `fileAt: 1453`, so it comes after Fall of Constantinople, and its timeline bar still starts at 1270.
+3. Build the story (below), test it on a laptop and a phone in light and dark mode, then **commit to `main` and push**. That has been the workflow so far. Open a pull request only if asked.
+4. Report briefly:
+   - what the slides are;
+   - any facts in the storyline you corrected, and why;
+   - then ask for the next storyline.
+
+## Building a story
+
+Each story folder holds these files:
+
+- `index.html`: the slides.
+- `style.css`: the story's theme and the styles of its pictures.
+- `script.js`: draws every picture and wires up what tapping does, then calls `Story.start`.
+- `cover.svg`: the library cover, 640×400 with no text, in the story's colour.
+- `map-data.js` (optional): generated map geometry; see Maps below.
+
+Then:
+
+- Add an entry to `assets/stories.js`: `slug`, `title`, `from`, `to`, an optional `fileAt`, `when`, `c` (colour), `blurb`, and `parts` (the slide titles).
+- Add a row to the README table.
+- The home page timeline and the "Before this / Next story" links update themselves.
+
+### Slides
+
+- **One slide per storyline section**, or more when a section is long.
+- **Last slide:** "Quick recall" with `#qa`, `#revealAll` and `#restart`.
+- **Slide markup:** `<section class="slide" id="sN" aria-label="Short name">` > `.in`, containing:
+  - the heading: `h2.say`, or in Three Pillars `.hd` holding `p.kick` and `h2.say`;
+  - `.pic`: the picture plus the controls under it;
+  - `.cap.note.say#capN`: the note that changes when the reader taps (`aria-live="polite"`);
+  - `.txt`: the storyline text.
+- **Keep the storyline's own words** in `.txt` as `.say` paragraphs. Only fix factual errors, and tell the owner about each one. Past examples:
+  - Pico *wrote* the Oration in 1486; it was printed in 1496.
+  - Petrarch's Italian poems are the Songbook and the Triumphs.
+  - Giotto was born "about 1270".
+- **Everything else is your own writing:** notes, tap-point texts, recall cards. Write plain, short sentences with dates. Use British spelling ("centre", "colour"). Do not state anything you are not sure of; leave it out instead.
+- **Every slide gets something to explore:**
+  - a map that changes by year or mode;
+  - numbered tap points (`.hs`);
+  - toggles (`.opts` button groups with `aria-pressed`);
+  - something to drag, play, carve or peel.
+
+  Each control updates the note.
+
+### Shared engine (`assets/deck.js`, `assets/deck.css`)
+
+`window.Story` gives you these helpers:
+
+- `$`, `$$` (selectors);
+- `RM` (prefers-reduced-motion);
+- `f1` (round to 1 decimal);
+- `smooth` (Catmull-Rom SVG path);
+- `pct` / `place` (put HTML over an SVG point);
+- `note(el, {h, p})`;
+- `onLeave(fn)`: stop animations when the slide changes;
+- `start({slug, names, recall})`: `names` are the short progress-bar labels; `recall` is `[[question, answer], ...]`.
+
+The engine also handles:
+
+- slide navigation, by swiping, Back/Next or the left and right arrow keys;
+- the progress steps;
+- the Listen button, which reads every `.say` element on the current slide aloud;
+- the recall cards;
+- the links to the stories before and after.
+
+### Pictures
+
+- **Structure:** each picture is `.fig` (a CSS container, `container-type: inline-size`) holding an `<svg viewBox>` and an `.ov` overlay of absolutely positioned HTML. A helper places items as percentages of the viewBox (`xy(x, y, w, h)` in the story scripts, or `Story.place`).
+- **Text:** put labels that must stay readable on a phone in the HTML overlay, not as SVG text, and shrink them with `@container (max-width:520px)`.
+- **Phones:** `.opt` items hide in pictures narrower than 520px; use that for secondary labels. Test at 390px wide. Check that nothing overlaps and nothing spills sideways (`scrollWidth` must equal the viewport width).
+- **Animations:** respect `Story.RM` and stop them in `Story.onLeave`.
+- **Dark mode:** colours use `light-dark()` variables. Pictures keep their own paper or sky colours. Check text on pressed or lit buttons in dark mode.
+
+### Gotchas we have hit
+
+- The deck listens for ArrowLeft and ArrowRight on `window`. A draggable control with its own arrow-key handling must call `e.stopPropagation()`.
+- deck.css already uses some class names. Don't reuse `.nm` (the next-slide name in the Next button) or `.ghost` (the story links).
+- deck.css hides `.steps button span` below 600px. Don't override that outside a `min-width` media query, or the phone progress bar fills with ellipses.
+- Playwright cannot click elements with a bobbing animation (`.medal`, for example) without `{force: true}`.
+
+## Maps
+
+`map-data.js` files hold SVG paths generated from **Natural Earth** land (the `world-atlas` npm package, `land-50m.json` TopoJSON), which is public domain. The generators were one-off Python scripts. Each:
+
+- decodes the TopoJSON arcs;
+- simplifies them (Douglas-Peucker);
+- projects each frame as equirectangular, scaled by the cosine of a standard parallel (`x = (lon - lon0) * k * cos(par)`, `y = (lat1 - lat) * k`);
+- writes `const D = {frame: {v: viewBox, paths..., C: {named points}}}`.
+
+**The generator scripts are not in this repo.** To change a map, write a generator in the same way, or edit `map-data.js` by hand for small changes. Approximate shapes, such as borders of states, plague spread, or Cathay and Cipangu on the 1492 map, must be described as approximate in the README.
+
+## Testing
+
+Serve the repo root (for example `python3 -m http.server 8765`) and open `index.html`; the pages work from a plain static server. Playwright checks used so far:
+
+- **Viewports:** 1280×860 laptop and 390×844 phone, each in light and dark (`colorScheme`).
+- **Every slide:** click through each slide's controls in turn and take screenshots. Look at them: check labels for overlaps and clipping, and that the pictures read clearly.
+- **Errors:** collect `console` errors and `pageerror`s, and ignore Google Fonts failures when offline.
+- **Overflow:** `document.documentElement.scrollWidth` must equal the viewport width.
+- **Home page:** check that it lists every story in order, and that each story's prev/next links point at its neighbours.
