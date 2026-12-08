@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Boston harbour at night: men on a sailing ship at a wharf throw tea chests into the moonlit water, all in deep blue">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a36"/><stop offset=".7" stop-color="#22386b"/><stop offset="1" stop-color="#3f5c9a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27457c"/><stop offset="1" stop-color="#0f1c3a"/></linearGradient>
+<radialGradient id="moon"><stop offset=".5" stop-color="#f6efd6"/><stop offset=".62" stop-color="#f6efd6" stop-opacity=".35"/><stop offset="1" stop-color="#f6efd6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="508" cy="92" r="78" fill="url(#moon)"/>
+<g fill="#f6efd6" opacity=".7"><circle cx="70" cy="48" r="1.8"/><circle cx="150" cy="96" r="1.4"/><circle cx="238" cy="40" r="1.6"/><circle cx="330" cy="76" r="1.3"/><circle cx="398" cy="30" r="1.7"/><circle cx="604" cy="170" r="1.4"/><circle cx="36" cy="150" r="1.3"/></g>
+<!-- the town -->
+<path d="M0 262h36v-22h22v-16l14-12 14 12v16h30v-30h8v-34l6-10 6 10v34h8v30h40v-14h26v14h34v-20h20v20h30v40H0z" fill="#16264d"/>
+<rect y="270" width="640" height="130" fill="url(#sea)"/>
+<path d="M430 286h150M400 306h210M452 328h126M470 352h90" stroke="#f6efd6" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+<!-- the wharf -->
+<path d="M0 268h176v22H0z" fill="#0c1530"/><path d="M26 290v70M86 290v82M146 290v66" stroke="#0c1530" stroke-width="12"/>
+<!-- the ship -->
+<path d="M150 252h356l-34 66H186z" fill="#0c1530"/>
+<path d="M150 252h356" stroke="#d9a441" stroke-width="4"/>
+<path d="M250 252V60M392 252V84M470 252l52-44" stroke="#0c1530" stroke-width="8" stroke-linecap="round"/>
+<path d="M196 118h108M344 140h96M206 168h88M352 186h80" stroke="#0c1530" stroke-width="6" stroke-linecap="round"/>
+<path d="M200 122h100l-6 34h-88zM348 144h88l-6 30h-76z" fill="#b9c3da" opacity=".75"/>
+<path d="M250 62L196 118M250 62l54 56M392 86l-48 54M392 86l48 54M250 62l142 24" stroke="#0c1530" stroke-width="2.5" opacity=".8"/>
+<!-- the men -->
+<g fill="#0c1530">
+<circle cx="214" cy="204" r="9"/><path d="M204 252l4-36h14l4 36zM220 220l22-12 3 6-22 13z"/>
+<circle cx="322" cy="202" r="9"/><path d="M312 252l4-38h14l4 38zM326 218l-24-16 4-6 24 15z"/>
+<circle cx="440" cy="206" r="9"/><path d="M430 252l4-34h14l4 34zM446 222l24-10 3 7-24 10z"/>
+</g>
+<!-- the chests -->
+<g stroke="#0c1530" stroke-width="3" fill="#d9a441">
+<rect x="238" y="186" width="30" height="24" transform="rotate(-12 253 198)"/>
+<rect x="276" y="176" width="30" height="24" transform="rotate(14 291 188)"/>
+<rect x="476" y="196" width="30" height="24" transform="rotate(-20 491 208)"/>
+<rect x="540" y="262" width="32" height="26" transform="rotate(32 556 275)"/>
+<rect x="566" y="330" width="34" height="26" transform="rotate(-14 583 343)"/>
+<rect x="110" y="330" width="34" height="26" transform="rotate(10 127 343)"/>
+</g>
+<path d="M528 300q10-14 20 0M584 298q8-12 16 0M552 364q12-10 24 0M104 364q12-10 24 0" fill="none" stroke="#f6efd6" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>

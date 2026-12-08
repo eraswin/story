@@ -5,7 +5,8 @@
    when = the same span in words; c = the story's own colour; parts = its slide titles.
    fileAt (optional) = the year to file the story under instead of `from`, for a story that
    starts early but mostly follows on from another; its timeline bar still starts at `from`.
-   The Age of Discovery is filed at 1519 so that it follows The Reformation, as in the source chapter. */
+   The Age of Discovery is filed at 1519 so that it follows The Reformation, as in the source chapter.
+   The American Revolution starts with the Navigation Act of 1651 but is filed at 1763, after The Industrial Revolution. */
 window.STORIES = [
   {
     slug: 'rise-and-fall-of-rome', title: 'Rise and Fall of Rome', from: -753, to: 476,
@@ -54,5 +55,11 @@ window.STORIES = [
     when: '1700 to 1914', c: '#46566a',
     blurb: 'The full chapter, told in date order: trade and farming before the machines, why Britain led, cotton, coal, iron, canals and steam, the factory and its towns, the Luddites and the Chartists, the spread to Europe, America and Japan, and the Second Industrial Revolution.',
     parts: ['The Industrial Revolution: from cottage to factory', 'The Commercial Revolution: trade makes Western Europe rich', 'Parliament wins, and Britain settles down', 'Reason, hard work and the pursuit of wealth', 'The Agricultural Revolution', 'Why Britain? Coal, water, money and markets', 'Cotton: the race between spinning and weaving', 'Coal and iron: the Darbys and Henry Cort', 'Canals and turnpike roads', '1776: Watt’s engine and The Wealth of Nations', 'The factory system', 'Cotton is king', 'America’s first mills', 'Long hours in mills and mines', 'Machine breakers and the first unions', 'The railway age', 'Factory towns: crowded, smoky and sick', 'Two new classes: the bourgeoisie and the proletariat', 'The Chartists: votes for working men', 'The Continent: slow to start, quick to follow', 'Belgium, Germany, France and Sweden', 'A mixed blessing', 'Japan: industry by plan', 'The Second Industrial Revolution', 'America takes the lead, and the world divides', 'Quick recall']
+  },
+  {
+    slug: 'the-american-revolution', title: 'The American Revolution', from: 1651, to: 1791, fileAt: 1763,
+    when: '1651 to 1791', c: '#22386b',
+    blurb: 'The full chapter, told in date order: thirteen colonies and Salutary Neglect, the French and Indian War, the Stamp Act and the Tea Party, Lexington, the Declaration of Independence, Saratoga and Yorktown, the Peace of Paris, and the Constitution with its checks and balances.',
+    parts: ['The American Revolution: thirteen colonies become a nation', 'Thirteen colonies along the Atlantic coast', 'Trade laws on paper, freedom in practice', 'Why the colonists came to think differently', 'The French and Indian War: Britain wins a continent', 'Britain sends the bill: Grenville’s Acts and the Stamp Act', 'New duties, and blood in Boston', 'The Tea Act and the Boston Tea Party', 'The Intolerable Acts and the First Continental Congress', 'Lexington and Concord, and the Second Continental Congress', 'Common Sense: from protest to independence', 'The Declaration of Independence', 'The Revolution as a civil war', 'Saratoga, and a war around the world', 'Yorktown, and why the Americans won', 'The Peace of Paris', 'What the Revolution changed, and for whom', 'From the Articles of Confederation to the Convention', 'Nine states, and a Bill of Rights', 'Major features of the US Constitution', 'Separation of powers, and checks and balances', 'The legacy of American independence', 'Quick recall']
   }
 ].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));
