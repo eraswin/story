@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A brick cotton mill with a tall smoking chimney at dusk, and a steam train crossing a stone viaduct in front of it, all in steel blue">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26313d"/><stop offset=".6" stop-color="#46566a"/><stop offset="1" stop-color="#d9a066"/></linearGradient>
+<linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a4a32"/><stop offset="1" stop-color="#6e3022"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4654"/><stop offset="1" stop-color="#1f272f"/></linearGradient>
+<radialGradient id="sun"><stop offset=".45" stop-color="#ffd9a0"/><stop offset=".8" stop-color="#e9a45a"/><stop offset="1" stop-color="#e9a45a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="150" cy="268" r="62" fill="url(#sun)"/>
+<!-- smoke -->
+<g fill="#5d6773">
+<circle cx="470" cy="70" r="24" opacity=".85"/><circle cx="500" cy="48" r="32" opacity=".7"/><circle cx="548" cy="34" r="40" opacity=".55"/><circle cx="606" cy="30" r="46" opacity=".4"/>
+<circle cx="384" cy="224" r="10" opacity=".75"/><circle cx="366" cy="208" r="15" opacity=".55"/><circle cx="340" cy="196" r="19" opacity=".4"/>
+</g>
+<!-- distant hills -->
+<path d="M0 270 Q120 236 240 258 T460 246 T640 252 V400 H0z" fill="#33404d"/>
+<!-- the mill and its chimney -->
+<rect x="452" y="84" width="26" height="196" fill="url(#brick)"/>
+<rect x="447" y="78" width="36" height="10" fill="#4a3a33"/>
+<rect x="300" y="160" width="150" height="120" fill="url(#brick)"/>
+<path d="M294 162 L375 138 456 162z" fill="#2b333c"/>
+<g fill="#f3c46a">
+<rect x="312" y="174" width="12" height="16"/><rect x="336" y="174" width="12" height="16"/><rect x="360" y="174" width="12" height="16"/><rect x="384" y="174" width="12" height="16"/><rect x="408" y="174" width="12" height="16"/><rect x="432" y="174" width="12" height="16"/>
+<rect x="312" y="202" width="12" height="16"/><rect x="336" y="202" width="12" height="16" opacity=".35"/><rect x="360" y="202" width="12" height="16"/><rect x="384" y="202" width="12" height="16"/><rect x="408" y="202" width="12" height="16" opacity=".35"/><rect x="432" y="202" width="12" height="16"/>
+<rect x="312" y="230" width="12" height="16" opacity=".35"/><rect x="336" y="230" width="12" height="16"/><rect x="360" y="230" width="12" height="16"/><rect x="384" y="230" width="12" height="16" opacity=".35"/><rect x="408" y="230" width="12" height="16"/><rect x="432" y="230" width="12" height="16"/>
+</g>
+<!-- terraced houses -->
+<g fill="#5b3a2e"><rect x="480" y="236" width="160" height="44"/></g>
+<path d="M478 238 L560 222 642 238z" fill="#2b333c"/>
+<g fill="#f3c46a" opacity=".8"><rect x="492" y="250" width="8" height="10"/><rect x="524" y="250" width="8" height="10"/><rect x="556" y="250" width="8" height="10"/><rect x="588" y="250" width="8" height="10"/><rect x="620" y="250" width="8" height="10"/></g>
+<!-- the viaduct -->
+<path d="M0 286 H640 V322 H0z" fill="#7d8794"/>
+<g fill="url(#ground)">
+<path d="M20 400 V352 A34 34 0 0 1 88 352 V400z"/><path d="M128 400 V352 A34 34 0 0 1 196 352 V400z"/><path d="M236 400 V352 A34 34 0 0 1 304 352 V400z"/><path d="M344 400 V352 A34 34 0 0 1 412 352 V400z"/><path d="M452 400 V352 A34 34 0 0 1 520 352 V400z"/><path d="M560 400 V352 A34 34 0 0 1 628 352 V400z"/>
+</g>
+<path d="M0 322 V400 H20 V352 A34 34 0 0 1 88 352 V400 H128 V352 A34 34 0 0 1 196 352 V400 H236 V352 A34 34 0 0 1 304 352 V400 H344 V352 A34 34 0 0 1 412 352 V400 H452 V352 A34 34 0 0 1 520 352 V400 H560 V352 A34 34 0 0 1 628 352 V400 H640 V322z" fill="#8b95a1"/>
+<path d="M0 286 H640" stroke="#2b333c" stroke-width="3"/>
+<!-- the train -->
+<g transform="translate(180 0)">
+<rect x="0" y="254" width="70" height="28" rx="3" fill="#2f4a5e"/>
+<rect x="78" y="250" width="60" height="32" rx="3" fill="#2f4a5e"/>
+<rect x="146" y="256" width="66" height="26" rx="13" fill="#1f2a33"/>
+<rect x="150" y="238" width="36" height="22" fill="#1f2a33"/>
+<rect x="196" y="236" width="10" height="22" fill="#1f2a33"/>
+<path d="M206 282 L222 282 214 270z" fill="#1f2a33"/>
+<g fill="#c99419"><rect x="10" y="260" width="12" height="9"/><rect x="30" y="260" width="12" height="9"/><rect x="50" y="260" width="12" height="9"/><rect x="88" y="258" width="12" height="9"/><rect x="108" y="258" width="12" height="9"/><rect x="156" y="244" width="10" height="9"/></g>
+<g fill="#11171c"><circle cx="14" cy="284" r="7"/><circle cx="56" cy="284" r="7"/><circle cx="92" cy="284" r="7"/><circle cx="124" cy="284" r="7"/><circle cx="160" cy="282" r="10"/><circle cx="184" cy="282" r="10"/></g>
+</g>
+</svg>

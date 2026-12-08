@@ -17,6 +17,7 @@ Stories so far, in library order:
 | 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 15 | `#a8641a` | Crimson Pro, Source Sans 3 |
 | 6 | `the-reformation` | 1517 to 1648 | 19 | `#8a2453` | Spectral, Literata (UnifrakturMaguntia for the theses sheet) |
 | 7 | `the-age-of-discovery` | 1415 to 1750 | 20 | `#0b6a83` | IM Fell English, Source Serif 4 |
+| 8 | `the-industrial-revolution` | 1700 to 1914 | 26 | `#46566a` | Zilla Slab, Libre Franklin |
 
 ## How the owner works with you
 
@@ -119,6 +120,7 @@ The engine also handles:
 - Playwright cannot click elements with a bobbing animation (`.medal`, for example) without `{force: true}`.
 - A forced Playwright click lands on whatever is on top, and the fixed Back/Next bar covers the bottom of the screen. In tall portrait slides, scroll each control to the middle of the screen (`scrollIntoView({block: 'center'})`) before clicking it.
 - Map regions that overlap show a darker band if each path has its own `fill-opacity`. Put the region paths in one group with the opacity on the group (`.rgns` in The Reformation), and dim individual regions with a paler colour, not opacity.
+- `vector-effect: non-scaling-stroke` does not reach inside a `<use>`, so a coastline drawn with `<use href="#land">` gets thick on a close-up view. Set its `stroke-width` from the view's width instead (The Industrial Revolution does `vb[2]/750`).
 - On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.
 
 ## Maps
@@ -130,7 +132,7 @@ The engine also handles:
 - projects each frame as equirectangular, scaled by the cosine of a standard parallel (`x = (lon - lon0) * k * cos(par)`, `y = (lat1 - lat) * k`);
 - writes `const D = {frame: {v: viewBox, paths..., C: {named points}}}`.
 
-The Reformation's `map-data.js` holds a single Europe frame (`D.K` is its scale) with lakes and rivers, named views as viewBox crops (`D.v`), hand-drawn regions (`D.R`) and places (`D.C`). Its script projects any other longitude and latitude with the same formula (`ll(lon, lat)`), so a slide can use its own closer view. The Age of Discovery's `map-data.js` holds one world frame in the Miller projection (`D.top` is its top latitude), with the same parts; its paths use relative coordinates, and coastlines that cross the 180° meridian are unwrapped and drawn on both sides of the map.
+The Reformation's `map-data.js` holds a single Europe frame (`D.K` is its scale) with lakes and rivers, named views as viewBox crops (`D.v`), hand-drawn regions (`D.R`) and places (`D.C`). Its script projects any other longitude and latitude with the same formula (`ll(lon, lat)`), so a slide can use its own closer view. The Age of Discovery's `map-data.js` holds one world frame in the Miller projection (`D.top` is its top latitude), with the same parts; its paths use relative coordinates, and coastlines that cross the 180° meridian are unwrapped and drawn on both sides of the map. The Industrial Revolution's `map-data.js` holds two frames: `D.e`, Europe and Britain in a Lambert conformal conic projection from the finer 1:10m land (its constants `n`, `F`, `R`, `L0`, `rt`, `xo` are in the file, and the script's `llE` uses them), and `D.w`, the world in Miller as before (`llW`). Each frame has views `v`, regions `R2` and places `C`, and the script's `frame(F)` gives each its own markers, labels and `build`.
 
 **The generator scripts are not in this repo.** To change a map, write a generator in the same way, or edit `map-data.js` by hand for small changes. Approximate shapes, such as borders of states, plague spread, or Cathay and Cipangu on the 1492 map, must be described as approximate in the README.
 
