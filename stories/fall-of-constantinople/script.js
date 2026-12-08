@@ -18,13 +18,10 @@ const labels=(list,vb)=>list.map(([k,t,c])=>{const [x,y]=pct(vb,D.C[k]);return `
 
 /* ---------- slide 1: Anatolia slips away ---------- */
 const STOPS=[
- {y:1300,h:'A small Turkish state',p:'Osman founds a small state at Söğüt, on the edge of Byzantine Bithynia. His followers take his name: Osmanlı, the Ottomans.'},
- {y:1326,h:'Bursa falls',p:'After a long siege Bursa surrenders to Osman’s son Orhan. It becomes the first Ottoman capital.'},
- {y:1337,h:'Asia Minor is lost',p:'Nicaea falls in 1331 and Nicomedia in 1337. Byzantium has lost almost all its land in Anatolia.'},
- {y:1354,h:'Into Europe',p:'An earthquake wrecks the walls of Gallipoli and the Ottomans move in: their first foothold in Europe, across the Dardanelles.'},
- {y:1369,h:'A new capital',p:'Adrianople falls in the 1360s and, renamed Edirne, becomes the Ottoman capital. Constantinople is now cut off by land.'},
- {y:1389,h:'Battle of Kosovo',p:'The Ottomans defeat the Serbs at Kosovo. Bulgaria (1393) and Thessaly follow, and the Balkans lie open.'},
- {y:1450,h:'One city left',p:'Thessalonica falls in 1430. By 1450 Byzantium is little more than Constantinople and the Morea in southern Greece: one city in an Ottoman sea.'}];
+ {y:1300,lab:'1300',h:'A small Turkish state',ft:'About 1300: the Ottomans, one small state on the Byzantine border',p:'Osman founds a small state at Söğüt, on the edge of Byzantine Bithynia. His followers take his name: Osmanlı, the Ottomans.',why:'Byzantium had been weak for a century, since crusaders sacked Constantinople in 1204. It could no longer defend its eastern border.'},
+ {y:1337,lab:'1326–37',h:'Asia Minor is lost',ft:'1326 to 1337: Byzantium loses Anatolia',p:'After a long siege Bursa surrendered to Osman’s son Orhan in 1326 and became the first Ottoman capital. Nicaea fell in 1331 and Nicomedia in 1337.',why:'Anatolia had given the empire its soldiers and its grain. Without it, Constantinople could only hold on.'},
+ {y:1389,lab:'1354–89',h:'Into Europe',ft:'1354 to 1389: the Ottomans cross into Europe',p:'In 1354 an earthquake wrecked the walls of Gallipoli and the Ottomans moved in: their first foothold in Europe. Adrianople fell in the 1360s and, renamed Edirne, became their capital. In 1389 they defeated the Serbs at Kosovo.',why:'Constantinople was now surrounded on the land side. Help could reach it only by sea.'},
+ {y:1450,lab:'1450',h:'One city left',ft:'About 1450: one city in an Ottoman sea',p:'Thessalonica fell in 1430. By 1450 Byzantium was little more than Constantinople and the Morea in southern Greece.',why:'Greek scholars were already leaving for Italy with their books. The final blow came three years later.'}];
 const CITY=[['sogut','Söğüt',1300,'r'],['bursa','Bursa',1326,'b'],['nicaea','Nicaea',1331,'b'],['nicomedia','Nicomedia',1337,'r'],['gallipoli','Gallipoli',1354,'l'],['edirne','Adrianople',1369,'t'],['kosovo','Kosovo',1389,'r'],['thessalonica','Thessalonica',1430,'b']];
 const fig1=$('#map1'),svg1=buildMap(fig1,D.v1),ov1=$('.ov',fig1);
 ov1.innerHTML=labels([['lblBlack','Black Sea','sea'],['lblAegean','Aegean Sea','sea opt'],['lblMed','Mediterranean Sea','sea opt'],['lblAnat','Anatolia','reg'],['lblBalk','Balkans','reg']],D.v1)
@@ -32,7 +29,7 @@ ov1.innerHTML=labels([['lblBlack','Black Sea','sea'],['lblAegean','Aegean Sea','
  +'<span class="mk b a-b" data-k="mistra"><i></i><em>Mistra (Morea)</em></span><span class="mk cap a-t" data-k="constantinople"><i></i><em>Constantinople</em></span>';
 for(const m of $$('.mk',ov1))place(m,D.v1,D.C[m.dataset.k]);
 const track=$('#track');
-track.innerHTML=STOPS.map((s,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="${s.y}: ${s.h}">${s.y}</button>`).join('');
+track.innerHTML=STOPS.map((s,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="${s.lab}: ${s.h}">${s.lab}</button>`).join('');
 let si=0,timer=null;
 function setStop(i){
   si=i;const s=STOPS[i],prev=i?STOPS[i-1].y:0;paint(svg1,s.y);
@@ -41,7 +38,7 @@ function setStop(i){
     if(k==='mistra'){m.hidden=s.y<1450;continue}
     m.hidden=y>s.y;m.classList.toggle('new',y>prev&&y<=s.y)}
   $$('button',track).forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.classList.toggle('past',j<i)});
-  $('#cap1').innerHTML=`<span class="yr">${s.y===1450?'c. 1450':s.y}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note($('#cap1'),{yr:s.y===1450?'c. 1450':s.lab,...s});
 }
 const playBtn=$('#play');
 function stopPlay(){clearInterval(timer);timer=null;playBtn.setAttribute('aria-pressed','false');playBtn.setAttribute('aria-label','Play the years')}
@@ -87,7 +84,7 @@ const HS=[
  {k:'chain',x:784,y:290,h:'The chain',p:'A great iron chain, floated on logs across the mouth of the Golden Horn, kept the Ottoman fleet out of the harbour and away from the weaker sea walls.'},
  {k:'ships',x:640,y:70,h:'Ships over the hill',p:'On 22 April Mehmed had about 70 ships hauled on greased logs over the hill behind Galata and launched into the Golden Horn, behind the chain.'},
  {k:'fort',x:756,y:40,h:'Rumeli Hisarı',p:'Built by Mehmed in 1452 at the narrowest point of the Bosphorus, so that no help could reach the city from the Black Sea. The Turks called it Boğazkesen, the “throat-cutter”.'}];
-const FALL={h:'29 May 1453: the city falls',p:'Before dawn, after 53 days of siege, the Ottomans storm the walls near the Gate of St Romanus. Constantine XI dies fighting. Mehmed rides in and turns Hagia Sophia into a mosque. Constantinople, later called Istanbul, becomes the Ottoman capital, and the Byzantine Empire is over.'};
+const FALL={h:'29 May 1453: the city falls',p:'Before dawn, after 53 days of siege, the Ottomans storm the walls near the Gate of St Romanus. Constantine XI dies fighting. Mehmed rides in and turns Hagia Sophia into a mosque. Constantinople, later called Istanbul, becomes the Ottoman capital, and the Byzantine Empire is over.',why:'The last remnant of the Roman Empire was gone. Greek scholars carried their books west to Italy, and Europeans began to look for a sea route to the East that did not pass through Ottoman lands.'};
 const PV=[0,0,1000,680];
 $('.ov',plan).innerHTML=[[24,262,'Ottoman camp','reg la'],[520,312,'Constantinople','reg'],[505,205,'Golden Horn','sea'],[570,610,'Sea of Marmara','sea'],[776,96,'Bosphorus','sea opt'],[700,166,'Galata','reg opt'],[935,240,'Asia','reg opt'],[702,372,'Hagia Sophia','reg opt']]
  .map(([x,y,t,c],i)=>`<span class="lb ${c}"${i===1?' id="cityLbl"':''} style="left:${x/10}%;top:${y/6.8}%">${t}</span>`).join('')
@@ -129,7 +126,7 @@ sailBtn.addEventListener('click',()=>{
   const step=now=>{const t=Math.min(1,(now-t0)/T),e=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;shipAt(e);
     if(t<1){requestAnimationFrame(step);return}
     sailing=false;fig3.classList.add('arrived');sailBtn.hidden=false;sailBtn.textContent='Sail again';
-    showNote(cap3,{h:'Safe in Italy',p:'Venice and Florence become the new homes of Greek learning. The manuscripts in the scholars’ luggage are copied, taught, translated into Latin and, soon, printed.'})};
+    showNote(cap3,{h:'Safe in Italy',p:'Venice and Florence become the new homes of Greek learning. The manuscripts in the scholars’ luggage are copied, taught, translated into Latin and, soon, printed.',why:'This is the migration the chapter describes. Italy was the bridge by which the learning of ancient Greece reached the rest of Europe.'})};
   requestAnimationFrame(step);
 });
 
@@ -150,13 +147,20 @@ function sky(){
 $('#desk').addEventListener('click',e=>{
   const b=e.target.closest('.book');if(!b)return;const k=b.dataset.b,on=!opened.has(k);
   on?opened.add(k):opened.delete(k);b.setAttribute('aria-pressed',on);sky();
-  if(on)showNote(cap4,opened.size===3?{h:'Dawn over Florence',p:BOOKS[k].p+' With all three open, Greek and Roman learning are back together: the Renaissance begins.'}:BOOKS[k]);
+  if(on)showNote(cap4,opened.size===3?{h:'Dawn over Florence',p:BOOKS[k].p+' With all three open, Greek and Roman learning are back together.',why:'Scholars could now read the whole of ancient thought in its own languages. That study, humanism, is the heart of the Renaissance.'}:BOOKS[k]);
 });
 sky();
 
 
+/* notes that start empty get a first line telling the reader what to do */
+[['#cap2',{yr:'6 April to 29 May 1453',h:'The siege',p:'Sultan Mehmed II brought a far larger army against the few thousand defenders of the city. Tap the numbered points, then press 29 May 1453.'}],
+ ['#cap3',{h:'From Constantinople to Italy',p:'Press Set sail on the map to follow the scholars west.'}],
+ ['#cap4',{h:'Three authors on the desk',p:'Open each book to see what the scholars could now read.'}]]
+ .forEach(([id,o])=>{const c=$(id);if(c&&!c.innerHTML.trim())note(c,o)});
+
 /* ---------- slide 5: recall ---------- */
 const QA=[
+ ['What does the chapter say happened after the fall of Constantinople in 1453?','A wave of scholars, grammarians, musicians and poets migrated to Europe, with Italy as the bridge. They brought the preserved knowledge of Greek civilisation, searched monastic libraries for ancient manuscripts, and stirred interest in language studies through new academies.'],
  ['When did Constantinople fall?','29 May 1453.'],
  ['Who led the Ottomans in 1453?','Sultan Mehmed II, called Fatih, “the Conqueror”.'],
  ['Who was the last Byzantine emperor?','Constantine XI Palaiologos, who died defending the walls.'],

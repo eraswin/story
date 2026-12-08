@@ -26,7 +26,14 @@ window.Story = (() => {
   const pct = (vb, [x, y]) => [(x - vb[0]) / vb[2] * 100, (y - vb[1]) / vb[3] * 100];
   const place = (el, vb, pt) => { const [x, y] = pct(vb, pt); el.style.left = x + '%'; el.style.top = y + '%'; };
   /* fill a note box with a heading and a paragraph (the story's own text) */
-  const note = (el, o) => { el.innerHTML = `<h3>${o.h}</h3><p>${o.p}</p>`; };
+  /* optional: yr (a date above the heading), who (a small label), why (a "Why it mattered" box, labelled whyl),
+     and ft, the one-line title over the slide's picture (.figt) */
+  const note = (el, o) => {
+    el.innerHTML = (o.yr ? `<span class="yr">${o.yr}</span>` : '') + (o.who ? `<span class="who">${o.who}</span>` : '') + `<h3>${o.h}</h3><p>${o.p}</p>` +
+      (o.why ? `<p class="why"><b>${o.whyl || 'Why it mattered:'}</b> ${o.why}</p>` : '');
+    const sl = o.ft && el.closest('.slide'), ft = sl && $('.figt', sl);
+    if (ft) ft.textContent = o.ft;
+  };
 
   const leave = [];
   const onLeave = fn => leave.push(fn);
@@ -34,6 +41,31 @@ window.Story = (() => {
   function start({ slug, names, recall } = {}) {
     const deck = $('#deck'), slides = $$('.slide', deck);
     names = names || slides.map(s => s.getAttribute('aria-label'));
+
+    /* a note that starts blank says what the picture is (.figt) and what to do with it (.xp) */
+    slides.forEach(sl => {
+      const cap = $('.cap.note', sl), ft = $('.figt', sl), xp = $('.xp', sl);
+      if (cap && !cap.innerHTML.trim() && ft && xp && ft.textContent.trim()) cap.innerHTML = `<h3>${ft.textContent}</h3><p>${xp.textContent}.</p>`;
+    });
+
+    /* a chain of events (.pic.chain holding a .track of steps): a Next button after the note leads to the
+       next step and brings the picture back into view (the page scrolls, not the deck) */
+    $$('.pic.chain', deck).forEach(pic => {
+      const sl = pic.closest('.slide'), cap = $('.cap.note', sl), track = $('.track', pic);
+      if (!cap || !track) return;
+      const btn = document.createElement('button');
+      btn.className = 'nextstep'; btn.type = 'button'; cap.after(btn);
+      const next = () => { const c = $('button[aria-pressed=true]', track); return c && c.nextElementSibling; };
+      const upd = () => { const n = next(); btn.hidden = !n; if (n) btn.innerHTML = `Next: ${n.textContent} <span aria-hidden="true">→</span>`; };
+      new MutationObserver(upd).observe(track, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+      upd();
+      btn.addEventListener('click', () => {
+        const n = next(); if (!n) return;
+        n.click();
+        const top = pic.getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({ top: top - 8, behavior: RM ? 'auto' : 'smooth' });
+      });
+    });
 
     /* read aloud: every .say element on the current slide */
     const sayBtn = $('#say'), synth = window.speechSynthesis;

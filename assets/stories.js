@@ -23,20 +23,20 @@ window.STORIES = [
   {
     slug: 'birth-of-the-renaissance', title: 'Birth of the Renaissance', from: 1095, to: 1500,
     when: '1095 to the 1400s', c: '#1d6b5a',
-    blurb: 'Why it began in Italy: Roman ruins and a sea full of trade, city-states that kept their freedom, a business class that prized talent, the Medici Bank, and patrons who made artists famous.',
-    parts: ['Living among the ruins', 'At the crossroads of the sea', 'Many cities, no king', 'Citizens in charge', 'Talent over birth', 'The Medici Bank', 'Art for the city’s glory', 'Life in this world', 'From craftsman to genius', 'Quick recall']
+    blurb: 'The chapter’s opening, in date order: what the Renaissance was, the medieval world it left behind, and the five reasons it began in Italy: Roman ruins, a sea full of trade, free city-states, town life that prized talent, and the wealth of the Medici Bank.',
+    parts: ['The Renaissance: a rebirth that began in Italy', 'The medieval view of the world', 'Living among the ruins', 'At the crossroads of the sea', 'Many cities, no king', 'Citizens in charge: drawing lots in Florence', 'Talent over birth', 'The Medici Bank', 'Art for the city’s glory', 'Life in this world', 'From craftsman to genius', 'Quick recall']
   },
   {
     slug: 'fall-of-constantinople', title: 'Fall of Constantinople', from: 1300, to: 1453,
     when: '1300 to 1453', c: '#6b2d8e',
-    blurb: 'How the Ottoman Turks took the last of the Roman Empire, and how Greek scholars fleeing the city carried the classics to Italy and helped start the Renaissance.',
+    blurb: 'How the Ottoman Turks took the last of the Roman Empire in 1453, and how Greek scholars fleeing the city made Italy the bridge by which the classics reached Europe.',
     parts: ['Anatolia slips away', 'The fall: 29 May 1453', 'Greek scholars flee to Italy', 'The classics come back to life', 'Quick recall']
   },
   {
     slug: 'three-pillars-of-the-renaissance', title: 'Three Pillars of the Renaissance', from: 1270, to: 1630, fileAt: 1453,
     when: '1270 to the 1600s', c: '#a8641a',
-    blurb: 'Humanism, a secular outlook and individualism, traced from Giotto and Petrarch through Valla, Pico, Leonardo, Michelangelo, Machiavelli and Copernicus to Galileo and The School of Athens.',
-    parts: ['Three pillars that changed how Europe saw the world', 'Giotto paints people with weight and feeling', 'Writers who put people at the centre', 'Brunelleschi turns seeing into geometry', 'Questioning old authorities', 'Pico: the creature that chooses', '1492: lands the ancients never knew', 'Leonardo: the universal man', 'Michelangelo: heroic people in marble and paint', 'Back to the sources: Erasmus and the reformers', 'The Prince and The Courtier', '1543: two books that looked again', 'New voices, and new knowledge', 'The School of Athens', 'Quick recall']
+    blurb: 'The rest of the chapter, in date order: humanism, a secular outlook and individualism, traced from Giotto and Petrarch through Valla, Pico, Leonardo, Michelangelo, Raphael, Erasmus, Machiavelli and Copernicus to Shakespeare, with the spread north of the Alps and the legacy.',
+    parts: ['Three pillars: humanism, a secular outlook and individualism', 'Giotto paints people with weight and feeling', 'Writers who put people at the centre', 'Back to the classics, and a new map of history', 'Brunelleschi turns seeing into geometry', 'Questioning old authorities: wealth, pleasure and a forgery', 'Pico: the creature that chooses what to become', '1492: lands the ancients never knew', 'Leonardo: the universal man', 'Michelangelo: heroic people in marble and paint', 'Raphael: The School of Athens', 'The Renaissance crosses the Alps', 'Back to the sources: Erasmus and the Christian humanists', 'Two handbooks: The Prince and The Courtier', '1543: two books that looked again', 'New voices, and new knowledge', 'The Elizabethan Age: Shakespeare’s stage', 'The legacy of the Renaissance', 'Quick recall']
   },
   {
     slug: 'the-reformation', title: 'The Reformation', from: 1517, to: 1648,

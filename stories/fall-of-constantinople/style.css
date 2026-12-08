@@ -3,7 +3,7 @@
    PICTURE each slide's own: a map that changes with the year, a siege plan, the voyage west, Florence at dawn
    COLOUR white or night ground, lapis sea, purple = Byzantium, crimson = Ottomans, gold = anything to tap
    TYPE Cinzel (Roman inscription capitals) + Alegreya Sans
-   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+   LAYOUT portrait on every screen (assets/portrait.css): heading, the text, then the picture and its note */
 :root{--bg:light-dark(#fff,#12101b);--ink:light-dark(#1c1726,#efebf5);--mute:light-dark(#5c5570,#b4adc5);--line:light-dark(#e6e1ee,#2e2942);--panel:light-dark(#f6f3fa,#1c1829);--sh:light-dark(rgba(28,23,38,.14),rgba(0,0,0,.45));--sea:light-dark(#223f7d,#0d1a3a);--sea2:light-dark(#3460a8,#18306a);--land:light-dark(#efe5cf,#3a3448);--coast:light-dark(#b9a47a,#62597a);--wall:light-dark(#8a7658,#b9a580);--ott:light-dark(#c4122f,#e5465d);--byz:light-dark(#6b2d8e,#ad7ddb);--gold:light-dark(#c99419,#e2b648);--onGold:#2a1c00;--pri:var(--byz);--acc:var(--gold);--onAcc:var(--onGold);--hot:var(--ott);--display:Cinzel,Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
 
 /* maps (the shared look is in deck.css): Ottoman crimson against Byzantine purple */
@@ -68,3 +68,9 @@
 .lit .reborn{opacity:1}
 .reborn b{display:block;font-family:var(--display);font-size:clamp(24px,6cqw,48px);color:#3a1c0c;line-height:1}
 .reborn span{font-size:clamp(13px,2.4cqw,17px);color:#4d2a14}
+
+/* portrait layout: the two rulers sit in the text; the Humanism tag keeps its blue */
+.tg.hum{--c:light-dark(#2f5ea8,#8eb0f0)}
+.txt .duel{margin:6px 0 10px}
+.txt .duel p{font-size:15px}
+.figt{font-family:var(--text);font-size:17px}

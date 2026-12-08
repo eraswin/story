@@ -7,7 +7,7 @@
    COLOUR white or night ground; sepia = buttons and progress; blue = Humanism, green = Secular outlook,
           violet = Individualism; red chalk = years and highlights; gold = anything to tap
    TYPE Crimson Pro (a Renaissance book face) + Source Sans 3
-   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+   LAYOUT portrait on every screen (assets/portrait.css): heading, the chapter’s text, then the picture and its note */
 :root{--bg:light-dark(#fff,#14110d);--ink:light-dark(#221a12,#f1e9de);--mute:light-dark(#5f5345,#bcae9c);--line:light-dark(#ece2d2,#352c22);--panel:light-dark(#f8f2e7,#1f1a14);--sh:light-dark(rgba(34,26,18,.14),rgba(0,0,0,.45));
  --sepia:light-dark(#7a4a1e,#9a6431);--gold:light-dark(#c99419,#e2b648);--chalk:light-dark(#b4472c,#f08c6c);
  --hum:light-dark(#2f5ea8,#8eb0f0);--sec:light-dark(#3b7a3a,#86c784);--ind:light-dark(#8e3b8a,#dc9ad8);
@@ -230,3 +230,10 @@ h2{letter-spacing:-.01em}
 .fnm{font-family:var(--display);font-weight:800;font-size:14px;color:#2b2116;background:#fff8e8e6;padding:0 6px;border-radius:4px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .fnm.mod{background:var(--gold);color:var(--onAcc)}
 @container (max-width:520px){.fnm{font-size:10px;padding:0 3px}}
+
+/* portrait layout: the new pictures (three ages, the map north of the Alps, the playhouse, the legacy) */
+.lbx.lt{color:#fff;text-shadow:0 0 4px #000c,0 0 8px #000a}
+.rtN{fill:none;stroke:var(--hot);stroke-width:3.5;stroke-linecap:round}
+#mapN .coast{stroke-width:1}
+.note .why i{font-style:italic}
+.pair .tg.h,.pair .tg.s,.pair .tg.i{margin-bottom:6px}

@@ -1,4 +1,5 @@
 /* Three Pillars of the Renaissance: the pictures on each slide and what tapping them does.
+   The slides are in date order and were renumbered; the comments below keep the numbers the pictures were first built under.
    Helpers ($, note, ...) and the slide navigation come from ../../assets/deck.js;
    the Atlantic map on slide 7 comes from map-data.js (D.atl). */
 {
@@ -883,8 +884,114 @@ opts($('#faces'),v=>{
   note(cap14,v==='new'?{h:'Renaissance faces on ancient thinkers',p:'Raphael gave the philosophers the faces of the artists of his own day: the moderns standing as equals beside the ancients, in a building that is Roman in style but newly imagined.'}:{h:'The School of Athens, 1509–1511',p:'Raphael’s fresco in the Pope’s palace in the Vatican, drawn simply here. Tap the numbered points, then switch to <b>Renaissance faces</b>.'});
 });
 
+/* ---------- history as the humanists divided it ---------- */
+{
+const fig=$('#ages'),cap=$('#capA'),W=1000,H=460;
+const col=(x,h=150)=>`<rect x="${x}" y="${330-h}" width="16" height="${h}" fill="#f6efe2" stroke="${INK}" stroke-width="2"/>`;
+$('svg',fig).innerHTML=`
+<g data-k="anc"><rect width="334" height="460" fill="#bfe0ee"/><circle cx="262" cy="84" r="34" fill="#f6c445"/><path d="M0,330H334V460H0Z" fill="#c9b27a"/>
+ <path d="M52,180L167,116L282,180Z" fill="#f6efe2" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${[66,108,150,192,234,268].map(x=>col(x-8)).join('')}<rect x="44" y="330" width="246" height="16" fill="#e7dcc4" stroke="${INK}" stroke-width="2"/></g>
+<g data-k="mid"><rect x="334" width="332" height="460" fill="#3b4258"/><path d="M334,330H666V460H334Z" fill="#2b3040"/>
+ <path d="M420,330V220H440V200H460V220H480V250H520V220H540V200H560V220H580V330Z" fill="#59607a" stroke="#1d2130" stroke-width="2.5"/><rect x="488" y="286" width="24" height="44" fill="#1d2130"/>
+ ${[[400,90,60],[520,60,74],[610,120,52]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.42}" fill="#6b7288" opacity=".85"/>`).join('')}</g>
+<g data-k="new"><rect x="666" width="334" height="460" fill="#f6dba8"/><circle cx="833" cy="330" r="92" fill="#f6c445"/><path d="M666,330H1000V460H666Z" fill="#b98f54"/>
+ <path d="M772,330V268Q833,178 894,268V330Z" fill="#b0432a" stroke="${INK}" stroke-width="2.5"/><rect x="824" y="190" width="18" height="34" fill="#f6efe2" stroke="${INK}" stroke-width="2"/>
+ <path d="M760,400q36,-18 72,0v44q-36,-18 -72,0ZM832,400q36,-18 72,0v44q-36,-18 -72,0" fill="#fff" stroke="${INK}" stroke-width="2.5"/></g>`;
+$('.ov',fig).innerHTML=`<span class="lbx" style="${xy(167,34,W,H)}">Classical age</span><span class="lbx lt" style="${xy(500,34,W,H)}">The ‘Dark Ages’</span><span class="lbx" style="${xy(833,34,W,H)}">Their own age</span>`;
+tapPoints(fig,cap,[
+ {x:167,y:384,k:'anc',yr:'To the 5th century',h:'The classical age',p:'For the humanists the age of Greece and Rome was the high point of human achievement. Its books taught how to write well, to speak well and to live well in this world.',more:'<p class="why"><b>What the humanists did:</b> They hunted for lost manuscripts, mastered Latin and Greek, and taught the classics in schools of their own as the <i>studia humanitatis</i>.</p>'},
+ {x:500,y:384,k:'mid',yr:'5th to 14th century',h:'The age in the middle',p:'They saw the thousand years between the fall of Rome and their own day as a decline from classical heights, and labelled it a period of darkness. Medieval scholars had read the classics too, but only to serve Christian doctrine.',more:'<p class="why"><b>A caution:</b> This is the humanists’ own judgement of the centuries before them. The very name ‘Middle Ages’ comes from their way of dividing history.</p>'},
+ {x:833,y:384,k:'new',yr:'From the 14th century',h:'Their own age: a rebirth',p:'They saw their own time as the rebirth of classical wisdom and ideals. For them history was made by human will and human authors; it was not simply the unfolding of God’s will.',more:'<p class="why"><b>What it left us:</b> The division of history into ancient, medieval and modern, which is still in use.</p>'}],W,H);
+note(cap,{h:'Three ages',p:'The humanists stood between two worlds, the classical one and their own, and judged the time in between by both. Tap each age.'});
+}
+
+/* ---------- the Renaissance crosses the Alps ---------- */
+{
+const fig=$('#mapN'),cap=$('#capN'),tr=$('#trackN'),VB=[120,226,610,596],COS=Math.cos(48*Math.PI/180);
+const ll=(lon,lat)=>[f1((lon+11)*EU.K*COS),f1((62-lat)*EU.K)];
+const PL={florence:[11.25,43.77],venice:[12.33,45.44],mainz:[8.27,50],nuremberg:[11.08,49.45],bruges:[3.22,51.21],amboise:[0.98,47.41],rotterdam:[4.48,51.92],london:[-0.12,51.5],wittenberg:[12.65,51.87],alps:[9.6,46.55]};
+const P=k=>ll(...PL[k]),at=k=>xy(P(k)[0]-VB[0],P(k)[1]-VB[1],VB[2],VB[3]);
+fig.style.aspectRatio=VB[2]+'/'+VB[3];
+const svg=$('svg',fig);svg.setAttribute('viewBox',VB.join(' '));
+svg.innerHTML=`<defs><marker id="ahN" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" style="fill:var(--hot)"/></marker></defs><rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" style="fill:var(--sea)"/><path class="land" d="${EU.land}"/><path class="coast" d="${EU.land}"/><g id="rtN"></g>`;
+const arc=([a,b,bend=.16])=>{const [x0,y0]=P(a),[x1,y1]=P(b),mx=(x0+x1)/2-(y1-y0)*bend,my=(y0+y1)/2+(x1-x0)*bend,d=Math.hypot(x1-mx,y1-my);return `<path class="rtN" marker-end="url(#ahN)" d="M${x0},${y0}Q${f1(mx)},${f1(my)} ${f1(x1-(x1-mx)/d*12)},${f1(y1-(y1-my)/d*12)}"/>`};
+const mk=([k,t,a='r',c=''])=>`<span class="mk ${c} a-${a}" style="${at(k)}"><i></i><em>${t}</em></span>`;
+const S=[
+ {lab:'1450s',yr:'About 1450',ft:'About 1450: printing begins at Mainz',h:'The printing press',p:'About 1450 Johannes Gutenberg began printing with movable metal type at Mainz, on the Rhine. Within fifty years there were presses in more than 200 towns of Europe.',why:'Books became cheap and plentiful, the Bible in everyday languages among them. Ideas from Italy could now travel faster than any scholar.',m:[['florence','Florence','r','cap'],['mainz','Mainz']],r:[]},
+ {lab:'1490s',yr:'1490s to 1500s',ft:'Artists and merchants carry the new ideas north',h:'Artists and merchants',p:'Northern artists went to Italy to study and took home what they learned. Albrecht Dürer of Nuremberg travelled to Venice in 1494 and again in 1505. Italian bankers and merchants, for their part, had offices in Bruges, in the Low Countries.',why:'The new ideas reached Germany and the Low Countries along the roads that trade already used.',m:[['florence','Florence','r','cap'],['venice','Venice'],['nuremberg','Nuremberg'],['bruges','Bruges','l']],r:[['venice','nuremberg',.12],['florence','bruges',.14]]},
+ {lab:'1516',ft:'1516: the King of France invites Leonardo',h:'Kings as patrons',p:'Francis I of France collected Italian art and brought Italian artists to his court. In 1516 the old Leonardo da Vinci accepted his invitation, and spent his last three years at Amboise, on the Loire.',why:'North of the Alps the great patrons were kings, not city republics. The Renaissance there grew up under strong central governments.',m:[['florence','Florence','r','cap'],['amboise','Amboise','l']],r:[['florence','amboise',-.12]]},
+ {lab:'1500s',yr:'The early 1500s',ft:'In the north, churchmen lead the way',h:'A Christian humanism',p:'In Italy laymen such as lawyers, officials and merchants had led the movement. In the north its leaders were theologians and clergy, such as Erasmus of Rotterdam and his friend Thomas More in London.',why:'They turned the humanists’ tools on the Bible and the Church. That tied the Northern Renaissance to the Reformation, which began at Wittenberg in 1517.',m:[['florence','Florence','r','cap'],['rotterdam','Rotterdam'],['london','London','l'],['wittenberg','Wittenberg','t']],r:[]}];
+tr.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="${s.lab}: ${s.h}">${s.lab}</button>`).join('');
+const go=i=>{
+  $$('button',tr).forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.classList.toggle('past',j<i)});
+  $('#rtN').innerHTML=S[i].r.map(arc).join('');
+  $('.ov',fig).innerHTML=S[i].m.map(mk).join('')+`<span class="lb reg" style="${at('alps')}">The Alps</span>`;
+  note(cap,S[i]);
+};
+tr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+go(0);
+}
+
+/* ---------- an Elizabethan playhouse ---------- */
+{
+const fig=$('#stage'),cap=$('#capE'),W=1000,H=600;
+const pp=(x,y,s,coat,extra='',skin=SKIN)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><path d="M-17,0Q-21,-58 0,-66Q21,-58 17,0Z" fill="${coat}"/><circle cy="-80" r="13" fill="${skin}"/>${extra}</g>`;
+const crown='<path d="M-13,-92L-15,-108L-7,-100L0,-112L7,-100L15,-108L13,-92Z" fill="#e2b648"/>';
+$('svg',fig).innerHTML=`<rect width="1000" height="600" fill="#cfe0ea"/>
+<path d="M90,170L500,44L910,170Z" fill="#b08a4a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+<rect x="150" y="170" width="700" height="250" fill="#f3e9d2" stroke="${INK}" stroke-width="3"/>
+<path d="M150,300H850M330,170V420M500,170V300M670,170V420" stroke="#5b3a26" stroke-width="7"/>
+<rect x="430" y="330" width="140" height="90" fill="#7a3b4f" stroke="${INK}" stroke-width="2.5"/>
+<g data-k="queen"><rect x="170" y="186" width="146" height="106" fill="#3a2a3f"/>${pp(243,292,1.1,'#e9dcc0','<circle cy="-66" r="20" fill="#fff" opacity=".9"/><circle cy="-80" r="13" fill="'+SKIN+'"/><circle cy="-88" r="12" fill="#c0612b" stroke="none"/>'+crown)}</g>
+<g data-k="will"><rect x="684" y="186" width="146" height="106" fill="#3a2a3f"/>${pp(757,292,1.1,'#2b2116','<path d="M-12,-74h24l-12,14z" fill="#fff"/><path d="M16,-40L44,-74" stroke="#f6efe2" stroke-width="4"/>')}</g>
+<path d="M330,170V470M670,170V470" stroke="#8a5a3a" stroke-width="22"/>
+<path d="M130,420H870L940,490H60Z" fill="#b98f54" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="60" y="490" width="880" height="36" fill="#7a4f28" stroke="${INK}" stroke-width="3"/>
+<g data-k="caesar">${pp(420,456,1.5,'#f6efe2','<path d="M-17,-52L17,-20" stroke="#b0432a" stroke-width="7"/><path d="M-12,-88q12,-12 24,0" fill="none" stroke="#5a8a3a" stroke-width="5"/>')}</g>
+<g data-k="lear">${pp(590,456,1.5,'#4a4458','<path d="M-9,-72q9,26 18,0z" fill="#e8e8f0"/>'+crown)}</g>
+${range(15,i=>`<circle cx="${96+i*58}" cy="${566+(i%2)*10}" r="17" fill="${['#6b5a4a','#8a6a4a','#4a5068','#7a4b2a'][i%4]}" stroke="${INK}" stroke-width="2"/>`)}`;
+tapPoints(fig,cap,[
+ {x:243,y:176,k:'queen',yr:'Reigned 1558 to 1603',h:'Queen Elizabeth I',p:'The Queen was well educated and a linguist, who knew French, Italian, Greek and Latin. She supported art and literature, and her reign gave its name to the age.',more:'<p class="why"><b>Why it mattered:</b> A learned ruler made learning the fashion at court. In the north, kings and queens played the part that merchant families had played in Florence.</p>'},
+ {x:757,y:176,k:'will',yr:'1564 to 1616',h:'William Shakespeare',p:'Born at Stratford-upon-Avon, he wrote nearly forty plays for the London stage. He wrote them in English, for anyone who could pay a penny to stand in the yard.',more:'<p class="why"><b>Why it mattered:</b> The Renaissance now spoke in the everyday language of the people, not only in Latin to scholars.</p>'},
+ {x:420,y:300,k:'caesar',yr:'1599',h:'Julius Caesar',p:'A play set in ancient Rome, drawn from the Greek writer Plutarch. Brutus has to choose between his friend Caesar and the freedom of the republic.',more:'<p class="why"><b>The features at work:</b> Humanism: a classical subject, and heroes judged by their honour.</p>'},
+ {x:590,y:300,k:'lear',yr:'About 1606',h:'King Lear',p:'An old king gives away his kingdom and loses everything. He fights against fate and fortune to the end. Shakespeare wrote it a few years after Elizabeth’s death.',more:'<p class="why"><b>The features at work:</b> Individualism: what happens follows from the characters of the people, their pride, love and folly.</p>'}],W,H);
+note(cap,{yr:'1558 to 1603',h:'The Renaissance in England',p:'Under Elizabeth I the Renaissance flowered in England, above all in the theatre. Tap the numbered points.'});
+}
+
+/* ---------- the legacy: before, and after the Renaissance ---------- */
+{
+const box=$('#pairsL'),cap=$('#capL');
+const R=[
+ {k:'i',tag:'Politics',a:'A person’s place is fixed by birth and rank',b:'The dignity of the individual',h:'Towards democratic ideas',p:'The Renaissance stressed the dignity of the individual. From that, slowly, grew the idea that each person should have a say in how he is governed.'},
+ {k:'h',tag:'Art',a:'Flat, symbolic figures that point to heaven',b:'Real and lifelike figures, on secular and religious themes',h:'A revived art',p:'Painters and sculptors revived the techniques and styles of classical Greece and Rome, and made their works more realistic and lifelike. Their themes were secular as well as religious.'},
+ {k:'h',tag:'Language',a:'Learning is written in Latin, for the few',b:'Scholars write in the everyday languages',h:'The vernaculars',p:'Vernacular languages gained popularity as scholars and writers used them: Italian, French, English, German. More people could read what was written.'},
+ {k:'i',tag:'Society',a:'Few people can read',b:'A desire for learning, and rising literacy',h:'Learning for more people',p:'The stress on the individual, and the belief that people can achieve wisdom and glory, made more of them want to learn. Literacy rose across Europe.'},
+ {k:'s',tag:'Knowledge',a:'Old authorities are accepted',b:'Printing, discoveries and the habit of questioning',h:'The tone of the modern age',p:'Printed books made information cheap and led to more discoveries. People who knew more about man and the world began to question political structures and religious practices.'}];
+box.innerHTML=`<div class="hdr" aria-hidden="true"><span>Before</span><span></span><span>After the Renaissance</span></div>`+
+ R.map((r,i)=>`<button class="pair" type="button" data-i="${i}" aria-pressed="false"><span class="pa"><span class="tg ${r.k}">${r.tag}</span>${r.a}</span><span class="arr" aria-hidden="true">→</span><span class="pb">${r.b}</span></button>`).join('');
+box.addEventListener('click',e=>{
+  const b=e.target.closest('.pair');if(!b)return;
+  $$('.pair',box).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const r=R[+b.dataset.i];note(cap,{who:r.tag,h:r.h,p:r.p});
+});
+note(cap,{h:'Five lasting changes',p:'From the Italian city-states the ideas of the Renaissance changed the society, culture and politics of Europe. Tap a row.',whyl:'In short:',why:'Human dignity, life in this world and the worth of each person: the three pillars became the foundations of the modern age.'});
+}
+
+/* notes that start empty get a first line telling the reader what to do */
+[['#cap1',{h:'Three pillars',p:'Tap a numbered pillar to see its core idea. Then switch to The Middle Ages to compare.'}],
+ ['#cap5',{yr:'1440',h:'A gift that never was',p:'The Church held a document in which the Emperor Constantine gave the Pope the western half of the Roman Empire. Lorenzo Valla read it as a scholar of Latin. Tap the underlined words that he caught.'}]]
+ .forEach(([id,o])=>{const c=$(id);if(c&&!c.innerHTML.trim())note(c,o)});
+
 /* ---------- recall ---------- */
 const QA=[
+ ['What is humanism, and what was its maxim?','An intellectual movement focused on human potential and achievement, based on the Greco-Roman idea of Humanitas: ‘Man is the measure of all things’.'],
+ ['What are the studia humanitatis?','The humanities: subjects such as history, literature and philosophy, common to classical education.'],
+ ['Who divided history into ancient, medieval and modern?','The Renaissance humanists, who saw the Middle Ages as a period of darkness between classical antiquity and their own age.'],
+ ['What is the High Renaissance?','About three decades from the 1490s, centred on Leonardo da Vinci, Michelangelo and Raphael.'],
+ ['What is the Northern Renaissance, and what speeded its spread?','The spread of the Renaissance north of the Alps in the late 15th and 16th centuries, speeded by the printing press.'],
+ ['How did the Northern Renaissance differ from the Italian one?','Its leaders were theologians and clergy, it grew under centralising monarchies, not city-states, and it was closely linked to the Protestant Reformation.'],
+ ['Who were the Christian Humanists?','Northern humanists such as Erasmus of Holland and Thomas More of England, who went back to accurate Biblical texts to reform the Church: Scriptural in place of Scholastic Christianity.'],
+ ['Which age and which writer mark the Renaissance in England?','The Elizabethan Age (1558–1603) and William Shakespeare, in plays such as Julius Caesar and King Lear.'],
+ ['Name three legacies of the Renaissance.','The dignity of the individual and the rise of democratic ideas; realistic art and the use of vernacular languages; a desire for learning, rising literacy and the habit of questioning.'],
  ['What are the three pillars of the Renaissance?','Humanism, a secular outlook and individualism.'],
  ['What did humanists do differently with the classics?','They read them to learn how to live well now, with critical thinking (rationalism) and evidence (empiricism), instead of only to support Christian doctrine.'],
  ['How did Giotto change painting?','He gave figures natural, lifelike postures, weight and feeling, in a real space, instead of flat symbols on gold. Scrovegni Chapel, Padua.'],
@@ -900,5 +1007,5 @@ const QA=[
  ['How did Machiavelli separate politics from morality?','In The Prince (1513) he told rulers to do what works, judging from how rulers really behave, not how they ought to.'],
  ['What did Copernicus and Vesalius publish in 1543?','Copernicus: a universe with the Sun at the centre. Vesalius: human anatomy seen by direct dissection.'],
  ['What does The School of Athens show?','Ancient thinkers in a grand Roman-style hall, some with the faces of Renaissance artists: a celebration of human reason and individuality.']];
-Story.start({slug:'three-pillars-of-the-renaissance',names:['Pillars','Giotto','Writers','Perspective','Forgery','Dignity','New world','Leonardo','Marble','Reformers','Rulers','1543','New voices','Athens','Recall'],recall:QA});
+Story.start({slug:'three-pillars-of-the-renaissance',names:['Pillars','Giotto','Writers','The programme','Perspective','Forgery','Dignity','New world','Leonardo','Marble','Athens','Across the Alps','Reformers','Rulers','1543','New voices','Elizabethan Age','Legacy','Recall'],recall:QA});
 }

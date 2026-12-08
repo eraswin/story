@@ -12,9 +12,9 @@ Stories so far, in library order:
 |---|------|--------|--------|--------|-----------|
 | 1 | `rise-and-fall-of-rome` | 753 BC to AD 476 | 7 | `#b3261e` | Cinzel, Alegreya Sans |
 | 2 | `the-middle-ages` | AD 476 to 1353 | 9 | `#2b4c9b` | Alegreya, Alegreya Sans |
-| 3 | `birth-of-the-renaissance` | 1095 to the 1400s | 10 | `#1d6b5a` | EB Garamond, Alegreya Sans |
+| 3 | `birth-of-the-renaissance` | 1095 to the 1400s | 12 | `#1d6b5a` | EB Garamond, Alegreya Sans |
 | 4 | `fall-of-constantinople` | 1300 to 1453 | 5 | `#6b2d8e` | Cinzel, Alegreya Sans |
-| 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 15 | `#a8641a` | Crimson Pro, Source Sans 3 |
+| 5 | `three-pillars-of-the-renaissance` | 1270 to the 1600s | 19 | `#a8641a` | Crimson Pro, Source Sans 3 |
 | 6 | `the-reformation` | 1517 to 1648 | 19 | `#8a2453` | Spectral, Literata (UnifrakturMaguntia for the theses sheet) |
 | 7 | `the-age-of-discovery` | 1415 to 1750 | 20 | `#0b6a83` | IM Fell English, Source Serif 4 |
 | 8 | `the-industrial-revolution` | 1700 to 1914 | 26 | `#46566a` | Zilla Slab, Libre Franklin |
@@ -60,7 +60,8 @@ From story 6 on, this is the default:
 
 - **The full chapter text goes on the slides**, not a summary of it: first the text, then the picture to explore. Corrections follow the rules below.
 - **Portrait layout:** put `class="portrait"` on `<body>`. The `.portrait` rules in deck.css turn each slide into one column at every width, like a page of a book: the heading, then the text, then the picture with its controls, then the note. The progress steps drop their labels, since there are too many to fit.
-- Stories 1 to 5 keep the older side-by-side layout. Don't convert them unless asked.
+- Stories 1 and 2 keep the older side-by-side layout. Don't convert them unless asked.
+- Stories 3, 4 and 5 were converted in December 2026, when the owner asked for the chapter `Renaissance.md` to be fitted across them: story 3 has its Introduction, Medieval Period and "Why Italy?", story 4 the paragraph on 1453, and story 5 the Features, the Fields, the Spread and the Legacy, with people and works in date order and the three features repeated on every slide. They load `assets/portrait.css` (after deck.css) for the heading block, text, tags, chains and the folded "More to know" box (`details.more`), which holds the fact boxes that used to sit beside the pictures. Their pictures keep their old element ids (`#cap2`, `#map6`), so those no longer match the slide numbers.
 
 ### Slides
 
@@ -102,7 +103,7 @@ From story 6 on, this is the default:
 - `f1` (round to 1 decimal);
 - `smooth` (Catmull-Rom SVG path);
 - `pct` / `place` (put HTML over an SVG point);
-- `note(el, {h, p})`;
+- `note(el, {h, p})`, with optional `yr` (a date above the heading), `who`, `why` (the "Why it mattered" box; `whyl` changes its label) and `ft` (sets the slide's `.figt` title);
 - `onLeave(fn)`: stop animations when the slide changes;
 - `start({slug, names, recall})`: `names` are the short progress-bar labels; `recall` is `[[question, answer], ...]`.
 
@@ -112,7 +113,9 @@ The engine also handles:
 - the progress steps;
 - the Listen button, which reads every `.say` element on the current slide aloud;
 - the recall cards;
-- the links to the stories before and after.
+- the links to the stories before and after;
+- chains: a `.pic.chain` holding a `.track` gets a Next button after the note (the engine adds it and keeps it in step with the track);
+- a note that starts blank is filled with the picture's title (`.figt`) and its instruction (`.xp`).
 
 ### Pictures
 
@@ -131,6 +134,8 @@ The engine also handles:
 - A forced Playwright click lands on whatever is on top, and the fixed Back/Next bar covers the bottom of the screen. In tall portrait slides, scroll each control to the middle of the screen (`scrollIntoView({block: 'center'})`) before clicking it.
 - Map regions that overlap show a darker band if each path has its own `fill-opacity`. Put the region paths in one group with the opacity on the group (`.rgns` in The Reformation), and dim individual regions with a paler colour, not opacity.
 - `vector-effect: non-scaling-stroke` does not reach inside a `<use>`, so a coastline drawn with `<use href="#land">` gets thick on a close-up view. Set its `stroke-width` from the view's width instead (The Industrial Revolution does `vb[2]/750`).
+- Map markers for capitals use the class `.cap` too, so select the note as `.cap.note`, never `.cap`.
+- A chapter file may be a scan with broken words, lost quote marks and stray fragments (Renaissance.md). Repair those quietly, but list anything you had to restore or correct.
 - deck.js puts the "Before this / Next story" links into the first `.tools` element it finds, so use `.tools` only on the recall slide.
 - A marker near the edge of a map needs its label on the inner side (`a-l` for London on an Atlantic map, `a-t` for a port on the American coast), or the label is clipped.
 - On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.

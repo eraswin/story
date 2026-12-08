@@ -1,4 +1,5 @@
 /* Birth of the Renaissance: the pictures on each slide and what tapping them does.
+   The slides are in date order and were renumbered; the comments below keep the numbers the pictures were first built under.
    Helpers ($, note, ...) and the slide navigation come from ../../assets/deck.js;
    the map geometry comes from map-data.js (D: med, it and eu frames). */
 {
@@ -174,12 +175,12 @@ const CHIPS={
   ['num','Arabic numerals','Leonardo Fibonacci, son of a Pisan merchant at Bugia, learned the Hindu–Arabic numerals there, zero included. His book of 1202 taught Italian merchants to calculate with them.','bejaia'],
   ['book','Greek books','Greek books by Plato, Aristotle and many others came from Constantinople, and Greek teachers with them: in 1397 Florence hired Manuel Chrysoloras to teach Greek, the first such teacher in the West for centuries.','constantinople']]};
 const S2=[
- {lab:'1000s',yr:'Before 1095',h:'A sea divided',p:'The eastern Mediterranean belonged to the Byzantine Empire and to Muslim rulers. Italian merchants traded there on a small scale: in 1082 the Byzantine emperor gave Venice a quarter of its own in Constantinople and freedom from his taxes.'},
- {lab:'1095',yr:'1095–1099',h:'The First Crusade',p:'In 1095 Pope Urban II called on Christians to win back Jerusalem. The crusaders marched by land and took it in 1099, then set up crusader states along the coast. Fleets from Genoa, Pisa and Venice brought men and supplies, and were paid with streets, warehouses and markets of their own in the ports.'},
- {lab:'1204',yr:'1204',h:'Venice takes its share',p:'Venice built the fleet for the Fourth Crusade, which in 1204 attacked Constantinople instead of the Holy Land. Venice took three-eighths of the city and a chain of ports and islands along the way, among them Modon, Negroponte and Crete.'},
- {lab:'1261',yr:'1261',h:'Genoa’s Black Sea',p:'In 1261 Genoa helped the Byzantines win Constantinople back, and was paid with the trade of the Black Sea. At Caffa, its colony in Crimea, Genoese merchants met the caravans of the Silk Road, which brought silk from as far away as China.'},
- {lab:'1291',yr:'1291',h:'All routes lead to three ports',p:'The crusaders lost Acre, their last city, in 1291, but trade went on. Galleys sailed to Alexandria, Beirut and Caffa, and the main routes from the East all ended in three Italian ports: Venice, Genoa and Pisa.'},
- {lab:'1300s',yr:'1300s',h:'Resold across Europe',p:'From the ports the goods went on: by mule over the Alps to the fairs of Champagne and the cities of Germany, and from 1277 by sea, in Genoese galleys, to Bruges and London. The profits made Italian towns the richest in Europe.'}];
+ {lab:'1000s',yr:'Before 1095',h:'A sea divided',p:'The eastern Mediterranean belonged to the Byzantine Empire and to Muslim rulers. Italian merchants traded there on a small scale: in 1082 the Byzantine emperor gave Venice a quarter of its own in Constantinople and freedom from his taxes.',ft:'Before 1095: a sea split between Byzantine and Muslim rulers',why:'Italian traders were only guests in other people’s ports. They needed a way in.'},
+ {lab:'1095',yr:'1095–1099',h:'The First Crusade',p:'In 1095 Pope Urban II called on Christians to win back Jerusalem. The crusaders marched by land and took it in 1099, then set up crusader states along the coast. Fleets from Genoa, Pisa and Venice brought men and supplies, and were paid with streets, warehouses and markets of their own in the ports.',ft:'1095 to 1099: the First Crusade, carried and supplied by Italian fleets',why:'In return Genoa, Pisa and Venice got quarters of their own in the ports of the East. This is how the Crusades reopened the Mediterranean to Italian trade.'},
+ {lab:'1204',yr:'1204',h:'Venice takes its share',p:'Venice built the fleet for the Fourth Crusade, which in 1204 attacked Constantinople instead of the Holy Land. Venice took three-eighths of the city and a chain of ports and islands along the way, among them Modon, Negroponte and Crete.',ft:'1204: Venice takes a chain of ports on the way to Constantinople',why:'Venice now controlled the sea road to Constantinople, with a harbour of its own at every stage.'},
+ {lab:'1261',yr:'1261',h:'Genoa’s Black Sea',p:'In 1261 Genoa helped the Byzantines win Constantinople back, and was paid with the trade of the Black Sea. At Caffa, its colony in Crimea, Genoese merchants met the caravans of the Silk Road, which brought silk from as far away as China.',ft:'1261: Genoa reaches the Black Sea and the Silk Road',why:'Italian merchants now met the caravans from Asia themselves, with no middleman in between.'},
+ {lab:'1291',yr:'1291',h:'All routes lead to three ports',p:'The crusaders lost Acre, their last city, in 1291, but trade went on. Galleys sailed to Alexandria, Beirut and Caffa, and the main routes from the East all ended in three Italian ports: Venice, Genoa and Pisa.',ft:'1291: the routes from the East end in Venice, Genoa and Pisa',why:'Anyone in Europe who wanted silk, spices or cotton now had to buy from an Italian.'},
+ {lab:'1300s',yr:'1300s',h:'Resold across Europe',p:'From the ports the goods went on: by mule over the Alps to the fairs of Champagne and the cities of Germany, and from 1277 by sea, in Genoese galleys, to Bruges and London. The profits made Italian towns the richest in Europe.',ft:'The 1300s: Italian merchants resell the goods all over Europe',why:'Buying in the East and selling in the West made Italy’s towns the richest in Europe, and books and ideas came with the goods. That wealth paid for the Renaissance.'}];
 ov2.innerHTML=lbF(M,[['lblMed','Mediterranean Sea','sea'],['lblBlack','Black Sea','sea'],['lblAtl','Atlantic Ocean','sea opt'],['lblByz','Byzantine Empire','reg'],
   ['lblFr','France','reg opt'],['lblHRE','Holy Roman Empire','reg opt'],['lblAfr','North Africa','reg opt'],['lblCrus','Crusader states','k cr','1-3']])
  +mkF(M,'venice','Venice',{cls:'cap'})+mkF(M,'genoa','Genoa',{cls:'cap',a:'l'})+mkF(M,'pisa','Pisa',{cls:'cap',a:'b'})+mkF(M,'constantinople','Constantinople',{a:'l'})
@@ -219,7 +220,7 @@ yearTrack($('#track2'),$('#play2'),S2,i=>{
   showStops(ov2,i);
   $$('.mk[data-s]',ov2).forEach(m=>{const a=+m.dataset.s.split('-')[0];m.classList.toggle('new',a===i)});
   $$('.chip',chips).forEach(x=>x.setAttribute('aria-pressed','false'));orig.hidden=true;
-  cap2.innerHTML=`<span class="yr">${S2[i].yr}</span><h3>${S2[i].h}</h3><p>${S2[i].p}</p>`;
+  note(cap2,S2[i]);
 });
 
 /* ---------- slide 3: Italy's states ---------- */
@@ -350,10 +351,10 @@ $('svg',scale).innerHTML=`
 <circle cx="${PX}" cy="${PY}" r="16" fill="#e2b648" stroke="#7a5a1a" stroke-width="3"/><path d="M${PX-10},${PY-40}L${PX},${PY-62}L${PX+10},${PY-40}Z" fill="#b0432a"/>`;
 $('.ov',scale).innerHTML=`<span class="panl" style="${xy(170,64,1000,600)}">Feudal values<small>Europe of lords and vassals</small></span><span class="panl" style="${xy(830,64,1000,600)}">City values<small>the Italian business class</small></span>`;
 const S5=[
- {lab:'1200',h:'Feudal Europe',L:[1,1,1],R:0,p:'In most of Europe a man’s place was fixed at birth. Nobles fought on horseback, held land from a lord and owed him loyalty; peasants worked the land. Worth meant birth, the sword and the oath.'},
- {lab:'1252',h:'The gold florin',L:[1,1,1],R:1,p:'In 1252 Florence struck the gold florin, which became the trusted coin of Europe’s trade. Merchants and bankers grew richer than many lords, and money began to weigh as much as a noble name.'},
- {lab:'1293',h:'Nobles shut out',L:[1,1,0],R:2,p:'Florence’s Ordinances of Justice barred the old noble families, the magnates, from the city’s highest offices. To govern, a man had to belong to a guild and work at a trade.'},
- {lab:'1300s',h:'Talent and achievement',L:[0,0,0],R:4,p:'By the 1300s a business class led the cities. A man was judged by what he could do and what he had done: his skill, his nerve, his success. And these citizens looked back to ancient Rome, another city of proud citizens, as their model.'}];
+ {lab:'1200',h:'Feudal Europe',L:[1,1,1],R:0,p:'In most of Europe a man’s place was fixed at birth. Nobles fought on horseback, held land from a lord and owed him loyalty; peasants worked the land. Worth meant birth, the sword and the oath.',ft:'About 1200: birth, the sword and the oath outweigh everything',why:'Where birth decides everything, talent has no room to rise.'},
+ {lab:'1252',h:'The gold florin',L:[1,1,1],R:1,p:'In 1252 Florence struck the gold florin, which became the trusted coin of Europe’s trade. Merchants and bankers grew richer than many lords, and money began to weigh as much as a noble name.',ft:'1252: wealth from trade goes onto the scale',why:'Wealth earned in trade could now rival wealth inherited with land.'},
+ {lab:'1293',h:'Nobles shut out',L:[1,1,0],R:2,p:'Florence’s Ordinances of Justice barred the old noble families, the magnates, from the city’s highest offices. To govern, a man had to belong to a guild and work at a trade.',ft:'1293: Florence shuts its nobles out of office',why:'The city had turned the feudal order upside down: a noble name now kept a man out of power.'},
+ {lab:'1300s',h:'Talent and achievement',L:[0,0,0],R:4,p:'By the 1300s a business class led the cities. A man was judged by what he could do and what he had done: his skill, his nerve, his success. And these citizens looked back to ancient Rome, another city of proud citizens, as their model.',ft:'The 1300s: talent and achievement outweigh birth',why:'This is the soil in which individualism grew: a society that asked what a person could do, not who his father was.'}];
 yearTrack($('#track5'),$('#play5'),S5,i=>{
   const s=S5[i],l=s.L.reduce((a,b)=>a+b,0),th=Math.max(-14,Math.min(14,(s.R-l)*5)),r=th*Math.PI/180;
   $('#beam').style.transform=`rotate(${th}deg)`;
@@ -361,7 +362,7 @@ yearTrack($('#track5'),$('#play5'),S5,i=>{
   $('#panL').style.transform=`translate(${f1(dxL)}px,${f1(dyL)}px)`;$('#panR').style.transform=`translate(${f1(-dxL)}px,${f1(-dyL)}px)`;
   WL.forEach((w,k)=>$(`[data-w="l${k}"]`,scale).classList.toggle('fade',!s.L[k]));
   WR.forEach((w,k)=>$(`[data-w="r${k}"]`,scale).classList.toggle('out',k>=s.R));
-  cap5.innerHTML=`<span class="yr">${s.lab}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note(cap5,{yr:s.lab,...s});
 },{al:s=>s.lab+': '+s.h});
 
 /* ---------- slide 6: the Medici Bank ---------- */
@@ -376,23 +377,20 @@ ov6.innerHTML=lbF(E,[['lblMed','Mediterranean Sea','sea'],['lblNorth','North Sea
  +'<svg class="env" id="env" viewBox="0 0 34 24" style="position:absolute"><rect x="1" y="1" width="32" height="22" rx="2" fill="#fbf6ea" stroke="#8a6a3a" stroke-width="1.5"/><path d="M1 2l16 12L33 2" fill="none" stroke="#8a6a3a" stroke-width="1.5"/><circle cx="17" cy="14" r="4" fill="#b0432a"/></svg>'
  +'<button class="act" id="sendBtn" style="left:19%;top:92%">Send money by letter</button>';
 const S6=[
- {y:1397,h:'A bank is founded',p:'Giovanni di Bicci de’ Medici opened his bank in Florence, with a branch in Rome. As bankers to the pope, collecting and moving the Church’s money from all over Europe, the Rome branch earned about half of all the bank’s profits.'},
- {y:1402,h:'Venice',p:'A branch in Venice, for the trade with the East and with Germany.'},
- {y:1424,h:'Geneva',p:'A branch at Geneva’s great trade fairs, where merchants from all over Europe met four times a year.'},
- {y:1433,h:'Basel',p:'A branch at Basel, where a great council of the Church was meeting: wherever churchmen gathered, money had to be lent and sent. That year Cosimo de’ Medici, head of the bank since 1429, was exiled to Venice; a year later he came home as Florence’s leading citizen.'},
- {y:1439,h:'Bruges',p:'A branch at Bruges, the great market of northern Europe, for Flemish cloth and tapestries and the trade of the North Sea.'},
- {y:1446,h:'London and Avignon',p:'Branches in London, to buy English wool for Florence’s weavers, and at Avignon. Pisa had opened in 1442.'},
- {y:1452,h:'Milan',p:'A branch in Milan, after Cosimo helped Francesco Sforza become its duke. By now the Medici Bank was the largest in Europe, and Cosimo the richest man in Florence.'}];
+ {y:1397,lab:'1397',h:'A bank is founded',ft:'1397: the Medici Bank opens in Florence and Rome',p:'Giovanni di Bicci de’ Medici opened his bank in Florence, with a branch in Rome. As bankers to the pope, collecting and moving the Church’s money from all over Europe, the Rome branch earned about half of all the bank’s profits.',why:'Serving the pope gave the bank customers in every country of Europe.'},
+ {y:1433,lab:'1402–33',h:'Where trade and the Church gather',ft:'1402 to 1433: branches in Venice, Geneva and Basel',p:'Branches followed in Venice (1402), for the trade with the East and with Germany; at the fairs of Geneva (1424), where merchants from all over Europe met four times a year; and at Basel (1433), where a great council of the Church was meeting. Cosimo de’ Medici ran the bank from 1429.',why:'The bank went wherever money changed hands, so that merchants and churchmen could pay in one city and collect in another.'},
+ {y:1446,lab:'1439–46',h:'North to Bruges and London',ft:'1439 to 1446: the bank reaches the North Sea',p:'A branch opened at Bruges (1439), the great market of northern Europe, and one in London (1446), to buy English wool for Florence’s weavers. Pisa opened in 1442 and Avignon in 1446.',why:'Florence’s cloth trade and its bank now fed each other: the wool came in through the same network that moved the money.'},
+ {y:1452,lab:'1452',h:'The largest bank in Europe',ft:'1452: ten offices, from Rome to London',p:'A branch opened in Milan, after Cosimo helped Francesco Sforza become its duke. By now the Medici Bank was the largest in Europe, and Cosimo the richest man in Florence.',why:'This is the wealth that paid for Florence’s buildings, books and painters. On the next slide Cosimo begins to spend it.'}];
 const t6=yearTrack($('#track6'),$('#play6'),S6,i=>{
   const Y=S6[i].y,P=i?S6[i-1].y:0;
   for(const m of $$('.mk[data-y]',ov6)){const y=+m.dataset.y;m.hidden=y>Y;m.classList.toggle('new',y>P&&y<=Y);m.classList.remove('paid')}
-  cap6.innerHTML=`<span class="yr">${Y}</span><h3>${S6[i].h}</h3><p>${S6[i].p}</p>`;
-},{label:s=>s.y,al:s=>s.y+': '+s.h,pace:2200});
+  note(cap6,{yr:S6[i].lab,...S6[i]});
+},{label:s=>s.lab,al:s=>s.lab+': '+s.h,pace:2200});
 let raf6=0;
 const stop6=()=>{cancelAnimationFrame(raf6);map6.classList.remove('sending');$('#sendBtn').disabled=false};
 Story.onLeave(stop6);
 $('#sendBtn').addEventListener('click',()=>{
-  if(t6.cur()<5)t6.go(5);
+  if(t6.cur()<2)t6.go(2);
   stop6();
   const path=$('#courier'),env=$('#env'),L=path.getTotalLength(),T=RM?1200:4200,t0=performance.now();
   $('#sendBtn').disabled=true;map6.classList.add('sending');
@@ -463,15 +461,15 @@ const PC={g:'var(--rep)',m:'var(--med)',r:'var(--riv)'};
 ov7.innerHTML=`<span class="fixl" style="${xy(887,70,1000,560)}">Palace of the Priors</span><span class="fixl" style="${xy(570,132,1000,560)}">Bell tower</span><span class="fixl" style="${xy(620,486,1000,560)}">Ponte Vecchio</span><span class="fixl" style="${xy(900,440,1000,560)}">River Arno</span>`
  +TAGS.map(([s,t,x,y,p])=>`<span class="tag7" data-s="${s}" style="${xy(x,y,1000,560)};--c:${PC[p]}">${t}</span>`).join('');
 const S7=[
- {lab:'1401',h:'A contest for the doors',p:'The cloth merchants’ guild held a contest for new bronze doors for the Baptistery. Seven sculptors each made a trial panel; the young Lorenzo Ghiberti beat Filippo Brunelleschi, and spent 21 years making the doors.'},
- {lab:'1410s',h:'A saint for every guild',p:'Each guild had a niche on the outside of Orsanmichele, the city’s grain hall and church, to fill with a statue of its patron saint, and the guilds tried to outdo each other. Donatello carved Saint George for the armourers; the cloth merchants and the bankers paid for costly bronze.'},
- {lab:'1436',h:'The dome',p:'The wool guild, which ran the cathedral works, gave the dome to Brunelleschi. Finished in 1436, it was the largest dome built since ancient times, and the whole city saw it as Florence’s glory.'},
- {lab:'1440s',h:'Cosimo’s Florence',p:'Cosimo de’ Medici paid to rebuild the friary of San Marco, with a library open to scholars, and his family’s church of San Lorenzo, and from 1445 built the Medici Palace. “I know Florence,” he is supposed to have said: “within fifty years we Medici will be thrown out, but my buildings will remain.”'},
- {lab:'1450s',h:'The rivals answer',p:'Other families answered with buildings of their own. Giovanni Rucellai had Leon Battista Alberti design his palace and a new marble front for Santa Maria Novella, with Rucellai’s own name carved across it. Luca Pitti began a palace bigger than the Medici’s.'}];
+ {lab:'1401',h:'A contest for the doors',p:'The cloth merchants’ guild held a contest for new bronze doors for the Baptistery. Seven sculptors each made a trial panel; the young Lorenzo Ghiberti beat Filippo Brunelleschi, and spent 21 years making the doors.',ft:'1401: a guild holds a contest for the Baptistery doors',why:'Art had become a public contest, with the whole city watching.'},
+ {lab:'1410s',h:'A saint for every guild',p:'Each guild had a niche on the outside of Orsanmichele, the city’s grain hall and church, to fill with a statue of its patron saint, and the guilds tried to outdo each other. Donatello carved Saint George for the armourers; the cloth merchants and the bankers paid for costly bronze.',ft:'The 1410s: every guild puts up a statue',why:'Rivalry between the guilds raised the standard: each wanted the best sculptor in Florence.'},
+ {lab:'1436',h:'The dome',p:'The wool guild, which ran the cathedral works, gave the dome to Brunelleschi. Finished in 1436, it was the largest dome built since ancient times, and the whole city saw it as Florence’s glory.',ft:'1436: Brunelleschi’s dome is finished',why:'Citizens paid for the dome, not a king or a bishop. It showed what a republic of merchants could do.'},
+ {lab:'1440s',h:'Cosimo’s Florence',p:'Cosimo de’ Medici paid to rebuild the friary of San Marco, with a library open to scholars, and his family’s church of San Lorenzo, and from 1445 built the Medici Palace. “I know Florence,” he is supposed to have said: “within fifty years we Medici will be thrown out, but my buildings will remain.”',ft:'The 1440s: Cosimo de’ Medici builds',why:'One family now spent on the scale of a whole guild. Cosimo set the new standard for patronage that the chapter describes.'},
+ {lab:'1450s',h:'The rivals answer',p:'Other families answered with buildings of their own. Giovanni Rucellai had Leon Battista Alberti design his palace and a new marble front for Santa Maria Novella, with Rucellai’s own name carved across it. Luca Pitti began a palace bigger than the Medici’s.',ft:'The 1450s: rival families answer',why:'Competition between rich families kept artists and architects in work, and made Florence the workshop of the Renaissance.'}];
 yearTrack($('#track7'),$('#play7'),S7,i=>{
   $$('.bld',city).forEach(b=>{const s=+b.dataset.s,u=b.dataset.u?+b.dataset.u:99;b.classList.toggle('off',i<s||i>=u);b.classList.toggle('now',s===i&&!!b.dataset.p)});
   $$('.tag7',ov7).forEach(t=>t.classList.toggle('on',+t.dataset.s===i));
-  cap7.innerHTML=`<span class="yr">${S7[i].lab}</span><h3>${S7[i].h}</h3><p>${S7[i].p}</p>`;
+  note(cap7,{yr:S7[i].lab,...S7[i]});
 },{al:s=>s.lab+': '+s.h,pace:2800});
 
 /* ---------- slide 8: from gold to the real world ---------- */
@@ -626,8 +624,54 @@ const clear9=tapPoints(port,cap9,[
 $('#sitter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===sit)return;sit=b.dataset.s;$$('#sitter button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#who').textContent=WHO[sit];drawPortrait()});
 $('#pose').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===pose)return;pose=b.dataset.v;$$('#pose button').forEach(x=>x.setAttribute('aria-pressed',x===b));clear9();note(cap9,POSE[pose]);drawPortrait()});
 
+/* ---------- the opening slide: where it began, and where it spread ---------- */
+{
+const fig=$('#mapI'),cap=$('#capI'),I=D.it;
+buildMap(fig,I,'landIt','clipIt',`<ellipse class="tusc" cx="268" cy="212" rx="66" ry="52"/>`);
+const line=k=>{const [x0,y0]=I.C.florence,[x1,y1]=I.C[k],dx=x1-x0,dy=y1-y0,r=Math.hypot(dx,dy);return `<path class="spread" d="M${f1(x0+dx/r*14)},${f1(y0+dy/r*14)}L${f1(x1-dx/r*18)},${f1(y1-dy/r*18)}" marker-end="url(#ahI)"/>`};
+$('svg',fig).insertAdjacentHTML('beforeend',`<defs><marker id="ahI" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" style="fill:var(--hot)"/></marker></defs>${['venice','milan','rome','naples'].map(line).join('')}`);
+$('.ov',fig).innerHTML=`<span class="mk cap a-l" style="${atF(I,'florence')}"><i></i><em>Florence</em></span>`+
+ [['venice','Venice','r'],['milan','Milan','l'],['rome','Rome','r'],['naples','Naples','r']].map(([k,n,a])=>`<span class="mk later a-${a}" style="${atF(I,k)}"><i></i><em>${n}</em></span>`).join('')+
+ `<span class="lb reg" style="${atF(I,'siena',-4,36)}">Tuscany</span>`;
+const N={
+ 14:{yr:'From the 1300s',ft:'The 1300s: the Renaissance begins in Florence, in Tuscany',h:'Born in Tuscany',p:'The Renaissance began in the city of Florence. Its scholars and artists set out to recover the learning of ancient Greece and Rome, and to leave behind the narrow world view of the Middle Ages.',whyl:'What this story asks:',why:'The word means rebirth. Why did the rebirth happen here and not somewhere else? The answer lies in Italy’s past, its position, its politics, its wealth and its town life.'},
+ 15:{yr:'The 1400s',ft:'The 1400s: from Florence to the rest of Italy',h:'Across Italy',p:'In the 15th century the new art and learning spread quickly from Florence to the other cities of Italy, among them Venice, Milan, Rome and Naples. Later it would cross the Alps.',why:'The Renaissance marks the passage from medieval to modern Europe. The two stories after this one show what it changed.'}};
+const show=v=>{fig.classList.toggle('spreadOn',v==='15');note(cap,N[v])};
+$('#eraI').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#eraI button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.v)});
+show('14');
+}
+
+/* ---------- the medieval world view ---------- */
+{
+const fig=$('#cosmos'),cap=$('#capM'),W=1000,H=640,cx=500,cy=410;
+const rings=[100,135,170,205,240,275].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2b648" stroke-width="1.6" opacity=".7"/><circle cx="${f1(cx+r*Math.cos(-.5-i*.9))}" cy="${f1(cy+r*Math.sin(-.5-i*.9))}" r="${i===3?14:7}" fill="${i===3?'#f6c445':'#f1eadb'}"/>`).join('');
+$('svg',fig).innerHTML=`<rect width="1000" height="640" fill="#1c2748"/>
+<g data-k="geo">${rings}<circle cx="${cx}" cy="${cy}" r="62" fill="#3f7f5a" stroke="#f1eadb" stroke-width="3"/><path d="M${cx-42},${cy-6}q20,-22 44,-8t36,-8" stroke="#2c5f8a" stroke-width="10" fill="none" opacity=".85"/></g>
+<g data-k="god"><path d="M0,0H1000V104Q500,176 0,104Z" fill="#e2b648"/><path d="M500,22L544,98H456Z" fill="#fff8e0" stroke="#9a7212" stroke-width="3"/><circle cx="500" cy="70" r="9" fill="#9a7212"/></g>
+<g data-k="man">${person(cx,cy-60,1.6,'#8a5a3a')}</g>
+<g data-k="schol"><rect x="50" y="476" width="200" height="124" rx="8" fill="#f6efe2" stroke="#c9a24a" stroke-width="3"/><path d="M90,572V512q30,-14 60,0v60q-30,-14 -60,0ZM150,512q30,-14 60,0v60q-30,-14 -60,0" fill="#fff" stroke="#7a5a1a" stroke-width="2.5"/><path d="M120,524v26M110,533h20" stroke="#b0432a" stroke-width="3.5"/></g>
+<g data-k="roland"><rect x="750" y="476" width="200" height="124" rx="8" fill="#f6efe2" stroke="#c9a24a" stroke-width="3"/>${person(826,586,3,'#6b7280','#e0b48a','#9aa0a8')}<path d="M852,524q34,-4 46,-32" stroke="#c9a24a" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+$('.ov',fig).innerHTML=`<span class="lbx" style="${xy(250,52,W,H)}">The higher world: perfection</span><span class="lbx lt" style="${xy(500,618,W,H)}">The lower world: the Earth</span>`;
+tapPoints(fig,cap,[
+ {x:590,y:66,k:'god',h:'God at the centre of thought',p:'Medieval thought began and ended with God. A perfect life was not of this world: it came afterwards, in union with God. This outlook is called theocentrism.',whyl:'What the Renaissance changed:',why:'The humanists put human life in this world at the centre of their studies, without giving up their faith.'},
+ {x:612,y:386,k:'geo',h:'The Earth at the centre',p:'The Earth was pictured fixed at the centre, with the Sun, the Moon and the stars circling it. Above lay a higher world of perfection, the realm of grace; below, the imperfect earthly realm. This is the geocentric theory, and it suited the belief that God made the universe for man.',whyl:'What the Renaissance changed:',why:'In 1543 Copernicus put the Sun at the centre instead.'},
+ {x:448,y:318,k:'man',h:'Man the sinner',p:'Human beings were seen as weak and sinful creatures. Only God’s love and grace could take away their sin and save them.',whyl:'What the Renaissance changed:',why:'In 1486 Pico della Mirandola called man the free and proud shaper of his own being.'},
+ {x:150,y:476,k:'schol',h:'Reason serves faith',p:'Scholasticism was the method of medieval thinkers. They used reason to prove and explain what they already held to be true through faith, never to challenge it.',whyl:'What the Renaissance changed:',why:'Humanists used reason and evidence to test old claims. In 1440 Lorenzo Valla proved a famous Church document to be a forgery.'},
+ {x:850,y:476,k:'roland',h:'The Song of Roland',p:'Medieval literature, in Latin and in the everyday languages, was mostly hymns and plays about Christ and the saints. The Song of Roland, written down about 1100, praises a knight’s devotion to his faith and his loyalty to his lord.',whyl:'What the Renaissance changed:',why:'Writers such as Petrarch and Boccaccio wrote about real people and their feelings.'}],W,H);
+note(cap,{yr:'5th to 15th century',h:'A world centred on God',p:'For about a thousand years, from the fall of Rome in the West to the Renaissance, Europeans shared one picture of the world. Tap the numbered points to see its five parts.'});
+}
+
+/* notes that start empty get a first line telling the reader what to do */
+[['#cap1','A town square in about 1350','Tap the numbered points, or press Show the Roman past.'],['#cap3','Italy’s states around 1350','Tap a city to see how it was governed.'],['#cap4','Nine names from the bags','Press Draw the names to choose Florence’s government for the next two months.']]
+ .forEach(([id,h,p])=>{const c=$(id);if(c&&!c.innerHTML.trim())note(c,{h,p})});
+
 /* ---------- recall ---------- */
 const QA=[
+ ['What does the word Renaissance mean, and where did it begin?','It is French for ‘rebirth’ (in Italian, Rinascimento): a revival of art and learning that began in Florence, in Tuscany, in the 14th century.'],
+ ['Which centuries are called the Medieval Period?','The 5th to the 15th: from the fall of the Western Roman Empire to the start of the Renaissance.'],
+ ['What were theocentrism and scholasticism?','Theocentrism put God at the centre of the world’s existence. Scholasticism was the medieval method of using reason to support and clarify faith, never to challenge it.'],
+ ['What was the geocentric theory?','The belief that the Earth is the centre of the universe, with a higher world of perfection above it.'],
+ ['Name the five kinds of reason for the Renaissance beginning in Italy.','Its historical past, its political conditions, its social conditions, economic factors and geographical factors.'],
  ['What two lasting advantages set Italy on a different course?','Its past (Roman ruins, roads, artifacts and manuscripts all around) and its geography, at the crossroads of East and West.'],
  ['Which three port cities did the trade routes from the East converge on?','Genoa, Pisa and Venice.'],
  ['Besides silk and spices, what travelled along the trade routes?','Ideas and knowledge: Arabic numerals, paper-making, Greek books, travellers’ tales.'],
@@ -640,5 +684,5 @@ const QA=[
  ['Were the new city dwellers against religion?','No. They stayed Christian, but enjoyed a full life in this world, and salvation became a secondary concern.'],
  ['How did the standing of artists change?','From humble craftsmen doing manual work to admired creators, even geniuses.'],
  ['Which genre grew out of patrons wanting to be remembered?','Portraiture.']];
-Story.start({slug:'birth-of-the-renaissance',names:['Ruins','Crossroads','City-states','Who rules','New values','The bank','Patrons','This world','Genius','Recall'],recall:QA});
+Story.start({slug:'birth-of-the-renaissance',names:['Rebirth','Middle Ages','Ruins','Crossroads','City-states','Who rules','New values','The bank','Patrons','This world','Genius','Recall'],recall:QA});
 }

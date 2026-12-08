@@ -5,7 +5,7 @@
            an altarpiece turning from gold to the real world, a portrait in the making
    COLOUR white or night ground, verdigris = buttons and republics, terracotta = dates and the Medici, gold = anything to tap
    TYPE EB Garamond (a Renaissance book face) + Alegreya Sans
-   LAYOUT laptop: picture left, notes right, nav pinned below; phone: title, picture, buttons, notes */
+   LAYOUT portrait on every screen (assets/portrait.css): heading, the chapter’s text, then the picture and its note */
 :root{--bg:light-dark(#fff,#13120f);--ink:light-dark(#1f1b16,#f1ece4);--mute:light-dark(#5e564c,#b9afa3);--line:light-dark(#ebe4d8,#332d26);--panel:light-dark(#f7f3eb,#1e1b17);--sh:light-dark(rgba(31,27,22,.14),rgba(0,0,0,.45));
  --verd:light-dark(#1d6b5a,#287a66);--terra:light-dark(#b0432a,#ef8463);--gold:light-dark(#c99419,#e2b648);
  --sea:light-dark(#1d5670,#0b2330);--sea2:light-dark(#2c7593,#123a4c);--land:light-dark(#f2e8d4,#3b3630);--coast:light-dark(#b9a47c,#6b6058);--river:light-dark(#4f8fb8,#4f7fa8);
@@ -197,3 +197,15 @@ h2{letter-spacing:-.015em}
 .pt.old{opacity:0}
 .rise li::before{background:var(--gold);color:var(--onAcc)}
 .rise li:last-child::before{background:var(--hot);color:#fff}
+
+/* portrait layout: the tags (five reasons in green, three features in their own colours) and the two opening pictures */
+.tg.hum{--c:light-dark(#2f5ea8,#8eb0f0)}
+.tg.sec{--c:light-dark(#3b7a3a,#86c784)}
+.tg.ind{--c:light-dark(#8e3b8a,#dc9ad8)}
+.tusc{fill:var(--gold);opacity:.6}
+.spread{fill:none;stroke:var(--hot);stroke-width:3.5;stroke-linecap:round;opacity:0;transition:opacity .7s}
+.spreadOn .spread{opacity:1}
+.mk.later{opacity:0;transition:opacity .7s}
+.spreadOn .mk.later{opacity:1}
+.lbx.lt{color:#fff;text-shadow:0 0 4px #000c,0 0 8px #000a}
+.more .sub{margin-top:6px}

@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="../../assets/portrait.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="portrait">
 <header class="top">
   <div class="bar">
     <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
@@ -30,27 +31,32 @@
 
 <main class="deck" id="deck">
 
+<!-- 1 -->
 <section class="slide" id="s1" aria-label="Anatolia slips away">
  <div class="in">
-  <h2 class="say">Anatolia slips away, 1300–1450</h2>
-  <div class="pic">
-   <div class="fig" id="map1"><svg role="img" aria-label="Map of Anatolia and the Balkans showing Ottoman and Byzantine lands"></svg><div class="ov"></div></div>
-   <div class="years"><button class="play" id="play" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track"></div></div>
-  </div>
-  <div class="cap note say" id="cap1" aria-live="polite"></div>
+  <div class="hd"><p class="kick">1300 to 1450 · the long retreat</p><h2 class="say">Anatolia slips away</h2></div>
   <div class="txt">
    <p class="say">The Byzantine Empire, the eastern half of the old Roman Empire, ruled from Constantinople for over a thousand years (330–1453). From about 1300 a small Turkish state, the Ottomans, began to take its lands: first in Anatolia (Asia Minor), then across the straits in Europe.</p>
-   <p class="hint">Step through the years under the map, or press play.</p>
+   <div class="howto">
+    <h3>Where this story fits</h3>
+    <p>The chapter on the Renaissance gives one paragraph to the fall of Constantinople in 1453, among the geographical reasons for Italy’s lead. This story shows what lay behind that paragraph: how the city fell, who left it, and what they carried to Italy. The chapter’s paragraph is on the third slide.</p>
+   </div>
+  </div>
+  <div class="pic chain">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><button class="play" id="play" aria-pressed="false" aria-label="Play the years"><svg class="i-play" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 18 18"><path d="M4 3h4v12H4zM11 3h4v12h-4z" fill="currentColor"/></svg></button><div class="track" id="track"></div></div>
+   <p class="figt"></p>
+   <div class="fig" id="map1"><svg role="img" aria-label="Map of Anatolia and the Balkans showing Ottoman and Byzantine lands"></svg><div class="ov"></div></div>
    <div class="key"><span><i style="--c:var(--ott)"></i>Ottoman Turks</span><span><i style="--c:var(--byz)"></i>Byzantine Empire</span><span><i style="--c:var(--land);box-shadow:inset 0 0 0 1px var(--coast)"></i>Other states</span></div>
   </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
  </div>
 </section>
 
+<!-- 2 -->
 <section class="slide" id="s2" aria-label="The fall">
  <div class="in">
-  <h2 class="say">The fall: 29 May 1453</h2>
-  <div class="pic"><div class="fig plan" id="plan" style="aspect-ratio:1000/680"><svg viewBox="0 0 1000 680" role="img" aria-label="Plan of the siege of Constantinople"></svg><div class="ov"></div></div><p class="under say">Siege: 6 April to 29 May 1453. Tens of thousands of Ottoman troops, with the largest cannons yet seen, against about 7,000 defenders.</p></div>
-  <div class="cap note say" id="cap2" aria-live="polite"><h3>A city that had stood for 1,000 years</h3><p>Tap the numbered points to see how Mehmed broke it, then press <b>29 May 1453</b> on the walls.</p></div>
+  <div class="hd"><p class="kick">6 April to 29 May 1453 · the siege</p><h2 class="say">The fall: 29 May 1453</h2></div>
   <div class="txt">
    <div class="duel">
     <div class="ruler" style="--c:var(--ott)">
@@ -69,31 +75,61 @@
    </div>
    <p class="small facts">The Byzantine ruler was an emperor (basileus), the “king” of the empire. Its people called themselves Romans.</p>
   </div>
+  <div class="pic">
+   <p class="xp">Tap the numbered points, then the date</p>
+   <p class="figt">The siege of Constantinople, 1453</p>
+<div class="fig plan" id="plan" style="aspect-ratio:1000/680"><svg viewBox="0 0 1000 680" role="img" aria-label="Plan of the siege of Constantinople"></svg><div class="ov"></div></div><p class="under say">Siege: 6 April to 29 May 1453. Tens of thousands of Ottoman troops, with the largest cannons yet seen, against about 7,000 defenders.</p>
+  </div>
+  <div class="cap note say" id="cap2" aria-live="polite"></div>
  </div>
 </section>
 
+<!-- 3 -->
 <section class="slide" id="s3" aria-label="Greek scholars flee to Italy">
  <div class="in">
-  <h2 class="say">Greek scholars flee to Italy</h2>
-  <div class="pic"><div class="fig" id="map3"><svg role="img" aria-label="Map of the sea route from Constantinople to Venice and Florence"></svg><div class="ov"></div></div>
-   <div class="cargo"><span class="ctl">In their luggage</span><div class="mini" style="--c:#1f3f7a"><b>Homer</b><span>the Iliad and the Odyssey, the great Greek epics</span></div><div class="mini" style="--c:#2d5b4b"><b>Plato</b><span>the Republic and his other dialogues</span></div></div>
-   <p class="under">It had begun earlier: Manuel Chrysoloras taught Greek in Florence from 1397. After 1453 the trickle became a flood.</p></div>
-  <div class="cap note say" id="cap3" aria-live="polite"><h3>Press Set sail</h3><p>Follow the scholars from Constantinople, round Greece and up the Adriatic, to Venice and Florence.</p></div>
+  <div class="hd"><p class="kick">After 1453 · the voyage west</p><h2 class="say">Greek scholars flee to Italy</h2>
+   <p class="tags"><span class="tg geo">Geographical</span><span class="tg hum">Humanism</span></p></div>
   <div class="txt">
    <p class="say">As the Ottomans closed in, and above all after 1453, Greek scholars sailed west to Italy. They took what they valued most: manuscripts of the ancient Greek authors, many of them unread in the West for centuries.</p>
+   <h3 class="sec">v. Geographical Factors <small>Chapter: Why Italy</small></h3>
+   <p class="say">After the fall of Constantinople in 1453 a wave of migration of scholars, grammarians, musicians, poets and so forth, to Europe took place in which Italy acted as a bridge. These émigrés brought the far greater preserved and accumulated knowledge of the Greek civilisation. These scholars searched monastic libraries for ancient manuscripts and also ignited the Renaissance interest in linguistic studies through the newly opened academies in the Italian cities.</p>
+   <div class="themes"><h3>Reasons and features at work</h3>
+    <p><span class="tg geo">Geographical</span> Italy was the nearest part of Latin Europe by sea, and its merchants already knew Constantinople well. It became the bridge.</p>
+    <p><span class="tg hum">Humanism</span> The Greek half of ancient learning now joined the Latin half that Italy had kept. Humanism had its full library.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Send the scholars west</p>
+   <p class="figt">From Constantinople to Venice and Florence</p>
+<div class="fig" id="map3"><svg role="img" aria-label="Map of the sea route from Constantinople to Venice and Florence"></svg><div class="ov"></div></div>
+   <div class="cargo"><span class="ctl">In their luggage</span><div class="mini" style="--c:#1f3f7a"><b>Homer</b><span>the Iliad and the Odyssey, the great Greek epics</span></div><div class="mini" style="--c:#2d5b4b"><b>Plato</b><span>the Republic and his other dialogues</span></div></div>
+   <p class="under">It had begun earlier: Manuel Chrysoloras taught Greek in Florence from 1397. After 1453 the trickle became a flood.</p>
+  </div>
+  <div class="cap note say" id="cap3" aria-live="polite"></div>
+  <details class="more"><summary>More to know</summary>
    <dl>
     <dt>Cardinal Bessarion</dt><dd>Collected Greek manuscripts and in 1468 gave his library, 746 books (482 in Greek), to Venice: the start of the Marciana library.</dd>
     <dt>John Argyropoulos</dt><dd>Taught Greek and Greek philosophy in Florence from 1456.</dd>
     <dt>Demetrios Chalkokondyles</dt><dd>Taught Greek in Padua and Florence, and printed the first edition of Homer in Florence in 1488.</dd>
    </dl>
-  </div>
+  </details>
  </div>
 </section>
 
+<!-- 4 -->
 <section class="slide" id="s4" aria-label="The classics come back to life">
  <div class="in">
-  <h2 class="say">The classics come back to life</h2>
+  <div class="hd"><p class="kick">After 1453 · Greek and Latin together</p><h2 class="say">The classics come back to life</h2>
+   <p class="tags"><span class="tg hum">Humanism</span></p></div>
+  <div class="txt">
+   <p class="say">The classics are the books of ancient Greece and Rome. Italy had always kept some of the Latin ones; the Greek scholars brought the Greek half back. Together they started a new way of learning.</p>
+   <div class="themes"><h3>Reasons and features at work</h3>
+    <p><span class="tg hum">Humanism</span> Humanism is the study of these books for what they teach about human life in this world. The next story follows it.</p>
+   </div>
+  </div>
   <div class="pic">
+   <p class="xp">Open the three books</p>
+   <p class="figt">Greek and Latin authors on a desk in Florence</p>
    <div class="fig" id="dawn" style="aspect-ratio:1000/560;border-radius:14px 14px 0 0">
     <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Florence at dawn; the sun rises as each book is opened">
      <defs>
@@ -128,23 +164,28 @@
     <button class="book" style="--c:#7a2e1d" data-b="cicero" aria-pressed="false"><span class="shut"><b>Cicero</b></span><small class="shut">Roman</small><span class="open"><q lang="la">O tempora, o mores!</q><small>“Oh the times, oh the customs!”</small></span></button>
    </div>
   </div>
-  <div class="cap note say" id="cap4" aria-live="polite"><h3>Open the three books</h3><p>Each one brings the dawn closer.</p></div>
-  <div class="txt">
-   <p class="say">The classics are the books of ancient Greece and Rome. Italy had always kept some of the Latin ones; the Greek scholars brought the Greek half back. Together they started a new way of learning.</p>
+  <div class="cap note say" id="cap4" aria-live="polite"></div>
+  <details class="more"><summary>More to know</summary>
    <div class="flow" aria-label="From the classics to the Renaissance"><span>Greek: Homer, Plato</span><span class="plus">+</span><span>Latin: Cicero</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Humanism</span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="end">Renaissance</span></div>
    <dl>
-    <dt>Humanism</dt><dd class="say">Studying grammar, rhetoric, poetry, history and moral philosophy from these books (the studia humanitatis), with the focus on human life in this world.</dd>
-    <dt>Renaissance</dt><dd class="say">The “re-birth” of classical learning that spread from Italy into art, science and ideas.</dd>
+    <dt>Humanism</dt><dd>Studying grammar, rhetoric, poetry, history and moral philosophy from these books (the studia humanitatis), with the focus on human life in this world.</dd>
+    <dt>Renaissance</dt><dd>The “re-birth” of classical learning that spread from Italy into art, science and ideas.</dd>
    </dl>
-  </div>
+  </details>
  </div>
 </section>
 
-<section class="slide full" id="s5" aria-label="Quick recall">
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="Quick recall">
  <div class="in">
-  <h2 class="say">Quick recall</h2>
-  <div class="pic"><div class="qa" id="qa"></div></div>
-  <div class="txt"><div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div></div>
+  <div class="hd"><p class="kick">Revise</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
  </div>
 </section>
 

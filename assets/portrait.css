@@ -1,0 +1,62 @@
+/* Shared look of the portrait stories that load this file (stories 3, 4 and 5), after deck.css and before the
+   story's own style.css: the heading block, the chapter's text set as a page, theme tags, the "explore" label,
+   chains of events (a track above the picture, a title over it, a "why it mattered" box and a Next button),
+   and a folded "More to know" box. Colours come from the story: --pri, --acc, --hot and its neutrals. */
+.in>.hd{grid-area:h}
+.kick{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hot)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.hd .tags{margin:12px 0 0}
+.tg{--c:var(--pri);display:inline-flex;align-items:center;gap:6px;font-family:var(--text);font-size:13px;font-weight:700;line-height:1;padding:5px 10px 5px 8px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap}
+.tg::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+
+/* the text: the chapter's words */
+.txt{font-size:17.5px;line-height:1.68}
+.txt p,.txt ol,.txt ul{margin:0 0 1em}
+.txt .sec{font-size:24px;line-height:1.2;margin:4px 0 10px;color:var(--ink)}
+.txt .sec small,.box h3 small{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-left:8px;white-space:nowrap}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 18px 2px;margin:4px 0 1.2em}
+.box h3{font-size:21px;margin-bottom:6px}
+.themes,.howto{border-left:4px solid var(--pri);background:color-mix(in srgb,var(--pri) 6%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px 4px;margin:6px 0 4px;font-size:16px;line-height:1.5}
+.themes h3,.howto h3{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.themes p,.howto p{margin:0 0 10px}
+.themes p .tg{margin-right:6px;vertical-align:1px}
+.howto .tags{margin:0 0 12px}
+.sum{margin:0 0 1.2em}
+.sum dt{font-family:var(--display);font-size:20px;margin-top:10px}
+.sum dd{margin:0 0 4px;font-size:16.5px}
+@media(max-width:600px){.txt{font-size:16.5px;line-height:1.62}.txt .sec{font-size:21px}}
+
+/* the explore part: a label, the picture's title, its controls */
+.xp{display:flex;align-items:center;gap:12px;margin:10px 0 12px;font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.xp::before{content:"";width:22px;height:22px;flex:none;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill-rule='evenodd' d='M11 0a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm4.6 6.4L9 9 6.4 15.6 13 13z'/%3E%3C/svg%3E") center/contain no-repeat}
+.xp::after{content:"";flex:1;height:1px;background:var(--line)}
+.figt{margin:0 0 10px;font-family:var(--display);font-size:19px;font-weight:700;line-height:1.3;color:var(--ink)}
+.years.top{margin:0 0 12px}
+.pic>.key{margin-top:12px}
+.note{min-height:130px}
+.note .who{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.note p.why{margin-top:10px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.note .why b{color:var(--pri)}
+.nextstep{justify-self:start;margin-top:-4px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--pri);color:#fff;font-family:var(--text);font-size:15px;font-weight:700;cursor:pointer}
+.nextstep:hover{filter:brightness(1.1)}
+
+/* extra facts, folded away so the page stays light */
+.more{border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--bg)}
+.more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+";font-size:18px;line-height:1;width:18px;text-align:center;color:var(--pri)}
+.more[open]>summary::before{content:"–"}
+.more[open]{padding-bottom:12px}
+
+/* two views side by side: tap a row */
+.pairs{display:grid;gap:8px;margin-top:14px}
+.pairs .hdr,.pair{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px}
+.pairs .hdr{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.pair{align-items:stretch;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pair .pa,.pair .pb{display:block;padding:9px 11px;border-radius:10px;font-size:15px;line-height:1.35;border:1.5px solid var(--line)}
+.pair .pa{background:var(--panel)}
+.pair .pb{background:color-mix(in srgb,var(--pri) 9%,var(--bg));border-color:color-mix(in srgb,var(--pri) 40%,var(--line))}
+.pair .tg{display:flex;width:max-content;margin-bottom:6px}
+.pair .arr{align-self:center;text-align:center;font-weight:700;color:var(--mute)}
+.pair[aria-pressed=true] .pa,.pair[aria-pressed=true] .pb{box-shadow:0 0 0 2.5px var(--acc)}
+@media(max-width:600px){.pair .pa,.pair .pb{font-size:13.5px;padding:7px 9px}}
