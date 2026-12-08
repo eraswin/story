@@ -90,6 +90,8 @@ From story 6 on, this is the default:
 
   The model is that slide, rebuilt from the owner's own five steps: heading, date, what happened, then "Why this mattered", "The hidden link" or "The deal". If you add something, it has to be clear.
 
+  The Industrial Revolution's `script.js` has a `chain(slide, steps, show)` helper for this. Each step has `lab`, `ft` (the title), `h`, `p`, `w` (why it mattered) and optionally `wl`. `show(i)` draws the picture. Slides 3, 13, 15 and 23 use it: the track sits above the picture, and each step redraws a map view or a diagram. Where the reasons are parallel rather than a sequence, set each problem beside its answer instead of scattering labels on a map (slide 20). After the owner's review, the same story's other "explore the map" slides with scattered pills became chains as well.
+
 ### Shared engine (`assets/deck.js`, `assets/deck.css`)
 
 `window.Story` gives you these helpers:

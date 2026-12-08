@@ -203,19 +203,44 @@ h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
 .pic>.tools{margin-top:14px}
 .offmap.off{opacity:0}
 
-/* slide 3: the chain of events, 1688 to 1815 */
-.ft3{margin:0 0 10px;font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
+/* chains of events (slides 3, 13, 15 and 23): the track above, a title over the picture */
+.years.top{margin:0 0 12px}
+.figt{margin:0 0 10px;font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
 #m3 .rgn{transition:fill 1.2s,opacity .6s}
 .bdr{fill:none;stroke:var(--hot);stroke-width:3;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;transition:opacity .9s}
 #m3.united .bdr{opacity:0}
 .lb.red3{--c:var(--rub)}
 .pw{position:absolute;left:21.25%;transform:translate(-50%,-50%);width:max-content;max-width:40%;padding:6px 13px;border-radius:16px;background:#fffaf0;color:#22201b;font-family:var(--text);font-size:15px;font-weight:700;line-height:1.15;text-align:center;box-shadow:0 0 0 2.5px #46566a,0 4px 10px -4px #0006;transition:left 1.1s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .pw.r{left:78.75%}
-#d3 .lbx{font-size:15px}
-#d3 .lbx small{font-size:12.5px}
-#d3 .lbx.sm{font-size:13.5px}
-@container (max-width:520px){.pw{font-size:11.5px;padding:3px 9px;box-shadow:0 0 0 2px #46566a}#d3 .lbx{font-size:12px}#d3 .lbx small{font-size:10px}#d3 .lbx.sm{font-size:11px}}
+/* the diagrams of the chains: labels a little larger than elsewhere */
+:is(#d3,#d13,#d15,#d23) .lbx{font-size:15px}
+:is(#d3,#d13,#d15,#d23) .lbx small{font-size:12.5px}
+:is(#d3,#d13,#d15,#d23) .lbx.sm{font-size:13.5px}
+@container (max-width:520px){.pw{font-size:11.5px;padding:3px 9px;box-shadow:0 0 0 2px #46566a}:is(#d3,#d13,#d15,#d23) .lbx{font-size:12px}:is(#d3,#d13,#d15,#d23) .lbx small{font-size:10px}:is(#d3,#d13,#d15,#d23) .lbx.sm{font-size:11px}}
 .note p.why{margin-top:10px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--gold) 16%,var(--bg))}
 .note .why b{color:var(--steelT)}
 .nextstep{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--steel);color:#fff;font-family:var(--text);font-size:15px;font-weight:700;cursor:pointer}
 .nextstep:hover{filter:brightness(1.1)}
+/* slide 6: the layers of the map */
+#m6 [data-g]{opacity:0;transition:opacity .5s}
+#m6 [data-g].on{opacity:1}
+.wind{fill:none;stroke:#4f86a8;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trade{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+/* slide 20: each problem before 1815 beside its answer after 1815 */
+.tg.his{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1h10v2c0 2.4-2 3.6-3.4 5 1.4 1.4 3.4 2.6 3.4 5v2H3v-2c0-2.4 2-3.6 3.4-5C5 6.6 3 5.4 3 3z'/%3E%3C/svg%3E")}
+.pairs{display:grid;gap:8px;margin-top:14px}
+.pairs .hdr,.pair{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px}
+.pairs .hdr{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--steelT)}
+.pair{align-items:stretch;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pair .pa,.pair .pb{display:block;position:relative;padding:9px 11px;border-radius:10px;font-size:15px;line-height:1.35;border:1.5px solid var(--line);transition:opacity .4s,box-shadow .2s}
+.pair .pa{background:color-mix(in srgb,var(--rub) 8%,var(--bg));border-color:color-mix(in srgb,var(--rub) 35%,var(--line))}
+.pair .pb{background:color-mix(in srgb,#3d7a52 10%,var(--bg));border-color:color-mix(in srgb,#3d7a52 45%,var(--line))}
+.pair .tg{display:flex;width:max-content;margin-bottom:6px}
+.pair .arr{align-self:center;text-align:center;font-weight:700;color:var(--mute)}
+.pair .pb>span{transition:opacity .5s var(--d,0s)}
+.pairs:not(.fast) .pb{border-style:dashed;background:none}
+.pairs:not(.fast) .pb>span{opacity:0;transition:none}
+.pairs:not(.fast) .pb::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--mute)}
+.pairs.fast .pa{opacity:.7}
+.pairs:not(.fast) .pair[aria-pressed=true] .pa,.pairs.fast .pair[aria-pressed=true] .pb{box-shadow:0 0 0 2.5px var(--gold)}
+@media(max-width:600px){.pair .pa,.pair .pb{font-size:13.5px;padding:7px 9px}.pair .tg{font-size:11.5px;padding:4px 8px 4px 6px}}

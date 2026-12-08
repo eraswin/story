@@ -5,7 +5,7 @@
 {
 const {$,$$,RM,f1,smooth,place}=Story;
 const INK='#2a2620';
-const say=(cap,o)=>{cap.innerHTML=(o.yr?`<span class="yr">${o.yr}</span>`:'')+(o.who?`<span class="who">${o.who}</span>`:'')+`<h3>${o.h}</h3><p>${o.p}</p>`};
+const say=(cap,o)=>{cap.innerHTML=(o.yr?`<span class="yr">${o.yr}</span>`:'')+(o.who?`<span class="who">${o.who}</span>`:'')+`<h3>${o.h}</h3><p>${o.p}</p>`+(o.w?`<p class="why"><b>${o.wl||'Why it mattered:'}</b> ${o.w}</p>`:'')};
 const E=D.e,W=D.w;
 /* the projections of map-data.js: a longitude and latitude in each frame */
 const llE=(lon,lat)=>{const t=E.n*(lon-E.L0)*Math.PI/180,r=E.F/Math.pow(Math.tan(Math.PI/4+lat*Math.PI/360),E.n);return [f1(E.R*r*Math.sin(t)+E.xo),f1(E.R*(r*Math.cos(t)-E.rt))]};
@@ -55,6 +55,28 @@ function track(el,steps,set,play){
   go(0);
   return {go,stop};
 }
+/* a chain of events: a track of dated steps above the picture. Each step calls show(i) to draw its picture,
+   sets the one-line title over it (ft) and writes a note that says what happened (p) and why it mattered (w),
+   with a Next button that leads on and brings the new picture into view */
+function chain(sl,steps,show){
+  const cap=$('.cap',sl),ft=$('.figt',sl);let cur=0;
+  const T=track($('.track',sl),steps,i=>{
+    cur=i;ft.textContent=steps[i].ft;show(i);
+    const s=steps[i],n=steps[i+1];
+    cap.innerHTML=`<div class="say"><span class="yr">${s.yr||s.lab}</span><h3>${s.h}</h3><p>${s.p}</p>${s.w?`<p class="why"><b>${s.wl||'Why it mattered:'}</b> ${s.w}</p>`:''}</div>`+
+     (n?`<button class="nextstep" type="button">Next: ${n.yr||n.lab} <span aria-hidden="true">→</span></button>`:'');
+  });
+  cap.addEventListener('click',e=>{
+    if(!e.target.closest('.nextstep'))return;
+    T.go(cur+1);
+    /* bring the new picture into view (the page scrolls, not the deck) */
+    const top=$('.pic',sl).getBoundingClientRect().top;if(top<0)window.scrollBy({top:top-8,behavior:RM?'auto':'smooth'});
+    const b=$('.nextstep',cap);if(b)b.focus({preventScroll:true});
+  });
+  return {go:T.go,cur:()=>cur};
+}
+/* SVG animations (SMIL) in a figure run only while it is on screen */
+function liveSvg(fig){const s=$('svg',fig);new IntersectionObserver(([e])=>e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()).observe(fig);return s}
 /* a drawn picture: viewBox, aspect ratio and content */
 function scene(fig,w,h,svg){
   fig.style.aspectRatio=`${w}/${h}`;
@@ -201,7 +223,7 @@ track($('#track2'),S,i=>{routes(fig,S[i].r,i<4?[i]:[]);marks(ov,S[i].on,prev);pr
 
 /* ---------- slide 3: 1688 to 1815, a chain of events ---------- */
 {
-const sl=$('#s3'),m=$('#m3'),d=$('#d3'),cap=$('#cap3'),ft=$('#ft3'),M=FE,ov=$('.ov',m),dov=$('.ov',d);
+const sl=$('#s3'),m=$('#m3'),d=$('#d3'),M=FE,ov=$('.ov',m),dov=$('.ov',d);
 const STEEL='color-mix(in srgb,var(--steel) 55%,var(--land))',GOLD='color-mix(in srgb,var(--gold) 80%,var(--land))';
 /* the map views, all 4:3: the Channel in 1688, Britain in 1707, Britain and the Continent in the wars */
 const V={0:[388.2,693.1,298.1,223.6],3:[225.2,487.3,464.7,348.5],4:[241.3,489.3,611.2,458.4]};
@@ -255,7 +277,7 @@ dov.innerHTML=L(1,[170,212],'The monarch')+L(1,[400,212],'Bill of Rights<small>1
  L(1,[400,560],'From 1689: only with Parliament’s consent','sm')+
  L(2,[140,212],'Wealthy lenders')+L(2,[650,212],'Bank of England<small>founded 1694</small>')+L(2,[400,545],'The government<small>at war with France</small>')+
  L(2,[395,86],'pool their money','sm')+L(2,[672,330],'lends it<small>for the war</small>','sm')+L(2,[128,330],'repays with interest<small>from taxes voted<br>by Parliament</small>','sm');
-const chips=$$('.pw',dov),dsvg=$('svg',d);
+const chips=$$('.pw',dov);
 function moveChips(){
   chips.forEach(c=>{c.style.transition='none';c.classList.remove('r')});
   dov.getBoundingClientRect();
@@ -280,40 +302,27 @@ const S=[
  {lab:'1700s',sm:'to 1815',yr:'1700s–1815',h:'Fighting France across the globe',ft:'1704 to 1815: battles abroad, the navy at sea, and one rising at home',
   p:'Now politically stable (1689), financially powerful (1694), and united at home (1707), Britain kept fighting France for global dominance for the next century – from Blenheim (1704) to Waterloo (1815).',
   wl:'Why the wars stayed abroad:',w:'Britain’s wealth funded a massive navy and European allies, keeping invading armies off British soil. The most serious exception was the Jacobite rising (1745–46), when James II’s grandson tried one last time to reclaim the throne through Scotland and was defeated at Culloden.'}];
-let cur=0,tm=null;
+let tm=null;
 /* 1707: the two kingdoms, then after a moment the one */
 function union(){
   $('[data-r="sco"]',m).style.fill=STEEL;m.classList.add('united');
-  marks(ov,['u1'],['u0','u0L']);ft.textContent=S[3].ft2;
+  marks(ov,['u1'],['u0','u0L']);$('.figt',sl).textContent=S[3].ft2;
 }
-const T=track($('#track3'),S,i=>{
-  cur=i;clearTimeout(tm);
+chain(sl,S,i=>{
+  clearTimeout(tm);
   const map=i===0||i>2;
-  m.hidden=!map;d.hidden=map;ft.textContent=S[i].ft;
+  m.hidden=!map;d.hidden=map;
   if(map){
     m.classList.remove('united');drawMap(i);
     if(i===0)routes(m,[0],[0]);
     if(i===3){marks(ov,['u0','u0L']);tm=setTimeout(union,RM?2500:1800)}
-    dsvg.pauseAnimations();
   }else{
     $$('[data-l]',d).forEach(e=>e.style.display=e.dataset.l==i?'':'none');
     if(i===1)moveChips();
-    i===2?dsvg.unpauseAnimations():dsvg.pauseAnimations();
   }
-  const s=S[i],n=S[i+1];
-  cap.innerHTML=`<div class="say"><span class="yr">${s.yr||s.lab}</span><h3>${s.h}</h3><p>${s.p}</p><p class="why"><b>${s.wl}</b> ${s.w}</p></div>`+
-   (n?`<button class="nextstep" type="button">Next: ${n.yr||n.lab} <span aria-hidden="true">→</span></button>`:'');
 });
-cap.addEventListener('click',e=>{
-  if(!e.target.closest('.nextstep'))return;
-  T.go(cur+1);
-  /* bring the new picture into view (the page scrolls, not the deck) */
-  const top=$('.pic',sl).getBoundingClientRect().top;if(top<0)window.scrollBy({top:top-8,behavior:RM?'auto':'smooth'});
-  const b=$('.nextstep',cap);if(b)b.focus({preventScroll:true});
-});
-/* the coins go round only while the 1694 diagram is on screen */
-new IntersectionObserver(([e])=>{e.isIntersecting&&cur===2?dsvg.unpauseAnimations():dsvg.pauseAnimations()}).observe(d);
-Story.onLeave(()=>{clearTimeout(tm);dsvg.pauseAnimations()});
+liveSvg(d);
+Story.onLeave(()=>clearTimeout(tm));
 }
 
 /* ---------- slide 4: the merchant's desk ---------- */
@@ -396,29 +405,42 @@ opts($('#mode5'),v=>{mode=v;tr.go(0)});
 
 /* ---------- slide 6: why Britain ---------- */
 {
-const fig=$('#m6'),cap=$('#cap6'),M=FE,vb=E.v.brit,ov=$('.ov',fig);
-const svg=M.build(fig,vb,M.rg('coal','light-dark(#2a2620,#000)','gone')+M.rg('cotton','color-mix(in srgb,#7ba5bd 70%,var(--land))','gone')+M.rg('scot','color-mix(in srgb,var(--steel) 45%,var(--land))','gone'));
-ov.innerHTML=M.lab(vb,[2.2,56.4],'North Sea','sea','island')+M.lab(vb,[-4.6,53.8],'Irish Sea','sea optl','island')+M.lab(vb,[-2.4,50.1],'English Channel','sea optl','island')+M.lab(vb,[-10.8,56.2],'Atlantic Ocean','sea optl','island')+
+const sl=$('#s6'),fig=$('#m6'),cap=$('#cap6'),ft=$('.figt',sl),M=FE,vb=E.v.brit,ov=$('.ov',fig);
+const ship=c=>{const [x,y]=M.pt(c),s=f1(vb[2]/560);return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-14,0H14L9,8H-9Z" fill="#5b3a26"/><path d="M0,1V-26" stroke="#3a2a20" stroke-width="2"/><path d="M1.5,-25L13,-5H1.5ZM-1.5,-21L-11,-5H-1.5Z" fill="#fffaf0" stroke="#3a2a20" stroke-width="1.2"/></g>`};
+const arrow=(pts,cls)=>`<path class="${cls}" d="${route(M.P(...pts))}" marker-end="url(#${cls==='wind'?'ahw6':'ahm6'})"/>`;
+const mw=f1(vb[2]/55),windHead=`<defs><marker id="ahw6" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${mw}" markerHeight="${mw}" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4f86a8"/></marker></defs>`;
+const svg=M.build(fig,vb,M.rg('coal','light-dark(#2a2620,#000)','gone')+M.rg('cotton','#2f6f9a','gone')+M.rg('scot','color-mix(in srgb,var(--steel) 45%,var(--land))','gone'),
+ windHead+`<g data-g="island">${[[-5.6,49.6],[1.9,51.2],[1.6,55.2],[-7.6,57.6],[-5.7,52.2]].map(ship).join('')}</g>`+
+ `<g data-g="damp">${[[[-12.5,54.3],[-8.8,54.0],[-4.0,53.7]],[[-12.5,52.6],[-8.0,52.6],[-3.8,53.2]],[[-12.5,55.9],[-8.5,55.4],[-4.4,54.3]]].map(p=>arrow(p,'wind')).join('')}</g>`+
+ `<g data-g="market">${arrow([[-3.1,53.4],[-6,53.1],[-8.4,51.4]],'trade')+arrow([[0.4,51.5],[2.2,52.0],[3.4,52.9]],'trade')+arrow([[-2.9,51.3],[-5.4,50.5],[-6.9,49.6]],'trade')}</g>`);
+ov.innerHTML=M.lab(vb,[2.2,56.4],'North Sea','sea','island')+M.lab(vb,[-4.6,53.8],'Irish Sea','sea optl','island')+M.lab(vb,[-2.4,50.1],'English Channel','sea optl','island')+
+ M.lab(vb,[3.1,54.3],'Royal Navy','sea','island')+
  M.off(vb,[3.6,50.6],'wars on the Continent','','island')+
  M.mk('coalbrookdale','Coalbrookdale','l','iron','coal')+M.mk('dudley','Black Country','r','iron optl','coal')+M.mk('merthyr','Merthyr','l','iron','coal')+M.mk('carron','Carron','r','iron','coal')+
  M.mk('london','London','r','port','port')+M.mk('bristol','Bristol','b','port','port')+M.mk('liverpool','Liverpool','l','port','port')+M.mk('hull','Hull','r','port optl','port')+M.mk('newcastle','Newcastle','r','port','port')+M.mk('glasgow','Glasgow','l','port','port')+
- M.mk('manchester','Manchester','r','','damp')+
+ M.mk('manchester','Manchester','r','','damp')+M.lab(vb,[-9.6,55.0],'moist Atlantic winds','sea','damp')+
  M.off(vb,[-9.0,51.0],'to the Americas','','market')+M.off(vb,[4.2,53.2],'to Europe','','market')+M.off(vb,[-7.4,49.3],'to Africa and Asia','','market');
 ov.querySelectorAll('.offmap').forEach((l,i)=>{l.dataset.k=i?'market':'island'});
 M.place(ov,vb);
 const N={
- island:{h:'An island at peace',p:'The sea kept invading armies away, and the Royal Navy ruled it. While wars and revolutions tore up the Continent, British workshops kept working.'},
- coal:{h:'Coal and iron together',p:'Coal lay under much of northern and central Britain, often with iron ore and limestone in the same hills, and many coalfields were close to the sea. Ironworks grew up on them, as at Coalbrookdale, Merthyr and Carron.'},
- water:{h:'Rivers, coasts and ports',p:'No place in Britain is more than about 70 miles from the sea. Coastal ships and rivers such as the Severn, the Trent, the Thames and the Mersey carried heavy goods cheaply long before the canals joined them up.'},
- damp:{h:'Damp air for cotton',p:'Moist winds from the Atlantic keep cotton thread supple, so it breaks less when spun. South Lancashire also had fast streams off the Pennines to turn water wheels, and the port of Liverpool for raw cotton.'},
- market:{h:'One market, and the world beyond',p:'From 1707 goods moved freely from Cornwall to the Highlands, with no tolls at county or national borders. From the ports they went out to Europe, to the colonies in the Americas, and to Africa and Asia.'}};
+ island:{ft:'The sea around Britain, guarded by the Royal Navy',h:'An island at peace',p:'The sea kept invading armies away, and the Royal Navy ruled it. While wars and revolutions tore up the Continent, British workshops kept working.',
+  w:'Mills, mines and ports were never wrecked by invading armies, so money put into them was safe.'},
+ coal:{ft:'The coalfields, with ironworks on them',h:'Coal and iron together',p:'Coal lay under much of northern and central Britain, often with iron ore and limestone in the same hills, and many coalfields were close to the sea. Ironworks grew up on them, as at Coalbrookdale, Merthyr and Carron.',
+  w:'With fuel, ore and limestone close together and near the sea, iron was cheap to make, and steam engines had their fuel close at hand.'},
+ water:{ft:'Rivers and ports: nowhere more than about 70 miles from the sea',h:'Rivers, coasts and ports',p:'No place in Britain is more than about 70 miles from the sea. Coastal ships and rivers such as the Severn, the Trent, the Thames and the Mersey carried heavy goods cheaply long before the canals joined them up.',
+  w:'Coal, iron and raw cotton could reach the works cheaply, and finished goods could reach their buyers.'},
+ damp:{ft:'Damp Atlantic winds over south Lancashire',h:'Damp air for cotton',p:'Moist winds from the Atlantic keep cotton thread supple, so it breaks less when spun. South Lancashire also had fast streams off the Pennines to turn water wheels, and the port of Liverpool for raw cotton.',
+  w:'This is why the cotton industry gathered in Lancashire, around Manchester.'},
+ market:{ft:'One market at home, and ports open to the world',h:'One market, and the world beyond',p:'From 1707 goods moved freely from Cornwall to the Highlands, with no tolls at county or national borders. From the ports they went out to Europe, to the colonies in the Americas, and to Africa and Asia.',
+  w:'The more a mill could sell, the more it paid to use machines, and Britain’s markets kept growing.'}};
 let prev=[];
 function lay(v){
   const on={island:['island'],coal:['coal'],water:['port'],damp:['damp'],market:['port','market']}[v];
   marks(ov,on,prev);prev=on;
   $('[data-r="coal"]',fig).classList.toggle('gone',v!=='coal');$('[data-r="cotton"]',fig).classList.toggle('gone',v!=='damp');$('[data-r="scot"]',fig).classList.toggle('gone',v!=='market');
   $('.riv',svg).classList.toggle('hi',v==='water');
-  say(cap,N[v]);
+  $$('[data-g]',svg).forEach(g=>g.classList.toggle('on',g.dataset.g===v));
+  ft.textContent=N[v].ft;say(cap,N[v]);
 }
 opts($('#lay6'),lay);lay('island');
 }
@@ -627,23 +649,101 @@ track($('#track12'),S,i=>{
 },$('#play12'));
 }
 
-/* ---------- slide 13: America's first mills ---------- */
+/* ---------- slide 13: America's first mills, a chain of events ---------- */
 {
-const fig=$('#m13'),cap=$('#cap13'),M=FW,vb=W.v.nea,ov=$('.ov',fig);
+const sl=$('#s13'),m=$('#m13'),d=$('#d13'),M=FW,mov=$('.ov',m),dov=$('.ov',d);
+const ATL=[860,45.5,1000,750],NEA=[1014,449.1,92,69],dv=[0,0,800,500];
+const L=(pt,t,cls='')=>lbx(dv,pt,t,cls);
+const mv=(path,n,dur,r,fill,stroke)=>RM?'':Array.from({length:n},(_,j)=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${f1(-j*dur/n)}s" path="${path}"/></circle>`).join('');
+const spin=(cx,cy,dur,dir=1)=>RM?'':`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${dir*360} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>`;
+
+/* 1780s: Evans's mill, in section: grain goes up the elevator, through the millstones and along the screw */
+const GRAIN='M690,424L592,430L592,104L432,104L432,262M432,300L432,398L322,398';
+const evans=`<rect width="800" height="500" fill="#e9e4d8"/><rect y="440" width="800" height="60" fill="#b9a77f"/><path d="M0,452H262V500H0Z" fill="#7ba5bd"/>
+ <path d="M240,80L435,26L630,80Z" fill="#8a6a4a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="250" y="80" width="370" height="360" fill="#f4ecd8" stroke="${INK}" stroke-width="4"/><path d="M250,200H620M250,320H620" stroke="${INK}" stroke-width="3"/>
+ <g>${Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return `<path d="M170,380L${f1(170+60*Math.cos(a))},${f1(380+60*Math.sin(a))}" stroke="#6b4a2e" stroke-width="5"/>`}).join('')}<circle cx="170" cy="380" r="62" fill="none" stroke="#6b4a2e" stroke-width="8"/>${spin(170,380,6,-1)}</g>
+ <path d="M178,380H250" stroke="#6b4a2e" stroke-width="7"/>
+ <path d="M580,100V428M604,100V428" stroke="#6b4a2e" stroke-width="3"/><circle cx="592" cy="100" r="13" fill="#cdb98f" stroke="${INK}" stroke-width="3"/><circle cx="592" cy="428" r="13" fill="#cdb98f" stroke="${INK}" stroke-width="3"/>
+ ${Array.from({length:10},(_,k)=>`<rect x="604" y="${118+k*31}" width="11" height="9" fill="#8a6a4a"/>`).join('')}
+ <path d="M412,124H452L440,150H424Z" fill="#cdb98f" stroke="${INK}" stroke-width="2.5"/><path d="M432,150V258" stroke="#8a6a4a" stroke-width="4"/>
+ <ellipse cx="432" cy="272" rx="62" ry="11" fill="#9a9a92" stroke="${INK}" stroke-width="3"/><ellipse cx="432" cy="290" rx="62" ry="11" fill="#b1b1a8" stroke="${INK}" stroke-width="3"/><path d="M432,301V316" stroke="#8a6a4a" stroke-width="4"/>
+ <rect x="322" y="386" width="122" height="24" rx="12" fill="#cdb98f" stroke="${INK}" stroke-width="3"/>${Array.from({length:7},(_,k)=>`<path d="M${332+k*16},388l8,20" stroke="#6b4a2e" stroke-width="2.5"/>`).join('')}
+ ${[270,300].map(x=>`<rect x="${x}" y="402" width="26" height="36" rx="5" fill="#a77b4f" stroke="${INK}" stroke-width="2.5"/>`).join('')}
+ <g transform="translate(700,422)"><rect x="-44" y="-26" width="88" height="22" fill="#8a5a32" stroke="${INK}" stroke-width="2.5"/>${[-26,0,26].map(x=>`<ellipse cx="${x}" cy="-32" rx="13" ry="10" fill="#e2cf9a" stroke="${INK}" stroke-width="2"/>`).join('')}<circle cx="-26" cy="2" r="11" fill="#6b4a2e"/><circle cx="26" cy="2" r="11" fill="#6b4a2e"/></g>
+ ${mv(GRAIN,6,6,6,'#e2b648','#8a6512')}`;
+const evansL=L([170,290],'Water wheel')+L([700,360],'Grain in')+L([700,250],'Elevator<small>lifts it</small>')+L([486,228],'Millstones<small>grind it</small>')+
+ L([392,360],'Screw<small>carries the flour</small>')+L([284,470],'Flour out');
+
+/* 1793: the gin, opened up: teeth pull the fibre through the slots, the seeds stay behind */
+const fluff=(x,y,seed)=>`<circle cx="${x}" cy="${y}" r="11" fill="#fbf8f0" stroke="#c9c2b0" stroke-width="1.5"/>${seed?`<circle cx="${x+2}" cy="${y+1}" r="3.5" fill="#3a2a20"/>`:''}`;
+const teeth=Array.from({length:18},(_,k)=>{const a=k*Math.PI/9;return `<path d="M${f1(395+55*Math.cos(a))},${f1(265+55*Math.sin(a))}L${f1(395+68*Math.cos(a+.12))},${f1(265+68*Math.sin(a+.12))}" stroke="#4a4f57" stroke-width="4"/>`}).join('');
+const brush=Array.from({length:14},(_,k)=>{const a=k*Math.PI/7;return `<path d="M${f1(500+28*Math.cos(a))},${f1(265+28*Math.sin(a))}L${f1(500+44*Math.cos(a))},${f1(265+44*Math.sin(a))}" stroke="#6b4a2e" stroke-width="3"/>`}).join('');
+const gin=`<rect width="800" height="500" fill="#e9e4d8"/><rect y="430" width="800" height="70" fill="#cdbf9f"/>
+ <rect x="280" y="150" width="290" height="240" fill="#a77b4f" stroke="${INK}" stroke-width="4"/><rect x="296" y="166" width="258" height="208" fill="#efe3c8"/>
+ <path d="M240,62H350L336,166H296Z" fill="#c9a77a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+ ${[[268,84],[296,80],[324,86],[282,108],[310,112],[300,138],[318,152],[306,180],[314,214],[306,250]].map(([x,y],k)=>fluff(x,y,true)).join('')}
+ ${Array.from({length:6},(_,k)=>`<rect x="330" y="${180+k*30}" width="7" height="22" fill="#6b4a2e"/>`).join('')}
+ <g><circle cx="395" cy="265" r="55" fill="#8a8f96" stroke="${INK}" stroke-width="3"/>${teeth}<circle cx="395" cy="265" r="8" fill="${INK}"/>${spin(395,265,3)}</g>
+ <g><circle cx="500" cy="265" r="28" fill="#a77b4f" stroke="${INK}" stroke-width="3"/>${brush}${spin(500,265,1.6,-1)}</g>
+ <path d="M570,250H604V282H570" fill="#efe3c8" stroke="${INK}" stroke-width="3"/>
+ ${[[640,300],[664,296],[688,304],[652,318],[676,322],[700,318],[664,338],[688,340]].map(([x,y])=>fluff(x,y,false)).join('')}
+ ${[[290,418],[302,424],[316,420],[296,430],[310,434],[324,428],[284,432]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="#3a2a20"/>`).join('')}
+ <path d="M306,374V398" stroke="#6b4a2e" stroke-width="3" stroke-dasharray="4 4"/>
+ <circle cx="600" cy="176" r="20" fill="none" stroke="${INK}" stroke-width="5"/><path d="M600,176L616,160L634,160" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+const ginL=L([146,92],'Seed cotton in')+L([438,446],'Teeth pull the fibre<small>through slots too narrow for seeds</small>','sm')+L([150,470],'Seeds left behind','sm')+L([672,258],'Clean fibre out');
+
+/* 1801: locks made alike go into either musket */
+const lock=`<path d="M0,0H44V18H0Z" fill="#6b7280" stroke="${INK}" stroke-width="2.5"/><path d="M8,0C4,-14 14,-22 24,-18" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="9" r="3.5" fill="${INK}"/>`;
+const musket=y=>`<g transform="translate(300,${y})"><path d="M0,-22L130,-10L196,-6V14L130,10L0,26Z" fill="#8a5a32" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="196" y="-6" width="270" height="10" fill="#5b616b" stroke="${INK}" stroke-width="2"/><rect x="196" y="4" width="220" height="8" fill="#8a5a32" stroke="${INK}" stroke-width="2"/><rect x="146" y="-14" width="46" height="20" fill="none" stroke="#b5452b" stroke-width="2" stroke-dasharray="4 3"/></g>`;
+const fly=(tx,ty,delay,inner)=>RM?`<g transform="translate(${tx},${ty})">${inner}</g>`:`<g>${inner}<animateTransform attributeName="transform" type="translate" from="0 0" to="${tx} ${ty}" begin="${delay}s" dur="1.3s" fill="freeze"/></g>`;
+const parts=`<rect width="800" height="500" fill="#e9e4d8"/>
+ <rect x="50" y="250" width="190" height="170" fill="#b08a5a" stroke="${INK}" stroke-width="3"/><path d="M50,290H240M50,350H240" stroke="#8a6a44" stroke-width="2"/>
+ ${musket(170)}${musket(360)}
+ <g transform="translate(120,272)">${lock}</g>
+ <g transform="translate(120,330)">${fly(327,-173,.6,lock)}</g>
+ <g transform="translate(120,388)">${fly(327,-42,1.8,lock)}</g>`;
+const partsL=L([145,446],'Spare locks<small>all made alike</small>')+L([640,128],'Musket 1')+L([640,318],'Musket 2');
+
+/* the maps */
+const SL=M.P('london',[1.4,51.3],[-2,50.0],[-12,48.6],[-30,46.5],[-50,43.5],[-66,41.2],'newyork');
+const SP=M.P('newyork',[-72.9,41.05],[-71.6,41.4],'pawtucket');
 const HUD=M.P('newyork',[-73.93,40.95],[-73.96,41.3],[-73.98,41.7],[-73.95,42.0],[-73.85,42.3],'albany');
-M.build(fig,vb,'',rt(HUD,0));
-ov.innerHTML=M.lab(vb,[-70.6,40.2],'Atlantic Ocean')+M.lab(vb,[-73.1,40.82],'Long Island','reg opt')+
- M.mk('newyork','New York','l')+M.mk('albany','Albany','r')+M.mk('philadelphia','Philadelphia','l','optl')+M.mk('newportde','','r')+M.mk('pawtucket','','r')+M.mk('newhaven','','r')+M.mk('boston','','l');
-M.place(ov,vb);
-const PT=[
- {lab:'Delaware, 1785',pt:[-75.75,39.2],h:'Oliver Evans’s automatic mill',p:'At his mill on Red Clay Creek in Delaware, Oliver Evans used elevators and screw conveyors to carry grain through every stage of milling, almost without hands. His book on milling spread the idea.'},
- {lab:'Pawtucket, 1793',pt:[-71.0,41.0],h:'Slater’s mill',p:'Slater began spinning in 1790 for the Providence merchants Almy and Brown, using water power from the Blackstone River. Their mill building at Pawtucket was finished in 1793, and families came to work in it, children too.'},
- {lab:'New Haven, 1801',pt:[-72.9,42.05],h:'Whitney’s muskets',p:'Whitney’s armoury near New Haven made muskets for the US government. In 1801 he showed officials parts that seemed to fit any musket; historians now think the show was staged, and truly interchangeable parts came from the government armouries in the 1820s.'},
- {lab:'Hudson, 1807',pt:[-75.6,42.2],h:'The Clermont',p:'Fulton’s Clermont steamed the 150 miles from New York to Albany in about 32 hours, against the current. River traffic no longer had to wait for the wind.'},
- {lab:'Boston, 1807',pt:[-70.6,43.3],h:'Embargo and war',p:'The Embargo of 1807 emptied the ports of New England, and the war of 1812 cut trade with Britain again. Merchants put their money into mills instead: in 1814 the Boston Manufacturing Company at Waltham opened a mill that both spun and wove cotton by water power.'}];
-PT.forEach(p=>{[p.x,p.y]=M.pt(p.pt)});
-taps(fig,PT,vb,(p,i)=>{routes(fig,i===3?[0]:[],i===3?[0]:[]);say(cap,{h:p.h,p:p.p})});
-say(cap,{h:'Where America’s industry began',p:'Most early American mills stood in the north-east, where rivers falling from the hills could turn water wheels. Tap a place.'});
+const TR=M.P([-70.2,41.8],[-60,43.2],[-40,46.5],[-20,48.6],[-7,49.6],[-1.5,50.4]);
+function map(vb,over,lab){m.hidden=false;d.hidden=true;M.build(m,vb,'',over);mov.innerHTML=lab;M.place(mov,vb)}
+function diagram(svg,lab){m.hidden=true;d.hidden=false;scene(d,800,500,svg);dov.innerHTML=lab;$('svg',d).setCurrentTime(0)}
+const X=(c,s)=>{const [x,y]=M.pt(c);return `<path d="M${x-s},${y-s}L${x+s},${y+s}M${x+s},${y-s}L${x-s},${y+s}" stroke="var(--hot)" stroke-width="${f1(s/2.2)}" stroke-linecap="round"/>`};
+
+const S=[
+ {lab:'1780s',sm:'Evans',h:'A mill that runs itself',ft:'1780s: in Oliver Evans’s mill, machines move the grain from start to finish',
+  p:'At his mill on Red Clay Creek in Delaware, Oliver Evans used a water wheel to drive elevators and screw conveyors. They carried the grain up, through the millstones and out as flour, almost without hands.',
+  w:'Machines, not people, moved the work from one stage to the next: an early step towards the assembly line.'},
+ {lab:'1789',sm:'Slater',h:'A mill carried in his head',ft:'1789: Samuel Slater sails from Britain to New York',
+  p:'Samuel Slater had worked in an English cotton mill run on Arkwright’s system. Britain banned skilled workers and machines from leaving, so he memorised the machines and sailed to New York in 1789. From 1790 he built them for merchants in Providence, and their mill at Pawtucket, driven by the Blackstone River, was finished in 1793.',
+  w:'Britain’s secret was out. Water-powered mills spread along the fast rivers of the north-east, which is why American industry began there.'},
+ {lab:'1793',sm:'the gin',h:'The cotton gin',ft:'1793: Eli Whitney’s gin pulls cotton fibre away from its seeds',
+  p:'In Whitney’s gin, wire teeth on a turning drum pulled the fibre through slots too narrow for the seeds, and a brush swept it off the teeth. With a gin, one worker could clean far more cotton than by hand.',
+  w:'Cotton became cheap. Planting spread across the South, worked by enslaved people, and the mills of Britain and New England had all the raw cotton they could spin.'},
+ {lab:'1801',sm:'muskets',h:'Parts made alike',ft:'1801: make every part the same, and any lock fits any musket',
+  p:'Whitney promoted interchangeable parts for the army’s muskets: if every part was made the same, a broken gun could be mended with a spare. His show for officials in 1801 was probably staged; the government armouries made the idea work in the 1820s.',
+  w:'Parts that fit any machine could be made in quantity and put together quickly: another root of mass production.'},
+ {lab:'1807',sm:'Clermont',h:'Steam on the Hudson',ft:'1807: the Clermont steams up the Hudson from New York to Albany',
+  p:'Robert Fulton’s Clermont, driven by a Boulton and Watt engine, carried passengers the 150 miles from New York to Albany in about 32 hours, against the current.',
+  w:'Boats no longer had to wait for the wind. Steamboats soon carried people and goods on America’s great rivers.'},
+ {lab:'1812',sm:'war',yr:'1807–1815',h:'Cut off from Europe',ft:'1807 to 1815: trade with Europe cut, and a new kind of mill at Waltham',
+  p:'The Embargo Act of 1807 kept American ships out of every foreign port, and in 1812 the United States went to war with Britain. With British goods cut off, merchants put their money into mills: in 1814 the Boston Manufacturing Company opened a mill at Waltham where raw cotton went in and finished cloth came out.',
+  w:'Unable to buy British goods, Americans made their own. This, the chapter says, was the real start of America’s Industrial Revolution.'}];
+chain(sl,S,i=>{
+  if(i===0)diagram(evans,evansL);
+  else if(i===1){map(ATL,rt(SL,0)+rt(SP,0),M.lab(ATL,[-2.5,53.2],'Britain','tag')+M.lab(ATL,[-38,40],'Atlantic Ocean')+
+    M.mk('london','','r')+M.mk('newyork','New York, 1789','b')+M.mk('pawtucket','Pawtucket','t'));routes(m,[0],[0])}
+  else if(i===2)diagram(gin,ginL);
+  else if(i===3)diagram(parts,partsL);
+  else if(i===4){map(NEA,rt(HUD,0),M.mk('newyork','New York','l')+M.mk('albany','Albany','r')+M.lab(NEA,[-74.75,41.6],'Hudson River','sea')+M.lab(NEA,[-72.3,40.3],'Atlantic Ocean'));routes(m,[0],[0])}
+  else{map(ATL,rt(TR,null,'dash on')+X([-38,46.8],14),M.lab(ATL,[-2.5,53.2],'Britain','tag')+M.lab(ATL,[-82,39.5],'United States','tag')+
+    M.off(ATL,[-38,43.6],'Trade cut, 1807–1815')+M.mk([-71.24,42.38],'Waltham, 1814','t'))}
+});
+liveSvg(d);
 }
 
 /* ---------- slide 14: mill and mine ---------- */
@@ -692,23 +792,71 @@ opts($('#place14'),v=>{$('#w-mill',fig).classList.toggle('off',v!=='mill');$('#w
 tp.btns.forEach((b,i)=>{b.hidden=all[i].m!=='mill'});say(cap,N.mill);
 }
 
-/* ---------- slide 15: protest ---------- */
+/* ---------- slide 15: protest, a chain of events ---------- */
 {
-const fig=$('#m15'),cap=$('#cap15'),M=FE,vb=E.v.eng,ov=$('.ov',fig);
-M.build(fig,vb);
-ov.innerHTML=M.mk('nottingham','','r')+M.mk('rawfolds','','r')+M.mk('westhoughton','','r')+M.mk('york','','r')+M.mk('manchester','','r')+M.mk('london','','r')+M.mk('tolpuddle','','r')+M.lab(vb,[2.3,53.4],'North Sea','sea opt');
-M.place(ov,vb);
-const PT=[
- {lab:'Nottingham',yr:'1811',pt:[-0.1,52.25],h:'The stocking knitters',p:'From March 1811 framework knitters around Nottingham broke the stocking frames of masters who cut wages or made cheap, shoddy goods. Letters signed ‘Ned Ludd’ warned the owners.'},
- {lab:'Yorkshire',yr:'1812',pt:[-1.5,54.4],h:'The croppers',p:'In the West Riding, croppers, who finished woollen cloth by hand, smashed the new shearing frames. In April 1812 they attacked Rawfolds Mill, where the owner and soldiers fought them off; two attackers died.'},
- {lab:'Lancashire',yr:'1812',pt:[-3.9,53.6],h:'The weavers',p:'Handloom weavers attacked mills with power looms. Westhoughton mill was burned in April 1812.'},
- {lab:'York',yr:'1813',pt:[0.5,53.75],h:'The trials',p:'In January 1813 a special court at York tried the Yorkshire Luddites. Many were hanged or transported, and the movement faded, though outbreaks came again until 1816.'},
- {lab:'Manchester',yr:'1830',pt:[-2.3,52.95],h:'A union of all trades',p:'John Doherty, a cotton spinner, set up the National Association for the Protection of Labour in Manchester in 1830, to join workers of many trades together.'},
- {lab:'London',yr:'1834',pt:[0.6,51.3],h:'The Grand National',p:'The Grand National Consolidated Trades Union, inspired by Robert Owen, was founded in London in February 1834. It grew fast but collapsed within the year.'},
- {lab:'Tolpuddle',yr:'1834',pt:[-2.3,50.38],h:'The Tolpuddle Martyrs',p:'Six farm labourers formed a union in this Dorset village. In 1834 they were sentenced to seven years’ transportation to Australia for swearing a secret oath. After mass protests they were pardoned in 1836.'}];
-PT.forEach(p=>{[p.x,p.y]=M.pt(p.pt)});
-taps(fig,PT,vb,p=>say(cap,{yr:p.yr,h:p.h,p:p.p}));
-say(cap,{h:'Workers fight back',p:'From breaking machines to forming unions. Tap a place.'});
+const sl=$('#s15'),m=$('#m15'),d=$('#d15'),M=FE,mov=$('.ov',m),dov=$('.ov',d);
+const ENG=[329.8,630.9,270.9,203.2],dv=[0,0,800,450],lv=[0,0,800,320];
+const L=(pt,t,cls='')=>lbx(dv,pt,t,cls);
+function map(over,lab){m.hidden=false;d.hidden=true;M.build(m,ENG,'',over);mov.innerHTML=lab;M.place(mov,ENG)}
+function diagram(svg,lab,h=450){m.hidden=true;d.hidden=false;scene(d,800,h,svg);dov.innerHTML=lab}
+
+/* 1824 to 1830: one worker against an employer tips the balance; many together level it */
+const person=(x,big,coat,hat)=>big?
+ `<g transform="translate(${x},292)"><path d="M-30,0L-24,-92Q0,-106 24,-92L30,0Z" fill="${coat}" stroke="${INK}" stroke-width="3"/><circle cy="-114" r="19" fill="#e8c9a6" stroke="${INK}" stroke-width="3"/><rect x="-17" y="-160" width="34" height="30" fill="${INK}"/><rect x="-26" y="-134" width="52" height="7" fill="${INK}"/></g>`:
+ `<g transform="translate(${x},292)"><path d="M-17,0L-14,-56Q0,-64 14,-56L17,0Z" fill="${coat}" stroke="${INK}" stroke-width="2.5"/><circle cy="-73" r="13" fill="#e8c9a6" stroke="${INK}" stroke-width="2.5"/><path d="M-14,-78Q0,-94 14,-78Z" fill="${hat}"/></g>`;
+const WK=[[600,'#6b7f5a','#3a2a20'],[640,'#8a5a32','#2a2620'],[560,'#46566a','#3a2a20'],[520,'#7a4a6a','#2a2620'],[480,'#5b6b7a','#3a2a20']];
+const seesaw=`<rect width="800" height="450" fill="#e9e4d8"/><rect y="410" width="800" height="40" fill="#cdbf9f"/>
+ <path d="M400,302L352,410H448Z" fill="#8a7a64" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+ <g id="beam15" style="transform-box:view-box;transform-origin:400px 300px;transition:transform .6s ease-in-out">
+  <rect x="120" y="292" width="560" height="16" rx="4" fill="#a77b4f" stroke="${INK}" stroke-width="3"/>
+  ${person(190,true,'#2f3a48')}${WK.map(([x,c,h],j)=>`<g class="wk" style="transition:opacity .4s">${person(x,false,c,h)}</g>`).join('')}
+ </g>`;
+const seesawL=L([190,70],'Employer')+`<span class="lbx" data-n="1" style="${at(dv,[600,70])}">One worker alone<small>easy to sack and replace</small></span><span class="lbx off" data-n="5" style="${at(dv,[600,70])}">Workers together<small>can bargain over wages and hours</small></span>`;
+let tm=null;
+function balance(){
+  const beam=$('#beam15',d),wk=$$('.wk',d);let n=RM?5:1;
+  const set=()=>{wk.forEach((w,j)=>w.style.opacity=j<n?1:0);beam.style.transform=`rotate(${-12+(n-1)*3}deg)`;
+    $$('[data-n]',dov).forEach(e=>e.classList.toggle('off',+e.dataset.n!==(n<5?1:5)))};
+  beam.style.transition='none';set();beam.getBoundingClientRect();beam.style.transition='';
+  if(!RM)tm=setInterval(()=>{if(n>=5){clearInterval(tm);return}n++;set()},700);
+}
+
+/* 1799 to 1871: from a crime to a right */
+const xy=y=>f1(60+(y-1799)*640/72);
+const law=`<rect width="800" height="320" fill="#e9e4d8"/><g transform="translate(0,-60)">
+ <rect x="60" y="200" width="${xy(1824)-60}" height="44" fill="#b5452b"/><rect x="${xy(1824)}" y="200" width="${xy(1871)-xy(1824)}" height="44" fill="#e2b648"/><rect x="${xy(1871)}" y="200" width="${770-xy(1871)}" height="44" fill="#3d7a52"/>
+ <rect x="60" y="200" width="710" height="44" fill="none" stroke="${INK}" stroke-width="3"/>
+ ${[[1799,1],[1812,0],[1824,1],[1834,0],[1871,1]].map(([y,dn])=>`<path d="M${xy(y)},${dn?244:200}V${dn?280:164}" stroke="${INK}" stroke-width="2.5"/>`).join('')}</g>`;
+const LL=(pt,t,cls='')=>lbx(lv,[pt[0],pt[1]-60],t,cls);
+const lawL=LL([90,312],'1799<small>unions banned</small>')+LL([xy(1812),134],'1812<small>Luddites</small>')+LL([xy(1824),312],'1824<small>ban lifted</small>')+LL([xy(1834),134],'1834<small>Tolpuddle</small>')+LL([xy(1871),312],'1871<small>unions legal</small>')+
+ LL([f1((60+xy(1824))/2),222],'Banned','dk')+LL([f1((xy(1824)+xy(1871))/2),222],'Allowed, but limited')+LL([735,222],'Legal','dk');
+
+const AUS=M.P('tolpuddle',[-3.0,50.45],[-4.3,50.15],[-5.9,49.95]);
+const S=[
+ {lab:'1811',sm:'Nottingham',h:'The stocking knitters',ft:'1811: frame breaking begins around Nottingham',
+  p:'From March 1811 framework knitters around Nottingham broke the stocking frames of masters who cut wages or made cheap, shoddy goods. Letters signed ‘Ned Ludd’ warned the owners.',
+  w:'Unions were banned and wartime bread was dear. Breaking the frames of the worst masters was a way to put pressure on all of them.'},
+ {lab:'1812',sm:'crushed',yr:'1812–1813',h:'Machine breaking spreads, and is crushed',ft:'1812 to 1813: attacks in Yorkshire and Lancashire, then the trials at York',
+  p:'In April 1812 Yorkshire croppers attacked Rawfolds Mill, where the owner and soldiers fought them off, and Lancashire weavers burned Westhoughton mill. Parliament made frame breaking punishable by death, and in January 1813 a special court at York tried the Yorkshire Luddites: many were hanged or transported.',
+  w:'Smashing machines could not stop them, and the government answered with soldiers and the gallows. The movement faded by 1816, and workers looked for other ways to defend themselves.'},
+ {lab:'1824',sm:'bargaining',yr:'1824–1830',h:'From breaking to bargaining',ft:'1824 to 1830: workers join together to bargain',
+  p:'In 1824 Parliament repealed the Combination Acts, which had banned workers from combining; a new act in 1825 allowed unions but tightly limited them. Artisans and skilled workers formed Friendly Societies, and in 1830 John Doherty, a cotton spinner, set up the National Association for the Protection of Labour in Manchester to join workers of many trades.',
+  w:'One worker alone could be sacked and replaced. Many together could bargain with employers over wages and hours.'},
+ {lab:'1834',sm:'Tolpuddle',h:'The Grand National and the Tolpuddle Martyrs',ft:'1834: a union of all trades in London, and six labourers sentenced in Dorset',
+  p:'The Grand National Consolidated Trades Union, inspired by Robert Owen, was founded in London in February 1834. Six farm labourers at Tolpuddle in Dorset, who had formed a union and sought to join it, were sentenced to seven years’ transportation to Australia for swearing a secret oath.',
+  w:'The sentence was meant to frighten workers away from unions. The Grand National collapsed within the year, but mass protests won the six a pardon in 1836.'},
+ {lab:'1871',sm:'legal',h:'Unions made legal',ft:'1799 to 1871: from a crime to a right',
+  p:'The Trade Union Act of 1871 made trade unions legal and protected their funds.',
+  w:'It had taken more than 70 years, from the Combination Act of 1799, for the law to accept that workers could organise.'}];
+chain(sl,S,i=>{
+  clearInterval(tm);
+  if(i===0)map('',M.mk('nottingham','Nottingham','r'));
+  else if(i===1)map('',M.mk('westhoughton','Westhoughton','l')+M.mk('rawfolds','Rawfolds','b')+M.mk('york','York','r'));
+  else if(i===2){diagram(seesaw,seesawL);balance()}
+  else if(i===3){map(rt(AUS,0,'dash'),M.mk('london','London','r')+M.mk('tolpuddle','Tolpuddle','t')+M.off(ENG,[-4.2,50.32],'to Australia'));routes(m,[0],[0])}
+  else diagram(law,lawL,320);
+});
+Story.onLeave(()=>clearInterval(tm));
 }
 
 /* ---------- slide 16: the railway age ---------- */
@@ -832,29 +980,43 @@ track($('#track19'),S,i=>{
 },$('#play19'));
 }
 
-/* ---------- slide 20: the Continent ---------- */
+/* ---------- slide 20: the Continent, each problem beside its answer ---------- */
 {
-const fig=$('#m20'),cap=$('#cap20'),M=FE,vb=E.v.cont,ov=$('.ov',fig);
-M.build(fig,vb);
-ov.innerHTML=M.mk('austerlitz','','r','war','slow')+M.mk('jena','','r','war','slow')+M.mk('leipzig','','r','war','slow')+M.mk('waterloo','','r','war','slow')+
- M.mk('brussels','','r','','fast')+M.mk('nuremberg','','r','','fast')+M.mk('paris','Paris','l','','fast')+M.mk('berlin','','r','','fast');
-M.place(ov,vb);
-const PT=[
- {m:'slow',lab:'Many small states',pt:[8.6,49.7],h:'Many small states',p:'After 1815 Germany was still split into 39 states, each with its own tolls, coins and rules. Goods going up the Rhine paid toll after toll.'},
- {m:'slow',lab:'Little coal',pt:[3.6,46.6],h:'Little coal, much wood',p:'France had far less coal than Britain, and what it had lay far from its iron and its cities. Wood stayed the main fuel.'},
- {m:'slow',lab:'Proud nobles',pt:[-0.2,44.8],h:'Proud nobles',p:'Nobles thought trade beneath them. In France before 1789 a noble could even lose his rank by going into trade.'},
- {m:'slow',lab:'Wars',pt:[16.6,49.9],h:'War after war',p:'From 1792 to 1815 armies crossed Europe again and again: Austerlitz (1805), Jena (1806), Leipzig (1813) and at last Waterloo (1815).'},
- {m:'slow',lab:'Blockade',pt:[-5.6,46.2],h:'The Continental System',p:'In 1806 Napoleon closed Europe’s ports to British goods, and the Royal Navy blockaded France’s coasts. Trade withered on both sides.'},
- {m:'fast',lab:'Roads',pt:[8.0,46.0],h:'Roads and canals',p:'Napoleon’s armies needed roads: he built highways across the Alps, such as the Simplon road, finished in 1805.'},
- {m:'fast',lab:'Railways',pt:[5.5,53.4],h:'Railways with state help',p:'The first Continental steam railways opened in 1835, from Brussels to Mechelen and from Nuremberg to Fürth. Most lines were built with state money or state guarantees.'},
- {m:'fast',lab:'Napoleon’s Code',pt:[0.0,47.2],h:'The Civil Code',p:'Napoleon’s Civil Code of 1804 set out equality before the law, property rights and contracts, in France and the lands it ruled.'},
- {m:'fast',lab:'Technical schools',pt:[15.5,54.6],h:'Schools for engineers',p:'France’s École polytechnique (1794) and the Trade Institute in Berlin (1821) trained engineers for the state and for industry.'},
- {m:'fast',lab:'British skills',pt:[-2.2,52.3],h:'British secrets get out',p:'British workers were free to go abroad from 1824, and machines could be exported from 1843. Before that, many were smuggled out anyway.'}];
-PT.forEach(p=>{[p.x,p.y]=M.pt(p.pt)});
-const tp=taps(fig,PT,vb,p=>say(cap,{who:p.m==='slow'?'Why it was slow':'How it caught up',h:p.h,p:p.p}));
-const N={slow:{who:'Before 1815',h:'Why it was slow',p:'The same four kinds of reason the chapter gives: political, geographical, social and historical. Tap a label.'},fast:{who:'After 1815',h:'How it caught up',p:'States planned what Britain had done by chance. Tap a label.'}};
-let prev=[];
-function show(v){tp.btns.forEach((b,i)=>{b.hidden=PT[i].m!==v});tp.clear();marks(ov,[v],prev);prev=[v];say(cap,N[v])}
+const box=$('#pairs20'),cap=$('#cap20');
+const R=[
+ {k:'pol',tag:'Political',a:'Many small states, each with its own tolls',b:'The state steps in: railways built with state help',
+  ah:'Many small states',ap:'Central Europe was split into tiny states. After 1815 Germany alone still had 39, each with its own tolls, coins and rules, so goods going up the Rhine paid toll after toll.',
+  bh:'The state steps in',bp:'Following Napoleon’s example, rulers took a direct part in economic life. In almost every Continental country the railways were built with state money or state guarantees, and in 1834 most German states removed the tolls between them.'},
+ {k:'geo',tag:'Geographical',a:'Little coal, poor roads, few navigable rivers',b:'New roads and canals, then railways from the 1840s',
+  ah:'Little coal, poor transport',ap:'Coal was not plentiful, wood stayed the main fuel, and little coal was mined. Roads were poor, and there were fewer navigable rivers than in Britain.',
+  bh:'Roads, canals and railways',bp:'Napoleon’s wars left new roads and canals, such as the Simplon road over the Alps, finished in 1805. After 1840 railways widened markets, and later the coalfields of Belgium, the Ruhr and northern France were mined on a large scale.'},
+ {k:'soc',tag:'Social',a:'Nobles thought trade beneath them',b:'Napoleon’s Code: free contracts and joint-stock companies',
+  ah:'Proud nobles',ap:'Class lines were sharper than in Britain. Nobles thought investing in industry would damage their rank; in France before 1789 a noble could even lose his rank by going into trade.',
+  bh:'Napoleon’s Code',bp:'The Civil Code of 1804 gave equality before the law and freedom of contract. That led to joint-stock companies, which pooled the money of many investors.'},
+ {k:'his',tag:'Historical',a:'War after war, 1792 to 1815, and the blockade',b:'Peace after 1815, and almost twice as many people',
+  ah:'War after war',ap:'From 1792 to 1815 armies crossed Europe again and again, destroying workshops. From 1806 Napoleon’s Continental System closed Europe’s ports to British goods, and the Royal Navy swept French merchant ships from the sea.',
+  bh:'Peace, and more people',bp:'After 1815 the great wars were over. In the first half of the 19th century Europe’s population almost doubled, giving industry both workers and customers.'},
+ {k:'tec',tag:'Technological',a:'Britain kept its machines and skilled workers at home',b:'Technical schools, and British skills free to leave',
+  ah:'British secrets',ap:'British artisans could not emigrate until 1824, and new machines could not be exported until 1843.',
+  bh:'Schools, and copying',bp:'Continental states reformed their schools to train engineers, such as France’s École polytechnique (1794) and the Trade Institute in Berlin (1821). From 1824 and 1843 British workers and machines could leave freely; before that, many were smuggled out.'}];
+box.innerHTML=`<div class="hdr" aria-hidden="true"><span>Before 1815: the problem</span><span></span><span>After 1815: the answer</span></div>`+
+ R.map((r,i)=>`<button class="pair" type="button" data-i="${i}" aria-pressed="false"><span class="pa"><span class="tg ${r.k}">${r.tag}</span>${r.a}</span><span class="arr" aria-hidden="true">→</span><span class="pb"><span style="--d:${f1(i*.15)}s">${r.b}</span></span></button>`).join('');
+const N={
+ slow:{who:'Before 1815',h:'Why it was slow',p:'The Continent lacked what had helped Britain: one open market, coal and cheap transport, respect for trade, peace, and the new machines. Tap a problem.'},
+ fast:{who:'After 1815',h:'How it caught up',p:'Each problem found an answer, very often from the state. Tap a row.',wl:'In short:',w:'The Continent industrialised by plan, while Britain had done it almost by chance.'}};
+let mode='slow';
+box.addEventListener('click',e=>{
+  const b=e.target.closest('.pair');if(!b)return;
+  $$('.pair',box).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const r=R[+b.dataset.i];
+  say(cap,mode==='slow'?{who:'The problem · '+r.tag,h:r.ah,p:r.ap}:{who:'The answer · '+r.tag,h:r.bh,p:r.bp});
+});
+function show(v){
+  mode=v;box.classList.toggle('fast',v==='fast');
+  $$('.pb',box).forEach(x=>x.setAttribute('aria-hidden',v!=='fast'));
+  $$('.pair',box).forEach(x=>x.setAttribute('aria-pressed','false'));
+  say(cap,N[v]);
+}
 opts($('#why20'),show);show('slow');
 }
 
@@ -928,28 +1090,58 @@ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 weigh();
 }
 
-/* ---------- slide 23: Japan ---------- */
+/* ---------- slide 23: Japan, a chain of events ---------- */
 {
-const fig=$('#m23'),cap=$('#cap23'),M=FW,vb=W.v.jp,ov=$('.ov',fig);
+const sl=$('#s23'),m=$('#m23'),d=$('#d23'),M=FW,mov=$('.ov',m),dov=$('.ov',d);
+const ASIA=[2800,411,480,360],WORLD=[0,74.7,3600,1295.1],JP=W.v.jp,dv=[0,0,800,500];
+const L=(pt,t,cls='')=>lbx(dv,pt,t,cls);
+function map(vb,over,lab){m.hidden=false;d.hidden=true;M.build(m,vb,'',over);mov.innerHTML=lab;M.place(mov,vb)}
+function diagram(svg,lab){m.hidden=true;d.hidden=false;scene(d,800,500,svg);dov.innerHTML=lab}
+
+/* 1871: the Iwakura Mission, Yokohama to the United States, Europe and home by Suez (simplified) */
+const IW1=M.P('yokohama',[150,36],[165,37.5],[180,38]);
+const IW2=M.P([-180,38],[-160,38.5],[-140,38.2],'sanfrancisco','saltlake','chicago','washington','boston',[-50,45],[-20,52],'liverpool','london','paris','berlin','stpetersburg','vienna','rome','marseille',[10,38],[25,33.5],'portsaid','suez',[38,20],'aden',[60,12],'colombo',[92,6],'singapore',[110,12],'hongkong','shanghai',[128,31.5],[137,33.4],'yokohama');
+/* 1853: American warships into Edo Bay */
+const PERRY=M.P([147.5,31],[143,32.6],[140.2,34.6],[139.75,35.2]);
+/* the railways: Tokyo to Yokohama (1872), and the Tōkaidō line on to Kobe (1889) */
 const TG=M.P('tokyo',[139.67,35.56],'yokohama');
 const TK=M.P('yokohama',[139.15,35.27],[138.93,35.3],'shizuoka',[137.73,34.71],'nagoya',[136.27,35.31],'kyoto','osaka','kobe');
-const IW=M.P('yokohama',[140.4,34.9],[141.9,34.6]);
-M.build(fig,vb,'',rt(TG,1,'alt dash','--c:var(--steel)')+rt(TG,4,'rl','stroke:var(--ink)')+rt(TK,7,'rl','stroke:var(--ink)')+rt(IW,3,'dash'));
-ov.innerHTML=M.lab(vb,[137,38.3],'Sea of Japan')+M.lab(vb,[137.6,32.6],'Pacific Ocean')+
- M.mk('tokyo','Tokyo','r','','tk')+M.mk('yokohama','Yokohama','b','','yk')+M.mk('kyoto','Kyoto','t','','kt')+M.mk('osaka','Osaka','b','','os')+M.mk('kobe','Kobe','l','optl','kb')+M.mk('nagoya','Nagoya','t','optl','ng')+M.mk('tomioka','Tomioka','t','','tm')+M.mk('nagasaki','Nagasaki','r','optl','kt')+
- M.off(vb,[140.2,33.6],'to the US and Europe','','iw');
-M.place(ov,vb);
+const EX=M.P('yokohama',[140.4,34.9],[141.9,34.6]);
+
+/* 1870 to 1882: the government at the centre of four new things */
+const C=[400,250],K=[[160,125],[640,125],[640,375],[160,375]];
+const spoke=([x,y])=>{const dx=x-C[0],dy=y-C[1],r=Math.hypot(dx,dy);return `<path d="M${f1(C[0]+dx/r*78)},${f1(C[1]+dy/r*78)}L${f1(x-dx/r*66)},${f1(y-dy/r*66)}" stroke="#46566a" stroke-width="5" marker-end="url(#ah23)"/>`};
+const petals=Array.from({length:16},(_,k)=>`<ellipse cx="400" cy="${250-40}" rx="9" ry="22" transform="rotate(${k*22.5} 400 250)" fill="#e2b648" stroke="#8a6512" stroke-width="2"/>`).join('');
+const ship=`<g transform="translate(160,128)"><path d="M-62,4H62L48,30H-50Z" fill="#2f3a48" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="-34" y="-14" width="58" height="18" fill="#efe8d6" stroke="${INK}" stroke-width="2.5"/><rect x="-6" y="-44" width="16" height="30" fill="#b5452b" stroke="${INK}" stroke-width="2.5"/><circle cx="12" cy="-56" r="9" fill="#9aa0a8"/><circle cx="26" cy="-66" r="12" fill="#b9bec4"/><path d="M-72,40q12,-8 24,0t24,0t24,0t24,0t24,0t24,0" stroke="#7ba5bd" stroke-width="4" fill="none"/></g>`;
+const mill=`<g transform="translate(640,128)"><path d="M-80,-16L-60,-34H60L80,-16Z" fill="#6b5a4a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="-80" y="-16" width="160" height="52" fill="#a8553a" stroke="${INK}" stroke-width="3"/>${[-62,-40,-18,4,26,48].map(x=>`<rect x="${x}" y="-6" width="12" height="18" fill="#f3e6c4" stroke="${INK}" stroke-width="1.5"/>`).join('')}<rect x="-5" y="18" width="12" height="18" fill="#3a2a20"/></g>`;
+const expo=`<g transform="translate(640,378)"><rect x="-70" y="-10" width="140" height="46" fill="#efe8d6" stroke="${INK}" stroke-width="3"/><path d="M-36,-10A36,36 0 0 1 36,-10Z" fill="#9ab0bf" stroke="${INK}" stroke-width="3"/><path d="M0,-46V-66" stroke="${INK}" stroke-width="3"/><path d="M0,-66L18,-60L0,-54Z" fill="#b5452b"/>${[-52,-26,26,52].map(x=>`<rect x="${x-6}" y="0" width="12" height="36" fill="#d8cfb8" stroke="${INK}" stroke-width="2"/>`).join('')}<rect x="-12" y="10" width="24" height="26" fill="#3a2a20"/></g>`;
+const bank=`<g transform="translate(160,382)"><path d="M-70,-20L0,-54L70,-20Z" fill="#e7dfcc" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="-70" y="-20" width="140" height="11" fill="#d8cfb8" stroke="${INK}" stroke-width="3"/>${[-50,-25,0,25,50].map(x=>`<rect x="${x-6}" y="-9" width="12" height="42" fill="#efe8d6" stroke="${INK}" stroke-width="2.5"/>`).join('')}<rect x="-78" y="33" width="156" height="10" fill="#cfc5ac" stroke="${INK}" stroke-width="3"/></g>`;
+const hub=`<defs><marker id="ah23" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#46566a"/></marker></defs><rect width="800" height="500" fill="#e9e4d8"/>
+ ${K.map(spoke).join('')}${petals}<circle cx="400" cy="250" r="24" fill="#e2b648" stroke="#8a6512" stroke-width="3"/>${ship}${mill}${expo}${bank}`;
+const hubL=L([400,338],'The Meiji government<small>plans and pays, from taxes</small>')+
+ L([160,36],'Mitsubishi, 1870<small>shipping, with state help</small>')+L([640,36],'Tomioka silk mill, 1872<small>a model factory</small>')+
+ L([640,466],'First exposition, 1877<small>new machines on show</small>')+L([160,466],'Bank of Japan, 1882<small>the central bank</small>');
+
 const S=[
- {lab:'1868',h:'The Meiji Restoration',p:'Rule passed from the shogun back to the young emperor, who moved from Kyoto to Edo, renamed Tokyo, the ‘eastern capital’.',on:['tk','kt'],r:[]},
- {lab:'1869',h:'The telegraph',p:'The first telegraph line joined Tokyo to the port of Yokohama, where foreign merchants lived and traded.',on:['tk','yk'],r:[1]},
- {lab:'1870',h:'Mitsubishi',p:'Iwasaki Yatarō started the shipping firm in Osaka that became Mitsubishi. With government help it took on the British and American shipping lines.',on:['tk','yk','os'],r:[1]},
- {lab:'1871',h:'Post, and the Iwakura Mission',p:'A modern postal service began. The Iwakura Mission sailed from Yokohama for nearly two years in the United States and Europe, studying factories, schools, railways and governments.',on:['tk','yk','os','iw'],r:[1,3]},
- {lab:'1872',h:'The first railway',p:'The first railway ran from Tokyo to Yokohama, built with British engineers. The government’s silk mill at Tomioka opened with French machines and experts.',on:['tk','yk','os','tm'],r:[1,4]},
- {lab:'1877',h:'The first exposition',p:'The first National Industrial Exposition in Tokyo’s Ueno Park showed new machines and products, and Japan joined the Universal Postal Union.',on:['tk','yk','os','tm'],r:[1,4]},
- {lab:'1882',h:'The Bank of Japan',p:'The Bank of Japan was founded in Tokyo as the central bank, to manage the currency.',on:['tk','yk','os','tm'],r:[1,4]},
- {lab:'1889',h:'Tokyo to Kobe',p:'The Tōkaidō line joined Tokyo to Kobe by rail. By 1900 railways ran the length of Japan, and its mills spun cotton and silk for export.',on:['tk','yk','os','tm','kt','kb','ng'],r:[1,4,7]}];
-let prev=[];
-track($('#track23'),S,i=>{const f=S[i].r.filter(r=>!(S[i-1]||{r:[]}).r.includes(r));routes(fig,S[i].r,f);marks(ov,S[i].on,prev);prev=S[i].on;say(cap,{yr:S[i].lab,h:S[i].h,p:S[i].p})},$('#play23'));
+ {lab:'1868',sm:'Restoration',h:'The Meiji Restoration',ft:'1868: a new government, watching the West take ports in Asia',
+  p:'Rule passed from the shogun back to the young emperor, who moved from Kyoto to Edo, renamed Tokyo, the ‘eastern capital’. Japan’s new leaders had seen Britain and France defeat China and take its ports, and American warships had forced Japan itself to open to trade in 1853–54.',
+  w:'To avoid becoming a colony, Japan needed a strong economy and army, fast. Its leaders chose to industrialise, with the government in charge.'},
+ {lab:'1871',sm:'learning',yr:'1871–1873',h:'The Iwakura Mission',ft:'1871 to 1873: the Iwakura Mission travels round the world',
+  p:'Politicians and scholars sailed from Yokohama in December 1871 and spent nearly two years in the United States and Europe, studying factories, schools, railways and governments. They came home in 1873.',
+  w:'What they saw guided Japan’s modernisation. Japan also hired hundreds of Western experts, sent students abroad and made primary schooling compulsory.'},
+ {lab:'1872',sm:'the state',yr:'1870–1882',h:'The state builds industry',ft:'1870 to 1882: the government plans, pays and lends',
+  p:'The government used taxes to build model factories: the Tomioka silk mill opened in 1872 with French machines and experts. It helped private firms such as Mitsubishi, founded in 1870, to take on Western shipping lines, showed new machines at the first National Industrial Exposition in 1877, and founded the Bank of Japan in 1882.',
+  w:'In Britain private owners had led the way. In Japan the state planned and paid for the start, and later sold many of its factories to private companies.'},
+ {lab:'1889',sm:'railways',yr:'1869–1900',h:'Wires and rails',ft:'1869 to 1900: telegraph, post and railways join Japan together',
+  p:'The first telegraph joined Tokyo and Yokohama in 1869, a modern postal service began in 1871, and the first railway ran between the two in 1872. In 1877 Japan joined the Universal Postal Union, and in 1889 the Tōkaidō line joined Tokyo to Kobe. By 1900 railways ran the length of Japan.',
+  w:'News, raw silk and cotton now moved quickly between mills and ports. Within about 30 years of 1868, Japan had an industrial revolution in light industry, the first in Asia.'}];
+chain(sl,S,i=>{
+  if(i===0){map(ASIA,rt(PERRY,0,'dash'),M.lab(ASIA,[108,33],'China','tag')+M.lab(ASIA,[137.6,37.6],'Japan','tag')+M.mk('hongkong','Hong Kong, British from 1842','r')+M.mk('tokyo','Tokyo','b')+M.off(ASIA,[140.6,29.6],'US warships, 1853'));routes(m,[0],[0])}
+  else if(i===1){map(WORLD,rt(IW1,0)+rt(IW2,0),M.mk('yokohama','Yokohama','b')+M.lab(WORLD,[-100,41],'United States','tag')+M.lab(WORLD,[18,56],'Europe','tag'));routes(m,[0],[0])}
+  else if(i===2)diagram(hub,hubL);
+  else{map(JP,rt(TG,0,'rl','stroke:var(--ink)')+rt(TK,0,'rl','stroke:var(--ink)')+rt(EX,0,'dash'),
+    M.mk('tokyo','Tokyo','r')+M.mk('yokohama','Yokohama','b')+M.mk('kyoto','Kyoto','t')+M.mk('osaka','','b')+M.mk('kobe','Kobe','l')+M.lab(JP,[136.6,34.15],'Tōkaidō line, 1889','tag')+M.off(JP,[140.6,33.95],'silk for export'));routes(m,[0],[0])}
+});
 }
 
 /* ---------- slide 24: the Second Industrial Revolution ---------- */
