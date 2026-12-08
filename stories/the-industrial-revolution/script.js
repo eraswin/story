@@ -199,29 +199,121 @@ let prev=[];
 track($('#track2'),S,i=>{routes(fig,S[i].r,i<4?[i]:[]);marks(ov,S[i].on,prev);prev=S[i].on;say(cap,{who:`${S[i].sm}`,h:S[i].h,p:S[i].p})},$('#play2'));
 }
 
-/* ---------- slide 3: 1688 to 1707 ---------- */
+/* ---------- slide 3: 1688 to 1815, a chain of events ---------- */
 {
-const fig=$('#m3'),cap=$('#cap3'),M=FE,vb=E.v.king,ov=$('.ov',fig);
+const sl=$('#s3'),m=$('#m3'),d=$('#d3'),cap=$('#cap3'),ft=$('#ft3'),M=FE,ov=$('.ov',m),dov=$('.ov',d);
+const STEEL='color-mix(in srgb,var(--steel) 55%,var(--land))',GOLD='color-mix(in srgb,var(--gold) 80%,var(--land))';
+/* the map views, all 4:3: the Channel in 1688, Britain in 1707, Britain and the Continent in the wars */
+const V={0:[388.2,693.1,298.1,223.6],3:[225.2,487.3,464.7,348.5],4:[241.3,489.3,611.2,458.4]};
+/* England (with Wales) and Scotland, cut along the border from the Solway Firth to Berwick; the land clips both */
+const BOR=[[-3.05,54.98],[-2.85,55.12],[-2.6,55.27],[-2.2,55.45],[-2.32,55.64],[-2.03,55.8]];
+const poly=a=>'M'+M.P(...a).join('L')+'Z';
+const ENG=poly([...BOR,[2.2,55.8],[2.1,51.35],[1.45,51.0],[0,50.5],[-2,49.9],[-6.4,49.8],[-5.75,51.4],[-5.75,53.2],[-4.8,53.5],[-4.0,53.9],[-3.75,54.3],[-3.75,54.7]]);
+const SCO=poly([...BOR,[-1.0,56.0],[-0.5,61],[-9,61],[-8.6,56.2],[-6.8,55.55],[-5.97,55.27],[-5.4,54.9],[-5.3,54.5],[-3.75,54.7]]);
+const rg=(k,d,fill)=>`<path class="rgn" data-r="${k}" d="${d}" style="fill:${fill}"/>`;
+/* a sailing ship, sized to the view */
+const ship=(c,vb)=>{const [x,y]=M.pt(c),s=f1(vb[2]/620);return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-14,0H14L9,8H-9Z" fill="#5b3a26"/><path d="M0,1V-26" stroke="#3a2a20" stroke-width="2"/><path d="M1.5,-25L13,-5H1.5ZM-1.5,-21L-11,-5H-1.5Z" fill="#fffaf0" stroke="#3a2a20" stroke-width="1.2"/></g>`};
 const WL=M.P('hellevoet',[3.2,51.75],[2.2,51.3],[1.5,50.95],[0.2,50.6],[-1.6,50.35],[-3.0,50.25],'brixham');
 const JA=M.P('london',[0.6,51.2],[1.4,50.95],[1.62,50.82]);
-M.build(fig,vb,M.rg('scot','color-mix(in srgb,var(--steel) 55%,var(--land))','gone'),rt(WL,0)+rt(JA,0,'dash'));
-ov.innerHTML=M.lab(vb,[3.0,56.0],'North Sea')+M.lab(vb,[-1.5,49.8],'English Channel','sea opt')+
- M.mk('hellevoet','Hellevoetsluis','r','optl','y0')+M.mk('brixham','Torbay','l','','y0')+M.mk('london','London','l','','ldn')+
- `<span class="lb tag off" data-k="y4" style="${at(vb,M.pt([-3.6,56.8]))};--c:var(--steelT)">Scotland</span><span class="lb tag off" data-k="y4" style="${at(vb,M.pt([-1.6,52.6]))};--c:var(--steelT)">England</span>`+
- M.mk('blenheim','Blenheim, 1704','l','war','y5')+M.mk('fontenoy','Fontenoy, 1745','b','war optl','y5')+M.mk('waterloo','Waterloo, 1815','r','war','y5')+M.mk('culloden','Culloden, 1746','r','war','y5');
-M.place(ov,vb);
+function drawMap(i){
+  const vb=V[i];let lab='';
+  if(i===0){
+    M.build(m,vb,'',rt(WL,0)+rt(JA,0,'dash')+ship([-0.6,50.5],vb));
+    lab=M.lab(vb,[-2.1,52.5],'England','tag')+M.lab(vb,[4.75,52.35],'Dutch Republic','tag')+M.lab(vb,[1.2,49.55],'France','tag')+
+     M.mk('hellevoet','','r')+M.mk('brixham','Torbay','b')+M.mk('london','London','t')+
+     M.lab(vb,[-1.7,50.0],'William','tag red3')+M.lab(vb,[2.55,50.45],'James','tag red3');
+  }else if(i===3){
+    M.build(m,vb,rg('sco',SCO,GOLD)+rg('eng',ENG,STEEL),`<path class="bdr" d="M${M.P(...BOR).join('L')}"/>`);
+    lab=M.lab(vb,[-4.6,57.3],'Scotland','tag','u0')+M.lab(vb,[-1.7,52.6],'England','tag','u0')+
+     M.mk('edinburgh','Parliament','r','','u0')+M.mk('london','Parliament','r','','u0L')+
+     M.lab(vb,[-2.3,54.2],'Great Britain','big off','u1')+M.mk('london','One Parliament','r','gone','u1');
+  }else{
+    M.build(m,vb,rg('sco',SCO,STEEL)+rg('eng',ENG,STEEL),[[-4.6,49.6],[2.9,54.1],[-9.4,56.3],[-11,53.4],[-7.6,58.9]].map(c=>ship(c,vb)).join(''));
+    lab=M.lab(vb,[-1.9,52.6],'Great Britain','tag')+M.lab(vb,[0.8,48.8],'France','tag')+M.lab(vb,[3.4,55.0],'Royal Navy','sea')+
+     M.mk('culloden','Culloden, 1746','r','war')+M.mk('waterloo','Waterloo, 1815','r','war')+M.mk('blenheim','Blenheim, 1704','l','war');
+  }
+  ov.innerHTML=lab;M.place(ov,vb);
+}
+
+/* the two diagrams, 800 by 600: 1689, the Bill of Rights; 1694, the Bank of England */
+const crown=`<g transform="translate(170,125)"><path d="M-55,22L-62,-28L-30,-2L0,-42L30,-2L62,-28L55,22Z" fill="#e2b648" stroke="#8a6512" stroke-width="4" stroke-linejoin="round"/><rect x="-58" y="20" width="116" height="20" rx="4" fill="#c99419" stroke="#8a6512" stroke-width="4"/>${[[-62,-31],[0,-46],[62,-31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#e2b648" stroke="#8a6512" stroke-width="3"/>`).join('')}<circle cx="-28" cy="30" r="5" fill="#b5452b"/><circle cx="0" cy="30" r="5" fill="#2f6f8f"/><circle cx="28" cy="30" r="5" fill="#b5452b"/></g>`;
+const parl=`<g transform="translate(630,128)"><rect x="-62" y="-14" width="124" height="58" fill="#d9c7a1" stroke="${INK}" stroke-width="3"/><path d="M-62,-14L0,-50L62,-14Z" fill="#7d6b55" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${[-1,1].map(k=>`<rect x="${k*72-10}" y="-36" width="20" height="80" fill="#cdb98f" stroke="${INK}" stroke-width="3"/><path d="M${k*72-12},-36L${k*72},-58L${k*72+12},-36Z" fill="#7d6b55" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`).join('')}${[-42,-18,18,42].map(x=>`<path d="M${x-7},30V8Q${x},-6 ${x+7},8V30Z" fill="#46566a"/>`).join('')}</g>`;
+const bill=`<g transform="translate(400,125)"><rect x="-44" y="-38" width="88" height="78" fill="#f6eed8" stroke="${INK}" stroke-width="3"/><rect x="-52" y="-48" width="104" height="14" rx="7" fill="#e6d6b0" stroke="${INK}" stroke-width="3"/><rect x="-52" y="36" width="104" height="14" rx="7" fill="#e6d6b0" stroke="${INK}" stroke-width="3"/>${[-22,-10,2,14].map(y=>`<path d="M-32,${y}H32" stroke="#8a7a64" stroke-width="3"/>`).join('')}<circle cx="24" cy="24" r="9" fill="#b5452b" stroke="#7a2a1a" stroke-width="2"/></g>`;
+const ROWS=[310,395,480];
+const lanes=ROWS.map(y=>`<path d="M330,${y}H462" stroke="#8a7a64" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#ah3d)"/>`).join('');
+const people=`<g transform="translate(140,120)">${[[-26,-4],[24,4]].map(([x,y])=>`<g transform="translate(${x},${y})"><path d="M-30,46Q-30,8 0,8Q30,8 30,46Z" fill="#3b4a5c" stroke="${INK}" stroke-width="3"/><circle cy="-12" r="17" fill="#e8c9a6" stroke="${INK}" stroke-width="3"/></g>`).join('')}<g transform="translate(66,22)"><path d="M-16,26Q-30,22 -24,4Q-18,-8 -6,-12L-10,-22H10L6,-12Q18,-8 24,4Q30,22 16,26Z" fill="#b8893f" stroke="#6e4f1c" stroke-width="3"/><text y="14" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#5a3e10">£</text></g></g>`;
+const bank=`<g transform="translate(650,118)"><path d="M-74,-22L0,-58L74,-22Z" fill="#e7dfcc" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="-74" y="-22" width="148" height="12" fill="#d8cfb8" stroke="${INK}" stroke-width="3"/>${[-56,-28,0,28,56].map(x=>`<rect x="${x-7}" y="-10" width="14" height="48" fill="#efe8d6" stroke="${INK}" stroke-width="2.5"/>`).join('')}<rect x="-80" y="38" width="160" height="10" fill="#d8cfb8" stroke="${INK}" stroke-width="3"/><rect x="-88" y="48" width="176" height="10" fill="#cfc5ac" stroke="${INK}" stroke-width="3"/></g>`;
+const cannon=`<g transform="translate(400,420)"><path d="M-40,28H34L24,48H-30Z" fill="#7a4a2a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-56,12L52,-26L58,-10L-48,30Z" fill="#4a4f57" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="-54" cy="22" r="10" fill="#4a4f57" stroke="${INK}" stroke-width="3"/><circle cx="-18" cy="48" r="16" fill="#8a5a32" stroke="${INK}" stroke-width="3"/><circle cx="16" cy="48" r="16" fill="#8a5a32" stroke="${INK}" stroke-width="3"/>${[[58,54],[78,54],[68,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#2f3237"/>`).join('')}</g>`;
+const LOOP='M150,120L650,120L400,420Z';
+const arrows=['M244,120H546','M600,258L478,374','M322,374L200,258'].map(p=>`<path d="${p}" stroke="#46566a" stroke-width="5" fill="none" marker-end="url(#ah3d)"/>`).join('');
+const coins=RM?'':[0,1,2].map(j=>`<g><circle r="11" fill="#e2b648" stroke="#8a6512" stroke-width="2.5"/><animateMotion dur="7.5s" repeatCount="indefinite" begin="${-j*2.5}s" path="${LOOP}"/></g>`).join('');
+scene(d,800,600,`<defs><marker id="ah3d" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#46566a"/></marker></defs>`+
+ `<g data-l="1">${lanes}${crown}${bill}${parl}</g><g data-l="2">${arrows}${coins}${people}${bank}${cannon}</g>`);
+const dv=[0,0,800,600],L=(l,pt,t,cls='')=>lbx(dv,pt,t,cls).replace('<span ',`<span data-l="${l}" `);
+dov.innerHTML=L(1,[170,212],'The monarch')+L(1,[400,212],'Bill of Rights<small>1689</small>')+L(1,[630,212],'Parliament')+
+ ['Raise taxes','Override laws','Keep an army in peacetime'].map((t,j)=>`<span class="pw" data-l="1" style="top:${f1(ROWS[j]/6)}%">${t}</span>`).join('')+
+ L(1,[400,560],'From 1689: only with Parliament’s consent','sm')+
+ L(2,[140,212],'Wealthy lenders')+L(2,[650,212],'Bank of England<small>founded 1694</small>')+L(2,[400,545],'The government<small>at war with France</small>')+
+ L(2,[395,86],'pool their money','sm')+L(2,[672,330],'lends it<small>for the war</small>','sm')+L(2,[128,330],'repays with interest<small>from taxes voted<br>by Parliament</small>','sm');
+const chips=$$('.pw',dov),dsvg=$('svg',d);
+function moveChips(){
+  chips.forEach(c=>{c.style.transition='none';c.classList.remove('r')});
+  dov.getBoundingClientRect();
+  if(RM){chips.forEach(c=>c.classList.add('r'));return}
+  chips.forEach((c,j)=>{c.style.transition='';c.style.transitionDelay=f1(.6+j*.5)+'s'});
+  requestAnimationFrame(()=>chips.forEach(c=>c.classList.add('r')));
+}
+
 const S=[
- {lab:'1688',h:'William lands at Torbay',p:'In November 1688 William of Orange, the Protestant ruler of the Dutch Republic and husband of James II’s daughter Mary, landed at Torbay with an army. James’s support melted away and in December he fled to France.',on:['y0','ldn']},
- {lab:'1689',h:'The Bill of Rights',p:'Parliament offered the crown to William and Mary together, with the Bill of Rights: no taxes, no suspending of laws and no army in peacetime without Parliament’s consent, and free elections.',on:['ldn']},
- {lab:'1694',h:'The Bank of England',p:'The Bank of England was founded in London to lend money to William’s government for its war with France. Its loans were backed by taxes voted by Parliament, so lenders trusted it.',on:['ldn']},
- {lab:'1707',h:'One kingdom: Great Britain',p:'The Acts of Union joined England and Scotland into the Kingdom of Great Britain, with one Parliament at Westminster and free trade between the two countries.',on:['ldn','y4']},
- {lab:'1700s',h:'Wars fought abroad',p:'Britain fought France again and again, but on the Continent, at sea and in the colonies: Blenheim (1704), Fontenoy (1745), and at last Waterloo (1815). The exception was the Jacobite rising of 1745, crushed at Culloden in Scotland in 1746.',on:['ldn','y5']}];
-let prev=[];
-track($('#track3'),S,i=>{
-  routes(fig,i===0?[0]:[],i===0?[0]:[]);marks(ov,S[i].on,prev);prev=S[i].on;
-  $('[data-r="scot"]',fig).classList.toggle('gone',i<3);
-  say(cap,{yr:S[i].lab,h:S[i].h,p:S[i].p});
-},$('#play3'));
+ {lab:'1688',sm:'a new king',h:'A new king brings a war',ft:'1688: William sails from the Dutch Republic to Torbay, and James II flees to France',
+  p:'England’s Catholic king, James II, was clashing with his Protestant Parliament. English elites invited William of Orange (the Protestant ruler of the Netherlands, married to James’s daughter Mary) to take the throne. James fled to France.',
+  wl:'The hidden link:',w:'William didn’t invade just to be king – he was preparing to fight Catholic France and needed England’s resources on his side.'},
+ {lab:'1689',sm:'Bill of Rights',h:'Parliament takes control of the money',ft:'1689: three powers pass from the monarch to Parliament',
+  p:'Parliament gave William and Mary the crown, but with strict conditions in the Bill of Rights: the monarch could no longer raise taxes, override laws, or keep an army in peacetime without Parliament’s consent.',
+  wl:'Why this mattered:',w:'Power shifted permanently from the King to Parliament. Because elected lawmakers now controlled taxes, investors began to trust that the government would actually pay back its debts.'},
+ {lab:'1694',sm:'the Bank',h:'A money machine for war',ft:'1694: how money went round between the lenders, the Bank and the government',
+  p:'William’s war against France was wildly expensive. Previously, kings borrowed money and often defaulted. Now, with Parliament guaranteeing repayment through taxes, wealthy lenders pooled their money to create the Bank of England.',
+  wl:'Why this mattered:',w:'Britain could borrow massive amounts of money at ever lower interest rates (8% on the Bank’s first loan in 1694, 3% by the 1750s) – giving it a huge financial edge over France for the next century.'},
+ {lab:'1707',sm:'the Union',h:'Securing the back door',ft:'Before 1707: two parliaments on one island',ft2:'1707: one kingdom, one Parliament',
+  p:'England and Scotland shared a monarch, but still had separate parliaments. England feared Scotland might choose a different, French-aligned monarch next, creating a hostile border on the same island. Meanwhile, Scotland was broke after a failed colonial venture.',
+  wl:'The deal:',w:'The Acts of Union merged them into Great Britain – one Parliament, free trade, and a united island facing France.'},
+ {lab:'1700s',sm:'to 1815',yr:'1700s–1815',h:'Fighting France across the globe',ft:'1704 to 1815: battles abroad, the navy at sea, and one rising at home',
+  p:'Now politically stable (1689), financially powerful (1694), and united at home (1707), Britain kept fighting France for global dominance for the next century – from Blenheim (1704) to Waterloo (1815).',
+  wl:'Why the wars stayed abroad:',w:'Britain’s wealth funded a massive navy and European allies, keeping invading armies off British soil. The most serious exception was the Jacobite rising (1745–46), when James II’s grandson tried one last time to reclaim the throne through Scotland and was defeated at Culloden.'}];
+let cur=0,tm=null;
+/* 1707: the two kingdoms, then after a moment the one */
+function union(){
+  $('[data-r="sco"]',m).style.fill=STEEL;m.classList.add('united');
+  marks(ov,['u1'],['u0','u0L']);ft.textContent=S[3].ft2;
+}
+const T=track($('#track3'),S,i=>{
+  cur=i;clearTimeout(tm);
+  const map=i===0||i>2;
+  m.hidden=!map;d.hidden=map;ft.textContent=S[i].ft;
+  if(map){
+    m.classList.remove('united');drawMap(i);
+    if(i===0)routes(m,[0],[0]);
+    if(i===3){marks(ov,['u0','u0L']);tm=setTimeout(union,RM?2500:1800)}
+    dsvg.pauseAnimations();
+  }else{
+    $$('[data-l]',d).forEach(e=>e.style.display=e.dataset.l==i?'':'none');
+    if(i===1)moveChips();
+    i===2?dsvg.unpauseAnimations():dsvg.pauseAnimations();
+  }
+  const s=S[i],n=S[i+1];
+  cap.innerHTML=`<div class="say"><span class="yr">${s.yr||s.lab}</span><h3>${s.h}</h3><p>${s.p}</p><p class="why"><b>${s.wl}</b> ${s.w}</p></div>`+
+   (n?`<button class="nextstep" type="button">Next: ${n.yr||n.lab} <span aria-hidden="true">→</span></button>`:'');
+});
+cap.addEventListener('click',e=>{
+  if(!e.target.closest('.nextstep'))return;
+  T.go(cur+1);
+  /* bring the new picture into view (the page scrolls, not the deck) */
+  const top=$('.pic',sl).getBoundingClientRect().top;if(top<0)window.scrollBy({top:top-8,behavior:RM?'auto':'smooth'});
+  const b=$('.nextstep',cap);if(b)b.focus({preventScroll:true});
+});
+/* the coins go round only while the 1694 diagram is on screen */
+new IntersectionObserver(([e])=>{e.isIntersecting&&cur===2?dsvg.unpauseAnimations():dsvg.pauseAnimations()}).observe(d);
+Story.onLeave(()=>{clearTimeout(tm);dsvg.pauseAnimations()});
 }
 
 /* ---------- slide 4: the merchant's desk ---------- */

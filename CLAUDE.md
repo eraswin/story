@@ -82,6 +82,13 @@ From story 6 on, this is the default:
   - something to drag, play, carve or peel.
 
   Each control updates the note.
+- **Clear, not fragmented.** Students must be able to follow what they explore without extra effort. The owner rejected a first version of The Industrial Revolution's slide 3: one map where each year added a marker or two, with a one-line fact in the note. It was too fragmented to see what was happening. Make the steps read as a chain of cause and effect:
+  - each step gets a picture made for its one idea: a map when the place matters, a simple diagram when it does not (a power passing from the monarch to Parliament, money going round);
+  - keep labels few, and put a one-line title above the picture that says what it shows;
+  - the note says what happened, then why it mattered (`p.why`), linked to the step before;
+  - a Next button at the end of the note moves to the next step and scrolls the new picture into view.
+
+  The model is that slide, rebuilt from the owner's own five steps: heading, date, what happened, then "Why this mattered", "The hidden link" or "The deal". If you add something, it has to be clear.
 
 ### Shared engine (`assets/deck.js`, `assets/deck.css`)
 
