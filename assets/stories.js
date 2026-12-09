@@ -7,7 +7,8 @@
    starts early but mostly follows on from another; its timeline bar still starts at `from`.
    The Age of Discovery is filed at 1519 so that it follows The Reformation, as in the source chapter.
    The American Revolution starts with the Navigation Act of 1651 but is filed at 1763, after The Industrial Revolution.
-   The French Revolution starts with Louis XIV in 1643 but is filed at 1789, after The American Revolution. */
+   The French Revolution starts with Louis XIV in 1643 but is filed at 1789, after The American Revolution.
+   The Unification of Italy and The Unification of Germany are Parts A and B of one chapter, and their `from` years keep them in that order. */
 window.STORIES = [
   {
     slug: 'rise-and-fall-of-rome', title: 'Rise and Fall of Rome', from: -753, to: 476,
@@ -68,5 +69,17 @@ window.STORIES = [
     when: '1643 to 1815', c: '#a3243b',
     blurb: 'The full chapter, told in date order: Louis XIV and the Old Regime, the three estates, the philosophes and the empty treasury, 1789 and the Rights of Man, the Republic and the Terror, the Directory, and Napoleon’s reforms, empire and fall, with the legacy.',
     parts: ['The French Revolution: from subjects to citizens', 'The Sun King: ‘I am the state’', 'Louis XV: an empire lost, and ‘after me, the deluge’', 'One kingdom, many rules', 'Three estates: rights for some, burdens for the rest', 'The Third Estate: money without rank, work without bread', 'The philosophes: Montesquieu, Voltaire and Rousseau', 'Models abroad, free trade and a reading public', 'Louis XVI, the American war and an empty treasury', '‘The train laid by philosophy was fired by finance’', 'From the Estates General to the National Assembly', '14 July 1789: the fall of the Bastille', 'The night of 4 August, and the Rights of Man', 'The women march to Versailles', 'The Church remade: the Civil Constitution of the Clergy', 'The Constitution of 1791: a king under the law', 'The flight to Varennes, and a new Assembly', 'Émigrés and kings against the Revolution', 'The sans-culottes, Valmy and the Republic', 'The Reign of Terror', 'After the Terror: Thermidor and the Directory', 'Napoleon Bonaparte: from Corsica to power', 'A monarchy under the name of a Republic', 'Order from Paris: prefects, police, money and schools', 'The Concordat and the Legion of Honour', 'Saint-Domingue becomes Haiti, and Louisiana is sold', 'The Civil Code: heir and enemy of the Revolution', 'Marengo to Tilsit: Napoleon defeats the coalitions', 'Britain, Trafalgar and the Continental System', 'The Grand Empire', 'The Revolution carried across Europe', 'Portugal and Spain: the Spanish Ulcer', '1812: the march to Moscow and back', 'Leipzig, Elba and Waterloo', 'Why Napoleon fell', 'The legacy of the French Revolution', 'Quick recall']
+  },
+  {
+    slug: 'the-unification-of-italy', title: 'The Unification of Italy', from: 1796, to: 1871,
+    when: '1796 to 1871', c: '#2f7a45',
+    blurb: 'Part A of the chapter, told in date order: Napoleon’s Italy and the Congress of Vienna, the Carbonari and Young Italy, the failure of 1848, Cavour’s Piedmont and the war of 1859, Garibaldi’s Thousand, Venetia in 1866 and Rome in 1870, and the making of Italians.',
+    parts: ['Italy: from ‘a geographical expression’ to a nation', 'Napoleon in Italy: new laws, new roads, a taste of unity', '1815: the old rulers return, and Austria keeps watch', 'Secret societies, risings and Young Italy', '1848: a reforming pope, risings everywhere, and war with Austria', 'The Roman Republic, and what 1848 taught', 'Cavour makes Piedmont a model state', 'The Crimean War: a seat among the great powers', 'Orsini’s bombs and the Compact of Plombières', '1859: Magenta, Solferino, and a sudden peace', 'Villafranca, and the central states vote to join', '1860: Garibaldi and the Thousand', 'Teano, and the Kingdom of Italy', '1866: Venetia, won through Prussia’s victory', '1870: Rome, the capital at last', 'Making Italians: the new kingdom and its problems', 'Quick recall']
+  },
+  {
+    slug: 'the-unification-of-germany', title: 'The Unification of Germany', from: 1806, to: 1871,
+    when: '1806 to 1871', c: '#36363c',
+    blurb: 'Part B of the chapter, told in date order: Napoleon ends the Holy Roman Empire, the German Confederation, the Zollverein and the railways, the failure of 1848, Bismarck’s ‘blood and iron’ and his three wars, and the German Empire of 1871, with the two unifications compared.',
+    parts: ['Germany: from hundreds of states to one empire', 'Napoleon ends the Holy Roman Empire', 'French ideas, French rule, and the War of Liberation', '1815: a confederation of princes, not of people', 'Metternich’s decrees, and the liberals’ answer', 'The Zollverein: one market before one state', 'Roads, railways, coal and iron', '1848: the Frankfurt Parliament offers a crown', 'After 1848: from ideals to Prussian power', 'The army crisis, and Bismarck’s ‘blood and iron’', '1864: the Danish War over Schleswig and Holstein', 'Gastein, and the isolation of Austria', '1866: the Seven Weeks War', 'What 1866 changed', 'France, the Spanish crown and the Ems telegram', '1870–71: Sedan, Paris and the Hall of Mirrors', 'The Paris Commune and the Treaty of Frankfurt', 'Why France lost and Prussia won', 'The German Empire, and a new balance in Europe', 'Italy and Germany: two unifications compared', 'Cavour and Bismarck compared', 'Quick recall']
   }
 ].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));

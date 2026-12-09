@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Dawn over the sea off Sicily in 1860: two steamships at anchor, and on the shore a line of volunteers in red shirts under the green, white and red flag">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2e1d"/><stop offset=".5" stop-color="#2f7a45"/><stop offset=".82" stop-color="#d9b25a"/><stop offset="1" stop-color="#f2d58a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7f7a"/><stop offset="1" stop-color="#173a34"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="430" cy="236" r="130" fill="url(#sun)"/>
+<circle cx="430" cy="236" r="34" fill="#fff0bd"/>
+<!-- distant hills of Sicily -->
+<path d="M0,238L70,214L130,226L200,196L260,220L320,206L380,232L640,232V250H0Z" fill="#1d4a33" opacity=".8"/>
+<rect y="236" width="640" height="164" fill="url(#sea)"/>
+<g stroke="#f2d58a" stroke-width="2" opacity=".5"><path d="M380,252H480M400,264H462M392,278H470M410,292H452"/></g>
+<!-- two steamships -->
+<g fill="#14261e">
+<path d="M90,250H210L196,266H104Z"/><rect x="138" y="222" width="12" height="30"/><path d="M112,250V214M178,250V218" stroke="#14261e" stroke-width="3"/>
+<path d="M236,256H330L320,268H246Z"/><rect x="272" y="232" width="10" height="26"/><path d="M252,256V226M312,256V228" stroke="#14261e" stroke-width="3"/>
+</g>
+<g fill="#4a5a52" opacity=".6"><circle cx="146" cy="208" r="9"/><circle cx="156" cy="196" r="7"/><circle cx="278" cy="220" r="7"/><circle cx="286" cy="210" r="5"/></g>
+<!-- the shore -->
+<path d="M0,330Q160,306 320,318Q480,330 640,304V400H0Z" fill="#c8a86a"/>
+<path d="M0,352Q200,334 400,348Q520,356 640,338V400H0Z" fill="#a98a52"/>
+<!-- the flag -->
+<path d="M522,212V340" stroke="#3a2a1e" stroke-width="5"/>
+<rect x="524" y="214" width="30" height="58" fill="#2f8a4c"/><rect x="554" y="214" width="30" height="58" fill="#f6f1e4"/><rect x="584" y="214" width="30" height="58" fill="#c8352b"/>
+<!-- the volunteers in red shirts -->
+<g>
+<g transform="translate(330,336)"><path d="M-7,0V-26H7V0Z" fill="#2a2620"/><path d="M-11,-26L-9,-56H9L11,-26Z" fill="#c8352b"/><circle cy="-64" r="8" fill="#e0b48a"/><path d="M-14,-67H14L9,-74H-9Z" fill="#1d1d22"/><path d="M10,-50L22,-86" stroke="#4a3a2a" stroke-width="3"/></g>
+<g transform="translate(372,340)"><path d="M-7,0V-26H7V0Z" fill="#2a2620"/><path d="M-11,-26L-9,-56H9L11,-26Z" fill="#c8352b"/><circle cy="-64" r="8" fill="#e0b48a"/><path d="M-12,-68Q0,-80 12,-68Z" fill="#c8352b"/></g>
+<g transform="translate(414,338)"><path d="M-7,0V-26H7V0Z" fill="#2a2620"/><path d="M-11,-26L-9,-56H9L11,-26Z" fill="#c8352b"/><circle cy="-64" r="8" fill="#e0b48a"/><path d="M-14,-67H14L9,-74H-9Z" fill="#1d1d22"/><path d="M-10,-50L-24,-84" stroke="#4a3a2a" stroke-width="3"/></g>
+<g transform="translate(456,342)"><path d="M-7,0V-26H7V0Z" fill="#2a2620"/><path d="M-11,-26L-9,-56H9L11,-26Z" fill="#c8352b"/><circle cy="-64" r="8" fill="#e0b48a"/><path d="M-12,-68Q0,-80 12,-68Z" fill="#c8352b"/></g>
+<g transform="translate(498,340)"><path d="M-8,0V-28H8V0Z" fill="#2a2620"/><path d="M-13,-28L-10,-60H10L13,-28Z" fill="#c8352b"/><path d="M-16,-40L16,-40L12,-30H-12Z" fill="#8a8f96" opacity=".7"/><circle cy="-69" r="9" fill="#e0b48a"/><path d="M-9,-64Q0,-50 9,-64Z" fill="#a0703a"/><path d="M-16,-72H16L10,-80H-10Z" fill="#1d1d22"/></g>
+</g>
+</svg>
