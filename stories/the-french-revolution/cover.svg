@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The Bastille at dusk on 14 July 1789: the dark fortress with its towers under a crimson sky, smoke rising, and a crowd with pikes and a tricolour flag in front">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d18"/><stop offset=".55" stop-color="#a3243b"/><stop offset=".85" stop-color="#e0703a"/><stop offset="1" stop-color="#f2b25a"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a12"/><stop offset="1" stop-color="#14050a"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="470" cy="250" r="150" fill="url(#glow)"/>
+<!-- smoke -->
+<g fill="#5a1a26" opacity=".55">
+<circle cx="250" cy="96" r="38"/><circle cx="292" cy="74" r="30"/><circle cx="214" cy="70" r="26"/><circle cx="330" cy="104" r="24"/>
+<circle cx="420" cy="86" r="30"/><circle cx="456" cy="62" r="22"/><circle cx="388" cy="62" r="18"/>
+</g>
+<!-- the Bastille: towers and walls -->
+<g fill="#1d070d">
+<path d="M150 300V150h40v150zM230 300V140h44v160zM330 300V140h44v160zM414 300V150h40v150z"/>
+<path d="M150 300V190h304v110z"/>
+<path d="M146 150h48v-12h-8v6h-8v-6h-8v6h-8v-6h-8v6h-8zM226 140h52v-12h-8v6h-9v-6h-9v6h-9v-6h-9v6h-8zM326 140h52v-12h-8v6h-9v-6h-9v6h-9v-6h-9v6h-8zM410 150h48v-12h-8v6h-8v-6h-8v6h-8v-6h-8v6h-8z"/>
+<path d="M150 190h304v-10h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6H300v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10z"/>
+</g>
+<rect x="286" y="250" width="32" height="50" fill="#f2b25a" opacity=".55"/>
+<g fill="#f2b25a" opacity=".6"><rect x="166" y="200" width="8" height="14"/><rect x="246" y="190" width="8" height="14"/><rect x="346" y="190" width="8" height="14"/><rect x="430" y="200" width="8" height="14"/></g>
+<rect y="300" width="640" height="100" fill="url(#ground)"/>
+<!-- the crowd, with pikes and a tricolour -->
+<g fill="#0e0306">
+<path d="M0 400V346q20-16 40-4 20-18 42-2 18-14 38 0 22-16 44-2 20-14 40 2 20-16 42-2 22-14 42 2 20-16 42 0 20-14 40 2 22-16 44-2 20-14 40 2 22-14 42 0 20-16 40 2 22-14 44 0 22-16 40 2V400z"/>
+<circle cx="40" cy="336" r="12"/><circle cx="98" cy="330" r="13"/><circle cx="160" cy="338" r="12"/><circle cx="226" cy="328" r="13"/><circle cx="292" cy="336" r="12"/>
+<circle cx="356" cy="330" r="13"/><circle cx="420" cy="338" r="12"/><circle cx="486" cy="328" r="13"/><circle cx="552" cy="336" r="12"/><circle cx="610" cy="330" r="13"/>
+</g>
+<g stroke="#0e0306" stroke-width="4" stroke-linecap="round"><path d="M70 350V250M190 346V236M262 350V262M396 348V246M520 350V258M590 346V240"/></g>
+<g fill="#0e0306"><path d="M70 250l-6 14h12zM190 236l-6 14h12zM262 262l-6 14h12zM396 246l-6 14h12zM520 258l-6 14h12zM590 240l-6 14h12z"/></g>
+<path d="M330 352V214" stroke="#0e0306" stroke-width="5" stroke-linecap="round"/>
+<path d="M332 216h22q8 14 0 28h-22z" fill="#2f4f93"/><path d="M354 216h22q8 14 0 28h-22z" fill="#fbf7ee"/><path d="M376 216h22q8 14 0 28h-22z" fill="#c42a3c"/>
+</svg>

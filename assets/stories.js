@@ -6,7 +6,8 @@
    fileAt (optional) = the year to file the story under instead of `from`, for a story that
    starts early but mostly follows on from another; its timeline bar still starts at `from`.
    The Age of Discovery is filed at 1519 so that it follows The Reformation, as in the source chapter.
-   The American Revolution starts with the Navigation Act of 1651 but is filed at 1763, after The Industrial Revolution. */
+   The American Revolution starts with the Navigation Act of 1651 but is filed at 1763, after The Industrial Revolution.
+   The French Revolution starts with Louis XIV in 1643 but is filed at 1789, after The American Revolution. */
 window.STORIES = [
   {
     slug: 'rise-and-fall-of-rome', title: 'Rise and Fall of Rome', from: -753, to: 476,
@@ -61,5 +62,11 @@ window.STORIES = [
     when: '1651 to 1791', c: '#22386b',
     blurb: 'The full chapter, told in date order: thirteen colonies and Salutary Neglect, the French and Indian War, the Stamp Act and the Tea Party, Lexington, the Declaration of Independence, Saratoga and Yorktown, the Peace of Paris, and the Constitution with its checks and balances.',
     parts: ['The American Revolution: thirteen colonies become a nation', 'Thirteen colonies along the Atlantic coast', 'Trade laws on paper, freedom in practice', 'Why the colonists came to think differently', 'The French and Indian War: Britain wins a continent', 'Britain sends the bill: Grenville’s Acts and the Stamp Act', 'New duties, and blood in Boston', 'The Tea Act and the Boston Tea Party', 'The Intolerable Acts and the First Continental Congress', 'Lexington and Concord, and the Second Continental Congress', 'Common Sense: from protest to independence', 'The Declaration of Independence', 'The Revolution as a civil war', 'Saratoga, and a war around the world', 'Yorktown, and why the Americans won', 'The Peace of Paris', 'What the Revolution changed, and for whom', 'From the Articles of Confederation to the Convention', 'Nine states, and a Bill of Rights', 'Major features of the US Constitution', 'Separation of powers, and checks and balances', 'The legacy of American independence', 'Quick recall']
+  },
+  {
+    slug: 'the-french-revolution', title: 'The French Revolution', from: 1643, to: 1815, fileAt: 1789,
+    when: '1643 to 1815', c: '#a3243b',
+    blurb: 'The full chapter, told in date order: Louis XIV and the Old Regime, the three estates, the philosophes and the empty treasury, 1789 and the Rights of Man, the Republic and the Terror, the Directory, and Napoleon’s reforms, empire and fall, with the legacy.',
+    parts: ['The French Revolution: from subjects to citizens', 'The Sun King: ‘I am the state’', 'Louis XV: an empire lost, and ‘after me, the deluge’', 'One kingdom, many rules', 'Three estates: rights for some, burdens for the rest', 'The Third Estate: money without rank, work without bread', 'The philosophes: Montesquieu, Voltaire and Rousseau', 'Models abroad, free trade and a reading public', 'Louis XVI, the American war and an empty treasury', '‘The train laid by philosophy was fired by finance’', 'From the Estates General to the National Assembly', '14 July 1789: the fall of the Bastille', 'The night of 4 August, and the Rights of Man', 'The women march to Versailles', 'The Church remade: the Civil Constitution of the Clergy', 'The Constitution of 1791: a king under the law', 'The flight to Varennes, and a new Assembly', 'Émigrés and kings against the Revolution', 'The sans-culottes, Valmy and the Republic', 'The Reign of Terror', 'After the Terror: Thermidor and the Directory', 'Napoleon Bonaparte: from Corsica to power', 'A monarchy under the name of a Republic', 'Order from Paris: prefects, police, money and schools', 'The Concordat and the Legion of Honour', 'Saint-Domingue becomes Haiti, and Louisiana is sold', 'The Civil Code: heir and enemy of the Revolution', 'Marengo to Tilsit: Napoleon defeats the coalitions', 'Britain, Trafalgar and the Continental System', 'The Grand Empire', 'The Revolution carried across Europe', 'Portugal and Spain: the Spanish Ulcer', '1812: the march to Moscow and back', 'Leipzig, Elba and Waterloo', 'Why Napoleon fell', 'The legacy of the French Revolution', 'Quick recall']
   }
 ].sort((a, b) => (a.fileAt ?? a.from) - (b.fileAt ?? b.from));
