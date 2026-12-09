@@ -22,10 +22,10 @@ const STOPS=[
  {y:1337,lab:'1326–37',h:'Asia Minor is lost',ft:'1326 to 1337: Byzantium loses Anatolia',p:'After a long siege Bursa surrendered to Osman’s son Orhan in 1326 and became the first Ottoman capital. Nicaea fell in 1331 and Nicomedia in 1337.',why:'Anatolia had given the empire its soldiers and its grain. Without it, Constantinople could only hold on.'},
  {y:1389,lab:'1354–89',h:'Into Europe',ft:'1354 to 1389: the Ottomans cross into Europe',p:'In 1354 an earthquake wrecked the walls of Gallipoli and the Ottomans moved in: their first foothold in Europe. Adrianople fell in the 1360s and, renamed Edirne, became their capital. In 1389 they defeated the Serbs at Kosovo.',why:'Constantinople was now surrounded on the land side. Help could reach it only by sea.'},
  {y:1450,lab:'1450',h:'One city left',ft:'About 1450: one city in an Ottoman sea',p:'Thessalonica fell in 1430. By 1450 Byzantium was little more than Constantinople and the Morea in southern Greece.',why:'Greek scholars were already leaving for Italy with their books. The final blow came three years later.'}];
-const CITY=[['sogut','Söğüt',1300,'r'],['bursa','Bursa',1326,'b'],['nicaea','Nicaea',1331,'b'],['nicomedia','Nicomedia',1337,'r'],['gallipoli','Gallipoli',1354,'l'],['edirne','Adrianople',1369,'t'],['kosovo','Kosovo',1389,'r'],['thessalonica','Thessalonica',1430,'b']];
+const CITY=[['sogut','Söğüt',1300,'r'],['bursa','Bursa',1326,'l'],['nicaea','Nicaea',1331,'b'],['nicomedia','Nicomedia',1337,'r'],['gallipoli','Gallipoli',1354,'l'],['edirne','Adrianople',1369,'l'],['kosovo','Kosovo',1389,'r'],['thessalonica','Thessalonica',1430,'b']];
 const fig1=$('#map1'),svg1=buildMap(fig1,D.v1),ov1=$('.ov',fig1);
 ov1.innerHTML=labels([['lblBlack','Black Sea','sea'],['lblAegean','Aegean Sea','sea opt'],['lblMed','Mediterranean Sea','sea opt'],['lblAnat','Anatolia','reg'],['lblBalk','Balkans','reg']],D.v1)
- +CITY.map(([k,n,y,a])=>`<span class="mk o a-${a}${k==='kosovo'?' war':''}" data-k="${k}" data-y="${y}"><i>${k==='kosovo'?SWORDS:''}</i><em>${n} <b>${y}</b></em></span>`).join('')
+ +CITY.map(([k,n,y,a])=>`<span class="mk o a-${a}${k==='kosovo'?' war':''}${k==='nicaea'?' low':''}" data-k="${k}" data-y="${y}"><i>${k==='kosovo'?SWORDS:''}</i><em>${n} <b>${y}</b></em></span>`).join('')
  +'<span class="mk b a-b" data-k="mistra"><i></i><em>Mistra (Morea)</em></span><span class="mk cap a-t" data-k="constantinople"><i></i><em>Constantinople</em></span>';
 for(const m of $$('.mk',ov1))place(m,D.v1,D.C[m.dataset.k]);
 const track=$('#track');
@@ -86,7 +86,7 @@ const HS=[
  {k:'fort',x:756,y:40,h:'Rumeli Hisarı',p:'Built by Mehmed in 1452 at the narrowest point of the Bosphorus, so that no help could reach the city from the Black Sea. The Turks called it Boğazkesen, the “throat-cutter”.'}];
 const FALL={h:'29 May 1453: the city falls',p:'Before dawn, after 53 days of siege, the Ottomans storm the walls near the Gate of St Romanus. Constantine XI dies fighting. Mehmed rides in and turns Hagia Sophia into a mosque. Constantinople, later called Istanbul, becomes the Ottoman capital, and the Byzantine Empire is over.',why:'The last remnant of the Roman Empire was gone. Greek scholars carried their books west to Italy, and Europeans began to look for a sea route to the East that did not pass through Ottoman lands.'};
 const PV=[0,0,1000,680];
-$('.ov',plan).innerHTML=[[24,262,'Ottoman camp','reg la'],[520,312,'Constantinople','reg'],[505,205,'Golden Horn','sea'],[570,610,'Sea of Marmara','sea'],[776,96,'Bosphorus','sea opt'],[700,166,'Galata','reg opt'],[935,240,'Asia','reg opt'],[702,372,'Hagia Sophia','reg opt']]
+$('.ov',plan).innerHTML=[[24,214,'Ottoman camp','reg la'],[560,448,'Constantinople','reg'],[505,205,'Golden Horn','sea'],[570,610,'Sea of Marmara','sea'],[776,96,'Bosphorus','sea opt'],[700,166,'Galata','reg opt'],[935,240,'Asia','reg opt'],[702,372,'Hagia Sophia','reg opt']]
  .map(([x,y,t,c],i)=>`<span class="lb ${c}"${i===1?' id="cityLbl"':''} style="left:${x/10}%;top:${y/6.8}%">${t}</span>`).join('')
  +HS.map((h,i)=>`<button class="hs" data-i="${i}" aria-pressed="false" aria-label="${i+1}: ${h.h}" style="left:${h.x/10}%;top:${h.y/6.8}%"><span>${i+1}</span></button>`).join('')
  +`<button class="assault" id="assault" style="left:${317/10}%;top:${371/6.8}%">29 May 1453</button>`;

@@ -91,3 +91,11 @@
 .mig.seen{opacity:1;stroke-dashoffset:0}
 .mig.sea{stroke-dasharray:.02 .015;stroke-dashoffset:0}
 .note a{color:var(--rom);font-weight:700}
+
+/* portrait layout (assets/portrait.css): heading, the text, then the picture and its note. Cinzel is all capitals, so the picture titles use the text face */
+.figt{font-family:var(--text);font-size:17px}
+.txt .duel{margin:6px 0 10px}
+.txt .duel p{font-size:15px}
+.txt .layers{margin:4px 0 10px}
+/* a label set a little lower, clear of its neighbour's */
+.mk.low.a-b em{top:18px}

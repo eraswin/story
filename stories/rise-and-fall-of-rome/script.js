@@ -70,7 +70,10 @@ const STOPS1=[
  {y:-44,h:'Wealth and civil war',p:'Conquest made a few Romans immensely rich and gave generals armies loyal to them. Julius Caesar conquered Gaul, crossed the Rubicon into Italy with his army in 49 BC and made himself dictator. On 15 March 44 BC he was murdered in the Senate.'},
  {y:-27,h:'Augustus, the first emperor',p:'Caesar’s adopted son Octavian beat Mark Antony and Cleopatra at Actium in 31 BC and took Egypt. In 27 BC the Senate named him Augustus: the Republic was over and the Roman Empire had begun.'},
  {y:117,h:'The Pax Romana',p:'About two centuries of relative peace, the Pax Romana (27 BC to AD 180), let trade and cities grow. Under Trajan the empire reached its greatest size in AD 117, from Britain to the Persian Gulf.'}];
-const EV1=[['carthage','Carthage',-146,'b',1],['alesia','Alesia',-52,'r',1],['rubicon','Rubicon',-49,'r',1],['actium','Actium',-31,'l',1],['alexandria','Alexandria',-30,'b',0],['sarmizegetusa','Dacia',106,'r',1],['ctesiphon','Ctesiphon',116,'l',0]];
+/* each step: the title above the picture, and why it mattered */
+[['753 BC: a village on the Tiber','The village stood at a crossing of the Tiber, on the road between the Etruscans to the north and the Greek cities to the south. Trade passed through it.'],['509 BC: Rome becomes a Republic','Power was now shared and held for one year at a time. Ambitious men won fame by serving the city, above all in war.'],['264 BC: Rome rules Italy','The defeated Italians became allies who had to send soldiers. Rome could now raise more men than any rival.'],['146 BC: Carthage and Corinth destroyed','With Carthage gone, no power could challenge Rome at sea. The wealth of the whole Mediterranean began to flow to one city.'],['44 BC: Gaul conquered, and the Republic at war with itself','The Republic’s rules had been made for one city, not for an empire. Armies now followed their generals, not the Senate.'],['27 BC: the Roman Empire begins','One ruler ended a century of civil wars. Augustus kept the Senate and the old titles, but the army and the provinces answered to him.'],['AD 117: the empire at its greatest size','Peace inside the frontiers made possible the aqueducts, the concrete and the roads of the next three slides.']]
+ .forEach(([ft,why],i)=>Object.assign(STOPS1[i],{ft,why}));
+const EV1=[['carthage','Carthage',-146,'r',1],['alesia','Alesia',-52,'r',1],['rubicon','Rubicon',-49,'r',1],['actium','Actium',-31,'r',1],['alexandria','Alexandria',-30,'b',0],['sarmizegetusa','Dacia',106,'r',1],['ctesiphon','Ctesiphon',116,'l',0]];
 const fig1=$('#map1'),svg1=buildMap(fig1),ov1=$('.ov',fig1);
 ov1.innerHTML=labels([...SEAS,['lblGaul','Gaul','reg',-17,12],['lblSpain','Spain','reg'],['lblBritain','Britain','reg opt'],['lblGerm','Germania','reg opt'],['lblEgypt','Egypt','reg'],['lblAsia','Asia Minor','reg opt'],['lblAfrica','Africa','reg opt'],['lblSyria','Syria','reg opt',0,-16]])
  +EV1.map(([k,n,y,a,w])=>mk(k,n,{y,a,war:!!w})).join('')+mk('rome','Rome',{a:'b',cls:'cap'});
@@ -79,7 +82,7 @@ yearTrack($('#track1'),$('#play1'),STOPS1,i=>{
   setRegions(svg1,r=>r.y<=Y?'r':'');
   for(const m of $$('.mk[data-y]',ov1)){const y=+m.dataset.y;m.hidden=y>Y;m.classList.toggle('new',y>P&&y<=Y)}
   $('.mk.cap',ov1).classList.toggle('new',i===0);
-  $('#cap1').innerHTML=`<span class="yr">${fmt(Y)}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note($('#cap1'),{yr:fmt(Y),...s});
 });
 
 /* ---------- slide 2: the aqueduct ---------- */
@@ -136,7 +139,7 @@ tapPoints(aq,cap2,[
  {k:'spring',x:98,y:118,h:'The spring',p:'Aqueducts began at clean springs in the hills, often far away: the Aqua Marcia of 144 BC brought Rome water from about 90 km off. Settling tanks let the grit sink, and most of the channel then ran underground, in tunnels and covered trenches.'},
  {k:'arches',x:492,y:420,h:'Arches across the valley',p:'Where the ground dropped away, arches carried the channel across and kept it on its gentle, steady slope. The Pont du Gard in southern France, about 49 m high, stacks three tiers of them.'},
  {k:'tank',x:776,y:186,h:'The distribution tank',p:'At the edge of the city a tank, the castellum, split the flow into lead pipes. The architect Vitruvius describes three outlets: public fountains and basins, the baths, and private houses that paid for their water.'},
- {k:'baths',x:968,y:160,h:'Public baths',p:'Baths were the city’s meeting place, with cold, warm and hot rooms heated from below by a hypocaust. The Baths of Caracalla, opened in AD 216, held about 1,600 bathers at a time.'},
+ {k:'baths',x:950,y:160,h:'Public baths',p:'Baths were the city’s meeting place, with cold, warm and hot rooms heated from below by a hypocaust. The Baths of Caracalla, opened in AD 216, held about 1,600 bathers at a time.'},
  {k:'sewer',x:870,y:504,h:'Sewers to the river',p:'The water never stopped running, so it flushed the drains. Rome’s great sewer, the Cloaca Maxima, was begun under the kings around 600 BC; part of it still empties into the Tiber.'}],1000,600);
 $('#spring').addEventListener('click',e=>{
   const on=!aq.classList.contains('on');aq.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',on);
@@ -185,15 +188,15 @@ ${notches}
 <g class="sph"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#c99419" fill-opacity=".1" stroke="#c99419" stroke-width="3" stroke-dasharray="10 7"/><path d="M${cx-R},${cy}H${cx+R}M${cx},${fy}V${yo}" stroke="#c99419" stroke-width="2"/></g>`;
 $('.ov',dm).innerHTML=[[175,615,'Portico',''],[600,615,'Rotunda','']].map(([x,y,t,c])=>`<span class="lb reg ${c}" style="left:${x/10}%;top:${y/6.4}%;--land:#f6efe0">${t}</span>`).join('')
  +[[700,360,'43.3 m'],[600,500,'43.3 m']].map(([x,y,t])=>`<span class="lb dim" style="left:${x/10}%;top:${y/6.4}%">${t}</span>`).join('')
- +[[200,'Light pumice'],[318,'Brick and tuff'],[420,'Tuff and brick'],[530,'Heavy travertine']].map(([y,t])=>`<span class="lb band" style="left:91.5%;top:${y/6.4}%">${t}</span>`).join('')
- +'<button class="act" id="sphereBtn" aria-pressed="false" style="left:13%;top:9%">Fit the sphere</button>';
+ +[[200,'Light pumice'],[318,'Brick and tuff'],[420,'Tuff and brick'],[482,'Heavy travertine']].map(([y,t])=>`<span class="lb band" style="right:1.5%;top:${y/6.4}%;transform:translate(0,-50%)">${t}</span>`).join('')
+ +'<button class="act" id="sphereBtn" aria-pressed="false" style="left:19%;top:9%">Fit the sphere</button>';
 const cap3=$('#cap3');
 const clear3=tapPoints(dm,cap3,[
  {k:'oculus',x:600,y:112,h:'The oculus',p:'An open eye about 8 m across at the top is the only window. A disc of sunlight moves round the walls through the day; rain falls in and drains through small holes in the gently domed floor.'},
  {k:'coffers',x:430,y:262,h:'Coffers',p:'140 sunken panels in five rings of 28 take weight out of the inside of the dome and make it look lighter still.'},
  {k:'mix',x:700,y:172,h:'Lighter towards the top',p:'The builders changed the stones in the mix as they rose: heavy travertine low down, then tuff and brick, and light volcanic pumice near the top. The dome also thins, from about 6 m at its base to about 1.2 m at the oculus.',on:()=>dm.classList.add('layersOn')},
  {k:'walls',x:353,y:520,h:'Walls 6 m thick',p:'The round wall carries the whole dome. It is hollowed by niches and by brick relieving arches hidden in the concrete, which steer the weight down onto solid piers.'},
- {k:'water',x:862,y:612,h:'Concrete that sets underwater',p:'The binder was lime mixed with pozzolana, a volcanic ash. It hardens by a chemical reaction, not by drying, so it sets even underwater: that is how Romans built harbours out into the open sea. Here a ring of concrete about 7 m wide and 4.5 m deep carries the building.'}],1000,640);
+ {k:'water',x:862,y:576,h:'Concrete that sets underwater',p:'The binder was lime mixed with pozzolana, a volcanic ash. It hardens by a chemical reaction, not by drying, so it sets even underwater: that is how Romans built harbours out into the open sea. Here a ring of concrete about 7 m wide and 4.5 m deep carries the building.'}],1000,640);
 dm.addEventListener('click',e=>{if(e.target.closest('.hs')&&!e.target.closest('.hs[data-i="2"]'))dm.classList.remove('layersOn')});
 $('#sphereBtn').addEventListener('click',e=>{
   const on=!dm.classList.contains('sphere');clear3();dm.classList.remove('layersOn');
@@ -267,17 +270,22 @@ const STOPS6=[
  {y:410,h:'Rome is sacked',p:'On 24 August 410 Alaric’s Visigoths broke into Rome and looted it for three days: the first enemy inside the city for about 800 years. Around the same time the last Roman troops left Britain.'},
  {y:439,h:'A slow collapse',p:'Heavy taxes emptied the countryside and civil wars drained the legions. The Visigoths settled in Gaul and Spain; the Vandals crossed to Africa in 429 and took Carthage, the West’s richest province, in 439. In 455 they sailed over and sacked Rome again.'},
  {y:476,h:'The quiet end',p:'On 4 September 476 the Germanic general Odoacer deposed the teenage emperor Romulus Augustulus at Ravenna and sent the imperial regalia to Constantinople. No final battle: the Western Empire simply stopped. The East lived on for almost a thousand years more; that story is <a href="../fall-of-constantinople/index.html">Fall of Constantinople</a>.'}];
+/* each step: the title above the picture, and why it mattered */
+[['376 to 378: the Goths cross the Danube','A whole people had settled inside the empire under its own leaders, and Rome could not drive it out again.'],['406: Vandals, Alans and Suebi cross the Rhine','Rome had too few soldiers to guard the Rhine and Italy at the same time. Once across, the newcomers stayed.'],['410: the Visigoths sack Rome','Rome was no longer the capital, but the shock was felt everywhere: the Eternal City could fall.'],['410 to 455: the provinces slip away','Africa’s grain and taxes had fed Rome and paid for the western army. Without them the emperors could not pay their soldiers.'],['476: the last western emperor is deposed','The Western Empire was gone, but its roads, its laws and its language stayed. The next story, The Middle Ages, begins here.']]
+ .forEach(([ft,why],i)=>Object.assign(STOPS6[i],{ft,why}));
 const fig6=$('#map6'),svg6=buildMap(fig6,{keep:in395}),ov6=$('.ov',fig6);
 svg6.insertAdjacentHTML('beforeend',`<path d="${D.split.line}" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4" opacity=".9"/>`
  +D.mig.map(m=>`<path class="mig${m.id==='vand3'?' sea':''}" data-id="${m.id}" pathLength="1" marker-end="url(#arrow)" d="${m.d}"/>`).join(''));
 const migEls=$$('.mig',svg6);
 /* where each tribe's name sits along its arrow, and which side of it */
-const TRIBE_AT={frank:[.35,'-50%,-125%'],vand1:[.6,'-20%,25%'],vand3:[.3,'14px,-50%']};
+const TRIBE_AT={frank:[.35,'-50%,-125%'],vand1:[.6,'-20%,25%'],vand3:[.12,'14px,-30%']};
 const tribeAt=migEls.map((p,i)=>{const [f]=TRIBE_AT[D.mig[i].id]||[.5],q=p.getPointAtLength(p.getTotalLength()*f);return pct(V,[q.x,q.y])});
 ov6.innerHTML=labels(SEAS.slice(0,2))
  +D.mig.map((m,i)=>`<span class="lb k" data-m="${m.id}" style="left:${f1(tribeAt[i][0])}%;top:${f1(tribeAt[i][1])}%;transform:translate(${(TRIBE_AT[m.id]||[])[1]||'-50%,-50%'})" hidden>${m.n}</span>`).join('')
- +[['adrianople','Adrianople',378,'r',1],['mainz','Mainz',406,'r',0],['carthage','Carthage',439,'b',0],['ravenna','Ravenna',476,'r',0]].map(([k,n,y,a,w])=>mk(k,n,{y,a,cls:'w',war:!!w})).join('')
+ +[['adrianople','Adrianople',378,'b',1],['mainz','Mainz',406,'r',0],['carthage','Carthage',439,'r',0],['ravenna','Ravenna',476,'t',0]].map(([k,n,y,a,w])=>mk(k,n,{y,a,cls:'w',war:!!w})).join('')
  +`<span class="mk w keep a-b" id="rome6" style="${at('rome')}"><i></i><em>Rome</em></span>`+mk('byzantium','Constantinople',{a:'r',cls:'cap e'});
+/* the battle of Adrianople (378) belongs to the first step, which starts in 376 */
+{const m=$('.mk[data-k="adrianople"]',ov6);m.dataset.y=376;m.classList.add('low')}
 yearTrack($('#track6'),$('#play6'),STOPS6,i=>{
   const s=STOPS6[i],Y=s.y,P=i?STOPS6[i-1].y:0;
   setRegions(svg6,r=>r.s==='e'?'e':(r.fall&&r.fall<=Y?'x':'r'));
@@ -287,7 +295,7 @@ yearTrack($('#track6'),$('#play6'),STOPS6,i=>{
   for(const m of $$('.mk[data-y]',ov6)){const y=+m.dataset.y;m.hidden=y>Y;m.classList.toggle('new',y>P&&y<=Y)}
   const r6=$('#rome6'),sacked=Y>=410;r6.classList.toggle('war',sacked);r6.classList.toggle('new',Y===410);
   $('i',r6).innerHTML=sacked?SWORDS:'';$('em',r6).innerHTML=Y===410?'Rome sacked <b>AD 410</b>':'Rome';
-  $('#cap6').innerHTML=`<span class="yr">AD ${Y}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note($('#cap6'),{yr:'AD '+Y,...s});
 });
 
 /* ---------- slide 7: recall ---------- */

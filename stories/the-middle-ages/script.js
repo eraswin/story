@@ -206,14 +206,17 @@ const STOPS3=[
  {y:899,h:'The Magyars',p:'Around 895 the Magyars, horsemen from the steppes, settled on the plains of the middle Danube, in today’s Hungary. In 899 they swept into northern Italy, and for the next fifty years they raided Germany, France and Italy, gone before an army could gather.'},
  {y:911,h:'Land for loyalty',p:'Unable to drive them out, King Charles the Simple gave the Viking leader Rollo the land around Rouen in 911. In return Rollo agreed to be baptised and to defend it against other Vikings: the land of the Northmen, Normandy. A grant of land in return for loyalty: the bargain at the heart of feudalism.'},
  {y:955,h:'The Lechfeld, and local lords',p:'In 955 King Otto I of Germany crushed the Magyars at the Lechfeld near Augsburg, and their raids stopped. But two centuries of attacks had taught people that help came not from a distant king but from the local lord, with his armed horsemen and, more and more, his castle.'}];
+/* each step: the title above the picture, and why it mattered */
+[['793: Vikings raid Lindisfarne','No coast and no river bank was safe any longer, and a king’s army could not be everywhere at once.'],['843 to 845: the Frankish empire splits, and Paris is taken','A divided empire paid the raiders to go away. That only invited them back.'],['860 to 866: the Vikings come to stay','Raiders had become settlers and rulers. A kingdom could now be lost, not just robbed.'],['895 to 899: the Magyars arrive from the east','Europe was now raided by land from the east as well as by sea from the north.'],['911: Normandy, land in return for loyalty','A king with too few soldiers bought defence with the one thing he had: land. The next slide shows where that led.'],['955: the Magyars are beaten at the Lechfeld','The raids ended, but the lords and their castles stayed. Feudalism is what two centuries of fear left behind.']]
+ .forEach(([ft,why],i)=>Object.assign(STOPS3[i],{ft,why}));
 const fig3=$('#map3'),svg3=buildMap(fig3,['west','middle','east','norse','magyar','normandy']),ov3=$('.ov',fig3);
 svg3.insertAdjacentHTML('beforeend',D.raids.map(r=>`<path class="raid ${r.w}${r.sea?' sea':''}" data-y="${r.y}" pathLength="1" marker-end="url(#arr${r.w==='v'?'V':'M'})" d="${r.d}"/>`).join(''));
-ov3.innerHTML=labels([['lblAtl','Atlantic Ocean','sea la opt'],['lblNorth','North Sea','sea'],['lblBaltic','Baltic Sea','sea opt'],['lblMed','Mediterranean Sea','sea'],['lblBlack','Black Sea','sea opt'],['lblNorse','Vikings','k'],['lblEng','England','reg opt']])
+ov3.innerHTML=labels([['lblAtl','Atlantic Ocean','sea la opt'],['lblNorth','North Sea','sea',22,-30],['lblBaltic','Baltic Sea','sea opt'],['lblMed','Mediterranean Sea','sea'],['lblBlack','Black Sea','sea opt'],['lblNorse','Vikings','k'],['lblEng','England','reg opt']])
  +`<span class="lb k mg" id="magLbl" style="${at('lblMag')}" hidden>Magyars</span><span class="lb k" id="rusLbl" style="${at('lblRus')}" hidden>Rus</span>`
  +`<span class="lb reg" id="frLbl" style="${at('lblFr')}">Franks</span>`
- +labels([['lblWF','West Francia','reg opt f843'],['lblMF','Middle','reg opt f843'],['lblEF','East Francia','reg opt f843']])
- +[['lindisfarne','Lindisfarne',793,'r',1],['dublin','Dublin',841,'l',0],['seville','Seville',844,'r',1],['paris','Paris',845,'b',1],['hamburg','Hamburg',845,'r',1],['verdun','Verdun',843,'r',0],
-   ['constantinople','Constantinople',860,'l',1],['kiev','Kiev',860,'r',0],['york','York',866,'r',1],['rouen','Rouen',911,'l',0],['bremen','Bremen',915,'r',1],['reims','Reims',937,'b',1],['augsburg','Lechfeld',955,'b',1]]
+ +labels([['lblWF','West Francia','reg opt f843'],['lblMF','Middle','reg opt f843'],['lblEF','East Francia','reg opt f843',34,22]])
+ +[['lindisfarne','Lindisfarne',793,'r',1],['dublin','Dublin',841,'b',0],['seville','Seville',844,'r',1],['paris','Paris',845,'b',1],['hamburg','Hamburg',845,'r',1],['verdun','Verdun',843,'r',0],
+   ['constantinople','Constantinople',860,'l',1],['kiev','Kiev',860,'l',0],['york','York',866,'r',1],['rouen','Rouen',911,'l',0],['bremen','Bremen',915,'r',1],['reims','Reims',937,'t',1],['augsburg','Lechfeld',955,'b',1]]
    .map(([k,n,y,a,w])=>mk(k,n,{y,txt:y,a,war:!!w})).join('')
  +mk('aachen','Aachen',{a:'r',cls:'cap'});
 yearTrack($('#track3'),$('#play3'),STOPS3,i=>{
@@ -224,7 +227,7 @@ yearTrack($('#track3'),$('#play3'),STOPS3,i=>{
   showMarks(ov3,Y,P);
   $('#frLbl').hidden=split;$$('.f843',ov3).forEach(l=>l.hidden=!split);
   $('#magLbl').hidden=Y<899;$('#rusLbl').hidden=Y<860;
-  $('#cap3').innerHTML=`<span class="yr">AD ${Y}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note($('#cap3'),{yr:'AD '+Y,...s});
 });
 
 /* ---------- slide 4: the feudal pyramid ---------- */
@@ -266,7 +269,7 @@ const clear4=tapPoints(pyr,cap4,[
  {k:'lords',x:248,y:246,h:'Lords and their castles',p:'Dukes, counts and barons, and also bishops and abbots, held great estates. Each was a vassal of the king and a lord to vassals of his own. From their castles they ruled, judged and taxed the people on their lands.'},
  {k:'knights',x:172,y:360,h:'Knights',p:'A knight received a smaller fief, a manor or two, enough to pay for his horse, armour and weapons, and owed his lord about forty days of fighting a year. A trained warrior on horseback was the most powerful soldier of the age.'},
  {k:'serfs',x:104,y:490,h:'Serfs: tied to the land',p:'Most peasants were serfs. They could not leave the manor, or marry outside it, without the lord’s permission. They worked his fields two or three days a week as well as their own strips, paid him in grain and fees, and gave a tenth of their crops, the tithe, to the Church. In return the lord protected them, and in a raid they could shelter behind his walls.'},
- {k:'oath',x:960,y:604,h:'An oath before God',p:'In the ceremony of homage the vassal knelt and placed his hands between his lord’s hands, promising to be his man. Then, often with a hand on the Bible or on holy relics, he swore fealty: to be faithful. Breaking the oath was a sin as well as a crime.'}],1000,640);
+ {k:'oath',x:950,y:578,h:'An oath before God',p:'In the ceremony of homage the vassal knelt and placed his hands between his lord’s hands, promising to be his man. Then, often with a hand on the Bible or on holy relics, he swore fealty: to be faithful. Breaking the oath was a sin as well as a crime.'}],1000,640);
 $('#godBtn').addEventListener('click',e=>{
   const on=!pyr.classList.contains('god');clear4();
   pyr.classList.toggle('god',on);e.currentTarget.setAttribute('aria-pressed',on);
@@ -344,13 +347,13 @@ ${HALF}<g transform="translate(1000,0) scale(-1,1)">${HALF}</g>
 <g data-k="school"><rect class="halo" x="428" y="540" width="146" height="52" rx="12" fill="var(--gold)"/>
  <path d="M452,590l6,-26h16l6,26z" fill="#6a4a32"/><path d="M450,566l26,-8 4,6 -26,8z" fill="#8a6a4a"/>${person(440,590,1.1,'#2b2b2b')}${person(504,590,.9,'#5b4a3a')}${person(526,590,.9,'#2b4c9b')}${person(548,590,.9,'#7a3a2a')}</g>`;
 $('.ov',cath).innerHTML=`<button class="act" id="alone" aria-pressed="false" style="${xy(850,70,1000,640)}">Reason alone</button>`
- +[['Faith',500,170,'f'],['Reason',250,180,'r'],['Reason',750,180,'r']].map(([t,x,y,c])=>`<span class="tag ${c} lb" style="${xy(x,y,1000,640)};font-size:14px">${t}</span>`).join('');
+ +[['Faith',500,170,'f'],['Reason',212,164,'r'],['Reason',788,164,'r']].map(([t,x,y,c])=>`<span class="tag ${c} lb" style="${xy(x,y,1000,640)};font-size:14px">${t}</span>`).join('');
 const cap6=$('#cap6');
 const clear6=tapPoints(cath,cap6,[
  {k:'faith',x:604,y:120,h:'Faith: the building itself',p:'The nave and its high vault stand for what scholars took as revealed truth: the Bible and the teaching of the Church. This was the building everything else existed to serve.'},
  {k:'reason',x:330,y:232,h:'Reason: the flying buttress',p:'Logic, much of it learned from Aristotle, was the support pressing in from outside. It proved, explained and defended the faith against objections, but it was not meant to stand on its own. Press <b>Reason alone</b> to see why.'},
  {k:'glass',x:500,y:330,h:'Clarity: light through the glass',p:'Because the buttresses took the weight, Gothic walls could be thin and filled with glass that flooded the church with coloured light. Scholars hoped reason would do the same for the faith: let in light, so it was clearer and better understood.'},
- {k:'found',x:868,y:612,h:'Authorities: the foundations',p:'Every argument rested on authorities: the Bible, early Church Fathers such as Augustine, and the great writers of the past. Around 1150 Peter Lombard gathered their sayings into four books of <i>Sentences</i>, the standard textbook for students of theology for three hundred years.'},
+ {k:'found',x:868,y:578,h:'Authorities: the foundations',p:'Every argument rested on authorities: the Bible, early Church Fathers such as Augustine, and the great writers of the past. Around 1150 Peter Lombard gathered their sayings into four books of <i>Sentences</i>, the standard textbook for students of theology for three hundred years.'},
  {k:'school',x:590,y:540,h:'Masters and students',p:'Cathedral schools at Chartres, Laon and Notre-Dame in Paris drew students from all over Europe. In Paris the masters and students formed a guild, a <i>universitas</i>, which received its rules in 1215. Lessons were in Latin: a master read a text aloud and explained it, and students argued set questions.'}],1000,640);
 $('#alone').addEventListener('click',e=>{
   const on=!cath.classList.contains('alone');clear6();
@@ -367,13 +370,16 @@ const STOPS7=[
  {y:1349.99,lab:'1349',al:'1349',h:'Germany and Norway',p:'In 1349 it swept through Germany, Austria and the Low Countries, and a ship from England carried it to Bergen in Norway. Bands of flagellants marched from town to town whipping themselves, believing the plague was God’s punishment for sin.'},
  {y:1350.99,lab:'1350',al:'1350',h:'The Baltic',p:'In 1350 the plague reached the Baltic: the trading towns of Lübeck and Hamburg, then Sweden. In many villages too few were left alive to bury the dead.'},
  {y:1353.5,lab:'1353',al:'1353',h:'The toll',p:'It reached Pskov and Novgorod in 1352 and Moscow in 1353. In six years between a third and half of all Europeans had died, perhaps 25 million people or more. The plague came back again and again for three centuries.'}];
+/* each step: the title above the picture, and why it mattered */
+[['1347: the plague arrives by ship from the Black Sea','The trade routes that had made the Italian ports rich now carried the disease to every harbour.'],['By June 1348: Italy, southern France and Spain','Nobody knew the cause, so nobody knew how to stop it. From the ports it moved inland along the roads and rivers.'],['By December 1348: northern France, London and Ireland','Fear looked for someone to blame. The plague set neighbour against neighbour as well as killing them.'],['1349: Germany, the Low Countries and Norway','The medieval view of the world offered one explanation: sin. So the answer people reached for was penance.'],['1350: the Baltic towns and Sweden','With so many dead, fields went untended and villages stood empty. The work was still there, but the hands were not.'],['1352 to 1353: Russia, and the end of the first wave','The survivors were few, and so their work was worth more. The next slide shows what they did with that.']]
+ .forEach(([ft,why],i)=>Object.assign(STOPS7[i],{ft,why}));
 const fig7=$('#map7'),svg7=buildMap(fig7),ov7=$('.ov',fig7);
 svg7.insertAdjacentHTML('beforeend',`<g clip-path="url(#landClip)">${D.plague.fronts.map(d=>`<path class="front off" d="${d}"/>`).join('')}</g><use href="#landPath" class="coast"/>`
  +`<g class="shipg">${D.plague.ships.map(d=>`<path class="ship" pathLength="1" marker-end="url(#arrS)" d="${d}"/>`).join('')}</g>`);
 const PC=D.plague.cities;
 ov7.innerHTML=labels([['lblAtl','Atlantic Ocean','sea la opt'],['lblNorth','North Sea','sea opt'],['lblBaltic','Baltic Sea','sea opt'],['lblMed','Mediterranean Sea','sea'],['lblBlack','Black Sea','sea opt']])
- +[['constantinople','Constantinople','May 1347','b'],['messina','Messina','Oct 1347','r'],['marseille','Marseille','Nov 1347','b'],
-   ['venice','Venice','Jan 1348','r'],['florence','Florence','Apr 1348','b'],['melcombe','Melcombe','Jun 1348','l'],['paris','Paris','1348','r'],
+ +[['constantinople','Constantinople','May 1347','b'],['messina','Messina','Oct 1347','l'],['marseille','Marseille','Nov 1347','b'],
+   ['venice','Venice','Jan 1348','t'],['florence','Florence','Apr 1348','b'],['melcombe','Melcombe','Jun 1348','t'],['paris','Paris','1348','r'],
    ['london','London','Oct 1348','r'],['vienna','Vienna','1349','r'],['bergen','Bergen','Aug 1349','r'],['lubeck','Lübeck','1350','r'],['novgorod','Novgorod','1352','l'],['moscow','Moscow','1353','l']]
    .map(([k,n,txt,a])=>mk(k,n,{y:PC[k][0],txt,a})).join('')
  +mk('caffa','Caffa',{a:'l',cls:'cap',txt:'1346'});
@@ -383,7 +389,7 @@ yearTrack($('#track7'),$('#play7'),STOPS7,i=>{
   fronts.forEach((f,j)=>{f.classList.toggle('off',j>i);f.classList.toggle('edge',j===i)});
   svg7.classList.toggle('ships',i===0);
   showMarks(ov7,Y,P);
-  $('#cap7').innerHTML=`<span class="yr">${s.al}</span><h3>${s.h}</h3><p>${s.p}</p>`;
+  note($('#cap7'),{yr:s.al,...s});
 },{pace:2400});
 
 /* ---------- slide 8: the village after the plague ---------- */

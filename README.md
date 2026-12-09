@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 ```
 index.html                     the library home page: a timeline drawn to scale, then the covers in date order
 assets/stories.js              the list of stories, sorted by date; the home page and the "Before this / Next story" links read it
-assets/portrait.css            shared look of the portrait stories 3, 4 and 5: heading block, chapter text, theme tags, chains of events, the folded "More to know" box
+assets/portrait.css            shared look of the portrait stories 1 to 5: heading block, the text, theme tags, chains of events, the folded "More to know" box
 assets/deck.css                shared look of every deck: header, progress steps, slides, notes, maps and markers, tap points, recall cards, Back/Next bar
 assets/deck.js                 shared deck engine: slide navigation, keyboard arrows, read aloud, recall cards, links to the stories before and after, plus drawing helpers
 stories/<name>/index.html      the story's slides
@@ -38,7 +38,7 @@ A story may add its own data files: each story keeps its map geometry in `map-da
 
 ### Adding a story
 
-1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing stories: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads. Stories 3, 4 and 5 carry the Renaissance chapter between them, and from The Reformation on each story carries the full text of its own chapter. All of these use the portrait layout: put `class="portrait"` on `<body>`, and each slide becomes one column of heading, text, picture and note, at every width.
+1. Make a folder `stories/<name>/` with the files above. The slide markup follows the existing stories: each slide is a `<section class="slide">` holding `.in` with an `h2`, a `.pic`, a `.cap` note and a `.txt` block; text with class `say` is what the Listen button reads. Stories 1 and 2 are background and carry their own storyline, stories 3, 4 and 5 carry the Renaissance chapter between them, and from The Reformation on each story carries the full text of its own chapter. Every story uses the portrait layout: put `class="portrait"` on `<body>`, and each slide becomes one column of heading, text, picture and note, at every width.
 2. Load `../../assets/stories.js` and `../../assets/deck.js` before the story's own scripts. In `script.js`, draw the pictures, then call `Story.start({slug: '<name>', names: [...], recall: [[question, answer], ...]})`. Use `Story.onLeave(fn)` to stop animations when the reader changes slide.
 3. Set the story's colours in `style.css` on `:root`: `--pri` (buttons and progress), `--acc` (anything to tap), `--onAcc`, `--hot` (years and highlights), `--display` and `--text` (typefaces).
 4. Add an entry to `assets/stories.js` (with `from` and `to` years, negative for BC) and a row to the table above, in date order. The home page timeline and the links between stories update themselves. A story that starts early but mostly follows on from another can set `fileAt`, the year to file it under: Three Pillars of the Renaissance starts in 1270 but is filed at 1453, after Fall of Constantinople. The American Revolution starts with the Navigation Act of 1651 but is filed at 1763, after The Industrial Revolution, as in the source chapters.

@@ -175,3 +175,8 @@ h1,h2,h3{font-weight:800}
 .ask svg{width:20px;height:20px}
 .ask[aria-pressed=true]{background:var(--gold);color:var(--onAcc)}
 .ask:disabled{opacity:.45;border-color:var(--line);cursor:default}
+
+/* portrait layout (assets/portrait.css): heading, the text, then the picture and its note */
+.txt .ages,.txt .flow{margin:6px 0 10px}
+.txt .verse{margin:6px 0 4px}
+.pic>.asks{margin-top:12px}

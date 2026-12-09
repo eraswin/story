@@ -254,7 +254,7 @@ const clear3=tapPoints(books,cap3,[
  {m:'pet',n:1,k:'plan',box:[70,110,860,46],lab:'Six ages, from Creation to Judgement',h:'History as God’s plan',p:'Medieval chroniclers saw history as one story written by God, in six ages from the Creation to the coming of Christ. The sixth age would last until the Last Judgement: there was nothing new to hope for on Earth.'},
  {m:'pet',n:2,k:'light',box:[70,300,250,80],lab:'Ancient light',h:'The light of antiquity',p:'For Petrarch the high point of history was ancient Rome, with its poets, orators and historians. He wrote letters to Cicero and Livy as if they were friends.'},
  {m:'pet',n:3,k:'dark',box:[320,300,470,80],lab:'Darkness',c:'#f3e3b5',h:'The darkness',p:'After Rome fell, he wrote, came an age of darkness, when good Latin and the classics were forgotten. Later humanists called it the middle age, between the ancients and their own time.'},
- {m:'pet',n:4,k:'cic',yr:'1345',x:780,y:232,h:'Cicero’s letters',p:'In the cathedral library of Verona Petrarch found a forgotten manuscript of Cicero’s letters to his friend Atticus, and copied it out himself. Hunting for lost classics in old libraries became the humanists’ passion.'},
+ {m:'pet',n:4,k:'cic',yr:'1345',x:780,y:258,h:'Cicero’s letters',p:'In the cathedral library of Verona Petrarch found a forgotten manuscript of Cicero’s letters to his friend Atticus, and copied it out himself. Hunting for lost classics in old libraries became the humanists’ passion.'},
  {m:'pet',n:5,k:'new',box:[790,300,140,80],lab:'A new<br>age?',h:'A new age?',p:'In his poem <i>Africa</i> Petrarch wrote that this sleep of forgetting would not last for ever: once the darkness was driven away, people after him could walk back into the pure light of the past. The humanists after him set out to make it happen.'}],1000,620);
 $('#writer').closest('.pick').insertAdjacentHTML('beforeend',`<div id="days3" hidden><b>Day</b><span class="opts wrap" role="group" aria-label="Day" id="day3">${range(10,j=>`<button aria-pressed="false" data-v="${j}">${j+1}</button>`)}</span></div>
  <div class="key" id="key3" hidden>${Object.values(MOOD).map(([c,t])=>`<span><i style="--c:${c}"></i>${t}</span>`).join('')}</div>`);
@@ -437,8 +437,8 @@ $('.ov',atl).innerHTML=
  <span class="lb reg" style="${at7('lblEu')}">Europe</span><span class="lb reg" style="${at7('lblAfr')}">Africa</span>
  <span class="lb reg la" data-v="found" style="${xy(12,C7.lblAm[1],AW,AH)}">North America</span><span class="lb reg" data-v="found" style="${at7('lblSAm')}">South America</span>
  <span class="lb unk" data-v="ptol" style="${at7('lblUnk')}">unknown</span>
- <span class="lb gh" data-v="exp" style="${at7('lblCathay')}">Cathay<br>(China)</span><span class="lb gh" data-v="exp" style="${at7('lblCip')}">Cipangu<br>(Japan)</span>
- <span class="lb la" data-v="ptol" style="${xy(C7.lblFort[0]+8,C7.lblFort[1],AW,AH)};color:#fff;font-weight:700;font-size:13px">Ptolemy’s first meridian</span>
+ <span class="lb gh la" data-v="exp" style="${xy(10,C7.lblCathay[1],AW,AH)}">Cathay<br>(China)</span><span class="lb gh" data-v="exp" style="${at7('lblCip')}">Cipangu<br>(Japan)</span>
+ <span class="lb" data-v="ptol" style="${xy(C7.lblFort[0]-8,C7.lblFort[1],AW,AH)};transform:translate(-100%,-50%);color:#fff;font-weight:700;font-size:13px">Ptolemy’s first meridian</span>
  <span class="mk a-r" style="${at7('palos')}"><i></i><em>Palos</em></span>
  <span class="mk a-b" style="${at7('gomera')}"><i></i><em>Canaries</em></span>
  <span class="mk a-t" data-v="found" style="${at7('sansal')}"><i></i><em>San Salvador</em></span>

@@ -56,7 +56,7 @@ window.Story = (() => {
       const btn = document.createElement('button');
       btn.className = 'nextstep'; btn.type = 'button'; cap.after(btn);
       const next = () => { const c = $('button[aria-pressed=true]', track); return c && c.nextElementSibling; };
-      const upd = () => { const n = next(); btn.hidden = !n; if (n) btn.innerHTML = `Next: ${n.textContent} <span aria-hidden="true">→</span>`; };
+      const upd = () => { const n = next(); btn.hidden = !n; if (n) btn.innerHTML = `Next: ${[...n.childNodes].map(c => c.textContent.trim()).join(' ')} <span aria-hidden="true">→</span>`; };
       new MutationObserver(upd).observe(track, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
       upd();
       btn.addEventListener('click', () => {

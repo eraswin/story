@@ -60,15 +60,15 @@ From story 6 on, this is the default:
 
 - **The full chapter text goes on the slides**, not a summary of it: first the text, then the picture to explore. Corrections follow the rules below.
 - **Portrait layout:** put `class="portrait"` on `<body>`. The `.portrait` rules in deck.css turn each slide into one column at every width, like a page of a book: the heading, then the text, then the picture with its controls, then the note. The progress steps drop their labels, since there are too many to fit.
-- Stories 1 and 2 keep the older side-by-side layout. Don't convert them unless asked.
+- Stories 1 and 2 are background to the chapters and have no chapter file: their text is the storyline the owner pasted. They were converted to the portrait layout in December 2026, at the owner's request, so every story now uses it. Their year tracks became chains (a title and a "why it mattered" for each step), and the fact boxes went into "More to know".
 - Stories 3, 4 and 5 were converted in December 2026, when the owner asked for the chapter `Renaissance.md` to be fitted across them: story 3 has its Introduction, Medieval Period and "Why Italy?", story 4 the paragraph on 1453, and story 5 the Features, the Fields, the Spread and the Legacy, with people and works in date order and the three features repeated on every slide. They load `assets/portrait.css` (after deck.css) for the heading block, text, tags, chains and the folded "More to know" box (`details.more`), which holds the fact boxes that used to sit beside the pictures. Their pictures keep their old element ids (`#cap2`, `#map6`), so those no longer match the slide numbers.
 
 ### Slides
 
-- **One slide per period** (portrait stories) or per storyline section (older stories), or more when a section is long.
+- **One slide per period**, or per storyline section in stories 1 and 2, or more when a section is long.
 - **Last slide:** "Quick recall" with `#qa`, `#revealAll` and `#restart`.
 - **Slide markup:** `<section class="slide" id="sN" aria-label="Short name">` > `.in`, containing:
-  - the heading: `h2.say`, or in Three Pillars and The Reformation `.hd` holding `p.kick` and `h2.say` (and in The Reformation `p.tags`);
+  - the heading: `.hd` holding `p.kick` (the dates and the subject), `h2.say` and, where the story has themes, `p.tags`;
   - `.pic`: the picture plus the controls under it;
   - `.cap.note.say#capN`: the note that changes when the reader taps (`aria-live="polite"`);
   - `.txt`: the storyline text.
@@ -137,6 +137,8 @@ The engine also handles:
 - Map markers for capitals use the class `.cap` too, so select the note as `.cap.note`, never `.cap`.
 - A chapter file may be a scan with broken words, lost quote marks and stray fragments (Renaissance.md). Repair those quietly, but list anything you had to restore or correct.
 - deck.js puts the "Before this / Next story" links into the first `.tools` element it finds, so use `.tools` only on the recall slide.
+- A tap point too close to the bottom or the side of a picture sticks out of it, and focusing it scrolls the picture inside its frame. Keep tap points at least 60 units (of a 1000-wide picture) from every edge.
+- A year track shows a marker's label only on the step where it is new, so give each step few new markers and check that step by itself.
 - A marker near the edge of a map needs its label on the inner side (`a-l` for London on an Atlantic map, `a-t` for a port on the American coast), or the label is clipped.
 - On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.
 

@@ -74,3 +74,5 @@
 .txt .duel{margin:6px 0 10px}
 .txt .duel p{font-size:15px}
 .figt{font-family:var(--text);font-size:17px}
+/* a label set a little lower, clear of its neighbour's */
+.mk.low.a-b em{top:17px}

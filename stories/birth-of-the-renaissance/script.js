@@ -182,12 +182,12 @@ const S2=[
  {lab:'1291',yr:'1291',h:'All routes lead to three ports',p:'The crusaders lost Acre, their last city, in 1291, but trade went on. Galleys sailed to Alexandria, Beirut and Caffa, and the main routes from the East all ended in three Italian ports: Venice, Genoa and Pisa.',ft:'1291: the routes from the East end in Venice, Genoa and Pisa',why:'Anyone in Europe who wanted silk, spices or cotton now had to buy from an Italian.'},
  {lab:'1300s',yr:'1300s',h:'Resold across Europe',p:'From the ports the goods went on: by mule over the Alps to the fairs of Champagne and the cities of Germany, and from 1277 by sea, in Genoese galleys, to Bruges and London. The profits made Italian towns the richest in Europe.',ft:'The 1300s: Italian merchants resell the goods all over Europe',why:'Buying in the East and selling in the West made Italy’s towns the richest in Europe, and books and ideas came with the goods. That wealth paid for the Renaissance.'}];
 ov2.innerHTML=lbF(M,[['lblMed','Mediterranean Sea','sea'],['lblBlack','Black Sea','sea'],['lblAtl','Atlantic Ocean','sea opt'],['lblByz','Byzantine Empire','reg'],
-  ['lblFr','France','reg opt'],['lblHRE','Holy Roman Empire','reg opt'],['lblAfr','North Africa','reg opt'],['lblCrus','Crusader states','k cr','1-3']])
+  ['lblFr','France','reg opt'],['lblHRE','Holy Roman Empire','reg opt'],['lblAfr','North Africa','reg opt']])
  +mkF(M,'venice','Venice',{cls:'cap'})+mkF(M,'genoa','Genoa',{cls:'cap',a:'l'})+mkF(M,'pisa','Pisa',{cls:'cap',a:'b'})+mkF(M,'constantinople','Constantinople',{a:'l'})
- +mkF(M,'amalfi','Amalfi',{attrs:'data-s="0"'})+mkF(M,'clermont','Clermont',{a:'l',attrs:'data-s="1"'})+mkF(M,'jerusalem','Jerusalem',{a:'l',attrs:'data-s="1-3"'})
- +mkF(M,'antioch','Antioch',{a:'l',attrs:'data-s="1-3"'})+mkF(M,'acre','Acre',{a:'l',attrs:'data-s="1-3"'})+mkF(M,'acre','Acre falls',{a:'l',war:true,attrs:'data-s="4"'})
- +mkF(M,'candia','Crete',{a:'b',attrs:'data-s="2-5"'})+mkF(M,'modon','Modon',{a:'l',attrs:'data-s="2-3"'})+mkF(M,'negroponte','Negroponte',{a:'l',attrs:'data-s="2-3"'})
- +mkF(M,'caffa','Caffa',{a:'l',attrs:'data-s="3-5"'})+mkF(M,'alexandria','Alexandria',{a:'l',attrs:'data-s="4-5"'})+mkF(M,'beirut','Beirut',{a:'l',attrs:'data-s="4-5"'})
+ +mkF(M,'amalfi','Amalfi',{a:'b',attrs:'data-s="0"'})+mkF(M,'clermont','Clermont',{a:'t',attrs:'data-s="1"'})+mkF(M,'jerusalem','Jerusalem',{a:'l',attrs:'data-s="1"'})
+ +mkF(M,'antioch','Antioch',{a:'l',attrs:'data-s="1"'})+mkF(M,'acre','Acre',{a:'l',cls:'opt',attrs:'data-s="1"'})+mkF(M,'acre','Acre falls',{a:'l',war:true,attrs:'data-s="4"'})
+ +mkF(M,'candia','Crete',{a:'r',attrs:'data-s="2-5"'})+mkF(M,'modon','Modon',{a:'l',attrs:'data-s="2-3"'})+mkF(M,'negroponte','Negroponte',{a:'l',attrs:'data-s="2-3"'})
+ +mkF(M,'caffa','Caffa',{a:'l',attrs:'data-s="3-5"'})+mkF(M,'alexandria','Alexandria',{a:'l',attrs:'data-s="4-5"'})+mkF(M,'beirut','Beirut',{a:'t',attrs:'data-s="4-5"'})
  +mkF(M,'bruges','Bruges',{attrs:'data-s="5"'})+mkF(M,'london','London',{a:'b',attrs:'data-s="5"'})+mkF(M,'troyes','Champagne fairs',{a:'b',attrs:'data-s="5"'})+mkF(M,'augsburg','Augsburg',{attrs:'data-s="5"'})
  +'<span class="mk orig" id="orig" hidden><em></em></span>';
 /* the place name goes beside the ring unless a marker there already names it */
