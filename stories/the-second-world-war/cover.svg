@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Searchlights cross a grey-green night sky over a shoreline, with a line of landing craft heading for the beach and aircraft overhead">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c1b"/><stop offset=".6" stop-color="#3f5e5a"/><stop offset="1" stop-color="#9fb7b2"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f7a"/><stop offset="1" stop-color="#1f2e2c"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4f0d8" stop-opacity=".55"/><stop offset="1" stop-color="#f4f0d8" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<!-- searchlights -->
+<path d="M120,262L40,0H90Z" fill="url(#beam)"/>
+<path d="M520,262L600,0H660Z" fill="url(#beam)"/>
+<path d="M330,262L300,0H350Z" fill="url(#beam)" opacity=".7"/>
+<!-- aircraft -->
+<g fill="#1c2423">
+<path d="M150,90l40,-3 6,3 -6,3 -40,-1zM172,84l-6,-10h6l8,10zM172,93l-6,10h6l8,-10z"/>
+<path d="M250,60l34,-2 5,2 -5,2 -34,-1zM268,55l-5,-8h5l7,8zM268,62l-5,8h5l7,-8z"/>
+<path d="M420,100l40,-3 6,3 -6,3 -40,-1zM442,94l-6,-10h6l8,10zM442,103l-6,10h6l8,-10z"/>
+</g>
+<!-- the shore -->
+<path d="M0,262Q160,250 320,258Q480,266 640,254V280H0Z" fill="#2c3a38"/>
+<!-- the sea and landing craft -->
+<path d="M0,280H640V400H0Z" fill="url(#sea)"/>
+<g fill="#1c2423">
+<path d="M80,330h60l-8,14h-48z"/><path d="M200,350h60l-8,14h-48z"/><path d="M330,320h60l-8,14h-48z"/><path d="M450,345h60l-8,14h-48z"/><path d="M560,318h50l-7,12h-40z"/>
+</g>
+<path d="M60,346q40,6 90,0M180,366q40,6 90,0M310,336q40,6 90,0M430,361q40,6 90,0" fill="none" stroke="#9fb7b2" stroke-width="2" opacity=".5"/>
+</svg>

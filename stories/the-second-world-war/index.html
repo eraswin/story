@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Second World War</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portrait">
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>The Second World War</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landE"/><clipPath id="clipE"><use href="#landE"/></clipPath>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#2a2620" stroke-width="2" opacity=".35"/></pattern>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" id="s1" aria-label="Introduction">
+ <div class="in">
+  <div class="hd"><p class="kick">Introduction · 1939 to 1945</p><h2 class="say">A second world war</h2>
+   <p class="tags"><span class="tg ver">The peace of 1919</span><span class="tg all">Alliances</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§1">Introduction</h3>
+   <p class="say">The war that broke out in 1939 was another World War and in many respects was a continuation of the first, and at the same time was more destructive and transformative conflict in history. Neither the idealism of Woodrow Wilson as expressed in his Fourteen Points nor the League of Nations with its mandate to preserve peace and prevent war could save the world from drifting towards another catastrophe. In retrospect, the Paris Peace Settlements too proved to be no more than an armistice as prophesied by the French Marshal Ferdinand Foch in 1919, that this Treaty (of Versailles) is not peace. It is an armistice for twenty years.</p>
+   <p class="say">The Second World War was a global war fought between the vast majority of the world’s nations grouped into two alliances – the Allies and the Axis. At the beginning of the war the Allied Powers consisted of the United Kingdom, France, Poland and dependent states, such as India, and independent dominions of the British Commonwealth such as Canada, Australia, New Zealand and South Africa. The USSR joined the group in June 1941 and in the same year China officially joined the Allies. In December 1941, the United States officially joined the Allied Powers. The Axis Powers consisted of Italy, Germany and Japan, hence, the grouping was also known as Rome–Berlin–Tokyo Axis.</p>
+   <p class="say">The battles of the World War II were fought across the globe – on the coasts of Western Europe, on the Plains of Russia, in the deserts of Africa, in the rugged terrains of China and in the waters of the Pacific. These battles are ever since entwined with images not only of bloodshed but also of immense suffering, sacrifice and heroism. The Second World War was also a Total War in which all the resources and activities of nations were channelised for the war purposes. Years of bloodshed, barbarity and destruction could finally be brought to an end only with the use of nuclear bombs in 1945.</p>
+   <div class="howto">
+    <h3>How this story is told</h3>
+    <p>The story is told in the order things happened: the peace of 1919 and its flaws, the 1920s, the Depression and the aggressions of the 1930s in Manchuria, Abyssinia, the Rhineland and Spain, appeasement, Austria, Munich and Poland; then the war itself, from the Blitzkrieg in Europe to Pearl Harbor, the turning points of 1942, the Holocaust, D-Day, the defeat of Germany and the atomic bombs on Japan; and last, the consequences. Each slide tells the story first, then gives a picture to explore. The same years in Italy and Germany are told from the inside in <a href="../fascism-in-italy/index.html">Fascism in Italy</a> and <a href="../nazism-in-germany/index.html">Nazism in Germany</a>.</p>
+    <p>The same forces come back again and again, so each slide is tagged with the ones at work, and a short box recalls what they mean there:</p>
+    <p class="tags"><span class="tg ver">The peace of 1919</span><span class="tg eco">Economy</span><span class="tg agg">Aggression</span><span class="tg app">Appeasement</span><span class="tg all">Alliances</span><span class="tg war">Total war</span><span class="tg tec">Technology</span><span class="tg per">Persecution</span><span class="tg glo">A world war</span></p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg ver">The peace of 1919</span> A peace that Foch called ‘an armistice for twenty years’.</p>
+    <p><span class="tg all">Alliances</span> The Allies against the Axis of Germany, Italy and Japan.</p>
+    <p><span class="tg glo">A world war</span> Fought on every continent and ocean, and ended by the atomic bomb.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track1"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m1"><svg role="img" aria-label="A world map of the Allies and the Axis"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d1" hidden><svg role="img" aria-label="A timeline of the Second World War from 1939 to 1945"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap1" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" aria-label="The peace that failed">
+ <div class="in">
+  <div class="hd"><p class="kick">1914 to 1920 · the peace</p><h2 class="say">A peace to end peace</h2>
+   <p class="tags"><span class="tg ver">The peace of 1919</span><span class="tg agg">Aggression</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2A">Defects in the Paris Peace Settlements and German desire for revenge</h3>
+   <p class="say">One important outcome of the Paris Peace Conference had been formulation of peace settlements with the defeated nations, especially with Germany. One of the important causes of the Second World War was the defects in these settlements, which in reality created more problems than they solved. And these Settlements, instead of facilitating peace, ushered in ‘twenty years of crisis’.</p>
+   <p class="say">The World War I had greatly weakened France, and in its weakness and fear of Germany it sought to isolate and punish Germany with the tacit approval of other victorious powers. The War being a devastating and demoralising catastrophe, the victors under the insistence of France and to avoid a repeat, had made terms of the Versailles Treaty too harsh, which left Germany destitute and its people victimised. Apart from imposing harsh terms on Germany, such as war reparations, the treaty of Versailles had saddled them with the ‘war guilt’ and had deprived them their rightful share in international relations.</p>
+   <p class="say">To the Germans, for whom the War ended not in their defeat but in a stalemate, the Treaty was a humiliation and vindictive, aimed at keeping Germany economically and militarily weak, rather than working out an agreement assuring long-term peace and progress. Treaty of Versailles failed to answer the German concerns and the real danger emerged with the German unwillingness to accept its defeat as final. All these went in to exacerbating old hatreds and creating ‘Revanchism’ in German population. The humiliation and resentment created by the Treaty of Versailles caused Nazi electoral successes. Adolf Hitler laid the psychological ground work in preparing Germany for another war, and his disregard for the treaty became the most important factor for the Second World War.</p>
+   <p class="say">The First World War had been termed as ‘the war to end all wars’, coined first by H.G. Wells in his book The War That will End War (1914). But, it turned out that neither that War nor the post-war peace treaties could prevent another war. In this context, it is pertinent to note the comment made by the British Staff Officer Archibald Wavell, the future Viceroy of India, on the Paris Peace Conference that ‘after the war to end war, they seem to have been in Paris at making the peace to end peace’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg ver">The peace of 1919</span> Harsh terms, war guilt and reparations leave Germany bitter.</p>
+    <p><span class="tg agg">Aggression</span> Germans who never believed they were beaten want revenge.</p>
+    <p><span class="tg all">Alliances</span> France, weakened and afraid, wants Germany kept down.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track2"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m2"><svg role="img" aria-label="Map of Germany’s losses in 1919"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d2" hidden><svg role="img" aria-label="Diagrams of the peace terms and of German resentment"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap2" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" aria-label="The League and power politics">
+ <div class="in">
+  <div class="hd"><p class="kick">1920 to 1928 · power politics</p><h2 class="say">The League, and the old power politics</h2>
+   <p class="tags"><span class="tg all">Alliances</span><span class="tg ver">The peace of 1919</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2B">Failure of the League of Nations</h3>
+   <p class="say">The League of Nations was established after the World War I with the primary objective of preventing another world war and it marked a fundamental shift in the diplomatic scene of the preceding century. The League of Nations was a government of governments with mandate of settling disputes between nations in an open and legalist forum. The old mechanism of ‘balance of power’ with strong armies and secret agreements was now replaced with open covenant.</p>
+   <h3 class="sec" data-src="§2C">Power politics</h3>
+   <p class="say">The First World War did not end the power politics or power struggle between nations. But on the other, power politics reappeared in international scene soon after the signing of the peace treaties.</p>
+   <p class="say">First, the vanquished powers of the First World War considered the League of Nations itself as an alliance of the victors to promote and perpetuate their national interests. Consequently, these nations did not take the League seriously.</p>
+   <p class="say">On the other, the victors started alliances to keep their enemies isolated and contained. France maintained the largest standing army in post-war Europe and sought to encircle Germany with a ring of military alliances. One expression of this encirclement was French backing for the ‘Little Entente’, a defence alliance formed in 1920–21 by Czechoslovakia, Rumania and Yugoslavia, chiefly to keep Hungary in containment. Further, as if the Versailles Treaty provisions were not enough to prevent the revival of German power, Franco-Belgian and Franco-Polish alliances were also created (1920–21). Another expression of this encirclement was the creation of a buffer zone of Baltic States, Poland and Rumania against Soviet Russia.</p>
+   <p class="say">These alliances and measures by the victors fomented anxieties and tensions in countries such as Germany as was clear when Germany and the Soviet Russia – two ‘outcast nations’ among the European powers – signed the Treaty of Rapallo in 1922 providing for normalisation of relations between the two, trade collaborations and renouncing of all territorial and financial claims against each other, resulting from the Treaty of Brest-Litovsk. The treaty also paved way for secret military cooperation between the two. In 1926, the Treaty of Berlin was also signed between these two nations pledging neutrality in the event of an attack on the other by a third party.</p>
+   <p class="say">As a result of these alliances and measures, anxiety among the European powers and mutual suspicion of each other’s intensions re-emerged. At the same time neither the League nor any diplomatic measures such as the Kellogg–Briand Pact (1928) could alleviate these fears or eliminate power struggles.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg all">Alliances</span> France builds a ring of alliances round Germany.</p>
+    <p><span class="tg ver">The peace of 1919</span> The defeated see the League as a club of the victors.</p>
+    <p><span class="tg agg">Aggression</span> Two outcasts, Germany and Soviet Russia, make friends at Rapallo.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track3"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m3"><svg role="img" aria-label="Maps of France’s alliances and of Rapallo"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d3" hidden><svg role="img" aria-label="Diagram of the League of Nations"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap3" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" aria-label="Reparations and Hitler">
+ <div class="in">
+  <div class="hd"><p class="kick">1919 to 1933 · the German economy</p><h2 class="say">Reparations, inflation and the rise of Hitler</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg ver">The peace of 1919</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <p class="say">In causing the World War II economic conditions of post-World War I period too were significant. Collapse of the German economy and the Great Depression were two major economic developments in this period and were directly linked to the outbreak of the War.</p>
+   <p class="say">By imposing huge war reparations on Germany and by taking the coal mines of the Saar Basin, France, had pushed the German economy on the verge of total collapse. The economic hardships under the obligation of huge reparation, loss of industrialised territories coupled with the post-war reconstruction responsibilities had placed the Weimar Republic into an unenviable situation. The German economic recovery was retarded and inflationary pressure mounted, as Germany resorted to printing trillions of marks to meet the reparation obligations. The French occupation of the Ruhr in 1923–25, the German coal region further worsened economic condition of Germany.</p>
+   <p class="say">Economic crisis discredited the Weimar Republic in the eyes of the majority of Germans, who were under economic hardships and national humiliation forcing them to look for a leader who could take Germany out of the chaos. Failure of the Republic facilitated capture of power by Hitler. Though Adolf Hitler had attempted coup d’état in 1923, it had failed. But, Hitler gained recognition as a national hero and thereby laid the foundations of Nazi party’s rise to power. In 1933, he captured power with a determination to overthrow the hated Versailles settlement and to resurrect Germany not only in economic sphere but in other aspects too.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Reparations and the occupation of the Ruhr wreck the German economy.</p>
+    <p><span class="tg ver">The peace of 1919</span> Hardship and humiliation discredit the Weimar Republic.</p>
+    <p><span class="tg agg">Aggression</span> Hitler comes to power vowing to overthrow Versailles.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track4"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m4"><svg role="img" aria-label="Map of the Ruhr and the Saar"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d4" hidden><svg role="img" aria-label="Diagrams of the German economic crisis"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap4" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="Appeasement begins">
+ <div class="in">
+  <div class="hd"><p class="kick">1924 to 1929 · conciliation</p><h2 class="say">The first phase of appeasement</h2>
+   <p class="tags"><span class="tg app">Appeasement</span><span class="tg eco">Economy</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Phases in appeasement</h3>
+   <p class="say">The appeasement emerged in the 1920s and came to an end in March 1939 with Hitler’s attack on Czechoslovakia.</p>
+   <p class="say">It developed in two phases. The first was from the mid-1920s to 1937 during which Britain, under its Prime Ministers Ramsay MacDonald and Stanley Baldwin followed a policy of avoiding conflict by not taking any action against violation of the Treaty of Versailles by the fascist powers.</p>
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <p class="say">In its first stage appeasement found expressed in the following developments:</p>
+   <ol class="abc" start="1">
+    <li class="say">Britain tried to conciliate Germany with the Dawes Plan and Young Plan and with the Locarno Treaties.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg app">Appeasement</span> Britain tries to win Germany back by easing the peace.</p>
+    <p><span class="tg eco">Economy</span> American loans and new plans for reparations.</p>
+    <p><span class="tg all">Alliances</span> At Locarno Germany accepts its western borders.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track5"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d5"><svg role="img" aria-label="Diagrams of the Dawes Plan, Locarno and the Young Plan"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap5" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" aria-label="The Great Depression">
+ <div class="in">
+  <div class="hd"><p class="kick">1929 to 1933 · the Depression</p><h2 class="say">The Great Depression</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg agg">Aggression</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <p class="say">The second factor was the Great Depression, which originated in United States in 1929. It became worldwide in 1930s and in many ways contributed to the outbreak of the Second World War.</p>
+   <ol>
+    <li class="say">In Germany it halted economic recovery, caused economic downturn and widespread unemployment exposing the fragility of the Weimar Republic and facilitated the rise of the National Socialist Party of Hitler.</li>
+    <li class="say">It strengthened economic nationalism. To meet the crisis of business stagnation and unemployment and to protect their economies many nations intensified economic nationalism by resorting to high tariffs so that the home market could be preserved for the home producers.</li>
+    <li class="say">Nations also increased their armaments production as a means to reduce unemployment. The armaments production on a large scale to reduce unemployment and to boost business was first undertaken by Germany. As a result, Germany could reduce unemployment substantially. Other nations too followed the German armament expansion model, not simply to reduce unemployment but also to meet the perceived threat from a rearmed Germany.</li>
+    <li class="say">The Depression also caused a new wave of militant expansionism. Nations now stood for expanding their territory as a means of solving their economic crisis. These expansionist steps were nothing but, as proved soon, stepping stones to the Second World War.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Unemployment, tariffs and economic nationalism.</p>
+    <p><span class="tg agg">Aggression</span> Nations look to conquest to solve their crises.</p>
+    <p><span class="tg war">Total war</span> Rearmament becomes a way to make jobs.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track6"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d6"><svg role="img" aria-label="Diagrams of how the Depression led towards war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap6" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" aria-label="Manchuria">
+ <div class="in">
+  <div class="hd"><p class="kick">1931 to 1933 · Manchuria</p><h2 class="say">Manchuria: the League’s first failure</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg app">Appeasement</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <ol class="abc" start="1">
+    <li class="say">In 1931 Japan invaded Manchuria, the north-east part of China, to ensure the market for its goods and adequate supply of coal, iron and other minerals. Manchuria was also seen as a base for future Japanese expansion to the rest of China.</li>
+   </ol>
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <ol class="abc" start="2">
+    <li class="say">In September 1931, Japan invaded Manchuria in north-east China. The League of Nations condemned the aggression and directed Japan to withdraw to facilitate a peaceful settlement. In response, Japan resigned from the League and continued its advance into China. Neither the League of Nations nor the Western democratic powers took any action and this inactivity and ineffectualness in the Far East lent every encouragement to European aggressors to pursue their similar acts of defiance.</li>
+   </ol>
+   <h3 class="sec" data-src="§2B">Failure of the League of Nations</h3>
+   <p class="say">The League was supposed to prevent war through methods such as collective security, disarmament, settlement of disputes through negotiation and also through measures to improve global welfare. The League failed in many times such as during Japan’s invasion of Manchuria and Italian invasion of Abyssinia in enforcing its mandate and controlling those powers that worked outside of accepted international law. The League which required unanimity in its decisions, no army of its own to enforce decisions and as a body that upheld self-interest of its leading members ultimately proved failure. And those failures were to prove fatal to the world when another world war broke out in 1939.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Japan seizes Manchuria for its markets, coal and iron.</p>
+    <p><span class="tg app">Appeasement</span> Neither the League nor the democracies act.</p>
+    <p><span class="tg glo">A world war</span> Aggressors in Europe take note.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track7"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m7"><svg role="img" aria-label="Maps of Japan’s seizure of Manchuria"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap7" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" aria-label="German rearmament">
+ <div class="in">
+  <div class="hd"><p class="kick">1933 to 1935 · rearmament</p><h2 class="say">Germany rearms</h2>
+   <p class="tags"><span class="tg app">Appeasement</span><span class="tg ver">The peace of 1919</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <ol class="abc" start="3">
+    <li class="say">Britain did not oppose the German rearmament in violation of the Versailles Treaty.</li>
+    <li class="say">Anglo-German Naval Agreement – 1935. This was an ambitious attempt on the part of both London and Berlin to establish better relations by regulating the size of German navy in relation to the British Royal Navy. It fixed the total tonnage of the German Navy to 35% of the total tonnage of the British navy. By signing this agreement Germany was allowed to build a navy beyond the limits set by the Treaty of Versailles.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg app">Appeasement</span> Britain lets Germany break the arms limits of Versailles.</p>
+    <p><span class="tg ver">The peace of 1919</span> The naval agreement allows a navy beyond the treaty’s limits.</p>
+    <p><span class="tg war">Total war</span> Germany builds an army, an air force and a navy again.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track8"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d8"><svg role="img" aria-label="Diagrams of German rearmament and the Anglo-German Naval Agreement"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap8" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" aria-label="Persecution of the Jews">
+ <div class="in">
+  <div class="hd"><p class="kick">1933 to 1939 · persecution</p><h2 class="say">The Nazis turn on the Jews</h2>
+   <p class="tags"><span class="tg per">Persecution</span><span class="tg agg">Aggression</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§14">Exploitation and extermination: the Holocaust</h3>
+   <p class="say">The Holocaust was the terrible expression of the fulfilment of Nazi racial theories. It meant systematic man slaughter of Jews and other peoples judged inferior by the Nazis. The word is derived from the Greek words holos (whole) and kaustos (burned). The Nazis believed that the Germanic people as the ‘master race’ and called them as Aryans. They considered most of the rest of humanity to be inferior humans deserving either extermination or enslavement. These included the Jews, Poles, Russians, homosexuals, gypsies, insane and the sick. Extermination of such races and groups became an obsession and mission with the Nazis to protect, as what they claimed, the ‘racial purity’ of the Aryans.</p>
+   <p class="say">The Nazi propaganda concentrated on the myth of race and blamed Jews for Germany’s failure in the World War I, humiliation of the Treaty of Versailles and for their country’s economic problems. After the Nazi capture of power, targeting of Jews became government policy and the Nuremberg and other laws denied German citizenship to them apart from imposing many restrictions on the Jews.</p>
+   <p class="say">Discrimination and persecution forced thousands of Jews to migrate to other countries such as France, Britain and the United States.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg per">Persecution</span> A false theory of a ‘master race’ becomes government policy.</p>
+    <p><span class="tg agg">Aggression</span> Laws strip German Jews of their citizenship.</p>
+    <p><span class="tg glo">A world war</span> Thousands of Jews flee to other countries.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track9"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d9"><svg role="img" aria-label="Diagrams of the Nazi persecution of the Jews before the war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap9" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" aria-label="Abyssinia">
+ <div class="in">
+  <div class="hd"><p class="kick">1935 to 1939 · Abyssinia</p><h2 class="say">Abyssinia: Italy defies the League</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg app">Appeasement</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <ol class="abc" start="2">
+    <li class="say">In 1935–36, Italy under Mussolini invaded and annexed Ethiopia to divert the attention of the Italians from the problems of economic depression. Italy also invaded Albania in 1939 in similar spirit.</li>
+   </ol>
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <ol class="abc" start="5">
+    <li class="say">Abyssinia Crisis 1935–36: As part of Benito Mussolini’s imperialist ambitions, Italy had acquired Eritrea and Somalia in Africa, and was looking for opportunity to conquer Abyssinia (Ethiopia).</li>
+   </ol>
+   <p class="say">In October 1935, Mussolini launched an attack on Abyssinia, citing a border skirmish between Italian and Abyssinian troops near the border in Somaliland as excuse. The League of Nations declared Italy to be the aggressor and imposed sanctions. Undeterred by the sanctions, Italy captured Addis Ababa, the Abyssinian capital and proclaimed Victor Emmanuel III, King of Italy as the Emperor of Ethiopia (Abyssinia). During this crisis, Britain took only halfhearted efforts like sending a naval fleet in to the Mediterranean and the sanctions imposed by the League were ineffective.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Mussolini conquers Abyssinia to distract Italians from the Depression.</p>
+    <p><span class="tg app">Appeasement</span> Britain makes only half-hearted efforts; sanctions fail.</p>
+    <p><span class="tg all">Alliances</span> Italy drifts towards Germany.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track10"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m10"><svg role="img" aria-label="Maps of the conquest of Abyssinia"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap10" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" aria-label="The Rhineland">
+ <div class="in">
+  <div class="hd"><p class="kick">March 1936 · the Rhineland</p><h2 class="say">The Rhineland remilitarised</h2>
+   <p class="tags"><span class="tg ver">The peace of 1919</span><span class="tg app">Appeasement</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <ol class="abc" start="3">
+    <li class="say">Hitler remilitarised the Rhineland in 1936, which had been forbidden by the Treaty of Versailles. Economic problems at home necessitated a foreign policy success to restore the Nazi regime’s popularity and remilitarisation of Rhineland was the easy way out for Hitler.</li>
+   </ol>
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <ol class="abc" start="6">
+    <li class="say">Remilitarisation of the Rhineland: The Treaty of Versailles had demilitarised the Rhineland and Germany had reaffirmed this arrangement under the Locarno Treaties of 1925. Hitler repudiated Locarno spirit and sent German troops into the Rhineland in March 1936. France, though lodged protests with the League of Nations, did not mobilise their troops for want of backing from the British. The British Prime Minister Stanley Baldwin said Britain lacked the forces to support France. In Britain the general perception was that the Germans were merely walking into ‘their own back yard’.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg ver">The peace of 1919</span> Hitler breaks Versailles and Locarno at once.</p>
+    <p><span class="tg app">Appeasement</span> France protests, Britain will not help, and nothing is done.</p>
+    <p><span class="tg agg">Aggression</span> A foreign success makes the Nazi regime more popular.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track11"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m11"><svg role="img" aria-label="Map of the remilitarisation of the Rhineland"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap11" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" aria-label="Spain: the civil war">
+ <div class="in">
+  <div class="hd"><p class="kick">1931 to 1936 · Spain</p><h2 class="say">Spain: a republic and a civil war</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg all">Alliances</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <ol class="abc" start="7">
+    <li class="say">Spanish Civil War 1936–39: The Spanish Civil war was a three-year long brutal fight between the Republicans and the Nationalists, ultimately the Nationalists led by General Franco emerged victorious.</li>
+   </ol>
+   <p class="say">The Spanish Civil War has often been described as a struggle between democracy and fascism. It has also been portrayed as a struggle between leftist revolution and rightist counter-revolution that exposed political divisions in the European continent. While the right and the Catholics supported the Nationalists as a way to stop the expansion of Communism, on the left including intellectuals and labour unions considered the war a necessary battle to stop the spread of fascism.</p>
+   <p class="say">The Spanish republic had been established in 1931. In 1936 elections, the Popular Front, an electoral coalition of various left wing political groups, defeated the National Front (a collection of right wing groups) and formed new Spanish government with Manuel Azaña, as the president of the Spanish Republic. The new government initiated reforms such as restoration of political liberties, distribution of land to the peasants by breaking up big estates and measures to improve the conditions of industrial workers and miners.</p>
+   <p class="say">The right wing groups and the Falangists (the fascist and conservative ideologists in Spain) were opposed to the reforms of the new government and planned its overthrow. In July 1936, the fascists or the Nationalists organised mutinies with the support of most of the Spanish army. The Nationalists were led by General Franco. The Nationalists received munitions and soldiers from Nazi Germany and Fascist Italy, while the Republicans received support from the Soviet Union. Finally, the war ended with the victory of the Nationalists and the establishment of a dictatorship under General Franco.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Generals rebel against an elected government.</p>
+    <p><span class="tg all">Alliances</span> Democracy against fascism, or revolution against counter-revolution.</p>
+    <p><span class="tg eco">Economy</span> Land reform and workers’ rights divide the country.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track12"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m12"><svg role="img" aria-label="Maps of Spain divided in 1936"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d12" hidden><svg role="img" aria-label="Diagrams of the two sides in Spain"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap12" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" aria-label="Spain: a dress rehearsal">
+ <div class="in">
+  <div class="hd"><p class="kick">1936 to 1939 · Spain</p><h2 class="say">Spain: a ‘dress rehearsal’</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg app">Appeasement</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Examples of appeasement</h3>
+   <p class="say">The Spanish Civil War is often portrayed as the ‘Dress Rehearsal’ of the Second World War. Firstly, the civil war exposed the political division of Europe into fascist and non-fascist groups. The European fascist powers of Germany and Italy along with Portugal provided men and material to the Nationalist forces. German involvement included soldiers, powerful air and armoured units, U-boat undertakings and contribution from the German navy the Kriegsmarine. The War provided combat experience to German military in latest technology, while Spain offered a test ground for German tank tactics. Germany also made use of the Civil War to test its new weapons such as Luftwaffe Stukas and bombers proving their effectiveness. Like Hitler, Benito Mussolini too joined the war in support of Franco. The Royal Italian Navy participated in the Mediterranean blockade, in breaking the Republican Navy’s blockade of the Nationalists held Spanish Morocco, apart from supplying machine guns, artillery, aircrafts and tanks.</p>
+   <p class="say">The Soviet Union provided material assistance to the Republican forces and also sent military advisers and large number of Soviet volunteers to Spain. The Soviet Union directed communist parties around the world to organise and recruit the ‘International Brigades’ in support of the Republicans. Many Europeans, often affiliated to communist and socialist entities, joined the International Brigades to assist the Second Spanish Republic during this conflict. The Latin American country of Mexico too supported the Republicans. Mexico provided diplomatic support as well as sanctuary for the Republican refugees.</p>
+   <p class="say">In the Spanish Civil War, neither Britain nor France intervened, and they followed a policy of non-intervention in the Spanish affairs. This non-intervention was a part of the policy of appeasement aimed at preventing a proxy war in Spain from escalating into a major conflict of world powers. They tried to control materials coming into Spain, which in effect subjected the Spanish Republic to international isolation. But the efforts to stem the flow of war materials to Spain proved unsuccessful as it was mocked by Germany and Italy by providing decisive support to the rebels. Thus, the policy meant no aid to the Republicans, while the German and Italian support to the Nationalists continued unchecked. It is in this context, the comment by George Orwell, a famous English novelist and critic, that says ‘the outcome of the Spanish Civil War was settled in London, Paris, Rome, Berlin – at any rate not in Spain’ acquires significance.</p>
+   <p class="say">In its brutalities and devastations too the Spanish Civil war was a ‘Dress Rehearsal’ of the Second World War. In territories captured by Franco’s forces, organised purges took place as a part of cleaning up any trace of ‘leftism’ in Spain. Extensive killings of non-combatants such as trade unionists, government sympathisers, Republican intellectuals and those suspected of voting for the Popular Front were carried out. The Republican militia too resorted to wanton killings of civilians, clergy, shopkeepers and industrialists, if found not sympathetic to the Republican cause. The Civil War was also infamous for its aerial bombardment of civilian areas and towns of which the most infamous was that of Guernica, a Spanish town destroyed by aerial bombing by fascist planes.</p>
+   <p class="say">Pablo Picasso, the Spanish painter and regarded as one of the most influential artists of the 20th century and known for co-founding the Cubist movement, painted Guernica in 1937. The painting depicted the horrors of the bombing of the Guernica town and cast the Spanish Civil war into global attention.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> German tanks and dive-bombers are tested in battle.</p>
+    <p><span class="tg app">Appeasement</span> Britain and France stay out; Germany and Italy pour in help.</p>
+    <p><span class="tg war">Total war</span> The bombing of Guernica shows what is to come.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track13"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m13"><svg role="img" aria-label="Map of the help sent to each side in Spain"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d13" hidden><svg role="img" aria-label="Diagrams of non-intervention and Guernica"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap13" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" aria-label="Chamberlain’s appeasement">
+ <div class="in">
+  <div class="hd"><p class="kick">1937 · appeasement</p><h2 class="say">Appeasement: why Britain gave way</h2>
+   <p class="tags"><span class="tg app">Appeasement</span><span class="tg war">Total war</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Appeasement</h3>
+   <p class="say">Appeasement was a feeble and ineffectual response from the democratic countries against militarism and expansionism of the fascist powers. It was a policy followed by the British and later by the French in international relations by giving political or material concessions to aggressive powers of Germany, Italy and Japan in order to avoid war. It was carried through compromise and negotiations. This policy of continuous concessions was granted in the hope of reaching a point of saturation when the dictators would be willing to accede to international collaboration. But, the Appeasement was capitulation to blackmail and ultimately proved to be a failure.</p>
+   <p class="say">This policy was based on certain assumptions on the part of western democratic nations, as given below:</p>
+   <ol>
+    <li class="say">The first was the desire to avoid outbreak of another world war. The trauma of the First World War still fresh in mind, the western democratic nations desired to avoid war by giving way to the demands of the fascist powers provided they were not too unreasonable.</li>
+    <li class="say">The British leaders also believed that it could not afford a military build-up and its expenses.</li>
+    <li class="say">In the post-World War I period, there existed a strong pacifist public opinion in Britain against war. For example, in 1933, the Oxford Union (a public forum), voted against wars and that it would not fight for ‘the King and Country’.</li>
+    <li class="say">The British believed that the Treaty of Versailles had been too harsh on Germany and many of its grievances were genuine. They also believed that Italy had been cheated at the Versailles. It was expected that certain concessions to these powers would remove the need for war.</li>
+    <li class="say">Appeasement was also based on the conviction that economic co-operation between Britain and Germany would be beneficial for both and that the British support in economic recovery of Germany would lead to establishment of internal order in Germany and removal of feeling of humiliation of German People.</li>
+    <li class="say">It was also a reflection of failure of the League of Nations and the failure of collective security it envisaged. The policy of collective security ran parallel to the international disarmament measures and economic sanctions against the aggressors. As these measures proved ineffectual, the British Prime Minister Neville Chamberlain believed that through personal contact between the leaders he could control and civilise the fascist powers.</li>
+    <li class="say">The United States was more concerned about dealing with the Great Depression, hence did nothing to strengthen the resolve of Britain and France against Hitler.</li>
+    <li class="say">Finally, Fascism, as believed by many people in the democratic nations, was a healthy form of anti-communism. The appeasers believed that by assisting Germany rebuild its economic, political and military power they could contain the westward advance of communism emanating from the USSR. Many Conservative leaders in Britain believed that the communist threat was greater than that of Hitler. On similar thinking, the West refused to impose sanctions against Japan, after its invasion of Manchuria as Japan too could act as a counterweight to the communist Russia.</li>
+    <li class="say">Above all, the British Empire which had over-extended by now was totally unprepared and unwilling to fight a full-scale war against more than one country – Japan in Asia, Italy in the Mediterranean and Germany in Europe – all at once. The United States was keeping a policy of self-imposed isolation in international affairs and France was weak. In such a circumstance, the British PM Chamberlain came to believe appeasement as the best policy, while he also speeded up the British rearmament as an effort to deter aggression from the fascist powers.</li>
+   </ol>
+   <h3 class="sec" data-src="§2F">Phases in appeasement</h3>
+   <p class="say">The second stage was from May 1937 under the new British Prime Minister, Neville Chamberlain, who gave a new thrust to the policy, by taking initiative to meet the fascists’ demand by negotiations. The climax of appeasement reached in the Munich Conference, where Britain and France presented the Sudetenland to Hitler in a desperate move to avoid war. The appeasement as a policy to avoid war ended in 1939 when Hitler in defiance of his promises given at Munich seized Czechoslovakia compelling Chamberlain to abandon the policy of appeasement in favour of policy of resistance.</p>
+   <p class="say">The second stage in the appeasement unfolded under the new British Prime Minister Neville Chamberlain. This phase witnessed Britain negotiating with Germany to find out reasonable claims of Hitler, while at the same time speeding up the rearmament measures to deter the fascists.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg app">Appeasement</span> Concessions in the hope that the dictators would be satisfied.</p>
+    <p><span class="tg war">Total war</span> The memory of 1914 to 1918 makes Britain long for peace.</p>
+    <p><span class="tg all">Alliances</span> America stays out, France is weak, and Britain is stretched across the world.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track14"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d14"><svg role="img" aria-label="Diagrams of the reasons for appeasement"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap14" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" aria-label="The Anschluss">
+ <div class="in">
+  <div class="hd"><p class="kick">March 1938 · Austria</p><h2 class="say">The Anschluss</h2>
+   <p class="tags"><span class="tg ver">The peace of 1919</span><span class="tg agg">Aggression</span><span class="tg app">Appeasement</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2D">Economic causes</h3>
+   <ol class="abc" start="4">
+    <li class="say">Similarly, economic problems of Germany compelled Hitler to launch a series of wars to expand German power over Austria and Czechoslovakia and to exploit their economies to Germany’s advantage. In March 1938, Austria was annexed and in October 1938 Sudetenland was incorporated into Germany. These expansionist policies partly motivated under economic conditions strengthened the hands of fascist powers and contributed directly to the outbreak of the Second World War.</li>
+   </ol>
+   <h3 class="sec" data-src="§2F">The Anschluss: the annexation of Austria</h3>
+   <p class="say">The post World War I treaties with Germany (Treaty of Versailles) and Austria (Treaty of Saint Germain) had prohibited the political union of these two countries. A Nazi movement had emerged in Austria, demanding their integration (Anschluss) with Germany. They conducted huge demonstrations, and had attempted a failed putsch in July 1934. Realising that this could be the prelude to a German invasion to his country and hence to forestall Hitler, the Austrian Chancellor Schuschnigg scheduled a plebiscite on whether or not Austria should remain independent. The plebiscite was scheduled for 13 March 1938. But before this could take place, in case the vote went against his interest, Hitler acted and annexed Austria by sending German troops on 12 March 1938.</p>
+   <p class="say">Hitler’s justification was that the German troops had been sent to Austria ‘to help the brother Germans in distress’. Anschluss was Hitler’s greatest success till then, which was achieved without any opposition from the western powers and exposed the weakness of Britain and France, who once again limited their response to protest. The British Prime Minister, Neville Chamberlain, held the view that the satisfaction of Germany’s ‘just territorial demands’ would save Western Europe and maintain peace. He justified his inaction against Germany in the House of Commons with the comment that ‘the hard fact is that nothing could have arrested what has actually happened, unless Britain and other countries had been prepared to use force’. Many in Britain considered the Anschluss as the natural union of one German group to another. The reaction from France and America was similar. This lack of action by the international community against the Anschluss led Hitler to conclude that he could use even more aggressive tactics for constructing the Third Reich.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg ver">The peace of 1919</span> A union forbidden by the peace treaties.</p>
+    <p><span class="tg agg">Aggression</span> Hitler sends in troops before Austrians can vote.</p>
+    <p><span class="tg app">Appeasement</span> Britain and France only protest.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track15"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m15"><svg role="img" aria-label="Maps of the annexation of Austria"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap15" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" aria-label="The Sudeten crisis">
+ <div class="in">
+  <div class="hd"><p class="kick">1938 · the Sudetenland</p><h2 class="say">The Sudeten crisis</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg all">Alliances</span><span class="tg app">Appeasement</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2E">Nationalism</h3>
+   <p class="say">Though nationalism was one of the causes of the First World War, it had failed in solving the aspirations of many nationalities. The post-World War I settlements had placed many ethnic minorities in different sovereign states. The unmet nationalistic aspirations of these groups increased the chances of another world war.</p>
+   <p class="say">The best example in this context was Eastern Europe. In this region, ethnic minorities had been placed under different sovereign states. Czechoslovakia, for example (the newly created state and one of the successor states of the Austro-Hungarian Empire at the end of the First World War), had people of different ethnicities – Czechs, Slovaks, Germans, Hungarians, Poles and Ruthenians. Existence of this multi-ethnic state in the age of ethnic nationalism was bound to create fissures and instability in international relations.</p>
+   <h3 class="sec" data-src="§2F">The Munich Agreement</h3>
+   <p class="say">Czechoslovakia as a sovereign state in central Europe had been established out of the old Austro – Hungarian Empire at the end of World War I. After the annexation of Austria into Germany, next in line in Hitler’s aggressive design of building his Third Reich was Czechoslovakia. In security point of view, now Austria being part of Germany, Czechoslovakia was almost entirely surrounded by Germany and could be attacked from the west, north as well as from south.</p>
+   <p class="say">Hitler’s desire to destroy Czechoslovakia had many motives. First and foremost, it was a part of his dream of constructing the Third German Reich and lebensraum (living space) to German people. He also hated Czechoslovakia for its democracy towards which he had no sympathy. Similarly, he hated Czechoslovakia for being a product of the Versailles settlement.</p>
+   <p class="say">As the first step to the conquest of Czechoslovakia, Hitler planned annexation of the Sudetenland, a part of Czechoslovakia with a large German population. Sudetenland was also an important industrial centre of Czechoslovakia. Hitler made himself the advocate of ethnic Germans living in Sudetenland triggering the ‘Sudeten Crisis’. Encouraged and instructed by Germany, the Sudeten Germans denounced the Czech government.</p>
+   <p class="say">The Nazi propaganda machine had already organised the Sudeten Germans into a ‘fifth column’. And as in Austria, a Nazi movement had gained momentum in Sudetenland under their leader Konrad Henlein. They accused the Czech government of persecuting its German minority and started agitating for autonomy and freedom to profess Nazi ideology. During the huge protest demonstrations clashes occurred between the Germans and the Czechs. Hitler accused the Czech government of discriminating against the Sudeten Germans and demanded the Czech government to cede the Sudetenland to the Reich.</p>
+   <p class="say">Both France and Britain had their own reasons for appeasing Hitler on the Sudeten issue. In 1924, France and Czechoslovakia had entered into an agreement of mutual support in case of an attack from Germany. Logically, Czech government called on France to provide military support as promised in the treaty of 1924. But suffering under economic turmoil and internal dissension France was not in a position to fight against Germany.</p>
+   <p class="say">On the other hand, Britain unlike France had no commitment to Czechoslovakia. Still the British could have opposed the German move, had their military preparations and policy perceptions were something different. The British forces were not battle ready as the rearmament of Britain had only just begun. The British chief of staff reported that the nation was not prepared to fight, and to buy time, sacrifice of Czechoslovakia was necessary. Many British officials believed that the Sudeten Germans are indeed a suppressed minority in Czechoslovakia, and also that the Sudetenland was not worth a war to destroy the Western Civilisation. ‘How horrible it is that we should be digging trenches and trying on gas masks here, because of a quarrel in a faraway country between people of whom we know nothing?’ asked Neville Chamberlain, in his radio broadcast to the English people. Many in Britain also genuinely believed that Hitler was carrying the principle of self-determination to its logical conclusion and after the integration of all Germans under the German flag Hitler would be satiated? The location of Czechoslovakia was also such that Britain and France could forcibly prevent the German occupation of the Sudetenland only by an invasion of Germany.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Hitler stirs up the Sudeten Germans and demands their land.</p>
+    <p><span class="tg all">Alliances</span> France’s alliance with Czechoslovakia proves worthless.</p>
+    <p><span class="tg app">Appeasement</span> ‘A quarrel in a faraway country between people of whom we know nothing.’</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track16"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m16"><svg role="img" aria-label="Maps of Czechoslovakia and its peoples in 1938"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d16" hidden><svg role="img" aria-label="Diagrams of why Britain and France gave way"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap16" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" aria-label="Munich">
+ <div class="in">
+  <div class="hd"><p class="kick">September 1938 · Munich</p><h2 class="say">Munich: ‘peace for our time’</h2>
+   <p class="tags"><span class="tg app">Appeasement</span><span class="tg war">Total war</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">The Munich Agreement</h3>
+   <p class="say">Faced with the prospect of war, the British Prime Minister, Neville Chamberlain, negotiated with Hitler. Hitler agreed for a four-power conference. In the meeting held in Munich, on 29 September 1938, and attended by Hitler, Mussolini, Chamberlain and Daladier (Prime Minister of France), it was decided to handover Sudetenland to Germany. At the same time the four powers guaranteed the integrity of the rest of Czechoslovakia.</p>
+   <p class="say">The Munich Agreement signed by these four powers was another capitulation by Britain and France. They ignored the vital interests of a nation whose territory had been guaranteed by the Treaty of Versailles. Czechoslovakia was not even invited to the meeting and their country’s representatives were left to await their fate outside the conference room in Munich. The Czechs were told that, if they refuse to the Munich decision, they would receive no help from Britain and France. For these reasons, the Munich agreement was a tragedy to the Czechs and was considered as Munich betrayal. Under ultimatums both from the friends and foes the Czechoslovak government had no other alternative but to accept the diktat under protest.</p>
+   <p class="say">The Munich Agreement gave Sudetenland to Germany. Czechoslovakia now lost its defensible border with Germany and its fortifications, along with the loss of 70% of its iron and steel industry, 70% of its electrical power and more than 3 million of its population to Germany.</p>
+   <p class="say">For Britain, it brought time to re-arm. Chamberlain returned to Britain claiming that it was ‘peace for our time’ and received rapturous welcome from the public. And to Hitler, it was another development that stimulated his ferocious appetite for conquests. The Munich Agreement convinced Hitler, that the democratic nations would never put up any effective opposition to him and expressed his contempt for them in a speech to his military commanders ‘our enemies are no masters, no men of action, they are little worms. I saw them in Munich’. Since then the Munich Agreement is a byword of the futility of appeasing totalitarian regimes.</p>
+   <p class="say">Neville Chamberlain has been criticised for his surrender before Hitler in Munich. Winston Churchill called the Munich Agreement ‘a total and unmitigated defeat’. Opposing Chamberlain, Winston Churchill commented, ‘You were given the choice between war and dishonour. You chose dishonour and you will have war’, a prophecy soon proved to be true. Critics say Chamberlain was foolish enough to believe that Hitler could be bought off by ceding Sudetenland. Contrary, Hitler considered it as sign of weakness and increased his demands. Critics also point out that, it was better to fight Hitler in 1938 than in 1939 by which time Hitler too had strengthened his military. It is also argued that, it was better to fight on the issue of Sudetenland because the Czechs had a well-trained and modern army and the Czech people were ready to fight to preserve their nation’s integrity.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg app">Appeasement</span> The climax of appeasement: Czechoslovakia is sacrificed.</p>
+    <p><span class="tg war">Total war</span> Britain gains a year to rearm.</p>
+    <p><span class="tg agg">Aggression</span> Hitler concludes that the democracies will never fight.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track17"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m17"><svg role="img" aria-label="Map of what Czechoslovakia lost at Munich"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d17" hidden><svg role="img" aria-label="Diagrams of the Munich Agreement"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap17" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" aria-label="Prague to the pact">
+ <div class="in">
+  <div class="hd"><p class="kick">March to August 1939 · Prague and Moscow</p><h2 class="say">From Prague to the Nazi–Soviet Pact</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg app">Appeasement</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2F">Hitler’s invasion of Czechoslovakia</h3>
+   <p class="say">Next, Führer planned of occupying total Czechoslovakia and encouraged the Slovak minority there to demand independence. At the same time, Hitler pressurised the Czech President Hácha to seek German help to restore peace and order. In March 1939, the German troops entered and occupied Czechoslovakia and established a puppet regime in its capital Prague.</p>
+   <p class="say">The German action caused great anger and criticism. Hitler broke his promise given at Munich. Moreover, the invasion of Czechoslovakia was of totally different character from his previous adventures of Rhineland militarisation, the Anschluss with Austria and the annexation of Sudetenland. In all these, Hitler had a claim of self-determination of German people. But in the case of Czech, Hitler had no locus standi and his intention became very clear to the European statesmen that Hitler was seeking European hegemony. Chamberlain was compelled to make a radical turn in his policy of appeasement to a policy of resistance to which France too now agreed.</p>
+   <h3 class="sec" data-src="§2G">Immediate cause: the invasion of Poland</h3>
+   <p class="say">Hitler next annexed the Lithuanian Port of Memel, which had a large German population but had been placed under Lithuania by the Treaty of Versailles. Hitler secured the Port by issuing an ultimatum to Lithuania, who considered acceptance of the ultimatum as a ‘necessary evil’ to preserve their independence. Next targets logically were Danzig and the Polish Corridor. The Germans had resented the loss of Danzig and the Polish Corridor, a narrow strip of land which connected Poland with the Baltic Sea. In April 1939, Hitler demanded return of Danzig and the Polish Corridor from Poland to the German Reich. Britain now promised to support Poland in the event of an attack from Germany. Britain, France and Poland entered into a formal alliance guaranteeing one another’s independence and territorial integrity and with this another world war was well on the horizon.</p>
+   <p class="say">Meanwhile, Germany and Russia signed a Non-Aggression Pact on 23 August 1939. The pact also known as Nazi–Soviet Pact or Molotov–Ribbentrop Pact (after the foreign ministers of the two countries who signed this pact in Moscow) delineated the spheres of interest between the two powers and a secret section of the pact provided for the partition of Poland between the two parties and the Russian control over Finland and the Baltic states of Latvia, Lithuania and Estonia. Stalin expected that the treaty with Germany would provide him time to strengthen his armed forces. Stalin was also apprehensive that the western democracies might strike a bargain with Germany by diverting Nazi expansion eastward at the expense of Russia. Apart from that Stalin was convinced from the Munich Agreement (to which Soviet Russia was not invited) that Britain and France were unreliable.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Prague, Memel, then demands on Poland.</p>
+    <p><span class="tg app">Appeasement</span> Appeasement gives way to resistance.</p>
+    <p><span class="tg all">Alliances</span> Britain and France guarantee Poland; Hitler and Stalin make a pact.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track18"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m18"><svg role="img" aria-label="Maps of 1939 from Prague to the Nazi–Soviet Pact"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap18" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" aria-label="Poland and the phoney war">
+ <div class="in">
+  <div class="hd"><p class="kick">September 1939 to March 1940 · Poland</p><h2 class="say">Poland, the ‘phoney war’ and Finland</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg war">Total war</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§2G">Immediate cause: the invasion of Poland</h3>
+   <p class="say">Being convinced of non-intervention by Britain and France, and Russia now being neutral, Hitler expected that Poland would quickly capitulate. Poland refused to negotiate and on 1 September 1939, German tanks crossed the Polish border.</p>
+   <h3 class="sec" data-src="§3">Ignition of the war</h3>
+   <p class="say">In response to German invasion of Poland, Britain and France declared war on Germany on 3 September. Hitler employed his new military tactic – the Blitzkrieg (lightning warfare), to bring Poland in to quick submission. The Blitzkrieg involved the use of massive amounts of manpower, airpower and armour with speed and surprise to achieve rapid annihilation of the enemy. Hitler conquered Poland within a month and on 29 September Poland was divided up between Germany and the Soviet Union as agreed in the Nazi–Soviet Pact.</p>
+   <p class="say">The fall of Poland was followed by a period of Sitzkrieg (sitting war) or ‘Phoney War’ for around six months during which there was no large-scale military action and the German force manned their defensive line, the Siegfried Line along the French border.</p>
+   <p class="say">Stalin now turned on the countries to the north of Poland. Lithuania, Latvia and Estonia were forced to accept Soviet bases in 1939 and were annexed in 1940, while Finland put up a fierce defence against the Russian forces. By March 1940 even Finland had to make peace and give up territory, but only after inflicting heavy losses on the Russians.</p>
+   <aside class="box"><h3 data-src="§3">Blitzkrieg and Sitzkrieg</h3><p class="say">These were two tactics associated with the World War II. Blitzkrieg or ‘lightning war’ was a military strategy of the Germans for a quick and surprise attack against their enemies with an incredible speed and coordination of air and ground attacks. Sitzkrieg means ‘sitting war’ and also called as ‘phoney war’, refers to a phase in the Western Front of the same war during which France and Germany manned their respective defences – the Maginot Line and Siegfried Line – waiting for each other to attack first.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> Blitzkrieg: tanks and aircraft together, with speed and surprise.</p>
+    <p><span class="tg war">Total war</span> In the west, six months of waiting behind fortified lines.</p>
+    <p><span class="tg agg">Aggression</span> Stalin takes his share in the east and attacks Finland.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track19"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m19"><svg role="img" aria-label="Maps of Poland, the phoney war and the Winter War"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap19" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20" aria-label="The fall of France">
+ <div class="in">
+  <div class="hd"><p class="kick">April to June 1940 · the West</p><h2 class="say">Norway, Dunkirk and the fall of France</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg war">Total war</span><span class="tg ver">The peace of 1919</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§3">Ignition of the war</h3>
+   <p class="say">On 9 April 1940, Hitler restarted the Blitzkrieg and conquered Denmark and Norway. In May he launched another blitzkrieg across Holland (Netherlands), Belgium and Luxembourg and moving through the dense Forest of Ardennes reached on French soil. Then racing across the northern France to the sea the German forces sought to annihilate the Allied forces trapped in the French seaport of Dunkirk near the Belgian border.</p>
+   <p class="say">At this point, in one of the most heroic acts of the War, some 3,38,000 British and French troops were ferried across the English Channel to safety by the British navy. The mission known as the Dunkirk Rescue Mission, conducted in the face of constant German Luftwaffe attack on the beaches, was a turning point in the war. By this operation more than three lakh Allied troops could be rescued to fight again instead of being annihilated by the Nazi forces. Success of the mission boosted the morale of the Allied forces and Winston Churchill used it as a propaganda tool by describing it as the ‘Dunkirk Spirit’.</p>
+   <p class="say">The Germans now swept southwards and on 14 June 1940 captured Paris. A demoralised France whose resistance was dying out signed armistice on 22 June at Compiègne in the same railway coach in which Germany had signed the armistice in 1918, ending the World War I. The northern France and the coast were occupied by Germany and the French army was demobilised. In southern France a puppet government was established at Vichy under Marshal Philippe Pétain which collaborated with the Germans.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> Tanks race through the Ardennes to the sea.</p>
+    <p><span class="tg war">Total war</span> Some 338,000 soldiers escape from Dunkirk.</p>
+    <p><span class="tg ver">The peace of 1919</span> France signs in the same carriage as Germany in 1918.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track20"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m20"><svg role="img" aria-label="Maps of the German conquests of April to June 1940"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap20" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" id="s21" aria-label="Why France fell">
+ <div class="in">
+  <div class="hd"><p class="kick">1940 · France</p><h2 class="say">Why France fell, and Free France</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg tec">Technology</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§3">Ignition of the war</h3>
+   <p class="say">Many factors attributed for the failure of France which include psychological, political, military and leadership failures. France as a nation had been bitterly divided between the right and the left. The right groups admired Hitler, believed the Führer as a man of destiny and wanted an agreement with him. The communists too were opposed to the war in the light of the non-aggression pact in existence between Hitler and Stalin. Thus, the French were psychologically not prepared for war and their internal political disputes had destroyed the will to fight. On the military front, the French Command was content to sit behind the Maginot Line and did not move the troops to block the Germans on the River Meuse. Though France had as many planes and tanks as the Germans, they were not equal to the German Command who had mastered the psychology and technology of motorised warfare.</p>
+   <aside class="box"><h3 data-src="§3">Charles de Gaulle</h3><p class="say">Charles de Gaulle (1890–1970) was a French general who escaped to London and set up a government-in-exile and organised the Free French forces that fought against the Nazis until France’s liberation in 1944. He was elected as the President of France in 1958.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> A divided nation, without the will to fight.</p>
+    <p><span class="tg tec">Technology</span> The Germans had mastered motorised warfare; the French had not.</p>
+    <p><span class="tg all">Alliances</span> De Gaulle carries on the fight from London.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track21"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d21"><svg role="img" aria-label="Diagrams of the reasons for the fall of France"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap21" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" id="s22" aria-label="Churchill">
+ <div class="in">
+  <div class="hd"><p class="kick">May to June 1940 · Britain alone</p><h2 class="say">Britain alone: Churchill</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg all">Alliances</span><span class="tg app">Appeasement</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§4">Development of the war</h3>
+   <p class="say">In the summer of 1940, with the defeat of France, Britain was the only country that remained at war with the Nazis and Hitler expected Britain to surrender. But the English under their new prime minister, Winston Churchill, proclaimed ‘we shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets...we shall never surrender’. Churchill described the Nazis as ‘a monstrous tyranny, never surpassed in the dark, lamentable catalogue of human crime’.</p>
+   <aside class="box"><h3 data-src="§4">Winston Churchill</h3><p class="say">Winston Churchill (1874–1965) was a Conservative politician who had served in Britain’s First World War government as a Liberal. He had opposed the Appeasement and had spoken out in favour of British rearmament during the inter war years. He replaced Neville Chamberlain as the prime minister and headed a national government consisting members from the Conservative, Liberal and the Labour parties during the World War II. As a youngster, Churchill had a speech defect but emerged an exceedingly compelling orator and used the radio to communicate with his countrymen.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> ‘We shall never surrender.’</p>
+    <p><span class="tg all">Alliances</span> A national government of all three parties.</p>
+    <p><span class="tg app">Appeasement</span> The leading opponent of appeasement leads the nation.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track22"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d22"><svg role="img" aria-label="Diagrams of Churchill and Britain alone"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap22" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" id="s23" aria-label="The Battle of Britain">
+ <div class="in">
+  <div class="hd"><p class="kick">1940 to 1941 · the air</p><h2 class="say">The Battle of Britain</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg war">Total war</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§4">Development of the war</h3>
+   <p class="say">Now, Hitler proceeded in earnest to invade Britain. He planned landing of more than 2,50,000 soldiers on England’s shores. This operation was code named as ‘Operation Sea-Lion’. The invasion of Britain to be successful, Germany required to gain control over the English Channel by neutralising the British air and naval forces. For the purpose, Hitler started an air campaign with bombing raids on British airfields, aircraft factories and naval installations. By September 1940, German air force started raiding the British cities including London to break the British morale. The British fighter pilots offered courageous resistance turning the sky above Britain with dogfights between hundreds of aircrafts of these two countries.</p>
+   <p class="say">In this aerial battle known as the Battle of Britain, the Royal Air Force (RAF) inflicted huge losses on the Luftwaffe. Britain lost only 792 aircrafts, while Germans lost 1389. Convinced that the Luftwaffe could not destroy the British air defence, Hitler postponed the invasion in September 1940 (the bombing of British cities went on until May 1941) and redirected his attention to the Mediterranean and to Eastern Europe.</p>
+   <p class="say">Among the factors that contributed to the British upper hand in the Battle of Britain were two technological devices – radars and a German code-making machine named Enigma. A network of new radar stations provided early warning of approaching German planes to the British. Enigma, a German code-making machine smuggled into Britain, enabled the British to decode German secret messages which deprived Germans the surprise factor in their operations and also allowed the RAF to launch counter attack on Germany. The limited range of the German fighters escorting the bombers, as they could stay in the air only for about 90 minutes, and inability of Germany to make up its losses of planes too acted in favour of British side. The skill and courage of the British fighter pilots and the leadership of Churchill, whose oratory skills kept the morale of the British in high spirits, in spite of death and destruction too were undeniable factors that contributed to the British success. In August 1940 Churchill said that ‘Never in the field of human conflict was so much owed by so many, to so few’, which was a fitting tribute to the spirit of the British fighter pilots.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> Radar and broken codes give the RAF the edge.</p>
+    <p><span class="tg war">Total war</span> Cities are bombed to break the people’s will.</p>
+    <p><span class="tg glo">A world war</span> Hitler turns south and east instead.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track23"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m23"><svg role="img" aria-label="Map of the Battle of Britain"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d23" hidden><svg role="img" aria-label="Diagrams of radar and the air battle"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap23" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" id="s24" aria-label="Italy and North Africa">
+ <div class="in">
+  <div class="hd"><p class="kick">1940 to 1941 · Italy</p><h2 class="say">Italy enters the war</h2>
+   <p class="tags"><span class="tg all">Alliances</span><span class="tg war">Total war</span><span class="tg tec">Technology</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§5">Entry of Italy</h3>
+   <p class="say">Benito Mussolini, though an ally of Hitler, had remained neutral at the beginning of the war. With Hitler’s conquest of France and not wanting to be outdone by Hitler, Mussolini declared war on Britain and France. In September 1940, he sent an army from the Italian colony of Libya into British-controlled Egypt and pushed 60 miles inside Egypt. However, the British soon drove the Italians out of Egypt, pushed them back to Libya and took more than 1,30,000 Italians as prisoners. Mussolini proved to be an embarrassing ally to Hitler and Hitler had to step in to save his Axis partner. Hitler sent a crack German tank force, the ‘Afrika Korps’ under General Erwin Rommel which drove the British out of Libya.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg all">Alliances</span> Mussolini joins in when France is falling.</p>
+    <p><span class="tg war">Total war</span> Defeat in Egypt and Libya, and 130,000 prisoners.</p>
+    <p><span class="tg tec">Technology</span> Rommel’s Afrika Korps comes to the rescue.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track24"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m24"><svg role="img" aria-label="Maps of the war in North Africa, 1940 to 1941"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap24" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" id="s25" aria-label="Why Hitler turned east">
+ <div class="in">
+  <div class="hd"><p class="kick">1940 to 1941 · plans</p><h2 class="say">Why Hitler attacked the Soviet Union</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg per">Persecution</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§6">Hitler’s invasion of Russia</h3>
+   <p class="say">Unable to subdue Britain, Hitler shifted his attention, in spite of the 1939 nonaggression pact, to the Soviet Union. Though many scholars consider that invasion of Russia was Hitler’s greatest mistake, Hitler had many reasons for attacking the Soviet Union.</p>
+   <ol>
+    <li class="say">Hitler ‘had always wanted to establish the foundation of his thousand-year Reich by the annexation of the territory between the Vistula and the Urals’. Conquest, exploitation and colonisation of Russia by the German master race and establishment of Lebensraum had been cardinal to the Nazi ideology.</li>
+    <li class="say">The extermination of the Jews and the enslavement of the Slavs were also part of Hitler’s Reich.</li>
+    <li class="say">He also believed that Russia’s vast resources would make Germany invulnerable and would empower her to ‘wage wars against whole continents’.</li>
+    <li class="say">Another factor was Hitler’s hatred of communism which he wanted to obliterate.</li>
+    <li class="say">Hitler also feared a Russian attack on Germany, while she was still fighting the Allies in the west. In other words ‘to Hitler the Russian campaign was not a luxury: it was the be-all and end-all of Nazism’.</li>
+   </ol>
+   <p class="say">As a preliminary to his plan of Russian invasion, Hitler wanted to secure the Balkan flank. By early 1941, through the threat of force, he had brought Bulgaria, Romania and Hungary to the side of the Axis Powers. In April 1941, Hitler attacked and defeated Greece and Yugoslavia.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> Living space, resources and the destruction of communism.</p>
+    <p><span class="tg per">Persecution</span> A war to exterminate the Jews and enslave the Slavs.</p>
+    <p><span class="tg all">Alliances</span> Hungary, Romania and Bulgaria join the Axis; Greece and Yugoslavia are crushed.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track25"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m25"><svg role="img" aria-label="Map of the Axis in the Balkans in 1941"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d25" hidden><svg role="img" aria-label="Diagram of Hitler’s reasons"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap25" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" id="s26" aria-label="Barbarossa">
+ <div class="in">
+  <div class="hd"><p class="kick">June to December 1941 · the East</p><h2 class="say">Operation Barbarossa</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg tec">Technology</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§6">Hitler’s invasion of Russia</h3>
+   <p class="say">The attack on the Soviet Union, Operation Barbarossa, was launched on 22 June 1941. Hitler assembled more than 3 million men, 3,300 tanks and 5,000 planes along a 2000-mile front. It was another Blitzkrieg and the Germans drove deeply in to Russia, destroying and surrounding the disorganised and unprepared Russian forces, the Red Army, who were still re-equipping their army and air force after the purges of Stalin.</p>
+   <p class="say">Though the Russians had the largest army in the world, they suffered terrible losses – on the first day itself the Luftwaffe had destroyed more than 1,200 Russian aircrafts. Within three months more than 2.5 million Russian soldiers had been killed, wounded or captured. The Germans also captured important cities such as Riga and Kiev.</p>
+   <p class="say">But, the Russian reserve strength was far greater than what the Germans had estimated and the Russians, in spite of terrible hardships did not capitulate. The Soviet troops now resorted to a scorched-earth policy by burning and destroying everything in the enemy’s path, as they withdrew. By the end of 1941, the Germans had conquered vast regions of the Soviet Union but failed to capture Leningrad and Moscow or to bring Stalin into submission. Hitler’s plan to end the Russian war before the onset of winter thus was poised for collapse.</p>
+   <p class="say">In September 1941, the Germans put Leningrad under siege and cut off it from the rest of the Soviet Union in order to starve and force them to surrender. Even though nearly one million people died in Leningrad during the winter of 1941–42, the city refused to surrender.</p>
+   <p class="say">Failing to bring Leningrad into submission, Hitler looked to Moscow, the capital of the Soviet Union. By December 1941, the Nazis had reached within twenty-five miles of Moscow but the advance was stopped by the counter-attack of the Red Army. The movement of German forces was also severely hampered by heavy rains and harsh winter during which temperature fell to minus 40 degrees centigrade rendering much of the German heavy equipment useless. Far from its supply line, the German army, the Wehrmacht, was running short of fuel and food supplies and its soldiers were fighting in the bitter cold, but in summer uniforms.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> The largest invasion in history, and terrible Soviet losses.</p>
+    <p><span class="tg tec">Technology</span> Blitzkrieg again, until rain, mud and frost stop it.</p>
+    <p><span class="tg glo">A world war</span> Leningrad besieged; Moscow saved.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track26"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m26"><svg role="img" aria-label="Maps of the invasion of the Soviet Union in 1941"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d26" hidden><svg role="img" aria-label="Diagram of the Soviet losses"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap26" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" id="s27" aria-label="The Holocaust">
+ <div class="in">
+  <div class="hd"><p class="kick">1939 to 1945 · the Holocaust</p><h2 class="say">The New Order and the Holocaust</h2>
+   <p class="tags"><span class="tg per">Persecution</span><span class="tg eco">Economy</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§14">Exploitation and extermination: the Holocaust</h3>
+   <p class="say">As forced emigration did not yield the desired result, Hitler herded the Jews into designated cities where the Jews had segregated areas known as the ghettos. With barbed wires, stone walls and sealed off from other sections, Jews lived in these ghettos under horrible conditions.</p>
+   <p class="say">Hitler’s real war of annihilation took place during the World War II in what he called as the ‘Final Solution of the Jewish Problem’. This meant nothing but genocide aimed at ‘the planned biological destruction of the Jewish race in the Eastern territories’. Under Heinrich Himmler, a fanatic believer of Hitler’s racial theories and the chief of the SS, (Hitler’s elite security force) the German forces rounded up Jewish men, women and children from the Nazi occupied territories to execution grounds and killed them with machine guns.</p>
+   <p class="say">As Nazi forces swept across Europe, Hitler tried to impose a New Order by exploiting men and material of these regions for the German benefit. The Nazis looted and exploited the industrial and non-industrial resources of non-German lands to the benefit of the German war economy. Further, more than seven million people from all over Europe were enslaved and taken to Germany to work in German companies such as the Krupps, Siemens and Farben.</p>
+   <p class="say">Concentration camps, such as Buchenwald, had first been set up for political prisoners; death camps, such as Auschwitz, Belzec and Treblinka, were built in occupied Poland for mass murder. Jews from all over Europe were taken to these camps and upon arrival women, children, the old and the sick – those unfit for work were exterminated immediately in gas chambers. Some gas chambers as that of Auschwitz could kill 20,000 people a day. The healthy were sent to worksites where they worked till death – of starvation, disease or exhaustion. The inmates of these camps were also used for biological experiments, for testing new vaccines and for inducing new diseases.</p>
+   <p class="say">It is estimated that about six million Jews (two-thirds of the Jews of Europe), of which 1.5 million were children, had been exterminated in the Holocaust. As a result, centuries-old Jewish culture and community-life was erased from the socio-cultural landscape of many regions of Europe. The Holocaust thus inflicted a deep wound in human conscience that could never entirely heal. Apart from being a dark episode in the history of civilisation, it also was a terrible testament of human irrationality.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg per">Persecution</span> Ghettos, mass shootings, then the gas chambers of the death camps.</p>
+    <p><span class="tg eco">Economy</span> Occupied Europe is looted, and millions are taken to Germany as slave labour.</p>
+    <p><span class="tg war">Total war</span> The war gives the Nazis the cover and the victims for genocide.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track27"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m27"><svg role="img" aria-label="Map of the main Nazi camps"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d27" hidden><svg role="img" aria-label="Diagrams of the Holocaust and the New Order"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap27" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" id="s28" aria-label="Japan’s road to war">
+ <div class="in">
+  <div class="hd"><p class="kick">1931 to 1941 · Japan</p><h2 class="say">Japan’s road to war</h2>
+   <p class="tags"><span class="tg agg">Aggression</span><span class="tg eco">Economy</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§7">Japan’s entry and the Pacific theatre</h3>
+   <p class="say">Japan had initiated an expansion program in 1931, by taking over Manchuria in north-eastern China and had established the puppet state of Manchukuo in 1932. In 1937, the Japanese army swept into the heartland of China inflicting heavy casualties on the poorly organised Chinese forces and captured its cities and its principal seaports.</p>
+   <p class="say">In September 1940, Germany, Italy and Japan signed a Tripartite Pact pledging to support each other in the war. It also recognised Japan’s plan to create the Greater East Asia Co-Prosperity Sphere by conquering territories in East Asia. In return, Japan recognised German and Italian supremacy over Europe.</p>
+   <p class="say">Japan, now eyed European colonies in Southeast Asia-French Indochina, British Burma and Malaya and the Dutch East Indies to meet its need for oil, rubber, tin and food. The Japanese also had a belief that the European powers were in no fit state to defend their possessions in Asia, as they are engaged in a life and death struggle in Europe.</p>
+   <p class="say">Though the United States still had not directly entered the War, the Japanese considered it necessary to secure their rear, by destroying American fleet in the Pacific as they considered it ‘a dagger pointed at Japan’s throat’. Japanese aggressiveness became more apparent when General Hideki Tojo became its prime minister in October 1941.</p>
+   <p class="say">On their side, the Americans were concerned about the Japanese expansion, as any such move could threaten the American-controlled Philippine and Guam. With an aim to contain the Japanese expansion, the Americans had sent aid to the Chinese who were still at war with Japan.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg agg">Aggression</span> From Manchuria to China, and on towards Southeast Asia.</p>
+    <p><span class="tg eco">Economy</span> Japan wants oil, rubber, tin and food.</p>
+    <p><span class="tg all">Alliances</span> The Tripartite Pact joins Japan to Germany and Italy.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track28"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m28"><svg role="img" aria-label="Maps of Japan’s expansion from 1931 to 1941"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap28" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" id="s29" aria-label="America before Pearl Harbor">
+ <div class="in">
+  <div class="hd"><p class="kick">1939 to 1941 · America</p><h2 class="say">America: neutral, but not impartial</h2>
+   <p class="tags"><span class="tg all">Alliances</span><span class="tg eco">Economy</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§8">Entry of the United States</h3>
+   <p class="say">During the initial years of the World War II, the United States had been neutral. Though many Americans were sympathetic to Britain, they had opposed direct US entry into the war. At the same time, the Allies had been allowed to buy arms from the United States on cash-and-carry basis. In March 1941, the US Congress passed the Lend-Lease Act by which the US President could lend or lease arms to any country ‘vital to the United States’. Subsequently, the US Navy also started escorting British ships carrying US arms. The US President Roosevelt and the British Prime Minister Winston Churchill also issued a joint declaration ‘the Atlantic Charter’ (August 1941) as the war aim, even though the United States had not entered the war.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg all">Alliances</span> Lend-Lease and the Atlantic Charter tie America to Britain.</p>
+    <p><span class="tg eco">Economy</span> Cash-and-carry, then arms on loan.</p>
+    <p><span class="tg glo">A world war</span> Most Americans still want to stay out of the war.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track29"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m29"><svg role="img" aria-label="Map of the Atlantic: Lend-Lease and the Atlantic Charter"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d29" hidden><svg role="img" aria-label="Diagrams of America’s steps towards war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap29" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" id="s30" aria-label="Pearl Harbor">
+ <div class="in">
+  <div class="hd"><p class="kick">December 1941 · Pearl Harbor</p><h2 class="say">Pearl Harbor, and a truly world war</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg glo">A world war</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§7">Japan’s entry and the Pacific theatre</h3>
+   <p class="say">On 7 December 1941, the Japanese bombers attacked the US naval base at Pearl Harbor in Hawaii. In the attack the Americans suffered a total defeat – 188 aircraft were destroyed, 8 battleships and other naval vessels were sunk or damaged and more than 2,300 Americans were killed. Losses on Japan were minor.</p>
+   <h3 class="sec" data-src="§8">Entry of the United States</h3>
+   <p class="say">But, the Pearl Harbor attack by the Japanese, as we have seen, brought the United States into the War. The US president Franklin Roosevelt declared it as ‘a date which will live in infamy’ and declared war on Japan the next day. On December 11, Germany and Italy declared war on the United States and in turn the United States declared war on these two powers, turning the War truly a global war.</p>
+   <h3 class="sec" data-src="§7">Japan’s entry and the Pacific theatre</h3>
+   <p class="say">Pursuant to the Pearl Harbor, the Japanese launched bombing raids on the European possessions in Asia, such as the British colony of Hong Kong and American controlled Guam and the Wake Island. By mid-1942, the Japanese captured vast territories such as the Philippines, Indonesia, Burma, Malaya and Singapore, made Thailand their ally, and planned to launch a strike against India, the largest of the British colonies. The Japanese drive for a Pacific empire was at its apex.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> A surprise attack on the American fleet.</p>
+    <p><span class="tg glo">A world war</span> America at war with Japan, Germany and Italy.</p>
+    <p><span class="tg agg">Aggression</span> Japan sweeps across Southeast Asia to the borders of India.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track30"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m30"><svg role="img" aria-label="Maps of Pearl Harbor and Japan’s conquests to 1942"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d30" hidden><svg role="img" aria-label="Diagram of the losses at Pearl Harbor"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap30" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" id="s31" aria-label="The arsenal of victory">
+ <div class="in">
+  <div class="hd"><p class="kick">1941 to 1945 · production</p><h2 class="say">The arsenal of victory</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg tec">Technology</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§8">Entry of the United States</h3>
+   <p class="say">Now, immense industrial and military potential of the United States was brought to the side of the Allies. The US war machinery consisting of more than 3,00,000 aircraft and 85,000 tanks and other weapons was to prove ‘the arsenal of victory’ of the Allied Powers. Industrial production in America during the World War II was a picture of one of the greatest military industrial efforts in history. It is said that “no war was more industrialized than World War II. It was a war won as much by machine shops as by machine guns”. The aircraft companies increased their production from building a handful of planes at a time to building them by the thousands and aircraft manufacturing attained the first place from the 41st place among American industries in course of the war. For example, in 1939, total aircraft production for the US military was less than 3,000 planes but by the end of the war, America produced 300,000 planes. Similarly, other areas of industrial production too witnessed a huge jump in production augmenting the Allied war resources. For example, on their assembly lines the Ford Motor Company built one motor car (comprising 15,000 parts) in every 69 seconds enabling America to produce three million vehicles in 1941. With all such measures half of the world’s war production came from the U.S. and the Americans could claim at the end of the war that, “We won because we smothered the enemy in an avalanche of production, the like of which he had never seen, nor dreamed possible.” This fact was also attested to by Joseph Stalin who commented later on that “Without American production, the United Nations could never have won the war”.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Half the world’s war production comes from America.</p>
+    <p><span class="tg tec">Technology</span> Aircraft built by the thousand on assembly lines.</p>
+    <p><span class="tg all">Alliances</span> ‘Without American production the United Nations could never have won.’</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track31"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d31"><svg role="img" aria-label="Diagrams of American war production"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap31" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" id="s32" aria-label="Midway">
+ <div class="in">
+  <div class="hd"><p class="kick">June 1942 · Midway</p><h2 class="say">Midway: the Pacific turns</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg war">Total war</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§8">Entry of the United States</h3>
+   <p class="say">By the spring of 1942, it had appeared that the Axis Powers held the upper hand, with Germany controlling Europe almost to Moscow and the Japanese conquest and establishment of a Pacific Empire in the East. But the entry of the United States, and three decisive battles – Midway, Stalingrad and El Alamein – reversed the tide of the war in favour of the Allies.</p>
+   <h3 class="sec" data-src="§9">The Battle of Midway</h3>
+   <p class="say">The Island of Midway, located in the Pacific, about 1,300 miles northwest of Pearl Harbor, was an important American airfield. In June 1942, the Japanese forces made a powerful attack on the Midway with 4 large aircraft carriers, 17 warships and 400 aircrafts and with an invasion force of 5,000 soldiers. On June 4, the two navies fought a unique naval battle entirely by carrier-based planes. Demonstrating extra ordinary courage and marked superiority over their enemies, the US pilots destroyed all four carriers and 332 Japanese planes. The Midway Debacle seriously hampered the Japanese war initiatives as they had lost their carriers and strike planes. The Battle of Midway turned the tide in the pacific theatre of the World War II, for waging battles in the vast expanses of the Pacific, air power operating from carriers was crucial. Subsequent to the Midway success, the Americans under General Douglas MacArthur started mission ‘island-hop’ to recover the islands in the Pacific, starting with the August 1942 landings on the Solomon Islands. Meanwhile, the Allies had started to turn the tide in their favour both in the Mediterranean and on the Eastern Front.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> A battle fought entirely by aircraft from carriers.</p>
+    <p><span class="tg war">Total war</span> Japan loses four carriers in a day.</p>
+    <p><span class="tg glo">A world war</span> The Americans begin to ‘island-hop’ towards Japan.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track32"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m32"><svg role="img" aria-label="Maps of the Battle of Midway"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d32" hidden><svg role="img" aria-label="Diagrams of the carrier battle"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap32" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" id="s33" aria-label="Stalingrad">
+ <div class="in">
+  <div class="hd"><p class="kick">1942 to 1943 · Stalingrad</p><h2 class="say">Stalingrad</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg glo">A world war</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§11">The Battle of Stalingrad</h3>
+   <p class="say">After the attack on Moscow was repulsed by the Russians, Hitler in the spring of 1942, turned his attention to southern Russia – the rich agricultural and industrial region of Ukraine and the oilfields of the Caucasus. Hitler sent his Sixth Army under the command of General Friedrich Paulus which penetrated deep across southern Russia, but was checked at Stalingrad on the River Volga. With the onset of another winter, the Germans were trapped inside the city and the Soviet troops cut-off their supply lines. The Battle of Stalingrad fought during the winter of 1942–43 became an epic struggle in which the Russian soldiers and civilians fought for every building and every street. It lasted for five months and with his retreat cut-off, General Paulus with about 1,00,000 men surrendered in February 1943.</p>
+   <p class="say">The Battle of Stalingrad had been described as the ‘greatest single trial of strength’ of the Second World War. The battle was a catastrophe for the Germans. They lost more than 3,00,000 troops and about 1,00,000 were taken prisoner. It also shattered the myth that the Germans were invincible. The defeat also put the Germans on the defensive and they were compelled to undertake a general retreat.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> Five months of fighting for every street and building.</p>
+    <p><span class="tg glo">A world war</span> The ‘greatest single trial of strength’ of the war.</p>
+    <p><span class="tg agg">Aggression</span> The myth that the Germans could not be beaten is shattered.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track33"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m33"><svg role="img" aria-label="Maps of the Battle of Stalingrad"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap33" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" id="s34" aria-label="El Alamein">
+ <div class="in">
+  <div class="hd"><p class="kick">October 1942 to May 1943 · North Africa</p><h2 class="say">El Alamein, and victory in Africa</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg all">Alliances</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§10">The Battle of El Alamein</h3>
+   <p class="say">By mid-1942, the German forces had advanced to El Alamein, a village in Egypt west of Alexandria under their brilliant tank commander General Erwin Rommel. In October 1942, the Battle of El Alamein began with a surprise attack by the British Eighth Army commanded by General Bernard Montgomery. Rommel’s army, though fought back fiercely, was beaten and had to retreat to west. In November 1942, a joint Anglo-American force landed in Morocco and Algeria (French colonies under the control of Vichy France allied to Germany), under the American General Dwight D. Eisenhower. Trapped between Montgomery’s and Eisenhower’s armies, Germany’s ‘Afrika Korps’ surrendered in May 1943. It marked the end of German and Italian presence in North Africa.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> Montgomery beats Rommel at El Alamein.</p>
+    <p><span class="tg all">Alliances</span> The first combined Anglo-American offensive.</p>
+    <p><span class="tg glo">A world war</span> The Axis is driven out of Africa.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track34"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m34"><svg role="img" aria-label="Maps of El Alamein and the Allied landings in North Africa"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap34" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" id="s35" aria-label="Italy">
+ <div class="in">
+  <div class="hd"><p class="kick">1943 to 1945 · Italy</p><h2 class="say">Sicily, and the fall of Mussolini</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg all">Alliances</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§10">The Battle of El Alamein</h3>
+   <p class="say">The success of this first combined Allied offensive led them to initiate steps to bring the Mediterranean under their complete control. The Allies invaded Sicily in July 1943 and conquered it by August. The invasion of Sicily toppled Mussolini from power as his fellow fascist leaders turned against him and the King Victor Emmanuel III dismissed him from prime ministership. On September 3, the Allied troops invaded southern Italy and Italy surrendered.</p>
+   <p class="say">But the Germans seized control of northern Italy, rescued Mussolini from detention and resurrected him as the puppet ruler of a government in northern Italy under their protection. Though the Nazi forces continued to hold central and northern Italy, the Italian resistance fighters fought against the German occupation which continued till the fall of Germany, in May 1945.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> The Allies invade Sicily and southern Italy.</p>
+    <p><span class="tg all">Alliances</span> Italy changes sides; Germany occupies the north.</p>
+    <p><span class="tg agg">Aggression</span> Mussolini returns as a German puppet.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track35"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m35"><svg role="img" aria-label="Maps of the war in Italy from 1943 to 1945"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap35" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" id="s36" aria-label="D-Day">
+ <div class="in">
+  <div class="hd"><p class="kick">June 1944 · Normandy</p><h2 class="say">D-Day: the Second Front</h2>
+   <p class="tags"><span class="tg all">Alliances</span><span class="tg tec">Technology</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§12">The Second Front</h3>
+   <p class="say">Opening of a Second Front had been a consistent demand of Stalin to the Allied leaders, in order to relieve the concerted Nazi drive against the Soviet Union. Pursuant to this, the Allies built up a massive invasion force consisting thousands of planes, ships, tanks and more than three million troops. This Allied force under the command of General Dwight D. Eisenhower planned an attack across the English Channel on the coast of Normandy in German held France.</p>
+   <p class="say">The invasion code – named Operation Overlord – began on 6 June 1944 and was the largest land and sea attack in history. It involved securing the beaches and marching inland. Despite stubborn German resistance – on the first day itself about 2,500 died on the American side alone – the Allied forces consisting of British, American and Canadian troops held the beaches and landed lakhs of men, tanks and heavy vehicles. Within one month more than one million troops had landed in France, and in August they marched into Paris triumphantly.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg all">Alliances</span> Stalin’s long demand for a Second Front is met.</p>
+    <p><span class="tg tec">Technology</span> The largest land and sea attack in history.</p>
+    <p><span class="tg war">Total war</span> A million men ashore within a month.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track36"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m36"><svg role="img" aria-label="Maps of D-Day and the liberation of France"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap36" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" id="s37" aria-label="Victory in Europe">
+ <div class="in">
+  <div class="hd"><p class="kick">1944 to May 1945 · Germany</p><h2 class="say">Victory in Europe</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg all">Alliances</span><span class="tg agg">Aggression</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§12">The Second Front</h3>
+   <p class="say">By September 1944, France, Belgium and Luxembourg were liberated, and by the spring of 1945, the Allied troops penetrated into Germany. While the Allied forces moved to Germany from the west, the Soviet forces conquered Romania, Bulgaria and Hungary, the countries allied with Germany and advanced to Germany, from the east. Warsaw, Budapest and Vienna were liberated and the Soviet forces encircled Berlin in April 1945. On 30 April 1945, Hitler committed suicide, the Soviet troops hoisted the Red Flag on the Reichstag building and the German army surrendered unconditionally. On 8 May, the surrender was officially signed in Berlin and the Allied forces celebrated VE Day – Victory in Europe Day (in Moscow it was already 9 May).</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> Germany is invaded from the west and the east.</p>
+    <p><span class="tg all">Alliances</span> Soviet armies take Warsaw, Budapest, Vienna and Berlin.</p>
+    <p><span class="tg agg">Aggression</span> Hitler kills himself; Germany surrenders unconditionally.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track37"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m37"><svg role="img" aria-label="Maps of the defeat of Germany"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap37" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" id="s38" aria-label="The atomic bombs">
+ <div class="in">
+  <div class="hd"><p class="kick">1945 · Japan</p><h2 class="say">Iwo Jima, Okinawa, and the atomic bombs</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg war">Total war</span><span class="tg glo">A world war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§13">End of the war</h3>
+   <p class="say">Even after the German surrender, the war continued in Asia and the Pacific. After their success at Midway in June 1942, the Allied Powers had strengthened their counter-offensive against Japan by a series of naval battles and island assaults in the region. Despite tenacious defence by the Japanese soldiers who preferred death to the disgrace of surrender, the Allied forces could capture the islands of Iwo Jima and Okinawa by June 1945 and were within 500 miles from the Japanese mainland.</p>
+   <aside class="box"><h3 data-src="§13">The Manhattan Project</h3><p class="say">A top-secret project by the United States to develop atomic bomb. The project was headed by General Leslie Groves and chief scientist Robert Oppenheimer. The first experimental test was conducted near Alamogordo, New Mexico, in the United States on 16 July 1945. Oppenheimer commented that, he could see ‘a thousand suns’ at the test.</p></aside>
+   <p class="say">On 26 July, Harry S Truman, then the US President, called upon Japan to surrender or to face ‘prompt and utter destruction’. In the absence of any reply from Japan, the United States dropped an atomic bomb (Little Boy) on Hiroshima on August 6 and 3 days later a second bomb (Fat Man) on Nagasaki. More than 1,00,000 people were killed immediately and many more died of their burns, injuries and radiation by the end of the year.</p>
+   <p class="say">Truman’s decision to use atom bombs was one of the most controversial actions of the entire World War II. It is argued that the Japan was close to surrender as the American naval blockade and unrelenting aerial bombardments had deprived it of essentials such as oil and rice and had caused severe devastation. But Truman argued that atomic attack was necessary as an invasion on the Japanese homeland would have cost the Allies, hundreds of thousands of lives. It was also believed that the use of atomic bomb would bring the war to the quickest possible end. Critics argue that, Truman wanted to deprive the Soviet Union of an opportunity to strengthen its influence in East Asia, for which he desired a swift end of the war.</p>
+   <p class="say">On 2 September 1945, Japan surrendered to General Douglas MacArthur, aboard the US battleship Missouri in Tokyo Bay and the World War II came to an end.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> The atomic bomb: one plane, one bomb, one city.</p>
+    <p><span class="tg war">Total war</span> Japanese soldiers fight to the death for every island.</p>
+    <p><span class="tg glo">A world war</span> The war ends on the deck of an American battleship.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track38"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m38"><svg role="img" aria-label="Maps of the war against Japan in 1945"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d38" hidden><svg role="img" aria-label="Diagrams of the atomic bombs"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap38" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" id="s39" aria-label="The cost">
+ <div class="in">
+  <div class="hd"><p class="kick">1945 · the cost</p><h2 class="say">The cost of the war, and the Nuremberg Trials</h2>
+   <p class="tags"><span class="tg war">Total war</span><span class="tg per">Persecution</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§14">Exploitation and extermination: the Holocaust</h3>
+   <aside class="box"><h3 data-src="§14">The Nuremberg Trials</h3><p class="say">These were series of trials of Nazi war criminals held in Nuremberg, Germany, during 1945–46. The trials were conducted under an International Military Tribunal representing 23 nations. At the trials, genocide (a term coined by the lawyer Raphael Lemkin in 1944) was charged among the ‘crimes against humanity’. The Nuremberg Trials also became basis for the formulation of the United Nations Genocide Convention (1948), the Universal Declaration of Human Rights (1948) and the Geneva Conventions on the laws of war (1949).</p></aside>
+   <h3 class="sec" data-src="§15">Consequences</h3>
+   <p class="say">Destruction: The World War II had often been portrayed as ‘the last good war’ as it had a clear and noble purpose – destruction of Nazism and fascism and eradication of all the barbarities they stood for. With destruction of Nazi Germany, fascist Italy and imperial Japan and by the liberation of Western Europe from tyranny, the good triumphed over the evil. But all these implied huge cost both in men and material and was attained through horrid acts, obscene atrocities and horrifying blunders committed by both sides.</p>
+   <p class="say">In immediate terms the end result of the World War II was the death and destruction it caused, which was more than any other conflict in history. Some of the estimates suggest the overall casualties from the war at sixty million men, women and children and about one-third of these deaths occurred in one country, the Soviet Union alone. Millions of people had also been uprooted from their homes – to work as slave labourers, interned in concentration camps or had been forced to flee from the war zones.</p>
+   <p class="say">Material costs of the war too had been staggering. The war’s direct cost in money terms was estimated at $4 trillion dollars. The ground war had destroyed much of the country side, while aerial bombardment and shelling had turned hundreds of cities to rubble. Some of these were London, Warsaw, Dresden, Berlin, Tokyo and of course Hiroshima and Nagasaki. The gigantic task of rebuilding was a major challenge faced by the nations.</p>
+   <p class="say">The misery caused by the war continued for years after the war, as many cities had no water, electricity or sufficient food. As the fighting had ravaged the countryside agriculture had been in ruin, resulting in thousands of death by starvation and disease. The Second World War thus transformed the scope and scale of the warfare forever.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">Total war</span> Some sixty million dead, a third of them Soviet.</p>
+    <p><span class="tg per">Persecution</span> War crimes and genocide put on trial.</p>
+    <p><span class="tg eco">Economy</span> Cities in rubble and a cost of about four trillion dollars.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track39"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d39"><svg role="img" aria-label="Diagrams of the cost of the war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap39" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" id="s40" aria-label="A new world">
+ <div class="in">
+  <div class="hd"><p class="kick">After 1945 · the powers</p><h2 class="say">A new balance of power</h2>
+   <p class="tags"><span class="tg glo">A world war</span><span class="tg all">Alliances</span><span class="tg war">Total war</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§15">Consequences</h3>
+   <p class="say">End of European domination of the world: One significant effect of the World War II was the end of European domination of the world. The western European states such as Britain, France, Italy and Germany, that played a leading role in world affairs for the last many decades were thoroughly destroyed or weakened. They with their industries in ruin, economy in shambles and in deep debts, were not longer in a position to keep their dominance.</p>
+   <p class="say">Emergence of super powers: End of the war signalled a shift in the power balance and geopolitical structure in the world. The United States and the Soviet Union emerged as the most powerful states in the world. The United States had the largest navy and air force, had immense industrial might and had experienced great prosperity by supplying the Allies with food and war materials during the War. The Soviet Union though severely weakened after the war, retained the world’s largest army and stood for protection of its interests and ideology in different parts of the world.</p>
+   <p class="say">Political: The War caused spread of democracy throughout West Europe and spread of Communism throughout East Europe.</p>
+   <p class="say">Division of Europe: Another feature of the post-war years had been the deepening divide between Western and Eastern Europe underpinned by different economic and social systems called capitalism and communism. The mutually conflicting interests of these powers created conditions for the Cold War – perpetual war for perpetual peace – leading to wastage of billions of dollars and thousands of lives and its brushes with nuclear annihilation in the decades after the war.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg glo">A world war</span> Europe loses its place at the centre of the world.</p>
+    <p><span class="tg all">Alliances</span> Two superpowers, and a Europe divided between them.</p>
+    <p><span class="tg war">Total war</span> The Cold War begins.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track40"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m40"><svg role="img" aria-label="Map of Europe divided after 1945"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d40" hidden><svg role="img" aria-label="Diagram of the superpowers"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap40" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" id="s41" aria-label="Legacies">
+ <div class="in">
+  <div class="hd"><p class="kick">After 1945 · legacies</p><h2 class="say">Empires end, the UN, the bomb and a changed society</h2>
+   <p class="tags"><span class="tg glo">A world war</span><span class="tg tec">Technology</span><span class="tg all">Alliances</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§15">Consequences</h3>
+   <p class="say">Decolonisation: The war caused destruction of the imperial powers of Europe which accelerated the disintegration of their overseas empires. Now, these war-ravaged countries had to concentrate on reconstruction instead of fighting new wars against Asians and Africans, who had intensified their fight for independence. Japanese occupation of European colonies in Asia had destroyed the notion of European superiority and invincibility. At moral level too, the European states who had fought against German imperialism could hardly justify colonialism any longer.</p>
+   <p class="say">Establishment of the UN: To maintain world peace and prevent another war, the world leaders formed the United Nations in 1945. The new organisation was founded on the experiences and lessons learned from the failed League of Nations, as such it was more vivid and strong in its objectives and responsibilities.</p>
+   <p class="say">Inauguration of the atomic age: The World War II also ushered in the atomic age. The United States was the first to possess the bomb, but soon, the Soviet Union and others acquired it. The emergence of a weapon that can destroy the entire planet became the ever present and ever terrifying legacy of the World War II.</p>
+   <p class="say">Social changes: The War had far-reaching effects beyond the obvious negative effects. The war had socially levelling impact both in class and gender terms. The war though did not erode class differences weakened it, by narrowing the gap between rich and poor due to increased income tax, improved employment, increase in working-class wages and increase in state welfare measures. For women, the war was a liberating experience as it offered greater opportunities and better position in society. By serving in the armed forces (Hitler’s pilot Hanna Reitsch flew plane in Berlin even when the Soviets troops were already in Berlin), in fields and factories women equalled in many fields as to men. As a result, women acquired voting rights in France and Italy in 1945 and 1946, respectively.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg glo">A world war</span> The colonies win their independence.</p>
+    <p><span class="tg tec">Technology</span> The atomic age begins.</p>
+    <p><span class="tg all">Alliances</span> The United Nations is founded to keep the peace.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track41"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d41"><svg role="img" aria-label="Diagrams of the legacies of the war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap41" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" id="s42" aria-label="Quick recall">
+ <div class="in">
+  <div class="hd"><p class="kick">Quick recall</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+   <h3 class="sec" data-src="summary">Summary</h3>
+   <ul class="sum">
+    <li class="say"><b>The Second World War.</b> It was another global war fought after a period of 20 years of peace since the end of the First World War.</li>
+    <li class="say"><b>Causes of the Second World War.</b> The Paris Peace Settlements and the German desire for revenge was the most significant cause. Other causes such as power struggle between nations, failure of the League of Nations, nationalism, the policy of Appeasement and economic causes such as the Great Depression too made the war inevitable.</li>
+    <li class="say"><b>Development of the war.</b> The World War II was ignited with the German invasion of Poland in September 1939. In 1940 France was defeated and surrendered before the Germans. Then Hitler attempted to capture Britain by launching an operation named the ‘Operation Sea Lion’ but the determined resistance by the British forces defeated Hitler’s objective. Japan entered the World War II by attacking the US naval base at Pearl Harbor in Hawaii in December 1941. This invasion necessitated American entry in the war and had the effect of securing for the Allied Powers the immense military and economic resources of America. In 1942, three important battles – the Battles of Midway, El Alamein and Stalingrad turned the tide of the war in favour of the Allies. In 1944, the Second Front of the World War II which was essential to relieve the Nazi drive against the Soviet Russia was opened and was named the Operation Overlord. Then the Allied powers invaded Germany both from the West and the East and being encircled by the enemy forces. Hitler committed suicide on 30 April 1945. Japan surrendered in September 1945 after it was attacked with atom bombs by the United States.</li>
+    <li class="say"><b>Consequences of the Second World War.</b> Death and destruction on its trail, end of the European domination of the world, emergence of superpowers, division of Europe, establishment of the UN, acceleration of the process of decolonisation, inauguration of atomic age and social changes were significant consequences of the World War II.</li>
+   </ul>
+   <details class="more"><summary>Questions from past Civil Services examinations</summary>
+   <ol>
+    <li>The Treaty of Versailles contained in itself the seeds of the Second World War. Examine. (2023)</li>
+    <li>Do you agree with the statement that the Second World War was history’s most destructive war? Elaborate (2020)</li>
+    <li>Was Czechoslovakia served on a dish to Hitler at Munich? What were its implications? (2019)</li>
+    <li>‘Until December 1941, the battlefield of the Second World War was exclusively European and Atlantic; thereafter it became also Asiatic and Pacific’. Elucidate. (2018)</li>
+    <li>Show how the Spanish Civil War was a prelude to World War II. (1991)</li>
+    <li>To what extent can Germany be held responsible for causing the two World Wars? Discuss critically. (2015)</li>
+    <li>How did the policy of appeasement escalate the problem of Nazi aggrandisement? (2011)</li>
+   </ol>
+   </details>
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 42</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
