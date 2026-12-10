@@ -56,7 +56,7 @@ function chain(sl,steps,show){
     cur=i;ft.textContent=steps[i].ft;show(i);
     const s=steps[i],n=steps[i+1];
     cap.innerHTML=`<div class="say"><span class="yr">${s.yr||s.lab}</span><h3>${s.h}</h3><p>${s.p}</p>${s.w?`<p class="why"><b>${s.wl||'Why it mattered:'}</b> ${s.w}</p>`:''}</div>`+
-     (n?`<button class="nextstep" type="button">Next: ${n.yr||n.lab} <span aria-hidden="true">→</span></button>`:'');
+     (n?`<button class="nextstep" type="button">Next: ${n.yr&&n.yr!==s.yr?n.yr:n.lab} <span aria-hidden="true">→</span></button>`:'');
   });
   cap.addEventListener('click',e=>{
     if(!e.target.closest('.nextstep'))return;
@@ -1166,7 +1166,7 @@ const S=[
   m:()=>[BE,'',rt(M.P([4.3,50.3],[4.4,50.6]),0,'',arrow($('#m34'))),M.mk('waterloo','Waterloo','l','war big')+M.mk([4.57,50.52],'Ligny','r','war')+M.mk('brussels','Brussels','r')]},
  {lab:'1815–21',yr:'1815–1821',h:'St Helena',ft:'1815: exile on St Helena, in the South Atlantic',
   p:'The British sent Napoleon to St Helena, a lonely island in the South Atlantic, nearly 2,000 kilometres from the coast of Africa. There he dictated his memoirs, and he died on 5 May 1821.',w:'From his exile he shaped his own legend: the heir of the Revolution and the soldier of the people.',
-  m:()=>[SH,'',rt([FW.pt('brest'),FW.ll(-14,20),FW.ll(-8,-4),FW.pt('sthelena')],0,'',arrow($('#m34'))),FW.mk('sthelena','St Helena','r','war big')+FW.lab(SH,[-10,-22],'South Atlantic','sea')+FW.lab(SH,[16,2],'Africa','tag')],FW}];
+  m:()=>[SH,'',rt([FW.pt('brest'),FW.ll(-14,20),FW.ll(-8,-4),FW.pt('sthelena')],0,'',arrow($('#m34'))),FW.mk('sthelena','St Helena','r','war big')+FW.lab(SH,[-10,-22],'South Atlantic','sea')+FW.lab(SH,[16,2],'Africa','tag'),FW]}];
 chain(sl,S,i=>{const [v,u,o,l,F]=S[i].m();G.map(F||M,v,u,o,l)});
 }
 
@@ -1218,8 +1218,314 @@ const P=[
 taps(fig,P,vb,p=>say(cap,p));
 }
 
+/* ---------- Europe after Napoleon (slides 37 to 45): the states of 1815 ---------- */
+/* each state's colour on the maps of 1815 (regions v... in map-data.js); DIM for the states a step does not need */
+const V={fra:'#3f5fa8',gbr:'#b3312c',rus:'#6f9a62',aus:'#e2bf3c',pru:'#5b616b',ned:'#e8924a',lux:'#c97a3a',swi:'#b0587a',den:'#d58fa8',swe:'#9a86c4',esp:'#c79a6a',por:'#8fb59a',ott:'#a8805e',
+ sar:'#4f9fb8',pap:'#efe3c2',nap:'#a466b5',tus:'#d07a4a',par:'#c9c46a',mod:'#7fbfa8',luc:'#9a9a9a',ion:'#b3312c',gc:'#e9d9ab'};
+const V15=['esp','por','gbr','swe','den','ott','rus','aus','pru','fra','ned','lux','swi','sar','pap','nap','tus','par','mod','luc','ion'];
+const DIM='#ddd3bf',GAIN='#c2413a';
+const darkC=c=>{const n=parseInt(c.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<150};
+/* the states of 1815: those in hi in their colours (all if hi is null), the rest dimmed; gc: the German Confederation under them; add: regions on top */
+const st15=(hi,o={})=>(o.gc?FE.rg('vgc',V.gc):'')+V15.map(k=>FE.rg('v'+k,!hi||hi.includes(k)?V[k]:DIM)).join('')+(o.add||'');
+/* the borders of 1815, the border of the German Confederation, and an outline round the regions of a step */
+const b15=gc=>`<path class="b15" d="${E.L.v15}"/>`+(gc?`<path class="bgc" d="${E.L.vgc}"/>`:'');
+const hl=(...ks)=>ks.map(k=>`<path class="hl15" d="${E.R2[k]}"/>`).join('');
+const EU15=vE(13,49.3,1480,1040),FRN=vE(6,48,720,640),POL=vE(19.5,51.6,640,500),ITA=vE(12.3,42.4,470,520),AUSV=vE(17,47.6,960,600),
+ GER=vE(11,50.5,760,600),SEU=vE(5,42.2,1120,720);
+/* a balance beam on a pivot, with blocks standing on it: [label, offset from the pivot, width, height, colour, faded]; tilt in degrees */
+const rot=(cx,cy,a,[x,y])=>{const r=a*Math.PI/180,dx=x-cx,dy=y-cy;return [f1(cx+dx*Math.cos(r)-dy*Math.sin(r)),f1(cy+dx*Math.sin(r)+dy*Math.cos(r))]};
+const beamD=(b,tilt=0,cx=400,cy=250)=>({svg:paper(800,460)+`<path d="M${cx},${cy}L${cx-60},${cy+170}H${cx+60}Z" fill="#b8a98a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="${cx-150}" y="${cy+170}" width="300" height="14" rx="4" fill="#9c8f74" stroke="${INK}" stroke-width="2.5"/>`+
+  `<g transform="rotate(${tilt} ${cx} ${cy})" class="beam"><rect x="${cx-330}" y="${cy-8}" width="660" height="16" rx="5" fill="#7a5a3a" stroke="${INK}" stroke-width="3"/>`+
+  b.map(([t,dx,w,h,c,fd])=>`<rect x="${cx+dx-w/2}" y="${cy-8-h}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="${INK}" stroke-width="2.5"${fd?' opacity=".25" stroke-dasharray="6 5"':''}/>`).join('')+`</g><circle cx="${cx}" cy="${cy}" r="9" fill="${INK}"/>`,
+  lab:vb=>b.map(([t,dx,w,h,c,fd])=>lbx(vb,rot(cx,cy,tilt,[cx+dx,cy-8-h/2]),t,(w<90?'sm ':'')+(fd?'off2':darkC(c)?'dk':''))).join('')});
+/* a row of cards joined by arrows: [text, colour] */
+const cardsD=(items,w=800,h=300)=>{const n=items.length,cw=(w-60-(n-1)*50)/n;
+  return {svg:paper(w,h)+items.map(([t,c],i)=>{const x=30+i*(cw+50);return card(x,h/2-70,cw,140,c||'#f6f1e4')+(i<n-1?arr(`M${x+cw+8},${h/2}H${x+cw+38}`,'#5b5346',5,'ahk'):'')}).join(''),
+   lab:vb=>items.map(([t],i)=>lbx(vb,[30+i*(cw+50)+cw/2,h/2],t)).join('')}};
+/* a monarch: a figure with a crown */
+const king=(x,y,s,coat)=>man(x,y,s,{coat,hat:'',legs:'#efe8d6'})+crown(x,y-108*s,.62*s);
+
+/* ---------- slide 37: the Congress of Vienna ---------- */
+{
+const sl=$('#s37'),G=stage(37),M=FE;
+/* the Congress table: four great powers at the head, the many small delegations around */
+const table=()=>{const P=[['Britain','#b3312c'],['Russia','#4f7a46'],['Austria','#efe9da'],['Prussia','#2b3550']];
+  return paper(800,500)+dots(85,330,40,'#b9b0a0',20,33,8)+dots(85,380,40,'#b9b0a0',20,33,8)+
+   P.map(([t,c],i)=>man(205+i*130,262,1.75,{coat:c,hat:'',legs:'#efe8d6'})).join('')+`<rect x="120" y="200" width="560" height="70" rx="8" fill="#7a5a3a" stroke="${INK}" stroke-width="3"/><rect x="108" y="194" width="584" height="14" rx="4" fill="#a8743f" stroke="${INK}" stroke-width="3"/>`};
+const tableL=vb=>['Britain','Russia','Austria','Prussia'].map((t,i)=>lbx(vb,[205+i*130,240],t,'dk')).join('')+lbx(vb,[400,470],'more than 200 states and principalities','sm');
+const AIM=[['the old royal families',140],['the old borders',220],['order and peace',300]],FEAR=[['liberty and equality',140],['nationalism',220],['democracy',300]];
+const aims=()=>paper(800,400)+card(30,30,350,340,'#eef3e8')+card(420,30,350,340,'#f6e4e1')+
+  FEAR.map(([t,y])=>`<path d="M470,${y}H720" stroke="${RED}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`).join('');
+const aimsL=vb=>lbx(vb,[205,72],'Bring back')+lbx(vb,[595,72],'Hold down')+AIM.map(([t,y])=>lbx(vb,[205,y],t,'sm')).join('')+FEAR.map(([t,y])=>lbx(vb,[595,y],t,'sm')).join('');
+/* a time line from September 1814 to December 1815 */
+const X=m=>70+m*44;
+const EV=[[0,'Congress opens',-1],[5.9,'Napoleon lands<br>in France',1],[8.9,'Treaty of Vienna',-1],[9.6,'Waterloo',1],[14.6,'Second Treaty<br>of Paris',-1]];
+const line=()=>paper(800,380)+`<path d="M50,200H770" stroke="${INK}" stroke-width="3"/>`+[0,4].map(m=>`<path d="M${X(m)},190V210" stroke="${INK}" stroke-width="3"/>`).join('')+
+  EV.map(([m,t,s],i)=>`<path d="M${X(m)},200V${200+s*60}" stroke="#8a7f6a" stroke-width="2.5"/>`+(i===3?cross(X(m),200,13,6):`<circle cx="${X(m)}" cy="200" r="10" fill="${i===1?FRB:RED}" stroke="${INK}" stroke-width="2.5"/>`)).join('');
+const lineL=vb=>lbx(vb,[95,232],'Sept 1814','yr')+lbx(vb,[X(4),232],'1815','yr')+EV.map(([m,t,s])=>lbx(vb,[Math.max(110,Math.min(690,X(m))),200+s*88],t,'sm')).join('');
+const S=[
+ {lab:'1811',yr:'About 1811',h:'Napoleon’s Europe',ft:'Before: Napoleon’s Europe about 1811',
+  p:'For twenty years the armies of the Revolution and of Napoleon had redrawn the map. The Holy Roman Empire and the old republics of Venice and Genoa had vanished, and Napoleon’s brothers and his brother-in-law sat on the thrones of Spain, Westphalia and Naples.',w:'With Napoleon gone, someone had to decide who would rule all these lands.',wl:'What to notice:',
+  m:()=>[EU15,empire()+M.rg('britain','#e7b7ae'),'',M.lab(EU15,[2.6,47.2],'French Empire','tag')+M.lab(EU15,[-3.8,40],'Spain','tag')+M.lab(EU15,[9.6,50.8],'Confederation<br>of the Rhine','tag two')+M.lab(EU15,[21.2,52.6],'Duchy of<br>Warsaw','tag two')+M.lab(EU15,[31,56],'Russia','tag')]},
+ {lab:'1814',yr:'September 1814 to June 1815',h:'Four powers decide',ft:'Vienna: more than 200 delegations, but four powers decide',
+  p:'Emperors, kings, princes and their ministers came to Vienna from all over Europe, and between the talks there were balls and banquets. But the real decisions were taken by the four powers that had beaten Napoleon: Britain, Russia, Austria and Prussia.',w:'The small states were there, but they had little say: the great powers settled Europe among themselves.',
+  d:table,l:tableL},
+ {lab:'The aims',yr:'1814–1815',h:'For the Old Regime, against 1789',ft:'What the Congress wanted back, and what it feared',
+  p:'The Congress wanted peace and order after twenty years of war, guarded by the powers together. It also wanted to undo the Revolution: to put the old rulers back on their thrones, and to keep down liberty, equality, nationalism and democracy.',w:'Peace was won, but at the price of the hopes that 1789 had raised.',
+  d:aims,l:aimsL},
+ {lab:'1815',yr:'9 June and 20 November 1815',h:'Two treaties',ft:'1815: the Treaty of Vienna, Waterloo and the Treaty of Paris',
+  p:'The Congress was still meeting when Napoleon came back from Elba. Its Final Act, the Treaty of Vienna, was signed on 9 June 1815, nine days before Waterloo. After Waterloo, the Second Treaty of Paris of 20 November 1815 settled the terms for France.',w:'Together the two treaties drew a new map of Europe.',
+  d:line,l:lineL},
+ {lab:'The map',yr:'1815',h:'The new map of Europe',ft:'Europe in 1815',
+  p:'France was back inside its old borders. Austria, Prussia and Russia had grown, Britain had gained islands and colonies, and Germany and Italy were left divided among many rulers.',w:'The next slides show how the Congress drew each part of this map.',wl:'What to notice:',
+  m:()=>[EU15,st15(null,{gc:true}),b15(true),M.lab(EU15,[2.4,46.8],'France','tag')+M.lab(EU15,[-3.6,40.2],'Spain','tag')+M.lab(EU15,[-1.6,52.6],'Britain','tag')+M.lab(EU15,[20.8,53.9],'Prussia','tag')+
+   M.lab(EU15,[19.6,47.2],'Austria','tag')+M.lab(EU15,[31,55.6],'Russia','tag')+M.lab(EU15,[25.6,42.4],'Ottoman Empire','tag')+M.lab(EU15,[10,50.4],'German<br>Confederation','tag two')]}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [v,u,o,l]=s.m();G.map(M,v,u,o,l)}else G.dia(800,s.d===line?380:s.d===aims?400:500,s.d(),s.l)});
+}
+
+/* ---------- slide 38: Metternich ---------- */
+{
+const sl=$('#s38'),G=stage(38),M=FE;
+const aus=()=>st15(['aus']);
+const PEO=[[13.6,47.4,'Germans'],[15.3,49.8,'Czechs'],[21.6,50.1,'Poles'],[19.4,47.6,'Hungarians'],[10.6,45.6,'Italians'],[16.6,45.0,'Croats'],[25.0,45.7,'Romanians']];
+/* three aims: France fenced in, a balance, a crown */
+const three=()=>paper(800,400)+[30,290,550].map(x=>card(x,40,220,320)).join('')+
+  `<circle cx="140" cy="170" r="56" fill="${FRB}" opacity=".85"/>`+Array.from({length:14},(_,i)=>{const a=i*Math.PI/7;return `<rect x="${f1(140+84*Math.cos(a)-5)}" y="${f1(170+84*Math.sin(a)-14)}" width="10" height="28" rx="2" fill="#7a5a3a" stroke="${INK}" stroke-width="1.5"/>`}).join('')+
+  `<path d="M400,110V230M330,128H470" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M335,128L312,190H358ZM465,128L442,190H488Z" fill="#e2b648" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M370,236H430" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`+crown(660,170,2.2);
+const threeL=vb=>lbx(vb,[140,300],'1. Contain<br>France')+lbx(vb,[400,300],'2. A balance<br>of power')+lbx(vb,[660,300],'3. Legitimacy:<br>the old rulers back')+lbx(vb,[140,170],'France','dk sm');
+/* the Metternich system: a lid held down on a boiling pot; or, in 1848, blown off */
+const pot=(blown)=>paper(800,480)+
+  `<path d="M300,440Q320,395 345,440Q370,385 400,440Q430,385 455,440Q480,395 500,440Z" fill="#f08a2a" stroke="#c0561a" stroke-width="3"/>`+
+  `<path d="M210,250Q210,420 400,420Q590,420 590,250Z" fill="#3a3632" stroke="${INK}" stroke-width="4"/><rect x="196" y="238" width="408" height="18" rx="6" fill="#4a4540" stroke="${INK}" stroke-width="3"/>`+
+  (blown?`<g transform="rotate(-28 290 120)"><rect x="170" y="110" width="250" height="16" rx="7" fill="#6b6560" stroke="${INK}" stroke-width="3"/></g>`+
+    [[400,150,70],[320,120,52],[490,120,56],[400,70,44],[560,190,40],[240,190,40]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f4f1ea" stroke="#b9ae98" stroke-width="3"/>`).join('')
+   :`<rect x="200" y="222" width="400" height="18" rx="7" fill="#6b6560" stroke="${INK}" stroke-width="3"/><rect x="320" y="150" width="160" height="72" rx="8" fill="#26232b" stroke="${INK}" stroke-width="3"/>`+
+    [[205,215,16],[192,196,12],[598,214,15],[612,194,11]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f4f1ea" stroke="#b9ae98" stroke-width="2.5"/>`).join('')+
+    soldier(700,330,.85,{sword:true})+arr('M660,250Q630,215 596,232','#2f4f93',5)+`<path d="M140,180Q170,210 205,224" fill="none" stroke="#8a7f6a" stroke-width="3"/>`);
+const potL=(blown)=>vb=>blown?lbx(vb,[400,150],'1848','big')+lbx(vb,[400,330],'liberalism · democracy<br>nationalism','dk'):
+  lbx(vb,[400,186],'Metternich','dk')+lbx(vb,[400,330],'liberalism · democracy<br>nationalism','dk')+lbx(vb,[110,150],'the lid:<br>the status quo','sm')+lbx(vb,[700,400],'troops sent in','sm');
+/* inside Austria: a spy, a censor, a watched school */
+const eye=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-40,0Q0,-34 40,0Q0,34 -40,0Z" fill="#fbf6e8" stroke="${INK}" stroke-width="3"/><circle r="14" fill="#2f4f93"/><circle r="6" fill="${INK}"/></g>`;
+const watch=()=>paper(800,400)+[30,290,550].map(x=>card(x,40,220,320)).join('')+
+  eye(140,110)+`<g transform="translate(140,230) rotate(-6)"><rect x="-50" y="-34" width="100" height="68" fill="#fbf6e8" stroke="${INK}" stroke-width="3"/><path d="M-50,-34L0,4L50,-34" fill="none" stroke="${INK}" stroke-width="3"/></g>`+
+  sheet(400,200,1.6,false,6)+`<path d="M352,150L448,250M448,150L352,250" stroke="${RED}" stroke-width="9" stroke-linecap="round" opacity=".85"/>`+
+  hall(660,218,1.0)+eye(660,100);
+const watchL=vb=>lbx(vb,[140,320],'Spies open<br>letters')+lbx(vb,[400,320],'Censors check<br>the press')+lbx(vb,[660,320],'Schools are<br>watched');
+const S=[
+ {lab:'1809',yr:'1809–1848',h:'Metternich',ft:'The Austrian Empire, Metternich’s base',
+  p:'Klemens von Metternich, a nobleman born in the Rhineland, became Austria’s Foreign Minister in 1809 and its State Chancellor in 1821. He hosted the Congress in Vienna, and for more than thirty years he was the most powerful statesman in Europe.',w:'Vienna made him the leader of the Old Regime’s defence.',
+  m:()=>[AUSV,aus(),b15(),M.mk([16.37,48.21],'Vienna','l','big')+M.lab(AUSV,[20.4,46.8],'Austrian Empire','tag')]},
+ {lab:'Peoples',yr:'1815',h:'One emperor, many peoples',ft:'The Austrian Empire: many peoples under one emperor',
+  p:'The Austrian Empire joined Germans, Czechs, Hungarians, Poles, Italians, Croats, Romanians and other peoples under the Habsburg emperor. The dynasty and the army held it together.',w:'If each people wanted a state of its own, as nationalists said it should, the empire would fall apart. That is why Metternich feared nationalism most of all.',
+  m:()=>[AUSV,aus(),b15(),PEO.map(([x,y,t])=>M.lab(AUSV,[x,y],t,'tag')).join('')]},
+ {lab:'Aims',yr:'1814–1815',h:'Three aims for the Congress',ft:'Metternich’s three aims at Vienna',
+  p:'At Vienna, Metternich set three aims: to contain France, so that it could not threaten Europe again; to create a balance of power, so that no state could dominate the rest; and to restore the legitimate royal families to their thrones.',w:'The next three slides show each aim at work on the map.',
+  d:three,l:threeL,h0:400},
+ {lab:'1815–48',yr:'1815–1848',h:'The Age of Metternich',ft:'The Metternich system: a lid on the pot',
+  p:'After 1815 Metternich worked to keep the settlement as it was: to oppose liberalism, democracy and nationalism everywhere and, where revolution broke out, to send in troops to put it down.',w:'A revolution anywhere was treated as a danger everywhere: the next slides show the powers marching in.',
+  d:()=>pot(false),l:potL(false),h0:480},
+ {lab:'At home',yr:'1815–1848',h:'Spies, censors and schools',ft:'Inside Austria: spies, censors and watched schools',
+  p:'At home, the police watched for secret societies and opened letters; censors checked books and newspapers before they could appear; and schools and universities were closely supervised, so that students would hear no dangerous ideas.',w:'Ideas could be slowed at the border, but not stopped for ever.',
+  d:watch,l:watchL,h0:400},
+ {lab:'1848',yr:'March 1848',h:'The end of the age',ft:'1848: the lid blows off',
+  p:'In March 1848 revolution broke out in Vienna itself, as it had in Paris and would in Berlin, Milan and Budapest. Metternich resigned and fled to England.',w:'The forces he had held down for thirty-three years broke out all at once.',
+  d:()=>pot(true),l:potL(true),h0:480}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [v,u,o,l]=s.m();G.map(M,v,u,o,l)}else G.dia(800,s.h0,s.d(),s.l)});
+}
+
+/* ---------- slide 39: containing France ---------- */
+{
+const sl=$('#s39'),G=stage(39),M=FE,v=FRN,FR=M.lab(v,[2.4,47],'France','tag');
+const RING=['fra','ned','lux','swi','pru','aus','sar'];
+const S=[
+ {lab:'Germany',yr:'1815',h:'The German Confederation',ft:'The German Confederation: 39 states, with Austria presiding',
+  p:'The 39 German states, from the great powers Austria and Prussia to free cities like Hamburg and Frankfurt, were joined in a loose German Confederation. Their envoys met in a Federal Diet at Frankfurt, under Austria’s presidency.',w:'A line of German states along France’s eastern border, bound to defend each other.',
+  m:()=>[st15(['fra','pru','aus','lux'],{gc:true}),b15(true)+hl('vgc'),FR+M.lab(v,[11.8,52.3],'German<br>Confederation','tag two')+M.mk([8.68,50.11],'Frankfurt','r')]},
+ {lab:'Belgium',yr:'1815',h:'The Kingdom of the Netherlands',ft:'In the north: Belgium joined to the Dutch',
+  p:'The old Austrian Netherlands, Belgium, were joined to the Dutch lands under the House of Orange, as one Kingdom of the Netherlands.',w:'A stronger state now stood on France’s northern border, where French armies had so often marched. Belgium broke away in 1830.',
+  m:()=>[st15(['fra','ned']),b15()+hl('vned'),FR+M.lab(v,[5.0,52.3],'Kingdom of the<br>Netherlands','tag two')]},
+ {lab:'Swiss',aria:'Switzerland',yr:'1815',h:'A larger, neutral Switzerland',ft:'In the east: a larger Switzerland, neutral for ever',
+  p:'Switzerland gained three new cantons, Geneva, the Valais and Neuchâtel, making 22 in all. In November 1815 the great powers recognised its permanent neutrality.',w:'A neutral Switzerland closed the Alpine passes to French armies. It has stayed neutral ever since.',
+  m:()=>[st15(['fra','swi']),b15()+hl('vswi'),FR+M.lab(v,[8.4,46.8],'Switzerland','tag')]},
+ {lab:'Rhine',yr:'1815',h:'Prussia on the Rhine',ft:'On the Rhine: Prussia stands guard',
+  p:'Prussia was given the Rhineland and Westphalia, lands far to the west of its old kingdom, right on France’s border.',w:'Prussia now guarded the Rhine against France, and had become a great power in western Germany too.',
+  m:()=>[st15(['fra','pru']),b15()+hl('vpruW'),FR+M.lab(v,[7.0,50.9],'Prussia’s<br>Rhineland','tag two')+M.lab(v,[13.2,52.6],'Prussia','tag')]},
+ {lab:'Genoa',yr:'1815',h:'Piedmont-Sardinia gains Genoa',ft:'In the south-east: Piedmont-Sardinia gains Genoa',
+  p:'The King of Piedmont-Sardinia got his lands back, Savoy and Nice included, and was given the old Republic of Genoa and its coast as well.',w:'A stronger kingdom held the Alpine passes and the coast road from France into Italy.',
+  m:()=>[st15(['fra','sar']),b15()+hl('vgen'),FR+M.lab(v,[7.4,45.3],'Piedmont-<br>Sardinia','tag two')+M.mk([8.93,44.41],'Genoa','r')]},
+ {lab:'France',yr:'20 November 1815',h:'France pushed back',ft:'France itself: back to its borders of 1790, ringed by stronger neighbours',
+  p:'By the Second Treaty of Paris, France lost almost everything it had won since the Revolution and went back to its borders of 1790. It had to pay an indemnity of 700 million francs and keep an allied army of occupation on its soil.',w:'France was fenced in, but it kept its old lands and its place among the great powers: the next slide explains why.',
+  m:()=>[st15(RING,{gc:true}),b15(true)+hl('vfra'),FR+M.lab(v,[5.2,52.4],'Netherlands','tag')+M.lab(v,[11.8,52.3],'German<br>Confederation','tag two')+M.lab(v,[8.4,46.8],'Switzerland','tag')+M.lab(v,[7.3,45.0],'Piedmont','tag')]}];
+chain(sl,S,i=>{const [u,o,l]=S[i].m();G.map(M,v,u,o,l)});
+}
+
+/* ---------- slide 40: the balance of power, and Poland ---------- */
+{
+const sl=$('#s40'),G=stage(40),M=FE,v=POL;
+const beamF=(fr,tilt)=>{const bl=[['Britain',-280,112,66,'#b3312c'],['Austria',-160,112,66,'#e2bf3c'],['Prussia',-40,112,66,'#5b616b'],['Russia',230,150,140,'#6f9a62']];
+  const D=beamD(bl,tilt);
+  /* France on top of Austria's block, rotated with the beam */
+  const c=rot(400,250,tilt,[400-160,250-8-66-28]);
+  const fsvg=`<g transform="rotate(${tilt} 400 250)"><rect x="${400-160-56}" y="${250-8-66-56}" width="112" height="56" rx="6" fill="${FRB}" stroke="${INK}" stroke-width="2.5"${fr?'':' opacity=".25" stroke-dasharray="6 5"'}/></g>`;
+  return {svg:D.svg+fsvg,lab:vb=>D.lab(vb)+lbx(vb,c,'France',fr?'dk sm':'sm off2')}};
+const S=[
+ {lab:'Revenge',yr:'1815',h:'Not humiliated…',ft:'A France crushed would want revenge',
+  p:'If France were crushed and stripped of its lands, the French would never accept the peace. They would wait for a chance of revenge, and Europe would be at war again.',w:'So France kept its borders of 1790, and within three years it was welcomed back among the great powers.',
+  d:()=>{const c=cardsD([['France crushed,<br>its lands taken','#e4e9f4'],['the French want<br>revenge','#f6e4e1'],['a new war','#f6d9d9']]);return [800,300,c.svg,c.lab]}},
+ {lab:'A gap?',yr:'1815',h:'…nor powerless',ft:'A France too weak would leave the balance to Russia',
+  p:'If France were made too weak, another power would fill the gap. The obvious one was Russia, whose armies had chased Napoleon all the way to Paris.',w:'Beating one master of Europe must not create another.',
+  d:()=>{const b=beamF(false,9);return [800,460,b.svg,b.lab]}},
+ {lab:'Balance',yr:'1815',h:'The balance of power',ft:'The aim: no power strong enough to overpower the rest',
+  p:'The answer was a balance of power: France weaker but still a great power, and no other state strong enough to overpower the rest. If one grew too strong, the others would combine against it.',w:'No single power could dominate Europe, as France had under Napoleon.',
+  d:()=>{const b=beamF(true,0);return [800,460,b.svg,b.lab]}},
+ {lab:'1807–13',yr:'1807–1813',h:'Napoleon’s Duchy of Warsaw',ft:'1807–1813: Napoleon’s Duchy of Warsaw',
+  p:'Poland had been divided among Russia, Prussia and Austria between 1772 and 1795. Napoleon made a Duchy of Warsaw out of lands taken from Prussia in 1807 and from Austria in 1809. In 1813 the Russian army occupied it.',w:'Who would have the Duchy now? Tsar Alexander wanted all of it.',
+  m:()=>[st15(['rus'])+M.rg('vdw',FRB2),b15(),M.lab(v,[20.2,52.4],'Duchy of<br>Warsaw','tag two')+M.lab(v,[28.2,54.4],'Russia','tag')]},
+ {lab:'1815',yr:'1815',h:'Poland divided again',ft:'1815: Poland divided among Russia, Prussia and Austria',
+  p:'Prussia and Austria would not let Russia take everything, and early in 1815 Britain, Austria and France even signed a secret alliance against Russia and Prussia. In the end the Tsar got most of the Duchy as a Kingdom of Poland, with himself as its king. Prussia took back Posen, Austria kept Galicia, and Kraków became a free city.',w:'Russia grew, but not enough to overpower the rest: the balance of power at work.',
+  m:()=>[st15(['rus','pru','aus'],{add:M.rg('vcpol','#3f7a36')+M.rg('vpos','#2f343b')+M.rg('vgal','#c99a1c')}),b15()+hl('vcpol'),
+   M.lab(v,[21.0,51.7],'Kingdom of Poland','tag wh')+M.lab(v,[16.4,52.9],'Posen','tag wh')+M.lab(v,[23.6,49.6],'Galicia','tag')+M.mk([19.94,50.06],'Kraków','l')]}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [u,o,l]=s.m();G.map(M,v,u,o,l)}else{const [w,h,svg,l]=s.d();G.dia(w,h,svg,l)}});
+}
+
+/* ---------- slide 41: legitimacy ---------- */
+{
+const sl=$('#s41'),G=stage(41),M=FE;
+const NR=vE(10,47.5,760,560),PV=vE(22,51,1300,960);
+const S=[
+ {lab:'Restored',yr:'1814–1815',h:'The old families return',ft:'Legitimacy: the old ruling families back on their thrones',
+  p:'The Bourbons returned to France with Louis XVIII, to Spain with Ferdinand VII, and to Naples; the House of Savoy returned to Turin, the House of Braganza kept Portugal, and the Pope returned to Rome. In Germany, princes whom Napoleon had driven out, such as the Elector of Hesse-Kassel, got their lands back.',w:'Thrones were given back by right of birth, not by the wishes of the people.',
+  m:()=>[SEU,st15(['fra','esp','por','sar','pap','nap','tus','mod','par']),b15(),M.lab(SEU,[2.4,46.8],'Bourbons','tag')+M.lab(SEU,[-3.0,39.6],'Bourbons','tag')+M.lab(SEU,[16.2,40.6],'Bourbons','tag')+
+   M.lab(SEU,[-8.0,41.2],'Braganza','tag')+M.lab(SEU,[7.6,44.9],'Savoy','tag')+M.lab(SEU,[12.6,42.8],'the Pope','tag')]},
+ {lab:'Annexed',yr:'1815',h:'But not for everyone',ft:'Not restored: Venice, Genoa and the old church states of the Rhine',
+  p:'Where legitimacy did not suit the powers, it was ignored. The old Republic of Venice went to Austria, the Republic of Genoa to Piedmont, and the old church states of the Rhine, such as Cologne and Trier, to Prussia. Most of the small German states swallowed up in Napoleon’s time were never brought back.',w:'The rights of old rulers counted only when they suited the great powers.',
+  m:()=>[NR,st15(['aus','sar','pru'],{add:M.rg('vven','#c99a1c')+M.rg('vgen','#2f7f9a')+M.rg('vpruW','#2f343b')}),b15()+hl('vven','vgen','vpruW'),
+   M.lab(NR,[12.2,46.1],'Venice → Austria','tag')+M.lab(NR,[8.4,43.7],'Genoa → Piedmont','tag')+M.lab(NR,[6.4,51.6],'Cologne, Trier<br>→ Prussia','tag two')]},
+ {lab:'Germany',yr:'1815',h:'Germany kept divided',ft:'Germany: 39 states, not one nation',
+  p:'The German Confederation was a league of sovereign states, not a nation. Each prince kept his own army, laws and customs posts, and Austria and Prussia watched each other.',w:'German patriots who had fought Napoleon in the War of Liberation were bitterly disappointed.',
+  m:()=>[GER,st15(['pru','aus','den','ned','lux','fra','swi'],{gc:true}),b15(true),M.lab(GER,[14.2,53.3],'Prussia','tag')+M.lab(GER,[15.6,47.6],'Austria','tag')+M.lab(GER,[11.6,48.8],'Bavaria','tag')+M.lab(GER,[13.4,51.1],'Saxony','tag')+M.lab(GER,[9.6,52.6],'Hanover','tag')]},
+ {lab:'Italy',yr:'1815',h:'Italy in seven parts',ft:'Italy: seven states, and Austria above them all',
+  p:'Italy was divided again, into Piedmont-Sardinia, Lombardy-Venetia (ruled by Austria), Parma, Modena, Tuscany, the Papal States and the Kingdom of the Two Sicilies (Naples and Sicily), with the tiny Duchy of Lucca besides. In 1847 Metternich called Italy ‘a geographical expression’.',w:'A name on the map, he meant, not a nation. Italian patriots set out to prove him wrong.',
+  m:()=>[ITA,st15(['sar','aus','par','mod','tus','pap','nap','luc','swi','fra']),b15(),M.lab(ITA,[7.3,45.0],'Piedmont-<br>Sardinia','tag two')+M.lab(ITA,[11.0,45.75],'Lombardy-<br>Venetia','tag two')+M.lab(ITA,[9.9,44.8],'Parma','tag')+M.lab(ITA,[10.9,44.15],'Modena','tag')+
+   M.lab(ITA,[11.3,43.3],'Tuscany','tag')+M.lab(ITA,[12.7,42.6],'Papal<br>States','tag two')+M.lab(ITA,[15.8,40.7],'Two Sicilies','tag')]},
+ {lab:'Peoples',yr:'1815',h:'The peoples ignored',ft:'Empires of many peoples: Austria and Russia',
+  p:'Austria ruled Germans, Hungarians, Czechs, Poles, Italians and others. Russia ruled Finns, Poles, Lithuanians, Ukrainians and many other peoples. None of them was asked.',w:'Liberalism and nationalism were left out of the settlement, and in the decades that followed they rose against it.',
+  m:()=>[PV,st15(['aus','rus']),b15(),M.lab(PV,[19.6,47.0],'Hungarians','tag')+M.lab(PV,[15.2,49.9],'Czechs','tag')+M.lab(PV,[10.6,45.4],'Italians','tag')+M.lab(PV,[27,61.2],'Finns','tag')+M.lab(PV,[24.2,55.4],'Lithuanians','tag')+M.lab(PV,[20.4,52.0],'Poles','tag')+M.lab(PV,[31.5,49.2],'Ukrainians','tag')]}];
+chain(sl,S,i=>{const [v,u,o,l]=S[i].m();G.map(M,v,u,o,l)});
+}
+
+/* ---------- slide 42: the victors' gains ---------- */
+{
+const sl=$('#s42'),G=stage(42),M=FE;
+const AI=vE(12,45,640,560),PR=vE(14,52.3,900,560),RU=vE(24,55,1000,760),MED=vE(13,45,980,840),WD=vW(-25,95,62,-40);
+const S=[
+ {lab:'Austria',yr:'1815',h:'Austria: Lombardy and Venetia',ft:'Austria’s gains: Lombardy-Venetia, and Habsburgs in Parma, Modena and Tuscany',
+  p:'Austria gave up Belgium, far from Vienna, and took instead Lombardy and Venetia, the two richest provinces of Italy. Members of the Habsburg family ruled Tuscany and Modena, and Parma went to Marie Louise, the Austrian Emperor’s daughter and Napoleon’s wife. Austria also presided over the German Confederation’s Diet at Frankfurt.',w:'Austria dominated Italy: any movement for Italian unity would have to drive Austria out.',
+  m:()=>[AI,st15(['aus','sar','pap','nap','swi','fra','pru'],{add:M.rg('vlv','#c99a1c')+M.rg('vpar','#efd77a')+M.rg('vmod','#efd77a')+M.rg('vtus','#efd77a')}),b15()+hl('vlv'),
+   M.lab(AI,[10.9,45.75],'Lombardy-<br>Venetia','tag two')+M.lab(AI,[11.3,43.4],'Habsburg<br>rulers','tag two')+M.lab(AI,[15.4,47.6],'Austria','tag')+M.mk([8.68,50.11],'Frankfurt','r')]},
+ {lab:'Prussia',yr:'1815',h:'Prussia: Posen, Pomerania and the Rhine',ft:'Prussia’s gains: Posen, Swedish Pomerania, and the Rhineland',
+  p:'Prussia took back Posen from the Duchy of Warsaw, acquired Swedish Pomerania on the Baltic coast, and gained the Rhineland and Westphalia in the west.',w:'Prussia now stretched right across northern Germany, in two separate parts, and the Rhineland had coal and iron that would make it rich.',
+  m:()=>[PR,st15(['pru'],{add:M.rg('vpos',GAIN)+M.rg('vpom',GAIN)+M.rg('vpruW',GAIN)}),b15()+hl('vpos','vpom','vpruW'),
+   M.lab(PR,[7.6,51.0],'Rhineland and<br>Westphalia','tag two')+M.lab(PR,[13.6,54.9],'Swedish<br>Pomerania','tag two')+M.lab(PR,[17.3,52.3],'Posen','tag wh')+M.lab(PR,[13.0,52.8],'Prussia','tag')]},
+ {lab:'Russia',yr:'1815',h:'Russia: Finland, Lithuania and Poland',ft:'Russia: Finland and Lithuania kept, the Kingdom of Poland gained',
+  p:'Russia kept Finland, taken from Sweden in 1809, and Lithuania, taken in the partitions of Poland, and gained most of the Duchy of Warsaw as the Kingdom of Poland, with the Tsar as its king.',w:'Russia now reached far into central Europe.',
+  m:()=>[RU,st15(['rus'],{add:M.rg('vfin','#4f7f46')+M.rg('vlit','#4f7f46')+M.rg('vcpol',GAIN)}),b15()+hl('vfin','vlit','vcpol'),
+   M.lab(RU,[26,62.6],'Finland','tag wh')+M.lab(RU,[23.9,55.3],'Lithuania','tag wh')+M.lab(RU,[20.6,52.2],'Kingdom<br>of Poland','tag two wh')+M.lab(RU,[36,56],'Russia','tag')]},
+ {lab:'Britain',yr:'1814–1815',h:'Britain: islands at sea',ft:'Britain’s gains in Europe: Heligoland, Malta and the Ionian Islands',
+  p:'Britain kept Heligoland in the North Sea, taken from Denmark, and Malta, taken from the French in 1800, and gained the Ionian Islands off Greece as a protectorate.',w:'Britain wanted no land on the continent, only bases from which its navy could watch the seas.',
+  m:()=>[MED,st15(['gbr','ion']),b15(),M.lab(MED,[-1.6,52.6],'Britain','tag')+M.mk([7.89,54.18],'Heligoland','r','gb')+M.mk([14.4,35.9],'Malta','r','gb')+M.mk([19.92,39.62],'Ionian Islands','r','gb')]},
+ {lab:'Empire',yr:'1814–1815',h:'Britain: the Cape and Ceylon',ft:'Britain’s gains overseas: the Cape Colony and Ceylon, from the Dutch',
+  p:'From the Dutch, Britain kept the Cape Colony at the southern tip of Africa and the island of Ceylon, both taken during the wars.',w:'Both lay on the sea route to India. ‘A meeting of the victors to divide the spoils of the conquered’: each victor took what it wanted most.',
+  m:()=>[WD,'',rt(FW.P([-3,50],[-17,30],[-20,8],[-2,-20],[18.4,-35.5],[45,-28],[62,-5],[79.9,6.9]),0,'dash'),FW.mk([-1.5,52.5],'Britain','r','gb')+FW.mk([18.42,-33.92],'Cape Colony','r','gb')+FW.mk([79.86,6.93],'Ceylon','l','gb')+FW.lab(WD,[78,22],'India','tag')+FW.lab(WD,[20,5],'Africa','tag'),FW]}];
+chain(sl,S,i=>{const [v,u,o,l,F2]=S[i].m();G.map(F2||M,v,u,o,l)});
+}
+
+/* ---------- slide 43: two alliances ---------- */
+{
+const sl=$('#s43'),G=stage(43),M=FE,v=EU15;
+const SP=[[120,'Britain','a king and<br>Parliament',BRIT],[290,'France','the Charter<br>of 1814',FRB],[480,'Austria, Prussia<br>and Spain','absolute<br>kings','#c9a227'],[680,'Russia','an autocrat','#4f7a46']];
+const spec=()=>paper(800,400)+`<defs><linearGradient id="gspec"><stop offset="0" stop-color="#e9efe2"/><stop offset="1" stop-color="#f1d6d0"/></linearGradient></defs><rect x="40" y="200" width="720" height="34" rx="17" fill="url(#gspec)" stroke="#b9ae98" stroke-width="2.5"/>`+
+  SP.map(([x,t,s,c])=>crown(x,140,1.5)+`<path d="M${x},170V200" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" cy="217" r="10" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`).join('');
+const specL=vb=>SP.map(([x,t,s])=>lbx(vb,[x,280],t)+lbx(vb,[x,350],s,'sm')).join('')+lbx(vb,[90,70],'limited','sm')+lbx(vb,[710,70],'absolute','sm');
+const PL={rus:[31,56,'Russia'],aus:[19.6,47.2,'Austria'],pru:[13.4,52.6,'Prussia'],gbr:[-1.6,52.6,'Britain'],fra:[2.4,46.8,'France']};
+const labs=ks=>ks.map(k=>M.lab(v,PL[k].slice(0,2),PL[k][2],'tag')).join('');
+const S=[
+ {lab:'Monarchs',yr:'1815',h:'Monarchs everywhere',ft:'1815: every great power ruled by a monarch',
+  p:'In Britain the king reigned with a Parliament. In France Louis XVIII had granted a Charter in 1814, with an elected chamber chosen by a few rich men. In Austria, Prussia and Spain the kings ruled as absolute monarchs, and in Russia the Tsar was an autocrat.',w:'From the most limited monarchy to the most absolute, kings ruled again in every great power.',
+  d:spec,l:specL},
+ {lab:'Sept 1815',yr:'26 September 1815',h:'The Holy Alliance',ft:'September 1815: the Holy Alliance of three Christian monarchs',
+  p:'In Paris, Tsar Alexander I persuaded the Emperor of Austria and the King of Prussia to sign a Holy Alliance, promising to rule as Christian brothers, by justice, charity and peace. Most rulers in Europe joined later, but not Britain, the Pope or the Ottoman Sultan.',w:'It was a statement of faith, with no duties attached: the real work fell to another alliance.',
+  m:()=>[st15(['rus','aus','pru']),b15(),labs(['rus','aus','pru'])+M.mk('paris','Paris','l')]},
+ {lab:'Nov 1815',yr:'20 November 1815',h:'The Quadruple Alliance',ft:'November 1815: the Quadruple Alliance of the four victors',
+  p:'On the day of the Second Treaty of Paris, Britain, Austria, Prussia and Russia renewed their wartime alliance. They would keep Napoleon’s family off the French throne, enforce the settlement, and meet from time to time to discuss the affairs of Europe.',w:'Regular meetings of the great powers began: the Concert of Europe.',
+  m:()=>[st15(['gbr','rus','aus','pru']),b15(),labs(['gbr','rus','aus','pru'])]},
+ {lab:'1818',yr:'1818',h:'France joins',ft:'1818: France joins, and the Quadruple Alliance becomes the Quintuple Alliance',
+  p:'At the Congress of Aix-la-Chapelle in 1818, France had paid its indemnity. The allied army of occupation left, and France was admitted as the fifth member.',w:'Three years after Waterloo, France was a great power again: the balance of power at work.',
+  m:()=>[st15(['gbr','rus','aus','pru','fra']),b15(),labs(['gbr','rus','aus','pru','fra'])+M.mk([6.08,50.78],'Aix-la-Chapelle','b')]}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [u,o,l]=s.m();G.map(M,v,u,o,l)}else G.dia(800,400,s.d(),s.l)});
+}
+
+/* ---------- slide 44: the Age of Congresses ---------- */
+{
+const sl=$('#s44'),G=stage(44),M=FE,F=$('#m44');
+const CG=vE(11,48.2,940,660),SP=vE(-3.5,40,560,480),AM=vE(12,44,620,600);
+/* the Holy Alliance as a sheet with three seals, the Tsar's struck out */
+const holy=()=>paper(800,420)+`<rect x="230" y="40" width="340" height="340" rx="6" fill="#fbf6e8" stroke="${INK}" stroke-width="3"/>`+[0,1,2,3,4,5].map(i=>`<path d="M270,${110+i*24}H${i===5?440:530}" stroke="#8a7f6a" stroke-width="4" stroke-linecap="round"/>`).join('')+
+  [[300,'#4f7a46'],[400,'#c9a227'],[500,'#2b3550']].map(([x,c])=>`<circle cx="${x}" cy="290" r="30" fill="${c}" stroke="${INK}" stroke-width="3"/>`).join('')+cross(300,290,40,9);
+const holyL=vb=>lbx(vb,[400,78],'The Holy Alliance, 1815')+lbx(vb,[300,345],'Russia','sm')+lbx(vb,[400,345],'Austria','sm')+lbx(vb,[500,345],'Prussia','sm')+lbx(vb,[150,290],'1825','yr');
+const S=[
+ {lab:'Cities',yr:'1818–1822',h:'Diplomacy by conference',ft:'The Age of Congresses: where the powers met',
+  p:'After Vienna, the powers met at Aix-la-Chapelle (Aachen) in 1818, at Troppau (Opava) in 1820, at Laibach (Ljubljana) in 1821 and at Verona in 1822.',w:'For the first time, the great powers tried to manage Europe together in peacetime.',
+  m:()=>[CG,st15([]),b15(),M.mk([16.37,48.21],'Vienna 1815','l','big')+M.mk([6.08,50.78],'Aix-la-Chapelle 1818','b')+M.mk([17.9,49.94],'Troppau 1820','r')+M.mk([14.5,46.05],'Laibach 1821','r')+M.mk([10.99,45.44],'Verona 1822','l')]},
+ {lab:'Spain',yr:'January–March 1820',h:'Revolution in Spain',ft:'1820: revolution in Spain',
+  p:'In January 1820 soldiers near Cádiz, waiting to sail against the rebels in Spain’s American colonies, rose in revolt under Colonel Riego. By March King Ferdinand VII was forced to restore the liberal Constitution of 1812.',w:'A king forced to accept a constitution: exactly what the Congress had set out to prevent.',
+  m:()=>[SP,st15(['esp']),b15(),M.mk('cadiz','Cádiz','r','war')+M.mk([-3.7,40.42],'Madrid','r')]},
+ {lab:'Italy',yr:'July 1820 to March 1821',h:'Naples and Piedmont',ft:'1820–21: the revolution spreads to Naples and Piedmont',
+  p:'In July 1820 the army and the Carbonari, a secret society, forced King Ferdinand of Naples to grant a constitution like Spain’s. In March 1821 officers in Piedmont rose too: King Victor Emmanuel I gave up his throne, and the regent granted a constitution.',w:'Austria saw its hold on Italy in danger.',
+  m:()=>[ITA,st15(['nap','sar']),b15(),M.mk([14.27,40.85],'Naples, 1820','r','war')+M.mk([7.69,45.07],'Turin, 1821','r','war')]},
+ {lab:'Troppau',yr:'November 1820 to April 1821',h:'Troppau, Laibach and the Austrian army',ft:'1820–21: the powers decide, and Austria marches',
+  p:'At Troppau in November 1820, Austria, Prussia and Russia signed a protocol claiming the right to put down revolution in any state; Britain refused to sign. At Laibach in 1821 the powers gave the task to Austria. Its army beat the Neapolitans at Rieti in March and the Piedmontese near Novara in April, and both kingdoms were ruled by absolute kings again.',w:'The Concert of Europe had become a ‘league to bind Europe in chains’.',
+  m:()=>[AM,st15(['aus','nap','sar']),b15()+rt(M.P([11.9,45.4],[11.34,44.49],[12.9,43.5],[12.86,42.4],[14.27,40.85]),0,'',arrow(F))+rt(M.P([9.19,45.46],[8.62,45.45]),0,'',arrow(F)),
+   M.mk([17.9,49.94],'Troppau','l')+M.mk([14.5,46.05],'Laibach','r')+M.mk([12.86,42.4],'Rieti','r','war')+M.mk([8.62,45.45],'Novara','l','war')]},
+ {lab:'Verona',yr:'1822–1823',h:'Verona, and France in Spain',ft:'1822–23: the Congress of Verona sends a French army into Spain',
+  p:'At Verona in 1822 the powers agreed that France should restore the King of Spain. In April 1823 a French army crossed the Pyrenees, took Madrid, and in August stormed the Trocadero fort at Cádiz. Ferdinand VII ruled as an absolute king again.',w:'Britain refused to take part, and went its own way from then on: the congresses came to an end.',
+  m:()=>[SEU,st15(['fra','esp']),b15()+rt(M.P([-1.47,43.49],[-3.0,42.2],[-3.7,40.42],[-4.6,38.2],[-6.29,36.53]),0,'',arrow(F)),M.mk([10.99,45.44],'Verona, 1822','r')+M.mk([-3.7,40.42],'Madrid','r')+M.mk('cadiz','Cádiz, 1823','r','war')]},
+ {lab:'1825',yr:'December 1825',h:'The Holy Alliance ends',ft:'1825: Tsar Alexander dies, and the Holy Alliance with him',
+  p:'Only Tsar Alexander had taken the Holy Alliance seriously. When he died in December 1825, it died with him. Metternich called it ‘a loud-sounding nothing’.',w:'The Concert of Europe lived on, but as conferences called when a crisis arose, not as a league against every revolution.',
+  d:holy,l:holyL}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [v,u,o,l]=s.m();G.map(M,v,u,o,l)}else G.dia(800,420,s.d(),s.l)});
+}
+
+/* ---------- slide 45: the Vienna settlement in the long run ---------- */
+{
+const sl=$('#s45'),G=stage(45),M=FE;
+const BAL=[['Britain',-290,108,66,'#b3312c'],['France',-174,108,66,FRB],['Austria',-58,108,66,'#e2bf3c'],['Prussia',120,108,66,'#5b616b'],['Russia',248,124,96,'#6f9a62']];
+const TIP=[['Britain',-290,108,66,'#b3312c'],['France',-174,100,50,FRB],['Austria',-58,108,60,'#e2bf3c'],['Germany',130,150,130,'#3a3f47'],['Russia',262,108,90,'#6f9a62']];
+const Y=y=>70+(y-1815)/(1914-1815)*660;
+const tline=()=>paper(800,360)+`<path d="M50,190H770" stroke="${INK}" stroke-width="3"/>`+[[1853.8,1856.2],[1859.3,1859.6],[1866.4,1866.7],[1870.5,1871.1]].map(([a,b])=>`<rect x="${Y(a)}" y="170" width="${Math.max(6,Y(b)-Y(a))}" height="40" rx="3" fill="#d98b8b" stroke="${INK}" stroke-width="2"/>`).join('')+
+  `<rect x="${Y(1914)-8}" y="140" width="40" height="100" rx="4" fill="${RED}" stroke="${INK}" stroke-width="2.5"/><path d="M${Y(1853)},245V258H${Y(1871.5)}V245" fill="none" stroke="#8a7f6a" stroke-width="3"/><circle cx="${Y(1815)}" cy="190" r="11" fill="#2e7d5b" stroke="${INK}" stroke-width="2.5"/>`;
+const tlineL=vb=>lbx(vb,[Y(1815),236],'1815','yr')+lbx(vb,[Y(1815)+30,120],'Vienna:<br>peace','sm')+lbx(vb,[(Y(1853)+Y(1871.5))/2,290],'short wars,<br>1854–1871','sm')+lbx(vb,[Y(1914)+12,270],'1914','yr')+lbx(vb,[Y(1914)-50,100],'general war','sm');
+const S=[
+ {lab:'Italy',yr:'1815 to 1861',h:'Piedmont leads Italy',ft:'Piedmont-Sardinia: from a barrier against France to the leader of Italy',
+  p:'Genoa gave Piedmont-Sardinia a great port and a long coast. Under Cavour it led the unification of Italy, and in 1861 its king, Victor Emmanuel II, became King of Italy.',w:'A state made strong to guard against France became the core of a new nation. The Unification of Italy tells that story.',
+  m:()=>[ITA,st15(['sar']),b15()+hl('vgen'),M.lab(ITA,[7.3,45.0],'Piedmont-<br>Sardinia','tag two')+M.mk([8.93,44.41],'Genoa','r')]},
+ {lab:'Germany',yr:'1815 to 1871',h:'Prussia leads Germany',ft:'Prussia on the Rhine: from a guard against France to the champion of Germany',
+  p:'The Rhineland put Prussia at the heart of German affairs, and it grew into Germany’s industrial centre. Prussia led the unification of Germany, and in 1871 its king became German Emperor.',w:'Austria, with its many non-German peoples, was pushed out of Germany. The Unification of Germany tells that story.',
+  m:()=>[GER,st15(['pru','aus'],{gc:true}),b15(true)+hl('vpruW'),M.lab(GER,[13.6,52.6],'Prussia','tag')+M.lab(GER,[6.9,50.6],'Rhineland','tag')+M.lab(GER,[15.6,47.6],'Austria','tag')]},
+ {lab:'1815–71',yr:'1815 to 1871',h:'A balance that held',ft:'1815–1871: the great powers in balance',
+  p:'No single power dominated Europe. Wars still broke out, in the Crimea in 1854–56 and in Italy and Germany between 1859 and 1871, but they were short, and none of them drew in all the great powers.',w:'There was no general European war for a century after Waterloo.',
+  d:()=>{const b=beamD(BAL,0);return [800,460,b.svg,b.lab]}},
+ {lab:'1871',yr:'1871',h:'The balance tips',ft:'1871: a united Germany tips the balance',
+  p:'The new German Empire, united by Prussia, was the strongest state on the continent. France, beaten and stripped of Alsace-Lorraine, wanted revenge.',w:'The balance of 1815 was broken, and Europe split into rival camps. The First World War tells what followed.',
+  d:()=>{const b=beamD(TIP,7);return [800,460,b.svg,b.lab]}},
+ {lab:'1914',yr:'1914',h:'The peace ends',ft:'1815–1914: a century without a general war',
+  p:'In 1914 the great powers went to war with each other all at once: the first general European war since Napoleon.',w:'The peace made at Vienna had lasted ninety-nine years.',
+  d:()=>[800,360,tline(),tlineL]}];
+chain(sl,S,i=>{const s=S[i];if(s.m){const [v,u,o,l]=s.m();G.map(M,v,u,o,l)}else{const [w,h,svg,l]=s.d();G.dia(w,h,svg,l)}});
+}
+
 Story.start({slug:'the-french-revolution',
- names:['Introduction','The Sun King','Louis XV','One kingdom, many rules','Three estates','The Third Estate','The philosophes','Models and readers','An empty treasury','The spark','Estates General','The Bastille','August 1789','March on Versailles','The Church remade','The Constitution of 1791','Varennes','Kings against the Revolution','The Republic','The Terror','Thermidor and the Directory','Napoleon’s rise','The Consulate','Government, money and schools','The Concordat','Haiti and Louisiana','The Civil Code','Marengo to Tilsit','The Continental System','The Grand Empire','The Revolution exported','The Spanish Ulcer','Russia, 1812','Leipzig to Waterloo','Why Napoleon fell','Legacy','Quick recall'],
+ names:['Introduction','The Sun King','Louis XV','One kingdom, many rules','Three estates','The Third Estate','The philosophes','Models and readers','An empty treasury','The spark','Estates General','The Bastille','August 1789','March on Versailles','The Church remade','The Constitution of 1791','Varennes','Kings against the Revolution','The Republic','The Terror','Thermidor and the Directory','Napoleon’s rise','The Consulate','Government, money and schools','The Concordat','Haiti and Louisiana','The Civil Code','Marengo to Tilsit','The Continental System','The Grand Empire','The Revolution exported','The Spanish Ulcer','Russia, 1812','Leipzig to Waterloo','Why Napoleon fell','Legacy','Vienna','Metternich','Containing France','Balance of power','Legitimacy','The spoils','Two alliances','Congresses','In the long run','Quick recall'],
  recall:[
   ['What did the Revolution turn France from, and into?','From a ‘kingdom of subjects’ into a ‘nation of citizens’.'],
   ['When had the Estates General last met before 1789?','In 1614.'],
@@ -1238,6 +1544,15 @@ Story.start({slug:'the-french-revolution',
   ['What was the Continental System?','Napoleon’s ban on trade with Britain, set up by the Berlin Decree (1806) and the Milan Decree (1807).'],
   ['Why did Napoleon call the war in Spain an ‘ulcer’?','Years of guerrilla war, backed by a British army, drained his men and his money.'],
   ['What was the Battle of the Nations?','Leipzig, October 1813, where Austria, Prussia, Russia and Sweden together beat Napoleon.'],
-  ['Name three legacies of the French Revolution.','Liberty, equality and fraternity; the sovereignty of the nation and citizenship; nationalism; and the use of plebiscites and of terror by later regimes.']]
+  ['Name three legacies of the French Revolution.','Liberty, equality and fraternity; the sovereignty of the nation and citizenship; nationalism; and the use of plebiscites and of terror by later regimes.'],
+  ['When did the Congress of Vienna meet, and which four powers decided its outcome?','From September 1814 to June 1815; Britain, Russia, Austria and Prussia.'],
+  ['What were Metternich’s three aims at Vienna?','To contain France, to create a balance of power, and to restore the legitimate royal families (legitimacy).'],
+  ['Name the barriers set up around France in 1815.','The German Confederation, the Kingdom of the Netherlands, a larger neutral Switzerland, Prussia on the Rhine, and Piedmont-Sardinia with Genoa.'],
+  ['How was Poland divided in 1815?','Russia got most of it as the Kingdom of Poland; Prussia took Posen; Austria kept Galicia; Kraków became a free city.'],
+  ['Into which seven parts was Italy divided in 1815?','Piedmont-Sardinia, Lombardy-Venetia, Parma, Modena, Tuscany, the Papal States, and Naples-Sicily (the Two Sicilies).'],
+  ['What did Britain gain in 1815?','Heligoland, Malta and the Ionian Islands in Europe; the Cape Colony and Ceylon from the Dutch.'],
+  ['What was the Quadruple Alliance, and when did it become the Quintuple Alliance?','Britain, Austria, Prussia and Russia, allied in November 1815 to uphold the settlement; France joined in 1818.'],
+  ['What was the Troppau Protocol of 1820?','A declaration by Austria, Prussia and Russia of their right to put down revolution in any European state.'],
+  ['What did Metternich call the Holy Alliance?','‘A loud-sounding nothing’.']]
 });
 }
