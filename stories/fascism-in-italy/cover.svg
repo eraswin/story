@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Rome at dusk in bronze light: the arches of the Colosseum, a Roman column and the dome of St Peter's above the Tiber">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1d10"/><stop offset=".5" stop-color="#7a5230"/><stop offset=".85" stop-color="#d9a86a"/><stop offset="1" stop-color="#efd2a2"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a58"/><stop offset="1" stop-color="#4a3020"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0cc" stop-opacity=".85"/><stop offset="1" stop-color="#fff0cc" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="470" cy="250" r="150" fill="url(#sun)"/>
+<!-- distant city and the dome of St Peter's -->
+<path d="M0,280V250h40v-14h30v20h40v-24h36v18h30v-10h50v20h60v-12h40v20h60v-30h30v34h70v-16h50v24h104v24Z" fill="#5a3a22" opacity=".75"/>
+<path d="M500,250V214q0,-50 46,-56q46,6 46,56V250Z" fill="#4a2f1c"/><path d="M540,158h12v-22h-12z" fill="#4a2f1c"/><path d="M546,128v-16" stroke="#4a2f1c" stroke-width="4"/>
+<!-- a Roman column -->
+<rect x="96" y="150" width="34" height="140" fill="#3e2716"/><rect x="88" y="140" width="50" height="14" fill="#3e2716"/><rect x="84" y="286" width="58" height="12" fill="#3e2716"/>
+<!-- the Colosseum -->
+<path d="M170,300V200Q300,170 430,200V300Z" fill="#33200f"/>
+<g fill="#d9a86a" opacity=".55">
+<path d="M190,236q8,-14 16,0v18h-16zM222,232q8,-14 16,0v20h-16zM254,229q8,-14 16,0v20h-16zM286,228q8,-14 16,0v20h-16zM318,228q8,-14 16,0v20h-16zM350,229q8,-14 16,0v20h-16zM382,232q8,-14 16,0v20h-16z"/>
+<path d="M190,274q8,-14 16,0v18h-16zM222,272q8,-14 16,0v20h-16zM254,270q8,-14 16,0v20h-16zM286,270q8,-14 16,0v20h-16zM318,270q8,-14 16,0v20h-16zM350,270q8,-14 16,0v20h-16zM382,272q8,-14 16,0v20h-16z"/>
+</g>
+<!-- the Tiber -->
+<path d="M0,300H640V400H0Z" fill="url(#river)"/>
+<path d="M0,330Q160,320 320,328T640,322M0,360Q200,350 380,358T640,352" fill="none" stroke="#e8c08a" stroke-width="2" opacity=".35"/>
+</svg>

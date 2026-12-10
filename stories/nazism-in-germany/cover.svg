@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The Reichstag in Berlin under a heavy grey-violet sky, its glass dome reduced to bare ribs, with smoke drifting away">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1820"/><stop offset=".55" stop-color="#584a5e"/><stop offset=".9" stop-color="#b8aec4"/><stop offset="1" stop-color="#d9d2df"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3340"/><stop offset="1" stop-color="#1c1820"/></linearGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<!-- smoke -->
+<path d="M330,150Q300,110 340,80Q380,50 350,10" fill="none" stroke="#8a8090" stroke-width="34" stroke-linecap="round" opacity=".35"/>
+<path d="M360,140Q400,100 380,60" fill="none" stroke="#a49aae" stroke-width="22" stroke-linecap="round" opacity=".3"/>
+<!-- the Reichstag -->
+<g fill="#2a2430">
+<rect x="150" y="210" width="340" height="110"/>
+<rect x="120" y="180" width="60" height="140"/><rect x="460" y="180" width="60" height="140"/>
+<path d="M250,210L320,170L390,210Z"/>
+<rect x="230" y="200" width="180" height="12"/>
+</g>
+<g fill="#584a5e" opacity=".7">
+<rect x="262" y="218" width="12" height="80"/><rect x="290" y="218" width="12" height="80"/><rect x="318" y="218" width="12" height="80"/><rect x="346" y="218" width="12" height="80"/><rect x="374" y="218" width="12" height="80"/>
+</g>
+<!-- the bare ribs of the dome -->
+<g fill="none" stroke="#2a2430" stroke-width="5">
+<path d="M262,170Q262,108 320,100Q378,108 378,170"/>
+<path d="M290,170Q292,112 320,100Q348,112 350,170"/>
+<path d="M320,100V170"/>
+<path d="M266,140H374M272,122H368"/>
+</g>
+<!-- the ground -->
+<path d="M0,320H640V400H0Z" fill="url(#ground)"/>
+<path d="M60,336h70v6h-70zM470,348h90v6h-90zM250,360h140v5h-140z" fill="#584a5e" opacity=".5"/>
+</svg>
