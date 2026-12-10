@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="An olive-drab dawn over the Western Front: a line of trenches and barbed wire, shattered trees, a steel helmet on a rifle, and red poppies in the foreground">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c331c"/><stop offset=".55" stop-color="#56652f"/><stop offset=".85" stop-color="#a39a5e"/><stop offset="1" stop-color="#d9c98a"/></linearGradient>
+<linearGradient id="mud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d4a2c"/><stop offset="1" stop-color="#2a2a18"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4e3a0" stop-opacity=".85"/><stop offset="1" stop-color="#f4e3a0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="470" cy="236" r="150" fill="url(#sun)"/>
+<!-- smoke of distant shells -->
+<g fill="#7d7a5a" opacity=".5"><circle cx="120" cy="196" r="22"/><circle cx="142" cy="178" r="26"/><circle cx="168" cy="196" r="18"/><circle cx="560" cy="186" r="16"/><circle cx="578" cy="170" r="20"/></g>
+<!-- the far ground and shattered trees -->
+<path d="M0,236Q140,222 280,236Q440,250 640,230V400H0Z" fill="#5e5a36"/>
+<g stroke="#2a2a18" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M90,238V176M90,198L74,184M90,212L104,198"/><path d="M250,240V160M250,186L234,172M250,204L268,186"/><path d="M400,244V190M400,210L414,198"/><path d="M548,236V170M548,190L532,178M548,206L562,194"/>
+</g>
+<!-- the trench line, sandbags and barbed wire -->
+<path d="M0,282Q160,262 320,278Q480,294 640,272V400H0Z" fill="url(#mud)"/>
+<g fill="#8a7f52" stroke="#2a2a18" stroke-width="1.5">
+<rect x="40" y="266" width="34" height="14" rx="4"/><rect x="76" y="264" width="34" height="14" rx="4"/><rect x="112" y="263" width="34" height="14" rx="4"/><rect x="58" y="253" width="34" height="14" rx="4"/><rect x="94" y="251" width="34" height="14" rx="4"/>
+<rect x="440" y="276" width="34" height="14" rx="4"/><rect x="476" y="278" width="34" height="14" rx="4"/><rect x="458" y="264" width="34" height="14" rx="4"/>
+</g>
+<g stroke="#1e1e12" stroke-width="2" fill="none">
+<path d="M170,258H420M170,274H420"/>
+<path d="M170,258L190,274M190,258L170,274M210,258L230,274M230,258L210,274M250,258L270,274M270,258L250,274M290,258L310,274M310,258L290,274M330,258L350,274M350,258L330,274M370,258L390,274M390,258L370,274M400,258L420,274M420,258L400,274"/>
+<path d="M180,250V282M260,250V282M340,250V282M410,250V282" stroke-width="3"/>
+</g>
+<!-- a rifle with a steel helmet -->
+<path d="M560,346L586,218" stroke="#3a2e1c" stroke-width="7" stroke-linecap="round"/>
+<path d="M556,220Q583,190 612,220Z" fill="#4a5030" stroke="#1e1e12" stroke-width="2"/><path d="M546,221H622" stroke="#1e1e12" stroke-width="4" stroke-linecap="round"/>
+<!-- poppies -->
+<g>
+<path d="M60,400V340M120,400V352M188,400V334M300,400V348M380,400V338M470,400V354M620,400V344" stroke="#3d4a22" stroke-width="3"/>
+<g fill="#c8352b"><circle cx="60" cy="334" r="13"/><circle cx="120" cy="347" r="11"/><circle cx="188" cy="328" r="14"/><circle cx="300" cy="342" r="12"/><circle cx="380" cy="332" r="13"/><circle cx="470" cy="349" r="11"/><circle cx="620" cy="338" r="12"/></g>
+<g fill="#1d1d14"><circle cx="60" cy="334" r="4"/><circle cx="120" cy="347" r="3.5"/><circle cx="188" cy="328" r="4.5"/><circle cx="300" cy="342" r="4"/><circle cx="380" cy="332" r="4"/><circle cx="470" cy="349" r="3.5"/><circle cx="620" cy="338" r="4"/></g>
+</g>
+</svg>
