@@ -832,7 +832,7 @@ const back=M.P('alexandria',[25,34.6],[16,38.2],[9.2,41.0],'frejus');
 const S=[
  {lab:'1769',yr:'1769–1785',h:'A Corsican at a French military school',ft:'1769: born in Ajaccio, Corsica',
   p:'Napoleon Bonaparte was born in Ajaccio on 15 August 1769, the year after France bought Corsica from Genoa, into a family of minor Corsican nobles. He was sent to military school at Brienne and in Paris, and became an artillery officer in 1785.',w:'Under the Old Regime a minor noble from Corsica could hope for little. The Revolution would open the way.',
-  m:()=>['','',M.mk('ajaccio','Ajaccio','r','big')+M.mk('brienne','Brienne','r')+M.mk('paris','Paris','t')]},
+  m:()=>['','',M.mk('ajaccio','Ajaccio','r','big')+M.mk('brienne','Brienne','b')+M.mk('paris','Paris','r')]},
  {lab:'1793',h:'Toulon',ft:'1793: Captain Bonaparte at the siege of Toulon',
   p:'Royalists had handed Toulon and its fleet to the British. At the siege, Captain Bonaparte placed the guns that drove the British ships from the harbour, and in December 1793 he was made a general at the age of 24.',w:'The Revolution rewarded talent, not birth.',
   m:()=>['','',M.mk('toulon','Toulon','b','war big')+M.mk('ajaccio','Ajaccio','r')]},
@@ -841,7 +841,7 @@ const S=[
   m:()=>['',rt(it,0,'',arrow($('#m22'))),M.mk('lodi','Lodi','l','war')+M.mk('arcole','Arcole','b','war')+M.mk('rivoli','Rivoli','t','war')+M.mk('campoformio','Campo Formio','r')]},
  {lab:'1798',h:'Egypt',ft:'1798: the expedition to Egypt',
   p:'Bonaparte sailed for Egypt with about 35,000 soldiers and a team of scholars, taking Malta on the way, and defeated the Mamluks at the Battle of the Pyramids. But on 1 August 1798 Nelson destroyed the French fleet in Aboukir Bay, the Battle of the Nile.',w:'Cut off from France by the British navy, the army was trapped in Egypt.',
-  m:()=>['',rt(eg,0,'',arrow($('#m22'))),M.mk('malta','Malta','b')+M.mk('pyramids','Pyramids','b','war')+M.mk('aboukir','Aboukir Bay','l','war')+M.mk('toulon','Toulon','t')]},
+  m:()=>['',rt(eg,0,'',arrow($('#m22'))),M.mk('malta','Malta','b')+M.mk('pyramids','Pyramids','l','war','pyramids')+M.mk('aboukir','Aboukir Bay','l','war')+M.mk('toulon','Toulon','t')]},
  {lab:'1799',h:'Back to France',ft:'1799: Acre, and the return to France',
   p:'After failing to take Acre in Syria, Bonaparte left his army in Egypt, slipped past the British ships and landed at Fréjus in October 1799. A month later he seized power in Paris.',w:'He came home as the man of the hour, while the Directory was losing the war and the people’s trust.',
   m:()=>['',rt(back,0,'',arrow($('#m22'))),M.mk('acre','Acre','l','war')+M.mk('frejus','Fréjus','b')+M.mk('paris','Paris','r','big')]}];
@@ -1045,7 +1045,7 @@ chain(sl,S,i=>{const [u,o,l]=S[i].m();G.map(M,vb,u,o,l)});
 {
 const fig=$('#m30'),cap=$('#cap30'),M=FE,vb=vE(14,49.6,1460,1040),ov=$('.ov',fig);
 const LAB={emp:[[3.0,47.0,'French Empire']],vas:[[-3.8,40.0,'Spain'],[11.0,45.2,'Kingdom<br>of Italy'],[16.0,40.6,'Naples'],[9.5,50.7,'Confederation<br>of the Rhine'],[19.6,52.0,'Duchy of<br>Warsaw']],
- ally:[[21.4,54.6,'Prussia'],[19.8,47.4,'Austria'],[32,56,'Russia'],[8.4,61.2,'Denmark–<br>Norway'],[17.2,64.4,'Sweden']]};
+ ally:[[21.4,54.6,'Prussia'],[19.8,47.4,'Austria'],[32,56,'Russia'],[8.4,61.2,'Denmark–<br>Norway'],[15.5,59.2,'Sweden']]};
 const N={
  all:{ft:'Napoleon’s Europe about 1811',h:'Three rings round Paris',p:'At its height Napoleon’s power ran in three rings: the French Empire itself, ruled from Paris; the states ruled by his family or under his control; and the great powers he had beaten and forced into alliance.',w:'Only Britain, Portugal, Sicily, Sardinia and the Ottoman Empire stood outside his system.',wl:'What to notice:'},
  emp:{ft:'The French Empire: annexed lands, from Hamburg to Rome',h:'The French Empire',p:'France had swallowed Belgium, the Netherlands, the left bank of the Rhine, the North Sea coast to Lübeck, Geneva, Piedmont, Tuscany, Rome and the Illyrian Provinces on the Adriatic. By 1811 it was divided into 130 departments.',w:'Annexed lands were governed by French law and prefects, and sent soldiers to the Grand Army.'},
@@ -1086,7 +1086,7 @@ chain(sl,S,i=>{const s=S[i];if(s.d){const [d,l]=s.d();G.dia(1000,520,d,l)}else{c
 /* ---------- slide 32: Portugal and Spain ---------- */
 {
 const sl=$('#s32'),G=stage(32),M=FE,vb=vE(-3.4,40.3,470,370);
-const L=M.lab(vb,[-6.5,44.6],'Atlantic','sea')+M.lab(vb,[2.6,39.6],'Mediterranean','sea');
+const L=M.lab(vb,[-10.5,43.0],'Atlantic','sea')+M.lab(vb,[2.6,39.6],'Mediterranean','sea');
 const S=[
  {lab:'Nov 1807',h:'Portugal is occupied',ft:'November 1807: a French army takes Lisbon',
   p:'Portugal refused to close its ports to British ships. A French army under General Junot marched through Spain, then Napoleon’s ally, and took Lisbon. The Portuguese royal family sailed away to Brazil.',w:'Portugal became a British base, and the war in the Peninsula began.',
@@ -1135,16 +1135,16 @@ const S=[
   m:()=>[adv(6),PL+M.mk('smolensk','Smolensk','b')+M.mk('borodino','Borodino','t','war')]},
  {lab:'14 Sept',yr:'14 September 1812',h:'Moscow burns',ft:'September 1812: about 100,000 men reach Moscow',
   p:'Napoleon entered Moscow with about 100,000 men. Fires broke out that night and most of the city burned. He waited five weeks for the Tsar to ask for peace; no word came.',w:'He had taken the old capital and won nothing.',
-  m:()=>[adv(7),PL+M.mk('moscow','Moscow','t','war big')+M.mk('borodino','Borodino','t')]},
+  m:()=>[adv(7),PL+M.mk('moscow','Moscow','l','war big')+M.mk('borodino','Borodino','b')]},
  {lab:'19 Oct',yr:'October–November 1812',h:'The retreat',ft:'October 1812: the retreat begins, and the winter comes',
   p:'The army left Moscow on 19 October. The Russians blocked the road south at Maloyaroslavets and forced it back along the road it had come by, already stripped of food. In November the winter set in, and Cossacks harried the columns.',w:'Hunger and cold now killed more men than battle.',
-  m:()=>[ret(5),PL+M.mk('moscow','Moscow','t')+M.mk('maloyaroslavets','Maloyaroslavets','b','war')+M.mk('smolensk','Smolensk','b')]},
+  m:()=>[ret(5),PL+M.mk('moscow','Moscow','l')+M.mk('maloyaroslavets','Maloyaroslavets','b','war')+M.mk('smolensk','Smolensk','b')]},
  {lab:'Nov',yr:'26–29 November 1812',h:'The Berezina',ft:'November 1812: the crossing of the Berezina',
   p:'Trapped at the River Berezina, the army escaped over two bridges that engineers built standing in the icy water. Tens of thousands of soldiers and stragglers were lost.',w:'The army escaped capture, but hardly existed any more.',
   m:()=>[ret(6),PL+M.mk('berezina','Berezina','b','war')+M.mk('smolensk','Smolensk','b')]},
  {lab:'Dec',yr:'December 1812',h:'About 10,000 come back',ft:'December 1812: about 10,000 men recross the Niemen',
   p:'Napoleon left the army on 5 December and hurried to Paris to raise a new one. In mid-December about 10,000 men of the main army, on Minard’s count, recrossed the Niemen.',w:'The Grand Army was destroyed, and with it the belief that Napoleon could not be beaten.',
-  m:()=>[ret(9),PL+M.mk('kovno','Kovno','b')+M.mk('moscow','Moscow','t')]}];
+  m:()=>[ret(9),PL+M.mk('kovno','Kovno','b')+M.mk('moscow','Moscow','l')]}];
 chain(sl,S,i=>{const [o,l]=S[i].m();G.map(M,vb,'',o,l)});
 }
 

@@ -132,7 +132,7 @@ ${range(9,i=>`<path d="M${i*125},470L${500+(i*125-500)*1.6},600" stroke="#cdb68c
  <g class="rom"><path d="M884,304L906,298L928,304V318L906,312L884,318Z" fill="#fbf6ea"/><path d="M906,298V312" stroke="#b9a988"/><path d="M889,306h12M889,309h12M911,306h12M911,309h12" stroke="#9a8b6c" stroke-width="1"/></g></g>
 <g class="mid">${person(560,566,1.4,'#3f6a8a')}${person(578,570,1.1,'#a8563a')}${person(905,560,1.5,'#2f4a35','#e0b48a','#1d2a20')}${person(240,548,1.2,'#8a6a3a')}${person(474,590,1.5,'#7a2d17')}</g>`;
 const ovRu=$('.ov',ruins),cap1=$('#cap1');
-ovRu.innerHTML='<button class="act" id="romBtn" aria-pressed="false" style="left:17%;top:8%">Show the Roman past</button>';
+ovRu.innerHTML='<button class="act" id="romBtn" aria-pressed="false" style="left:50%;top:12%">Show the Roman past</button>';
 const clear1=tapPoints(ruins,cap1,[
  {k:'amph',x:132,y:300,h:'Houses inside an amphitheatre',p:'In Lucca, people built their houses into the walls of the Roman amphitheatre, where crowds had once watched gladiators. The ring of houses still traces its oval today. In Rome, the Colosseum held homes, workshops and even a noble family’s fortress.'},
  {k:'church',x:410,y:340,h:'Roman stones in new churches',p:'Builders reused columns, capitals and carved blocks from ancient ruins, sometimes with the old Latin inscriptions still on them, even upside down. Pisa’s cathedral, begun in 1063, has Roman columns inside and Roman inscriptions set into its walls.'},
@@ -233,7 +233,7 @@ const STATES=[
  ['venice','Venice','rep','r','Venice: a republic of merchants','Ruled by an elected doge, who served for life but was watched by councils so that he could never become a king. After 1297 only families already in the Great Council could govern: an oligarchy of a few hundred merchant families.'],
  ['genoa','Genoa','rep','l','Genoa: a republic of sea traders','Venice’s great rival at sea. Its merchant families fought each other so often that from 1339 the city elected a doge, like Venice’s, to keep the peace.'],
  ['milan','Milan','lord','l','Milan: from free city to duchy','In 1176 Milan and the Lombard League of cities beat the German emperor, Frederick Barbarossa, at Legnano, and won the right to govern themselves. Later one family, the Visconti, took power, and in 1395 became dukes. Not every city stayed a republic.'],
- ['siena','Siena','rep','r','Siena: the government of the Nine','From 1287 to 1355 Siena was run by a council of nine merchants, changed every two months. They had their town hall painted with frescoes of good and bad government (1338–39), showing what a well-run city looks like.'],
+ ['siena','Siena','rep','l','Siena: the government of the Nine','From 1287 to 1355 Siena was run by a council of nine merchants, changed every two months. They had their town hall painted with frescoes of good and bad government (1338–39), showing what a well-run city looks like.'],
  ['rome','Rome','pope','r','Rome and the Papal States','The pope claimed to rule central Italy. But from 1309 to 1377 the popes lived at Avignon, in France, and the cities of the Papal States largely governed themselves or fell to local lords.'],
  ['naples','Naples','king','r','The kingdoms of the south','Southern Italy and Sicily stayed kingdoms, ruled by French and Spanish royal families through their barons. Here, unlike the north, lords and peasants on great estates remained the rule.']];
 const SMALL=[['pisa','Pisa','rep','l'],['lucca','Lucca','rep','t'],['bologna','Bologna','lord','r'],['verona','Verona','lord','l'],['mantua','Mantua','lord','b'],['ferrara','Ferrara','lord','r'],['padua','Padua','lord','t'],['palermo','Palermo','king','r']];
@@ -455,7 +455,7 @@ ${roofs(360,372,24,11)}
 <g class="bld" data-s="4" data-p="r" data-k="pitti"><path d="M0,470C80,440 180,436 300,452V470Z" fill="#8fae6a"/>${rustic(24,470,268,70,3)}<path d="M20,470H296V462H20Z" fill="#a5824a"/></g>
 ${roofs(486,520,26,5)}`;
 const ov7=$('.ov',city);
-const TAGS=[[0,'Baptistery doors',510,330,'g'],[1,'Orsanmichele saints',802,228,'g'],[2,'The dome',710,150,'g'],[3,'San Lorenzo',300,262,'m'],[3,'San Marco',430,214,'m'],[3,'Medici Palace',414,292,'m'],
+const TAGS=[[0,'Baptistery doors',510,330,'g'],[1,'Orsanmichele saints',802,228,'g'],[2,'The dome',710,150,'g'],[3,'San Lorenzo',300,262,'m'],[3,'San Marco',430,214,'m'],[3,'Medici Palace',440,322,'m'],
  [4,'Santa Maria Novella',172,216,'r'],[4,'Rucellai Palace',218,296,'r'],[4,'Pitti Palace',158,506,'r'],[4,'Lantern',644,58,'g']];
 const PC={g:'var(--rep)',m:'var(--med)',r:'var(--riv)'};
 ov7.innerHTML=`<span class="fixl" style="${xy(887,70,1000,560)}">Palace of the Priors</span><span class="fixl" style="${xy(570,132,1000,560)}">Bell tower</span><span class="fixl" style="${xy(620,486,1000,560)}">Ponte Vecchio</span><span class="fixl" style="${xy(900,440,1000,560)}">River Arno</span>`

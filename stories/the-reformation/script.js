@@ -717,7 +717,7 @@ const svg=buildMap(fig,vb,rg('hre','#d9b96a')+rg('dutch','var(--calv)','gone')+r
 $$('#arr16 path',svg).forEach(p=>p.setAttribute('marker-end',`url(#${svg.dataset.ah})`));
 $('[data-r=hre]',svg).style.fillOpacity='.45';
 ov.innerHTML=lab(vb,ll(3.8,56.2),'North Sea')+lab(vb,ll(19.6,56.6),'Baltic Sea')+
- `<span class="lb reg big" style="${at(vb,ll(9.6,49.2))}">Holy Roman Empire</span><span class="lb reg" style="${at(vb,ll(14.8,58.7))}">Sweden</span><span class="lb reg" style="${at(vb,ll(2.4,47.0))}">France</span><span class="lb reg opt" style="${at(vb,ll(19.5,52.0))}">Poland–Lithuania</span>`+
+ `<span class="lb reg big" style="${at(vb,ll(9.6,49.2))}">Holy Roman Empire</span><span class="lb reg" style="${at(vb,ll(14.2,57.6))}">Sweden</span><span class="lb reg" style="${at(vb,ll(2.4,47.0))}">France</span><span class="lb reg opt" style="${at(vb,ll(19.5,52.0))}">Poland–Lithuania</span>`+
  `<span class="lb tag off d48" style="${at(vb,ll(3.6,54.0))};--c:var(--calv)">Dutch Republic</span><span class="lb tag off d48" style="${at(vb,ll(8.0,46.35))};--c:var(--calv)">Swiss</span>`+
  mk('vienna','Vienna','r','cap')+mk('prague','Prague','r','war')+mk('copenhagen','Copenhagen','r')+mk('lutter','Lutter','l','war')+mk('stockholm','Stockholm','l')+mk('peenemunde','Peenemünde','r')+mk('magdeburg','Magdeburg','r','war')+mk('lutzen','Lützen','r','war')+mk('paris','Paris','b')+mk('rocroi','Rocroi','l','war')+mk('munster','Münster','l')+mk('osnabruck','Osnabrück','t');
 placeMk(ov,vb);

@@ -344,7 +344,7 @@ const LEGS=[
 const [jx,jy]=ll(-62,27);
 buildMap(fig,vb,'',LEGS.map((p,i)=>rt(p,i)).join('')+`<g id="ghost8" style="opacity:0;transition:opacity .6s"><path d="${curve(ll(-17.1,28.1),[jx,jy],-.08)}" class="arrow"/><circle cx="${jx}" cy="${jy}" r="${f1(vb[2]/40)}" style="fill:none;stroke:var(--hot);stroke-width:2.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke"/></g>`);
 ov.innerHTML=lab(vb,ll(-40,20),'Atlantic Ocean','sea')+lab(vb,ll(-62,14),'Caribbean Sea','sea opt')+
- mk('palos','Palos','b','keep cap')+mk('canaries','Canaries','b')+mk('sansalvador','San Salvador','t')+mk('cuba','Cuba','l','optl')+mk('navidad','La Navidad','b')+mk('azores','Azores','t')+mk('lisbon','Lisbon','l')+
+ mk('palos','Palos','b','keep cap')+mk('canaries','Canaries','b')+mk('sansalvador','San Salvador','t')+mk('cuba','Cuba','l','optl')+mk('navidad','La Navidad','b')+mk('azores','Azores','l')+mk('lisbon','Lisbon','l')+
  `<span class="offmap" id="japan8" style="${at(vb,ll(-62,31.5))};opacity:0">Japan, as Columbus reckoned</span>`;
 placeMk(ov,vb);
 const S=[
@@ -503,7 +503,7 @@ $$('.arrow',fig).forEach(p=>p.setAttribute('marker-end',`url(#${$('svg',fig).dat
 ov.innerHTML=lab(vb,ll(-8,46),'Atlantic','sea')+lab(vb,ll(15,37.5),'Mediterranean','sea')+lab(vb,ll(3,56),'North Sea','sea opt')+
  [['venice','Venice','r','c50'],['genoa','Genoa','l','c50'],['florence','Florence','b','c50'],['lisbon','Lisbon','r','c60'],['seville','Seville','b','c60'],['antwerp','Antwerp','b','c60'],['amsterdam','Amsterdam','r','c60'],['london','London','l','c60']]
   .map(([c,t,a,k])=>mk(c,t,a,'cap '+k)).join('')+
- `<span class="offmap a50" style="${at(vb,ll(22.5,34.6))}">spices from the East</span><span class="offmap a60 opt" style="${at(vb,ll(-5.5,34.2))};opacity:0">silver from America</span><span class="offmap a60 opt" style="${at(vb,ll(-6,42.4))};opacity:0">spices from Asia</span>`;
+ `<span class="offmap a50" style="${at(vb,ll(22.5,35.4))}">spices from the East</span><span class="offmap a60 opt" style="${at(vb,ll(-5.5,35.0))};opacity:0">silver from America</span><span class="offmap a60 opt" style="${at(vb,ll(-6,42.4))};opacity:0">spices from Asia</span>`;
 placeMk(ov,vb);
 const C={'1450':{yr:'1450',h:'Trading centres, 1450',p:'Venice and Genoa carried Europe’s trade with the East across the Mediterranean, and Florence’s bankers financed it.'},
  '1600':{yr:'1600',h:'Trading centres, 1600',p:'Trade now ran through the Atlantic ports. Lisbon brought spices from Asia and Seville silver from America; Antwerp was the great market of the 1500s, and after 1585 Amsterdam took its place, with London rising.'}};
@@ -655,7 +655,7 @@ const PT=[
  {k:'state',c:['pol'],x:720,y:70,h:'The state behind them',p:'Centralised monarchies, professional officials, standing armies and international banking could raise money, ships and men for distant wars, year after year.'},
  {k:'club',c:['tec','soc'],x:840,y:560,h:'Wood, stone and slings',p:'Aztec warriors fought with wooden clubs edged with sharp obsidian stone, and the Incas with clubs and slings, against steel and guns. Their way of war aimed to capture enemies for sacrifice, not to kill them, and leaders looked to signs and omens.'},
  {k:'germs',c:['soc'],x:900,y:250,h:'Disease',p:'Native Americans had no immunity to smallpox, measles and mumps. Epidemics killed huge numbers, the Aztecs among them, often before the Spaniards even arrived. Aboriginal Australians later suffered the same.'},
- {k:'allies',c:['str','pol'],x:600,y:880,h:'Divide and rule',p:'Empires held together by force broke apart under pressure. Tens of thousands of native allies, like the Tlaxcalans who hated Aztec rule, fought on the Spanish side; the Spaniards played one people against another.'}];
+ {k:'allies',c:['str','pol'],x:600,y:820,h:'Divide and rule',p:'Empires held together by force broke apart under pressure. Tens of thousands of native allies, like the Tlaxcalans who hated Aztec rule, fought on the Spanish side; the Spaniards played one people against another.'}];
 const tp=taps(fig,PT,[0,0,W,H],p=>{focus(fig,p.k);say(cap,{who:p.c.map(c=>({tec:'Technological',soc:'Socio-cultural',str:'Strategic',pol:'Political'})[c]).join(' · '),h:p.h,p:p.p})});
 const K={all:{h:'Why a few Europeans could win',p:'Tap the numbers. The reasons were technological, socio-cultural, strategic and political; show one kind at a time.'},
  tec:{h:'Technological',p:'Ships, guns, forts, steel and horses: the Europeans’ tools of war were far ahead of those of the peoples they met.'},

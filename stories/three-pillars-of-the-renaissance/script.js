@@ -503,7 +503,7 @@ const clear8=tapPoints(nb,cap8,[
  {k:'fly',x:900,y:84,yr:'1505',h:'How to fly',p:'He watched birds and bats, worked out how air pushes on a wing, and designed flying machines with flapping wings. His Codex on the Flight of Birds (1505) explains how a bird keeps its balance in the wind.'},
  {k:'water',x:540,y:262,h:'Water in motion',p:'He drew water swirling round obstacles and falling into pools again and again, trying to find its rules by watching, not by quoting old books. He also planned canals, and a scheme to divert the river Arno.'},
  {k:'heart',x:930,y:282,h:'Inside the body',p:'He dissected around thirty human bodies, he said, and drew bones, muscles, the heart and a child in the womb more accurately than anyone before him. He saw that the heart is a muscle and studied how its valves close.'},
- {k:'face',x:722,y:462,yr:'Begun about 1503',h:'The Mona Lisa',p:'Lisa Gherardini, wife of the Florentine silk merchant Francesco del Giocondo, hence La Gioconda. Leonardo softened every edge with thin layers of oil paint, so the corners of her eyes and mouth melt into shadow: sfumato, “gone up in smoke”. Drag the Sfumato slider.'},
+ {k:'face',x:740,y:500,yr:'Begun about 1503',h:'The Mona Lisa',p:'Lisa Gherardini, wife of the Florentine silk merchant Francesco del Giocondo, hence La Gioconda. Leonardo softened every edge with thin layers of oil paint, so the corners of her eyes and mouth melt into shadow: sfumato, “gone up in smoke”. Drag the Sfumato slider.'},
  {k:'supper',x:950,y:470,yr:'About 1495–1498',h:'The Last Supper',p:'Painted on the wall of a monastery dining hall in Milan. Jesus has just said that one of the twelve will betray him, and each disciple reacts in his own way, in four groups of three: shock, denial, anger, grief. A picture of minds as well as bodies.'}],1000,640);
 $('#smoke').addEventListener('input',e=>{const v=e.target.value/100;$('#blurA').setAttribute('stdDeviation',f1(v*9));$('#blurB').setAttribute('stdDeviation',f1(v*2.2));$('#lineart').setAttribute('opacity',f1(1-v*.55));$('#shade').setAttribute('opacity',f1(1+v*.4))});
 $('#mirror').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);nb.classList.toggle('read',on);clear8();
@@ -868,15 +868,15 @@ athens.querySelector('svg').innerHTML=`<defs><clipPath id="lun"><path d="M40,600
  </g>
  <path d="M40,600V330A460,300 0 0 1 960,330V600Z" fill="none" stroke="#a8641a" stroke-width="6"/>`;
 const opt=t=>`<span class="opt">${t}</span>`;
-const NM=[[500,442,'Plato and Aristotle','Leonardo'+opt(' as Plato')],[440,588,'Heraclitus','Michelangelo'+opt('’s face')],[740,606,'Euclid','Bramante'+opt('’s face')],[972,612,'Raphael','Raphael'+opt(' himself')],
- [870,402,'Ptolemy, Zoroaster',''],[580,500,'Diogenes',''],[172,606,'Pythagoras',''],[310,292,'Socrates',''],[150,150,'Apollo',''],[850,150,'Athena','']];
+const NM=[[500,442,'Plato and Aristotle','Leonardo'+opt(' as Plato')],[440,588,'Heraclitus','Michelangelo'+opt('’s face')],[740,590,'Euclid','Bramante'+opt('’s face')],[975,590,'Raphael','Raphael'+opt(' himself')],
+ [870,402,'Ptolemy, Zoroaster',''],[580,500,'Diogenes',''],[172,590,'Pythagoras',''],[310,292,'Socrates',''],[150,150,'Apollo',''],[850,150,'Athena','']];
 $('.ov',athens).innerHTML=NM.map(([x,y,a,b],i)=>`<span class="fnm${i>=4?' opt':''}${x>960?' ra':''}" style="${xy(x,y,1000,620)}">${a}</span>`).join('');
 const clear14=tapPoints(athens,cap14,[
  {k:'plato',x:500,y:250,h:'Plato and Aristotle',p:'At the centre, where all the lines of the vault meet, Plato points up to the world of ideas and Aristotle holds his hand flat over this world. Plato is traditionally said to have Leonardo’s face.'},
  {k:'hera',x:366,y:500,h:'Heraclitus',p:'The gloomy thinker sits alone, leaning on a block of marble. Raphael added him late, after seeing Michelangelo’s Sistine ceiling, and gave him Michelangelo’s face and stonecutter’s boots.'},
  {k:'eucl',x:730,y:500,h:'Euclid',p:'The geometer bends to draw with compasses on a slate while his students watch. He is thought to have the face of Bramante, the architect then designing the new St Peter’s.'},
  {k:'ptol',x:845,y:436,h:'Ptolemy and Zoroaster',p:'One holds a globe of the Earth, the other a globe of the heavens: geography and astronomy, the sciences that measure the world.'},
- {k:'raph',x:960,y:520,h:'Raphael',p:'At the right edge one young man in a dark cap looks straight out at us: Raphael himself, painting himself into the company of the greatest minds. An artist who counts himself among the philosophers: individualism.'},
+ {k:'raph',x:936,y:520,h:'Raphael',p:'At the right edge one young man in a dark cap looks straight out at us: Raphael himself, painting himself into the company of the greatest minds. An artist who counts himself among the philosophers: individualism.'},
  {k:'hall',x:236,y:196,h:'A Roman hall that never was',p:'Coffered vaults like those of ancient Roman baths and of Bramante’s plans for St Peter’s, all drawn in perfect perspective. Statues of Apollo, god of poetry, and Athena, goddess of wisdom, stand in the niches. Pagan philosophers fill a room of the Pope’s own palace, opposite a fresco of theologians.'}],1000,620);
 opts($('#faces'),v=>{
   clear14();

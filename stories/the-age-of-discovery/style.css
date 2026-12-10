@@ -178,3 +178,5 @@ h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
 
 /* recall */
 .pic>.tools{margin-top:14px}
+/* the Strait of Magellan sits at the bottom edge of the world map: its name goes up and to the left */
+#m13 .mk[data-c=strait] em{top:-24px}

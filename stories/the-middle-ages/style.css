@@ -112,7 +112,7 @@ h1,h2,h3{font-weight:800}
 .ov .side.dn{transform:translate(-50%,-50%) rotate(90deg)}
 .godline{opacity:0;transition:opacity .9s;font-family:var(--display);font-weight:800;font-size:17px;color:#5a3d00;text-align:center;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
 .god .godline{opacity:1}
-@container (max-width:520px){.ov .tl{font-size:12px}.ov .tl small{display:none}.ov .side{font-size:11px}.godline{font-size:12px}}
+@container (max-width:520px){#godBtn{top:19px!important;min-height:34px;padding:0 12px;font-size:14px}.ov .tl{font-size:12px}.ov .tl small{display:none}.ov .side{font-size:11px}.godline{font-size:12px}}
 
 /* slide 5: Roland */
 .wave{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0}

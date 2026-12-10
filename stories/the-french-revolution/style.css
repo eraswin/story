@@ -244,7 +244,7 @@ h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
 .priv.gone{color:#8a7f6a}
 .strike{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease-out}
 .strike.on{stroke-dashoffset:0}
-@container (max-width:520px){.priv{font-size:13px;min-height:30px;padding:2px 8px}}
+@container (max-width:520px){.priv{font-size:13px;min-height:23px;padding:1px 8px}}
 /* the plan of Paris: the places of each step stand out */
 .fig.scene svg .hot{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #e2b648)}
 .mk.war em{color:var(--crimT)}
@@ -270,3 +270,5 @@ h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
 #d35.focus svg [data-k]:not(.hi){opacity:.25}
 #d35.focus svg path.hi{stroke:#b3243b}
 .minW{fill:none;stroke:#8a6512;stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:.7}
+/* the Pyramids sit just below Aboukir Bay: their name goes a little lower */
+#m22 .mk[data-k=pyramids] em{top:-5px}

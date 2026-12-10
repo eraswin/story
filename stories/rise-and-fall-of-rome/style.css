@@ -67,6 +67,7 @@
 .dest{transform:translate(-50%,12px);border:2px solid var(--gold);border-radius:20px;min-height:36px;padding:0 12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 4px 10px -4px #0008}
 .dest::before{content:"";position:absolute;inset:-5px -2px}
 .dest::after{content:"";position:absolute;left:50%;top:-17px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1f1a17;box-shadow:0 0 0 2px #fff}
+.dest[data-r=gades]{transform:translate(-16px,12px)}.dest[data-r=gades]::after{left:16px}
 .dest[aria-pressed=true]{background:var(--gold);color:var(--onAcc)}
 .courier{width:34px;height:26px;margin:-22px 0 0 -17px;pointer-events:none}
 .courier.west svg{transform:scaleX(-1)}

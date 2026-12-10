@@ -347,7 +347,7 @@ chain(sl,steps,i=>{
  }else{
   const r=i===0?go(G.m,['rome',[13.0,41.6],'gaeta']):i===2?go(G.m,['civitavecchia','rome']):i===3?go(G.m,['rome',[12.9,42.6],[12.4,43.3],'sanmarino'])+'':'';
   const vb=i===4?vE(12.0,44.6,200,170):CV2;
-  G.map(vb,STATES({pap:i===1||i===2||i===3?'#e7b7a6':POPE}),lines15+r,M.mk('rome','Rome','r','big')+M.mk('gaeta','Gaeta','r')+(i===2?M.mk('civitavecchia','Civitavecchia','l','fr'):'')+(i===3?M.mk('sanmarino','San Marino','r'):'')+(i===4?M.mk('venice','Venice','r','war')+M.mk('ravenna','Ravenna','r'):'')+
+  G.map(vb,STATES({pap:i===1||i===2||i===3?'#e7b7a6':POPE}),lines15+r,(i===4?'':M.mk('rome','Rome','r','big')+M.mk('gaeta','Gaeta','r'))+(i===2?M.mk('civitavecchia','Civitavecchia','l','fr'):'')+(i===3?M.mk('sanmarino','San Marino','r'):'')+(i===4?M.mk('venice','Venice','r','war')+M.mk('ravenna','Ravenna','r'):'')+
    (i<4?M.lab(vb,[11.2,41.5],'Tyrrhenian Sea','sea'):M.lab(vb,[13.4,44.05],'Adriatic','sea')));
   routes(G.m,[0],[0]);
  }
@@ -383,7 +383,7 @@ const steps=[
 chain(sl,steps,i=>{
  if(i===0){G.map(EU,M.rg('fra',FRA)+M.rg('sar',SAV)+M.rg('russia',RUS),go(G.m,['genoa',[10.2,41.4],[13.2,39.0],[15.6,38.0],[19.0,37.2],[23.0,36.4],[25.6,38.6],[26.4,40.2],'constantinople',[30.8,42.6],'sevastopol']),
    M.mk('genoa','Genoa','l','it')+M.mk('paris','Paris','r','fr')+M.mk('london','London','r')+M.mk('constantinople','Constantinople','b')+M.mk('sevastopol','Sevastopol','l','war')+
-   M.lab(EU,[36,52],'Russia','tag')+M.lab(EU,[2.5,46.7],'France','tag')+M.lab(EU,[33,43.2],'Black Sea','sea')+M.lab(EU,[17,35.8],'Mediterranean','sea'));routes(G.m,[0],[0])}
+   M.lab(EU,[36,50],'Russia','tag')+M.lab(EU,[2.5,46.7],'France','tag')+M.lab(EU,[33,43.2],'Black Sea','sea')+'');routes(G.m,[0],[0])}
  else if(i===1){G.map(CR,M.rg('russia',RUS),'',M.mk('sevastopol','Sevastopol','t')+M.mk([33.72,44.53],'Chernaya','r','war')+M.mk([33.59,44.50],'Balaklava','b')+M.lab(CR,[33.9,44.85],'Crimea','tag')+M.lab(CR,[33.3,44.4],'Black Sea','sea'))}
  else{const W=720,H=600,PW=[['Britain','#c98f8f'],['France',FRA],['Austria',AUS],['Russia',RUS],['Prussia','#a9b4c8'],['Ottomans','#d9b38a'],['Piedmont',SAV]];
   G.dia(W,H,paper(W,H)+`<ellipse cx="360" cy="250" rx="300" ry="150" fill="#b9935c" stroke="${INK}" stroke-width="3"/><ellipse cx="360" cy="250" rx="270" ry="122" fill="#2f6b3a" opacity=".85"/>`+

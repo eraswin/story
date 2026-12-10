@@ -209,3 +209,5 @@ h2{letter-spacing:-.015em}
 .spreadOn .mk.later{opacity:1}
 .lbx.lt{color:#fff;text-shadow:0 0 4px #000c,0 0 8px #000a}
 .more .sub{margin-top:6px}
+/* Bruges sits at the top edge of the trade map: its name goes just below the line of the marker */
+#map2 .mk[data-k=bruges] em{top:-2px}

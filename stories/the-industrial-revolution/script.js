@@ -1176,15 +1176,15 @@ if(!RM){
 
 /* ---------- slide 25: who made the world's goods ---------- */
 {
-const fig=$('#chart25'),cap=$('#cap25'),Wd=1000,H=560,X0=230,SC=700/35;
+const fig=$('#chart25'),cap=$('#cap25'),Wd=1000,H=584,X0=230,SC=700/35;
 const Y=['1750','1800','1830','1860','1880','1900','1913'];
 const R=[
  ['Britain','#46566a',[1.9,4.3,9.5,19.9,22.9,18.5,13.6]],['United States','#b5452b',[.1,.8,2.4,7.2,14.7,23.6,32.0]],['Germany','#c99419',[2.9,3.5,3.5,4.9,8.5,13.2,14.8]],
  ['France','#3f63b0',[4.0,4.2,5.2,7.9,7.8,6.8,6.1]],['Russia','#7a5a9a',[5.0,5.6,5.6,7.0,7.6,8.8,8.2]],['China','#5f8a45',[32.8,33.3,29.8,19.7,12.5,6.2,null]],['India','#2e8a7a',[24.5,19.7,17.6,8.6,2.8,1.7,null]]];
-const svg=`<rect width="${Wd}" height="${H}" style="fill:var(--panel)"/>${[0,10,20,30].map(v=>`<path d="M${X0+v*SC},30 V${H-20}" style="stroke:var(--line)" stroke-width="2"/>`).join('')}`+
+const svg=`<rect width="${Wd}" height="${H}" style="fill:var(--panel)"/>${[0,10,20,30].map(v=>`<path d="M${X0+v*SC},30 V${H-34}" style="stroke:var(--line)" stroke-width="2"/>`).join('')}`+
  R.map(([n,c],i)=>`<rect class="bar" x="${X0}" y="${44+i*72}" height="44" rx="6" width="0" fill="${c}"/>`).join('');
 const vb=scene(fig,Wd,H,svg);
-$('.ov',fig).innerHTML=R.map(([n],i)=>`<span class="cn" style="${at(vb,[X0-14,66+i*72])}">${n}</span><span class="cv" id="cv${i}" style="${at(vb,[X0+10,66+i*72])}"></span>`).join('')+[0,10,20,30].map(v=>`<span class="ct" style="${at(vb,[X0+v*SC,H-8])}">${v}%</span>`).join('');
+$('.ov',fig).innerHTML=R.map(([n],i)=>`<span class="cn" style="${at(vb,[X0-14,66+i*72])}">${n}</span><span class="cv" id="cv${i}" style="${at(vb,[X0+10,66+i*72])}"></span>`).join('')+[0,10,20,30].map(v=>`<span class="ct" style="${at(vb,[X0+v*SC,H-26])}">${v}%</span>`).join('');
 const bars=$$('.bar',fig);
 const NT=['China and India together made more than half of the world’s manufactured goods, all by hand.',
  'Britain has begun to use machines, but China is still the world’s largest maker of goods.',

@@ -159,6 +159,7 @@ The engine also handles:
 - Diagrams 1000 units wide leave their labels too small on a phone. The unification stories draw them 720 wide, stacked in rows, with at most a few words per label. `.fig.dg .lbx` sets the font size of diagram labels, so a class such as `.lbx.big` needs `.fig.dg` in front of it to take effect there.
 - A diagram's width is often called `W` (`const W=720`). In The First World War, `W` is also the world map data (`D.w`), so a slide that declares its own `W` and then reads `W.side` or `W.cs` breaks the whole script. Use another name, or `D.w`, there.
 - The admin-1 shapefile has several records under one code in some countries (Bosnia's cantons, Ireland's councils, Tehran and Alborz). Their rings must be stitched into one unit, dropping the shared edges, before the topology is built, or the borders between them stay in the unions.
+- A button or label at the top of a picture (`.act` at `top:8%`, a marker label with `a-t`) pokes out on a phone, where the picture is only about 200px high. Put buttons at least 12% down, give markers near an edge a label on the inner side, and drop a marker whose place is outside the current view.
 - On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.
 
 ## Maps
@@ -182,5 +183,5 @@ Serve the repo root (for example `python3 -m http.server 8765`) and open `index.
 - **Every slide:** click through each slide's controls in turn and take screenshots. Look at them: check labels for overlaps and clipping, and that the pictures read clearly.
 - **Errors:** collect `console` errors and `pageerror`s, and ignore Google Fonts failures when offline.
 - **Overflow:** `document.documentElement.scrollWidth` must equal the viewport width.
-- **Overlaps:** after each click, compare the bounding boxes of the visible labels, markers and tap points (the `.hs span`, not the 44px button) in each `.fig`, and flag any pair that overlaps or any label that pokes out of the picture.
+- **Overlaps:** after each click, compare the bounding boxes of the visible labels, markers and tap points (the `.hs span`, not the 44px button) in each `.fig`, and flag any pair that overlaps or any label that pokes out of the picture. Take every element in the `.ov` overlay that holds text of its own (and every button in the `.pic`), not a list of label classes: the older stories use their own (`.city em`, `.tag7`, `.fnm`, `.mw`, `.side`, `.act`). Multiply the opacity of each element and its parents up to the figure: opacity is not inherited, so a label inside a faded-out group still reports 1 and shows up as a false overlap.
 - **Home page:** check that it lists every story in order, and that each story's prev/next links point at its neighbours.

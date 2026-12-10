@@ -205,3 +205,5 @@ h2{font-size:clamp(28px,4.4vw,40px)}
 
 /* recall */
 .pic>.tools{margin-top:14px}
+/* Stockholm sits at the top edge of the Thirty Years War map: its name goes just below the line of the marker */
+#m16 .mk[data-c=stockholm] em{top:-1px}

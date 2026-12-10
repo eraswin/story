@@ -133,7 +133,7 @@ ${houses}
 <path class="shim" d="M122,168L300,231L700,231M716,524H1000"/>`;
 $('.ov',aq).innerHTML=[[98,194,'Spring',''],[206,214,'Tunnel','opt'],[495,196,'Channel on arches',''],[730,332,'Tank',''],[812,350,'Fountain','opt'],[930,332,'Baths',''],[786,506,'Sewer',''],[900,572,'To the Tiber','opt']]
  .map(([x,y,t,c])=>`<span class="lb reg ${c}" style="left:${x/10}%;top:${y/6}%;--land:#f6efe0">${t}</span>`).join('')
- +'<button class="act" id="spring" aria-pressed="false" style="left:17%;top:9%">Open the spring</button>';
+ +'<button class="act" id="spring" aria-pressed="false" style="left:50%;top:10%">Open the spring</button>';
 const cap2=$('#cap2');
 tapPoints(aq,cap2,[
  {k:'spring',x:98,y:118,h:'The spring',p:'Aqueducts began at clean springs in the hills, often far away: the Aqua Marcia of 144 BC brought Rome water from about 90 km off. Settling tanks let the grit sink, and most of the channel then ran underground, in tunnels and covered trenches.'},
@@ -211,7 +211,7 @@ const RT=D.routes;
 svg4.insertAdjacentHTML('beforeend',Object.entries(RT).map(([k,r])=>r.land.map(d=>`<path class="road" data-r="${k}" d="${d}"/>`).join('')+r.sea.map(d=>`<path class="seaway" data-r="${k}" d="${d}"/>`).join('')).join('')+'<path class="trail" id="trail4" pathLength="1"/><path id="route4" fill="none" stroke="none"/>');
 const vias={};
 for(const [k,r] of Object.entries(RT))for(const [n,x,y] of r.names)(vias[n]??={x,y,r:[]}).r.push(k);
-const VIA_AT={'Via Domitia':'-100%,25%','Via Appia':'14px,-50%','Via Augusta':'-100%,-50%'};
+const VIA_AT={'Via Domitia':'-100%,25%','Via Appia':'14px,-50%','Via Augusta':'-100%,-50%','Via Agrippa':'12px,-50%'};
 const DEST={londinium:{n:'Londinium',d:'Along the Via Aurelia up the coast of Italy, across southern Gaul, north on the Via Agrippa to the Channel, then by boat to Britain.'},
  gades:{n:'Gades',d:'Along the coast of Italy and southern Gaul, then the Via Domitia to the Pyrenees and the Via Augusta down through Spain to the Atlantic.'},
  antioch:{n:'Antioch',d:'Down the Via Appia to Brundisium, by boat across the Adriatic, along the Via Egnatia to Byzantium, then over the mountains of Asia Minor.'}};
