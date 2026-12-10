@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Morning over Lake Geneva: the snowy Alps, a classical palace of the League of Nations on the shore with a row of flags, and the lake below">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173b5c"/><stop offset=".55" stop-color="#2e6da4"/><stop offset=".9" stop-color="#9cc0de"/><stop offset="1" stop-color="#e6eef5"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f93c2"/><stop offset="1" stop-color="#1f4c76"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="150" cy="150" r="130" fill="url(#sun)"/>
+<!-- the Alps -->
+<path d="M0,230L60,190L110,206L170,150L220,188L280,160L330,196L400,128L460,180L520,158L580,192L640,170V250H0Z" fill="#6f8fb0"/>
+<path d="M170,150L190,166L178,168L196,180L170,174L152,166ZM400,128L424,150L410,152L430,168L398,158L380,146ZM280,160L298,174L276,176Z" fill="#f2f6fa"/>
+<path d="M0,246L90,226L190,240L300,222L420,238L540,224L640,236V270H0Z" fill="#4b6f93"/>
+<!-- the shore -->
+<path d="M0,268Q160,256 320,262Q480,268 640,258V290H0Z" fill="#3c5a3a"/>
+<!-- the palace -->
+<g fill="#f1ebdd" stroke="#1f2f40" stroke-width="2">
+<rect x="210" y="208" width="220" height="56"/>
+<path d="M300,208L320,190L340,208Z"/>
+<rect x="296" y="208" width="48" height="56"/>
+</g>
+<g stroke="#1f2f40" stroke-width="2">
+<path d="M224,216V262M238,216V262M252,216V262M266,216V262M280,216V262M306,216V262M320,216V262M334,216V262M360,216V262M374,216V262M388,216V262M402,216V262M416,216V262"/>
+</g>
+<!-- the flags -->
+<g stroke="#1f2f40" stroke-width="2">
+<path d="M180,266V200M200,266V200M440,266V200M460,266V200M480,266V200"/>
+</g>
+<path d="M181,202h18v12h-18z" fill="#c8352b"/><path d="M201,202h18v12h-18z" fill="#e2b648"/><path d="M441,202h18v12h-18z" fill="#2f7a45"/><path d="M461,202h18v12h-18z" fill="#f2f6fa"/><path d="M481,202h18v12h-18z" fill="#8a3a8a"/>
+<!-- the lake and its reflections -->
+<rect y="286" width="640" height="114" fill="url(#lake)"/>
+<g stroke="#cfe0ef" stroke-width="2" opacity=".55" stroke-linecap="round">
+<path d="M230,302H410M250,318H390M270,334H370M60,310H140M500,316H600M90,352H190M430,360H560M240,380H400"/>
+</g>
+<path d="M300,286L320,300L340,286" fill="none" stroke="#f1ebdd" stroke-width="2" opacity=".5"/>
+</svg>
