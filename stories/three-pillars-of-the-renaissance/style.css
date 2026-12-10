@@ -7,7 +7,7 @@
    COLOUR white or night ground; sepia = buttons and progress; blue = Humanism, green = Secular outlook,
           violet = Individualism; red chalk = years and highlights; gold = anything to tap
    TYPE Crimson Pro (a Renaissance book face) + Source Sans 3
-   LAYOUT portrait on every screen (assets/portrait.css): heading, the chapter’s text, then the picture and its note */
+   LAYOUT portrait on every screen (assets/portrait.css): heading, the text, then the picture and its note */
 :root{--bg:light-dark(#fff,#14110d);--ink:light-dark(#221a12,#f1e9de);--mute:light-dark(#5f5345,#bcae9c);--line:light-dark(#ece2d2,#352c22);--panel:light-dark(#f8f2e7,#1f1a14);--sh:light-dark(rgba(34,26,18,.14),rgba(0,0,0,.45));
  --sepia:light-dark(#7a4a1e,#9a6431);--gold:light-dark(#c99419,#e2b648);--chalk:light-dark(#b4472c,#f08c6c);
  --hum:light-dark(#2f5ea8,#8eb0f0);--sec:light-dark(#3b7a3a,#86c784);--ind:light-dark(#8e3b8a,#dc9ad8);

@@ -238,7 +238,7 @@ const sl=$('#s3'),G=stage(3);
 const steps=[
  {lab:'Reforms',ft:'What French rule brought',h:'New laws and government',p:'In the lands France ruled directly, the Rhineland, and in Napoleon’s Kingdom of Westphalia, the French brought equality before the law, the Napoleonic Code and careers open to talent.',w:'Germans saw what modern government could do.'},
  {lab:'Fichte',sm:'1808',ft:'1807–08: Fichte’s Addresses to the German Nation',h:'One language, one nation',p:'In French-occupied Berlin, the philosopher Johann Gottlieb Fichte gave his Addresses to the German Nation, saying that people who share a language form one nation.',w:'The idea of a German nation spread among students and writers.'},
- {lab:'1812',ft:'1812: German soldiers lost in Russia',h:'The march to Moscow',p:'Napoleon’s Grand Army that invaded Russia in 1812 included tens of thousands of soldiers from the Confederation of the Rhine, Prussia and Austria. The chapter says more than 100,000 men from the German lands died.',w:'Losses, taxes and the blockade turned Germans against French rule.'},
+ {lab:'1812',ft:'1812: German soldiers lost in Russia',h:'The march to Moscow',p:'Napoleon’s Grand Army that invaded Russia in 1812 included tens of thousands of soldiers from the Confederation of the Rhine, Prussia and Austria. More than 100,000 men from the German lands were lost.',w:'Losses, taxes and the blockade turned Germans against French rule.'},
  {lab:'1813',ft:'1813: volunteers in black, red and gold',h:'The War of Liberation',p:'In 1813 Prussia rose against Napoleon. Volunteers such as the Lützow Free Corps, students among them, wore black uniforms with red facings and gold buttons.',w:'Black, red and gold became the colours of German unity.'},
  {lab:'1813–15',ft:'Leipzig, 1813, and Waterloo, 1815',h:'Napoleon defeated',p:'Prussia, Austria and Russia beat Napoleon at Leipzig in October 1813, in the Battle of the Nations. In June 1815 Blücher’s Prussian army helped Wellington to win at Waterloo.',w:'Prussia came out of the wars as a leader of the German resistance.'}];
 chain(sl,steps,i=>{
@@ -391,7 +391,7 @@ chain(sl,steps,i=>{
 }
 
 const SHV=vE(9.9,55.0,170,190);
-/* Bismarck, after the chapter's portrait: a big man in a cuirassier's uniform and helmet, with a moustache */
+/* Bismarck, after a well-known portrait: a big man in a cuirassier's uniform and helmet, with a moustache */
 const BIS=(x,y,s=1,o={})=>man(x,y,s,{coat:'#e9e6dc',legs:'#2a2a30',hat:'pick',mo:'#8a7a6a',...o});
 const WIL=(x,y,s=1,o={})=>man(x,y,s,{coat:'#2f3e5c',legs:'#2a2a30',hat:'pick',side:true,mo:'#e8e4dc',...o});
 
@@ -409,7 +409,7 @@ const P=[
  {lab:'Austria',x:15.6,y:47.7,h:'4. The only rival to Austria',p:'Only Prussia had the power to challenge Austria, the main obstacle to unity.',w:'The German question had become a contest between the two.'},
  {lab:'Junkers',x:20.6,y:54.15,h:'5. Army, officials and Junkers',p:'Prussia’s kings had built a drilled army and an efficient civil service, often staffed by old soldiers, and the throne rested on the Junkers, the landed nobles of the east.',w:'The Prussian state could carry out what it set out to do.'}];
 taps(m,P.map(p=>{const [x,y]=M.ll(p.x,p.y);return {...p,x,y}}),vb,p=>say(cap,p));
-say(cap,{h:'Why Prussia?',p:'Tap the five reasons on the map. They follow the chapter’s list.'});
+say(cap,{h:'Why Prussia?',p:'Tap the five reasons on the map.'});
 }
 
 /* ---------- slide 10: the army crisis, and blood and iron ---------- */
@@ -440,7 +440,7 @@ const sl=$('#s11'),G=stage(11);
 const steps=[
  {lab:'Duchies',ft:'Schleswig and Holstein before 1864',h:'Two duchies, one duke',p:'The King of Denmark was also Duke of Schleswig and of Holstein. Holstein, German-speaking, belonged to the German Confederation; Schleswig, half Danish and half German, did not.',w:'Both Danes and Germans claimed the duchies.'},
  {lab:'1863',ft:'November 1863: Denmark’s new constitution',h:'Schleswig bound to Denmark',p:'In November 1863 the new Danish king, Christian IX, signed a constitution that bound Schleswig to Denmark. Germans saw it as a breach of the Treaty of London of 1852.',w:'German nationalists demanded war.'},
- {lab:'Aims',ft:'What Bismarck wanted',h:'Bismarck’s three aims',p:'The chapter lists Bismarck’s three aims; the third mattered most.',w:'The duchies were a means to a larger end.'},
+ {lab:'Aims',ft:'What Bismarck wanted',h:'Bismarck’s three aims',p:'Bismarck had three aims; the third mattered most.',w:'The duchies were a means to a larger end.'},
  {lab:'1864',ft:'February to July 1864: the war',h:'The war',p:'Prussian and Austrian armies crossed into Schleswig on 1 February 1864. The Prussians stormed the Danish trenches at Dybbøl on 18 April, and Denmark, left alone by the other powers, asked for peace.',w:'Prussia’s reformed army won its first victory.'},
  {lab:'Oct 1864',ft:'October 1864: the Treaty of Vienna',h:'The Treaty of Vienna',p:'Denmark gave up Schleswig, Holstein and little Lauenburg to Austria and Prussia together.',w:'Two allies now shared one prize: a recipe for a quarrel.'}];
 chain(sl,steps,i=>{
@@ -659,7 +659,7 @@ function show(v){
  $('.ov',d).innerHTML=same?lbx(vb,[360,40],'In both Italy and Germany','yr')+SAME.map((t,j)=>`<span class="lbx l" style="left:${f1(45/W*100)}%;top:${f1((80+j*RH+(RH-10)/2)/H*100)}%">${t}</span>`).join(''):
   lbx(vb,[185,45],'Italy','yr grn')+lbx(vb,[535,45],'Germany','yr')+DIFF.map((r,j)=>r.map((t,k)=>`<span class="lbx" style="left:${f1((185+k*350)/W*100)}%;top:${f1((80+j*RH+(RH-12)/2)/H*100)}%;white-space:normal;width:42%">${t}</span>`).join('')).join('');
  ft.textContent=same?'How the two unifications were alike':'How they differed';
- say(cap,same?{h:'Alike',p:'The chapter lists the likenesses in the text: the same divided start, the same enemies, and the same end in 1870–71.',w:'Both were the work of a strong state and a great minister, against Austria.',wl:'In short:'}:{h:'Different',p:'The chapter’s four differences are in the text: in method, in the Pope, in local feeling, and in the king’s support.',w:'Italy was made by diplomacy, votes and volunteers; Germany by Prussia’s army and Bismarck’s will.',wl:'In short:'});
+ say(cap,same?{h:'Alike',p:'The two had the same divided start, the same enemies, and the same end in 1870–71.',w:'Both were the work of a strong state and a great minister, against Austria.',wl:'In short:'}:{h:'Different',p:'They differed in four ways: in method, in the Pope, in local feeling, and in the king’s support.',w:'Italy was made by diplomacy, votes and volunteers; Germany by Prussia’s army and Bismarck’s will.',wl:'In short:'});
 }
 opts($('#v20'),show);show('same');
 }

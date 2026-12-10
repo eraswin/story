@@ -201,7 +201,7 @@ const S=[
   w:'Philadelphia grew into the largest city of the colonies. The Continental Congresses would meet there.'},
  {lab:'1732',h:'Georgia, the thirteenth',ft:'1732: Georgia, the last of the thirteen',
   p:'Carolina had been divided into North and South in 1712. In 1732 Georgia was founded south of them, next to Spanish Florida.',
-  w:'Georgia shielded the older colonies from Spain. With it, the thirteen colonies of the chapter were complete.'},
+  w:'Georgia shielded the older colonies from Spain. With it, the thirteen colonies were complete.'},
  {lab:'1770',h:'Thirteen colonies, used to ruling themselves',ft:'1770: thirteen colonies and more than two million people',
   p:'The colonists were about 250,000 in 1700 and about 2,150,000 in 1770. Most lived near the coast, in ports such as Boston, New York and Philadelphia. Each colony had its own elected assembly.',
   w:'A large, prosperous people, long left to govern itself, would not easily accept new orders from London.'}];
@@ -270,7 +270,7 @@ const R=[
   bh:'The Puritan tradition',bp:'Puritans in America, as in England, held the Bible to be infallible. They believed it their right to oppose any authority, political or religious, that they judged unjust.'},
  {k:'eco',tag:'Economic',a:'The colonies exist for the service of the mother country',b:'We want to trade and manufacture freely',
   ah:'Mercantilism',ap:'The Navigation Acts gave English ships a monopoly, banned some colonial manufactures and sent the main crops to England alone. From 1760 George III wanted them strictly enforced.',
-  bh:'Colonial capitalism',bp:'Colonial merchants and farmers had grown rich under loose rules. They wanted to buy, sell and manufacture as they chose. The chapter calls the struggle one between colonial capitalism and British mercantilism.'}];
+  bh:'Colonial capitalism',bp:'Colonial merchants and farmers had grown rich under loose rules. They wanted to buy, sell and manufacture as they chose. It was a struggle between colonial capitalism and British mercantilism.'}];
 box.innerHTML=`<div class="hdr" aria-hidden="true"><span>How London saw it</span><span></span><span>How the colonists saw it</span></div>`+
  R.map((r,i)=>`<button class="pair" type="button" data-i="${i}" aria-pressed="false"><span class="pa"><span class="tg ${r.k}">${r.tag}</span>${r.a}</span><span class="arr" aria-hidden="true">↔</span><span class="pb"><span style="--d:${f1(i*.15)}s">${r.b}</span></span></button>`).join('');
 const N={
@@ -590,7 +590,7 @@ const N={
   w:'The Patriots were organised in every town, and they controlled the local governments. That counted for more than their numbers.'},
  loy:{ft:'The Loyalists: for the King',who:'Loyalists, Tories, Royalists or King’s Men',h:'For the Crown',p:'The King’s officers and those who gained from his rule, and many older, educated and wealthy people of conservative views. They wrote against the Revolution, served in the British army and raised risings of their own.',
   w:'Britain counted on the Loyalists to win the war for it, and they never proved strong enough. At the peace about 60,000 of them left, many for Canada.'},
- neu:{ft:'The neutral: waiting to see who wins',who:'The neutral',h:'For neither side',p:'The chapter holds that the majority of Americans stayed neutral and were ready to support whichever side won.',
+ neu:{ft:'The neutral: waiting to see who wins',who:'The neutral',h:'For neither side',p:'Many Americans stayed neutral and were ready to support whichever side won.',
   w:'Each side had to win these people over, or at least not drive them away. British harshness pushed many of them towards the Patriots.'}};
 function show(v){focus(fig,v);ft.textContent=N[v].ft;say(cap,N[v])}
 opts($('#grp13'),show);show('pat');
@@ -615,7 +615,7 @@ const S=[
   w:'Britain now had to guard its own coasts, the Mediterranean and the West Indies. America had become one front among several.'},
  {lab:'1780',yr:'1780–1784',h:'The war reaches India',ft:'1780: war in southern India',
   p:'When France entered the war, the British in India seized the French ports there. One of them, Mahé, stood on a coast ruled by Mysore, whose ruler Haider Ali was an ally of France. In 1780 he invaded the country round British Madras. The Second Anglo-Mysore War lasted until 1784.',
-  w:'British soldiers, ships and money were needed in India, the West Indies and Europe at once. The chapter’s point is that the war in America became secondary for Britain.'}];
+  w:'British soldiers, ships and money were needed in India, the West Indies and Europe at once. The war in America became secondary for Britain.'}];
 chain(sl,S,i=>{
   if(i===0)G.map(M,HUD,cols(BLUE),rt(BUR,0,'',arrow(m))+rt(HOWE,0,'dash',arrow(m)),
     M.mk('montreal','Montreal','r')+M.mk('ticonderoga','Ticonderoga','l','optl')+M.mk('saratoga','Saratoga','r')+M.mk('newyork','New York','l')+M.off(HUD,[-71.2,40.2],'Howe sails for Philadelphia'));
@@ -683,7 +683,7 @@ const F=[
 const vb=scene(fig,800,600,`<rect width="800" height="600" fill="${BG}"/><path d="M0,236H800V300H0ZM0,528H800V600H0Z" fill="#d6ceb9"/>${F.join('')}`);
 const Pt=[
  {lab:'Men with property',st:'won',sw:'gained',h:'White men with property',p:'They gained the most. They could vote and hold office in states that now had written constitutions, regular elections and freedom of religion.',w:'Government by consent was real for them. This was the group that had led the Revolution.'},
- {lab:'Men without property',st:'part',sw:'gained a little',h:'White men without property',p:'Some states let more men vote, and society became more equal and open to talent. But the chapter notes that white men without property stayed poor and without the vote.',w:'The idea that birth should not decide a man’s place had been planted. In the next century it would bring the vote to all white men.'},
+ {lab:'Men without property',st:'part',sw:'gained a little',h:'White men without property',p:'Some states let more men vote, and society became more equal and open to talent. But many white men without property stayed poor and without the vote.',w:'The idea that birth should not decide a man’s place had been planted. In the next century it would bring the vote to all white men.'},
  {lab:'Women',st:'no',sw:'left out',h:'Women',p:'Women had boycotted British tea and cloth and kept farms and shops going through the war. Their rights were unchanged: they could not vote or hold office.',w:'‘All men are created equal’ was read to mean men only. Women would quote the same words when they demanded their own rights.'},
  {lab:'Enslaved people',st:'no',sw:'left out',h:'Enslaved people',p:'Both armies had enlisted slaves, and a great many escaped during the war. But slavery went on. Only some northern states began to end it, as Pennsylvania did by a law of 1780.',w:'A nation founded on liberty kept hundreds of thousands in bondage. That contradiction led to the Civil War in the next century.'},
  {lab:'Free black people',st:'part',sw:'a cause begun',h:'Free black people',p:'The talk of equality gave rise to a ‘revolutionary generation’ of slaves and free blacks who demanded the end of slavery, and to the first organised movement for abolition.',w:'The Revolution did not free the slaves, but it gave their cause its strongest argument.'},
@@ -773,7 +773,7 @@ $('.ov',fig).innerHTML=C.map((t,i)=>lbx(vb,[606,Y[i]],t,'wr')).join('');
 const Pt=[
  {lab:'Locke',h:'John Locke (1632–1704)',p:'The English philosopher argued that government gets its power from the consent of the governed, and exists to protect life, liberty and property.',w:'The Constitution begins ‘We the People of the United States’. Its powers are listed and limited, and the people choose those who govern.'},
  {lab:'Montesquieu',h:'Montesquieu (1689–1755)',p:'In The Spirit of the Laws (1748) the French thinker held that liberty is safe only when the power to make laws, to carry them out and to judge is in different hands.',w:'Hence the Congress, the President and the Supreme Court, the division of power between the federal government and the states, and the checks and balances.'},
- {lab:'Rousseau',h:'Jean-Jacques Rousseau (1712–1778)',p:'In The Social Contract (1762) Rousseau taught that the people are sovereign and that law should express their will.',w:'The chapter sees his idea in the election of the President and of the Congress: those who rule are chosen by the people.'},
+ {lab:'Rousseau',h:'Jean-Jacques Rousseau (1712–1778)',p:'In The Social Contract (1762) Rousseau taught that the people are sovereign and that law should express their will.',w:'His idea can be seen in the election of the President and of the Congress: those who rule are chosen by the people.'},
  {lab:'Voltaire',h:'Voltaire (1694–1778)',p:'The French writer spent his life arguing for freedom of speech and for religious toleration.',w:'Both are guaranteed by the First Amendment, at the head of the Bill of Rights.'}];
 Pt.forEach((p,i)=>{p.x=120;p.y=Y[i]+62});
 taps(fig,Pt,vb,(p,i)=>{focus(fig,K[i]);say(cap,{who:'From the Enlightenment to the Constitution',h:p.h,p:p.p,w:p.w,wl:'In the Constitution:'})});

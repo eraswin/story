@@ -1221,7 +1221,7 @@ taps(fig,P,vb,p=>say(cap,p));
 Story.start({slug:'the-french-revolution',
  names:['Introduction','The Sun King','Louis XV','One kingdom, many rules','Three estates','The Third Estate','The philosophes','Models and readers','An empty treasury','The spark','Estates General','The Bastille','August 1789','March on Versailles','The Church remade','The Constitution of 1791','Varennes','Kings against the Revolution','The Republic','The Terror','Thermidor and the Directory','Napoleon’s rise','The Consulate','Government, money and schools','The Concordat','Haiti and Louisiana','The Civil Code','Marengo to Tilsit','The Continental System','The Grand Empire','The Revolution exported','The Spanish Ulcer','Russia, 1812','Leipzig to Waterloo','Why Napoleon fell','Legacy','Quick recall'],
  recall:[
-  ['What, in the chapter’s words, did the Revolution turn France from, and into?','From a ‘kingdom of subjects’ into a ‘nation of citizens’.'],
+  ['What did the Revolution turn France from, and into?','From a ‘kingdom of subjects’ into a ‘nation of citizens’.'],
   ['When had the Estates General last met before 1789?','In 1614.'],
   ['Which estate made up about 96 per cent of the people?','The Third Estate: the bourgeoisie, peasants and town workers.'],
   ['What was the ‘feudal reaction’?','The nobles’ harsher enforcement of their old rights and dues in the 1700s, and their refusal to be taxed.'],

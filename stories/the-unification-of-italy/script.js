@@ -335,7 +335,7 @@ const steps=[
  {lab:'April 1849',ft:'April 1849: a French army lands',h:'France sends an army',p:'Louis Napoleon, President of France, sent an army that landed at Civitavecchia in April 1849. Garibaldi beat back its first attack on Rome on 30 April.',w:'A Catholic France now stood guard over the Pope’s cause.'},
  {lab:'July 1849',ft:'June and July 1849: Rome falls, and Garibaldi retreats',h:'Rome falls',p:'After a month’s siege the French broke through the walls, and they entered Rome on 3 July 1849. Garibaldi led about 4,000 men out of the city, but his little army melted away on the march north, and his wife Anita died during the retreat.',w:'Pius IX returned in 1850, guarded by a French garrison that stayed until 1870.'},
  {lab:'Aug 1849',ft:'August 1849: Venice surrenders last',h:'Venice holds out longest',p:'The Republic of San Marco in Venice, besieged by Austria and struck by cholera, was the last to surrender, in August 1849.',w:'By the end of 1849 the old order was back everywhere except in Piedmont.'},
- {lab:'Lessons',ft:'What 1848 taught the Italians',h:'The lessons of 1848',p:'The risings failed, but the chapter draws six lessons from them, set out in the list in the text.',w:'Italy needed Piedmont’s king, a modern army and a great-power ally: the road Cavour would take.'}];
+ {lab:'Lessons',ft:'What 1848 taught the Italians',h:'The lessons of 1848',p:'The risings failed, but they taught six lessons, set out in the list above.',w:'Italy needed Piedmont’s king, a modern army and a great-power ally: the road Cavour would take.'}];
 chain(sl,steps,i=>{
  if(i===1){
   const W=720,H=560;
@@ -400,7 +400,7 @@ const PL=vE(8.4,45.6,280,250);
 const steps=[
  {lab:'Jan 1858',ft:'14 January 1858: bombs outside the Paris opera',h:'Orsini’s attack',p:'Felice Orsini, an Italian revolutionary, threw bombs at the carriage of Napoleon III as he arrived at the Paris opera. The emperor was unhurt, but many bystanders were killed or wounded.',w:'From prison Orsini wrote to the emperor, begging him to free Italy. Cavour presented the attack as the despair of an oppressed people.'},
  {lab:'July 1858',ft:'July 1858: the secret deal at Plombières',h:'The Compact of Plombières',p:'Cavour met Napoleon III secretly at the spa of Plombières in July 1858. France would help Piedmont if Austria attacked it. Piedmont would gain Lombardy and Venetia, and France would get Nice and Savoy.',w:'Cavour had his great ally; now Austria had to be made to start the war.'},
- {lab:'Reasons',ft:'Why Napoleon III agreed',h:'Napoleon III’s reasons',p:'The chapter gives four reasons of the emperor’s own, and Orsini’s attack made a fifth.',w:'Napoleon wanted French influence in Italy, not a united Italy.'},
+ {lab:'Reasons',ft:'Why Napoleon III agreed',h:'Napoleon III’s reasons',p:'Napoleon III had four reasons of his own, and Orsini’s attack made a fifth.',w:'Napoleon wanted French influence in Italy, not a united Italy.'},
  {lab:'Jan 1859',ft:'January 1859: a treaty and a royal marriage',h:'Bound together',p:'The deal was confirmed by a secret treaty in January 1859, and Victor Emmanuel’s daughter, Clotilde, married the emperor’s cousin, Prince Napoléon.',w:'Piedmont and France were now bound together.'}];
 chain(sl,steps,i=>{
  const W=720;
@@ -449,7 +449,7 @@ const sl=$('#s11'),G=stage(11);
 const NC=vE(10.2,44.6,250,230);
 const steps=[
  {lab:'July 1859',ft:'The terms of Villafranca',h:'What was agreed',p:'Lombardy, without the fortresses of Mantua and Peschiera, was to go to Piedmont. Venetia stayed Austrian, and the rulers driven out of Tuscany, Parma, Modena and the Romagna were to return.',w:'Cavour felt betrayed.'},
- {lab:'Why?',ft:'Why Napoleon III made peace',h:'Napoleon III’s volte-face',p:'The chapter gives the emperor’s reasons, set out in the text: the last mattered most.',w:'He wanted an independent but divided Italy under French influence, not a united Italy under Piedmont.'},
+ {lab:'Why?',ft:'Why Napoleon III made peace',h:'Napoleon III’s volte-face',p:'The emperor’s reasons are set out above: the last mattered most.',w:'He wanted an independent but divided Italy under French influence, not a united Italy under Piedmont.'},
  {lab:'Cavour',ft:'Cavour resigns; the king accepts',h:'Cavour and the king',p:'Cavour urged the king to fight on alone. When Victor Emmanuel accepted the peace, Cavour resigned in fury; he returned as Prime Minister in January 1860.',w:'The king’s caution kept what had been won.'},
  {lab:'1859',sm:'autumn',ft:'Summer 1859 to 1860: the central states refuse their rulers',h:'The people decide',p:'The people of Tuscany, Parma, Modena and the Romagna would not take back their rulers. Their new assemblies voted to join Piedmont, and Britain declared that Italians should settle their own affairs.',w:'The people, not the diplomats, were now deciding.'},
  {lab:'March 1860',ft:'March and April 1860: plebiscites, and Nice and Savoy to France',h:'Plebiscites, and a price',p:'Plebiscites in March 1860 voted by huge majorities for union with Piedmont. In return for France’s consent, Piedmont gave Nice and Savoy to France, and plebiscites there approved the change in April.',w:'Northern Italy, except Venetia, was united, but Garibaldi’s birthplace was now French.'}];
@@ -496,7 +496,7 @@ chain(sl,steps,i=>{
 {
 const sl=$('#s13'),G=stage(13);
 const steps=[
- {lab:'Fears',ft:'Why Cavour feared Garibaldi’s march on Rome',h:'Cavour’s fears',p:'Garibaldi held the south and spoke of marching on to Rome. To Cavour this was the greatest danger of all, for the reasons given in the text.',w:'Cavour had to stop Garibaldi without fighting him.',wl:'The problem:'},
+ {lab:'Fears',ft:'Why Cavour feared Garibaldi’s march on Rome',h:'Cavour’s fears',p:'Garibaldi held the south and spoke of marching on to Rome. To Cavour this was the greatest danger of all, for the reasons given above.',w:'Cavour had to stop Garibaldi without fighting him.',wl:'The problem:'},
  {lab:'Sept 1860',ft:'September and October 1860: Piedmont’s army marches south',h:'Through the Pope’s lands',p:'Cavour sent the army of Piedmont into the Papal Marches and Umbria. It beat the Pope’s army at Castelfidardo on 18 September and marched on south, with the king at its head, leaving Rome alone.',w:'Napoleon III stayed out, as long as Rome itself was spared.'},
  {lab:'26 Oct',ft:'26 October 1860: the handshake at Teano',h:'Teano',p:'Garibaldi rode out to meet the king near Teano and greeted him as King of Italy. He handed over all his conquests, asked nothing for himself, and soon sailed home to Caprera.',w:'The south joined the north under the king, not as a republic.'},
  {lab:'Votes',sm:'Nov 1860',ft:'October and November 1860: the plebiscites',h:'The people vote',p:'Plebiscites in Naples and Sicily on 21 October, and in the Marches and Umbria early in November, voted by huge majorities to join the kingdom of Victor Emmanuel.',w:'The south and the centre gave their consent, and the kingdom of Sardinia became the kingdom of Italy.'},

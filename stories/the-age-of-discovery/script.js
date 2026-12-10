@@ -657,7 +657,7 @@ const PT=[
  {k:'germs',c:['soc'],x:900,y:250,h:'Disease',p:'Native Americans had no immunity to smallpox, measles and mumps. Epidemics killed huge numbers, the Aztecs among them, often before the Spaniards even arrived. Aboriginal Australians later suffered the same.'},
  {k:'allies',c:['str','pol'],x:600,y:880,h:'Divide and rule',p:'Empires held together by force broke apart under pressure. Tens of thousands of native allies, like the Tlaxcalans who hated Aztec rule, fought on the Spanish side; the Spaniards played one people against another.'}];
 const tp=taps(fig,PT,[0,0,W,H],p=>{focus(fig,p.k);say(cap,{who:p.c.map(c=>({tec:'Technological',soc:'Socio-cultural',str:'Strategic',pol:'Political'})[c]).join(' · '),h:p.h,p:p.p})});
-const K={all:{h:'Why a few Europeans could win',p:'Tap the numbers. The chapter sums it up as a mix of technological, socio-cultural, strategic and political reasons; show one kind at a time.'},
+const K={all:{h:'Why a few Europeans could win',p:'Tap the numbers. The reasons were technological, socio-cultural, strategic and political; show one kind at a time.'},
  tec:{h:'Technological',p:'Ships, guns, forts, steel and horses: the Europeans’ tools of war were far ahead of those of the peoples they met.'},
  soc:{h:'Socio-cultural',p:'Different ideas of war, beliefs in omens, and the shock of horses and guns; and on top of it all, diseases to which the natives had no defence.'},
  str:{h:'Strategic',p:'Disciplined troops, and the skill of setting one people against another.'},
@@ -700,7 +700,7 @@ opts($('#era19'),era);era('before');
 Story.start({slug:'the-age-of-discovery',
  names:['Introduction','The old trade','What Europe knew','Prince Henry','Ships','Constantinople','Round Africa','Columbus','Tordesillas','A new continent','Portugal in Asia','Conquistadors','Round the world','Silver and prices','The exchange','Newcomers','The slave trade','Why Europe won','What changed','Quick recall'],
  recall:[
-  ['What years does the chapter call the Age of Discovery?','1450 to 1750: the period of European voyages overseas.'],
+  ['Which years are called the Age of Discovery?','1450 to 1750: the period of European voyages overseas.'],
   ['Gold, God and Glory: what do they stand for?','Wealth from trade and conquest, the spread of Christianity, and the glory of the nation and its ruler.'],
   ['Why did the fall of Constantinople matter?','In 1453 the Ottoman Turks took the city, which had been a channel of trade with the East; Europeans looked for other routes.'],
   ['What was a caravel?','A small, fast ship of the 1400s with lateen sails that could sail against the wind and on the open ocean.'],

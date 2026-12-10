@@ -126,7 +126,7 @@ sailBtn.addEventListener('click',()=>{
   const step=now=>{const t=Math.min(1,(now-t0)/T),e=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;shipAt(e);
     if(t<1){requestAnimationFrame(step);return}
     sailing=false;fig3.classList.add('arrived');sailBtn.hidden=false;sailBtn.textContent='Sail again';
-    showNote(cap3,{h:'Safe in Italy',p:'Venice and Florence become the new homes of Greek learning. The manuscripts in the scholars’ luggage are copied, taught, translated into Latin and, soon, printed.',why:'This is the migration the chapter describes. Italy was the bridge by which the learning of ancient Greece reached the rest of Europe.'})};
+    showNote(cap3,{h:'Safe in Italy',p:'Venice and Florence become the new homes of Greek learning. The manuscripts in the scholars’ luggage are copied, taught, translated into Latin and, soon, printed.',why:'Italy became the bridge by which the learning of ancient Greece reached the rest of Europe.'})};
   requestAnimationFrame(step);
 });
 
@@ -160,7 +160,7 @@ sky();
 
 /* ---------- slide 5: recall ---------- */
 const QA=[
- ['What does the chapter say happened after the fall of Constantinople in 1453?','A wave of scholars, grammarians, musicians and poets migrated to Europe, with Italy as the bridge. They brought the preserved knowledge of Greek civilisation, searched monastic libraries for ancient manuscripts, and stirred interest in language studies through new academies.'],
+ ['What happened after the fall of Constantinople in 1453?','A wave of scholars, grammarians, musicians and poets migrated to Europe, with Italy as the bridge. They brought the preserved knowledge of Greek civilisation, searched monastic libraries for ancient manuscripts, and stirred interest in language studies through new academies.'],
  ['When did Constantinople fall?','29 May 1453.'],
  ['Who led the Ottomans in 1453?','Sultan Mehmed II, called Fatih, “the Conqueror”.'],
  ['Who was the last Byzantine emperor?','Constantine XI Palaiologos, who died defending the walls.'],

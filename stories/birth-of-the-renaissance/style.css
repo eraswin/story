@@ -5,7 +5,7 @@
            an altarpiece turning from gold to the real world, a portrait in the making
    COLOUR white or night ground, verdigris = buttons and republics, terracotta = dates and the Medici, gold = anything to tap
    TYPE EB Garamond (a Renaissance book face) + Alegreya Sans
-   LAYOUT portrait on every screen (assets/portrait.css): heading, the chapter’s text, then the picture and its note */
+   LAYOUT portrait on every screen (assets/portrait.css): heading, the text, then the picture and its note */
 :root{--bg:light-dark(#fff,#13120f);--ink:light-dark(#1f1b16,#f1ece4);--mute:light-dark(#5e564c,#b9afa3);--line:light-dark(#ebe4d8,#332d26);--panel:light-dark(#f7f3eb,#1e1b17);--sh:light-dark(rgba(31,27,22,.14),rgba(0,0,0,.45));
  --verd:light-dark(#1d6b5a,#287a66);--terra:light-dark(#b0432a,#ef8463);--gold:light-dark(#c99419,#e2b648);
  --sea:light-dark(#1d5670,#0b2330);--sea2:light-dark(#2c7593,#123a4c);--land:light-dark(#f2e8d4,#3b3630);--coast:light-dark(#b9a47c,#6b6058);--river:light-dark(#4f8fb8,#4f7fa8);

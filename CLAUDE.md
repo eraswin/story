@@ -55,8 +55,18 @@ Then:
 From story 6 on, the owner asked for this:
 
 - **Tell the story in date order**, even when the source is not. Source chapters often explain the causes first and then go back and forth between themes. Reorder every paragraph by the period it describes, so the slides run forward in time. Split a paragraph that spans two periods and put each part where it belongs.
-- **Use every paragraph of the source exactly once.** Mark each part with its source section (`h3.sec` with `<small>Chapter §n</small>`), so the owner can find it in the chapter.
+- **Use every paragraph of the source exactly once.** Mark each part with its source section in a hidden attribute, `<h3 class="sec" data-src="§n">` (a paragraph moved on its own gets `data-src` on its `<p>`), so the owner can find it in the chapter. Readers never see it.
 - **Repeat the themes and factors as needed.** When a cause or theme (religious, intellectual, political, economic, social) recurs in a later period, say so again on that slide instead of sending the reader back. Use the theme tags in the heading (`p.tags` of `.tg.rel/.int/.pol/.eco/.soc`) and a short "Themes at work" box (`.themes`) in your own words.
+
+### Our own text
+
+From December 2026 the owner asked for this: the text on the slides is the library's own official text, not a copy of a book.
+
+- **Nothing a reader sees mentions the chapter or a source.** No "the chapter says", "the chapter lists", "as given in the chapter", "the full chapter" in a blurb, or "Chapter §n" labels. State the fact outright ("Bismarck had three aims", not "The chapter lists Bismarck's three aims"). This covers the text, notes, tap points, picture labels, `aria-label`s, recall cards, the "How this story is told" box and the blurbs in `assets/stories.js`.
+- **Cross-references to other chapters of a book** ("as seen in the previous chapter", "given in the chapter on the Russian Revolution") point to one of our stories instead, or are dropped where no story covers it yet.
+- To refer a note to the slide's own text, say "above" ("set out in the list above"): in the portrait layout the text comes before the picture.
+- "Chapter" as an ordinary word stays ("the bloodiest chapter in British naval history").
+- Corrections are still made and still reported to the owner.
 
 ### Full text, portrait layout
 

@@ -732,7 +732,7 @@ const S=[
   w:'Boats no longer had to wait for the wind. Steamboats soon carried people and goods on America’s great rivers.'},
  {lab:'1812',sm:'war',yr:'1807–1815',h:'Cut off from Europe',ft:'1807 to 1815: trade with Europe cut, and a new kind of mill at Waltham',
   p:'The Embargo Act of 1807 kept American ships out of every foreign port, and in 1812 the United States went to war with Britain. With British goods cut off, merchants put their money into mills: in 1814 the Boston Manufacturing Company opened a mill at Waltham where raw cotton went in and finished cloth came out.',
-  w:'Unable to buy British goods, Americans made their own. This, the chapter says, was the real start of America’s Industrial Revolution.'}];
+  w:'Unable to buy British goods, Americans made their own. This gave America’s Industrial Revolution its real push.'}];
 chain(sl,S,i=>{
   if(i===0)diagram(evans,evansL);
   else if(i===1){map(ATL,rt(SL,0)+rt(SP,0),M.lab(ATL,[-2.5,53.2],'Britain','tag')+M.lab(ATL,[-38,40],'Atlantic Ocean')+
