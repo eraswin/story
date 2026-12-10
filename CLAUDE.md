@@ -33,10 +33,29 @@ Stories so far, in library order:
 
 1. They paste a **storyline**, or point you to a chapter file in `chapters/` (gitignored: the source texts stay out of the repo). It is headed sections of prose, sometimes a table. You turn it into a new story. A chapter file can hold more than one part: build only the part asked for, and each other part becomes its own story later.
 2. Keep the library **chronological**, sorted by the `from` year in `assets/stories.js`. Follow the owner's ordering when they give one. A story that starts early but mostly follows another sets `fileAt`, the year to file it under. Three Pillars starts in 1270 but has `fileAt: 1453`, so it comes after Fall of Constantinople, and its timeline bar still starts at 1270. The Age of Discovery starts in 1415 but has `fileAt: 1519`, so it follows The Reformation, as in the source chapter (Part B, then Part C). The American Revolution starts in 1651 but has `fileAt: 1763`, so it follows The Industrial Revolution (Chapter 3, then Chapter 4). The French Revolution starts with Louis XIV in 1643 but has `fileAt: 1789`, so it follows The American Revolution. The owner asked for the chapter `After_Nepolean.md` (Europe after Napoleon: the Congress of Vienna, Metternich, the alliances and the Age of Congresses) to be added to The French Revolution after its last slide, in date order: slides 37 to 45, before Quick recall. Their `data-src` names the file (`After_Nepolean §2A c`), since the story now draws on two chapters. The Holy Alliance paragraph is split: its founding in 1815 sits with the Quadruple Alliance, its end in 1825 after the Congress of Verona. The chapter file `Unification_Italy_Germany` has two parts, A (Italy) and B (Germany), each with its own introduction, summary and questions, so it became two stories, in that order; the chapter's closing comparisons of the two unifications, and of Cavour and Bismarck, end the Germany story. The lives of Mazzini, Garibaldi and Cavour, which the chapter gives as single paragraphs, are split by period (`SPLIT` in the slide data) so that each part sits with the years it describes. The First World War (`First_World_War.md`, one part) starts with the unifications and alliances of 1871 but has `fileAt: 1914`. Its causes are told period by period (1871, Bismarck's alliances, empires, the nationalities, the two camps, the arms race, then each crisis from 1905 to 1913), the war front by front in date order, and the chapter's analysis (why the Central Powers lost, total war) after the armistice, before the consequences and the legacy. The Russian Revolution and the Soviet Union (`Russian_Revolution.md`, Chapter 9, one part) starts with Kievan Rus' in the 800s but has `fileAt: 1917`, so it comes between The First World War (Chapter 8) and The League of Nations (Chapter 10). Its causes of revolution are told reign by reign (the Decembrists and Nicholas I, Alexander II, Alexander III, Russia about 1900, Lenin, Nicholas II and the parties, 1905, the war), then 1917 month by month, the civil war and Lenin's state, Stalin, Khrushchev, Brezhnev, Gorbachev, the revolutions of 1989 country by country and the end of the USSR; the chapter's reasons for the collapse follow, and its legacy of the revolution comes last, except its paragraph on the revolutions the Russian example inspired in 1918 and 1919, which sits with the Comintern. At 59 slides it is the longest story, so its progress steps have a 1px gap. The League of Nations (`League_of_Nations.md`, one part) starts with Kant in 1795 but has `fileAt: 1920`. Its early efforts run from Kant to the IPU and The Hague, then the plans of 1914 to 1918, the Covenant and the organs of the League, the disputes in date order (the successes and failures of the chapter interleaved by year), and the chapter's four reasons for failure after the last events, before the legacy. The chapter `Fascism_Nazism.md` (Chapter 12) has two parts, A (Fascism in Italy) and B (Nazism), each with its own introduction, summary and questions, so it became two stories, filed at 1922 and 1933 after The League of Nations. In Fascism in Italy the factors of 1919 to 1922 come before the growth of fascism, the list of reasons for its growth stays whole (its item k, on the divided opposition, has a slide of its own), and the fascist state is told measure by measure, then foreign policy, the war, the end and the verdict. In Nazism in Germany the Weimar chapter sections are reordered by date (the Spartacist paragraphs of the introduction and of the challenges sit together in January 1919; Versailles comes with the ‘democracy without democrats’ paragraphs), Hitler's youth in Vienna (from the racism section) sits with his early life, the sentence on the yellow star (1941) is split from the Nuremberg Laws paragraph and moved to the Holocaust slide, and the comparison of Fascism and Nazism ends the account of the Nazi state, before foreign policy. Both stories link to each other in their ‘How this story is told’ box. The Second World War (`Second_World_War.md`, Chapter 13, one part) starts with the peace of 1919 but has `fileAt: 1939`. Its causes, which the chapter gives by theme, are told by date: the peace, the League and power politics of the 1920s, the German economy, the first phase of appeasement (1924 to 1929), the Depression, then each aggression of the 1930s with the matching items of the economic causes and of the examples of appeasement (lists split across slides keep their letters with `start`), the Nazi persecution of the Jews before the war (the first paragraphs of the Holocaust section), Spain, the reasons for appeasement at 1937, Austria, the Sudeten crisis (with the nationalism section), Munich and 1939. The war follows in date order, with Japan's road to war and America before Pearl Harbor as two background slides before Pearl Harbor, the rest of the Holocaust section after Barbarossa, Stalingrad before El Alamein, the Nuremberg Trials with the cost of the war, and the consequences last.
-3. Build the story (below), test it on a laptop and a phone in light and dark mode, then **commit to `main` and push**. That has been the workflow so far. Open a pull request only if asked.
-4. Report briefly:
+3. **Previous year questions.** `pyq/` (gitignored, like `chapters/`) holds the owner's photos of questions from two earlier exam papers. From December 2026, every question that the slides covered so far are enough to answer gets a slide of its own straight after the first slide that makes it answerable, so that students see while they learn that the topic is examined. Check `pyq/` for every new story. The owner chose not to name the exam on the slides: each is headed just "Previous year question". Keep the question and its options in the exam's own words; the explanations are our own text. If a question needs a fact the slides lack, add it to the slide where it belongs. For Q56 (who suggested summoning the Estates General), the owner chose Necker, the answer many Indian textbooks give, so a note on The French Revolution's slide 10 says that Necker urged it, and the explanation adds that Lafayette had asked for it in 1787. Placed so far (December 2026):
+   - Three Pillars of the Renaissance: the written question on humanism, before Quick recall.
+   - The Reformation: Q55 after England.
+   - The Industrial Revolution: Q95 after Why Britain?; Q57 after The factory system.
+   - The American Revolution: Q54 after Features of the Constitution.
+   - The French Revolution: Q90 after The Sun King; Q56 after The spark; Q91 after The Bastille; the written question on Rousseau after The Terror.
+   - The First World War: Q99 after Two armed camps; Q58 after America enters.
+   - The League of Nations: Q96 (Versailles) after A League of victors; Q59 after A Covenant without teeth.
+   - The Russian Revolution: Q97 after The purges.
+   - Nazism in Germany: Q60 after The Führer; Q100 after Persecution.
+
+   Still waiting for a story that covers them:
+   - Q53 (Kant on the Enlightenment): `Role_of_Ideas.md`.
+   - Q98: the UN Charter at San Francisco.
+   - Apartheid, Morley–Minto, Simla 1945 and Partition.
+   - The written questions on the North-East, Security Council reform and terrorism.
+
+   The markup is described under "Previous year question slides" below. A one-off generator wrote these slides; like the map generators, it is not in the repo.
+4. Build the story (below), test it on a laptop and a phone in light and dark mode, then **commit to `main` and push**. That has been the workflow so far. Open a pull request only if asked.
+5. Report briefly:
    - what the slides are;
    - any facts in the storyline you corrected, and why;
+   - which previous year questions you placed, and which still wait for a story;
    - then ask for the next storyline.
 
 ## Building a story
@@ -134,7 +153,21 @@ The engine also handles:
 - the recall cards;
 - the links to the stories before and after;
 - chains: a `.pic.chain` holding a `.track` gets a Next button after the note (the engine adds it and keeps it in step with the track);
-- a note that starts blank is filled with the picture's title (`.figt`) and its instruction (`.xp`).
+- a note that starts blank is filled with the picture's title (`.figt`) and its instruction (`.xp`);
+- previous year question slides (`.slide.xq`, below): it gives them the label "Previous year question" in the progress steps and on the Next button, so a story's `names` list leaves them out; it marks their steps in the accent colour and wires up their answers.
+
+### Previous year question slides
+
+A `<section class="slide xq" id="pyq-a56" aria-label="Previous year question" data-src="pyq/<photo> Q56">` goes straight after the slide that makes the question answerable. It holds `.in` with:
+
+- `.hd`: `p.kick` "Previous year question" and `h2.say`, the question as set;
+- `.txt`: one `p.pql`, saying that the slides so far are enough to answer it;
+- `.pic`: `p.xp`, then `.pq[data-ans="D"][data-back="s2 s10"]`. Inside it, one `button.pqo.say[data-k="A"]` per option (`<b>A</b><span>text</span>`), then one hidden `.pqx[data-k="A"]` per option holding an `h3` and a `p` that say why it is right or wrong. After it comes `button.pqshow` ("Show the answer");
+- `.cap.note` with a short "Your answer" prompt.
+
+Tapping an option marks it Right or Wrong and puts its explanation in the note. "Show the answer" adds the right one's explanation and the first `p` of every other one. `data-back` lists the slide ids that teach the answer, and each becomes a "Learnt on: Slide n" button that jumps back there (`[data-go]`).
+
+A written question is a `.pq.essay` with no `data-ans`. It has one `button.pqo` per point of an answer (`data-k` 1, 2, …), each with its `.pqx`, and a hidden `.pqend` conclusion; `button.pqshow` ("Show all the points") lists every point.
 
 ### Pictures
 
@@ -171,6 +204,8 @@ The engine also handles:
 - Every slide that calls `G.dia` needs a diagram figure (`dl` in the slide data), and every slide that calls `G.map`, `G.rus` or `G.world` a map figure; a missing one throws and stops the deck.
 - In The French Revolution, a chain step drawn on the world frame returns `FW` as the last item of the array its `m()` gives. Put after the closing bracket, it becomes a property of the step instead, and the world view is drawn with the Europe coastline: slide 34's St Helena map showed this until December 2026.
 - On a phone a whole-Europe map is only about 360px wide. Labels collide there that look fine on a laptop. Check every map at 390px and prefer labelled tap points (`.hs.pill`) to a label plus a numbered tap point.
+- Every story from 6 on styles `.pyq`, `.pyq li` (italic) and `.pyq span` (muted) in its `style.css`, for the list of Civil Services questions (`ol.pyq`) that nine of them show on their recall slide. The previous year question slides are therefore `.slide.xq`, not `.pyq`.
+- Since question slides sit among the slides, a slide's place in the deck no longer matches its id (`#s12` can be the 13th slide). Tests and links must find slides by their order in `#deck` or by id, never by building `#s${i}`.
 
 ## Maps
 
@@ -193,6 +228,7 @@ Serve the repo root (for example `python3 -m http.server 8765`) and open `index.
 
 - **Viewports:** 1280×860 laptop and 390×844 phone, each in light and dark (`colorScheme`).
 - **Every slide:** click through each slide's controls in turn and take screenshots. Look at them: check labels for overlaps and clipping, and that the pictures read clearly.
+- **Previous year questions:** on each question slide, tap a wrong answer and then "Show the answer", and check that the slide before names it on its Next button and that each "Learnt on" button lands on the right slide.
 - **Errors:** collect `console` errors and `pageerror`s, and ignore Google Fonts failures when offline.
 - **Overflow:** `document.documentElement.scrollWidth` must equal the viewport width.
 - **Overlaps:** after each click, compare the bounding boxes of the visible labels, markers and tap points (the `.hs span`, not the 44px button) in each `.fig`, and flag any pair that overlaps or any label that pokes out of the picture. Take every element in the `.ov` overlay that holds text of its own (and every button in the `.pic`), not a list of label classes: the older stories use their own (`.city em`, `.tag7`, `.fnm`, `.mw`, `.side`, `.act`). Multiply the opacity of each element and its parents up to the figure: opacity is not inherited, so a label inside a faded-out group still reports 1 and shows up as a false overlap.

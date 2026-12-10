@@ -6,7 +6,9 @@
                                           names: short label per slide for the progress bar
                                           recall: [[question, answer], ...] for the #qa cards
    It expects the markup in stories/<name>/index.html: #steps, #deck > .slide, #back, #next,
-   #count, #nextName, optional #say, #qa, #revealAll, #restart and .tools. */
+   #count, #nextName, optional #say, #qa, #revealAll, #restart and .tools.
+   A previous year exam question is a <section class="slide xq"> placed after the slide that makes it
+   answerable; the engine labels it, marks its progress step and wires up its options (see below). */
 window.Story = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,6 +42,10 @@ window.Story = (() => {
 
   function start({ slug, names, recall } = {}) {
     const deck = $('#deck'), slides = $$('.slide', deck);
+    /* previous year exam questions (.slide.xq) sit among the slides; a story's names list only its own
+       slides, so each question slide gets its label here and the rest keep theirs */
+    const isQ = slides.map(s => s.classList.contains('xq'));
+    if (names && names.length !== slides.length) { let k = 0; names = slides.map((s, i) => isQ[i] ? 'Previous year question' : names[k++]); }
     names = names || slides.map(s => s.getAttribute('aria-label'));
 
     /* a note that starts blank says what the picture is (.figt) and what to do with it (.xp) */
@@ -115,9 +121,48 @@ window.Story = (() => {
         (list[at + 1] ? link(list[at + 1], 'Next story', 'go') : ''));
     }
 
+    /* previous year questions: each .pq holds one button.pqo per option (data-k = A, B, C, D) and one hidden
+       .pqx per option with its explanation (an h3, then a p); data-ans names the right one and data-back the
+       slides that teach it. Tapping an option marks it and explains it in the note; .pqshow gives the answer
+       and why the others are wrong. A written question (.pq.essay) has one button per point of an answer
+       (data-k = 1, 2, ...) and a .pqend conclusion; .pqshow lists every point. */
+    $$('.slide.xq', deck).forEach(sl => {
+      const pq = $('.pq', sl), cap = $('.cap.note', sl), show = $('.pqshow', sl);
+      if (!pq || !cap) return;
+      const essay = pq.classList.contains('essay'), xs = $$('.pqx', pq), ans = pq.dataset.ans;
+      const back = (pq.dataset.back || '').split(/\s+/).map(id => slides.findIndex(s => s.id === id)).filter(i => i >= 0)
+        .map(i => `<button class="pqback" type="button" data-go="${i}"><span aria-hidden="true">←</span> Slide ${i + 1}: ${names[i]}</button>`).join('');
+      const foot = back ? `<p class="pqbk"><b>Learnt on</b> ${back}</p>` : '';
+      const ex = k => $(`.pqx[data-k="${k}"]`, pq);
+      const mark = b => {
+        const ok = b.dataset.k === ans;
+        b.classList.add(ok ? 'ok' : 'no');
+        if (!$('.pqm', b)) b.insertAdjacentHTML('beforeend', `<i class="pqm">${ok ? 'Right' : 'Wrong'}</i>`);
+        return ok;
+      };
+      $$('.pqo', pq).forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.k;
+        if (essay) { b.classList.add('seen'); cap.innerHTML = `<span class="who">Point ${k} of ${xs.length}</span>${ex(k).innerHTML}${foot}`; return; }
+        const ok = mark(b);
+        cap.innerHTML = `<span class="who">Answer ${k}: ${ok ? 'right' : 'not this one'}</span>${ex(k).innerHTML}${foot}`;
+      }));
+      if (show) show.addEventListener('click', () => {
+        if (essay) {
+          $$('.pqo', pq).forEach(b => b.classList.add('seen'));
+          const all = xs.map(x => `<li><b>${$('h3', x).textContent}.</b> ${$('p', x).innerHTML}</li>`).join(''), end = $('.pqend', pq);
+          cap.innerHTML = `<span class="who">Points for your answer</span><ol class="pqrest">${all}</ol>${end ? end.innerHTML : ''}${foot}`;
+          return;
+        }
+        $$('.pqo', pq).forEach(b => { if (b.dataset.k === ans) mark(b); });
+        const rest = xs.filter(x => x.dataset.k !== ans).map(x => `<li><b>${x.dataset.k}</b> ${$('p', x).innerHTML}</li>`).join('');
+        cap.innerHTML = `<span class="who">The answer is ${ans}</span>${ex(ans).innerHTML}<h4>Why not the others</h4><ul class="pqrest">${rest}</ul>${foot}`;
+      });
+    });
+    deck.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+
     /* navigation */
     const steps = $('#steps');
-    steps.innerHTML = names.map((n, i) => `<button data-i="${i}"><span>${n}</span></button>`).join('');
+    steps.innerHTML = names.map((n, i) => `<button data-i="${i}"${isQ[i] ? ' class="xq"' : ''}><span>${n}</span></button>`).join('');
     let cur = 0;
     const fitHeight = () => { deck.style.height = slides[cur].offsetHeight + 'px'; };
     const ro = new ResizeObserver(fitHeight);

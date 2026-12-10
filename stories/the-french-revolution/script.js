@@ -468,12 +468,12 @@ const S=[
   p:'With the treasury close to bankruptcy, the minister Calonne asked an Assembly of Notables, in February 1787, to accept a new tax on all land, including the land of the nobles and the Church. They refused.',w:'Only the privileged could save the treasury, and they would not.',
   d:()=>paper(1000,560)+keg()+trail(1,1)+books+match+notables+`<path d="M120,470H940" stroke="#b9ae98" stroke-width="3"/>`,
   l:vb=>kegl(vb)+lbx(vb,[420,140],'the Notables: ‘No!’')+lbx(vb,[130,300],'bankruptcy','sm')},
- {lab:'1788',h:'The Estates General is called',ft:'1788: the king gives in',
-  p:'The nobles and the Parlement of Paris declared that only the Estates General could grant new taxes. In August 1788 the king gave in and called it for May 1789. In July a hailstorm had ruined the harvest round Paris, and the price of bread climbed all winter.',w:'The nobles hoped to control the Estates General; instead they opened the door to the Third Estate.',
+ {lab:'1788',h:'The Estates General is called',ft:'1788: the king gives in, and recalls Necker',
+  p:'The nobles and the Parlement of Paris declared that only the Estates General could grant new taxes. In August 1788 the king gave in: he promised to call it for May 1789, and recalled the popular Swiss banker Jacques Necker as finance minister. Necker urged the king to summon the Estates General, which had not met since 1614. In July a hailstorm had ruined the harvest round Paris, and the price of bread climbed all winter.',w:'The nobles hoped to control the Estates General; instead they opened the door to the Third Estate.',
   d:()=>paper(1000,560)+keg()+trail(1,3)+books+`<path d="M120,470H940" stroke="#b9ae98" stroke-width="3"/>`+sheet(240,170,1,true),
   l:vb=>kegl(vb)+lbx(vb,[240,270],'the summons, August 1788','sm')},
  {lab:'1789',yr:'Early 1789',h:'‘What is the Third Estate?’',ft:'Early 1789: the Third Estate claims to be the nation',
-  p:'The Third Estate was given as many deputies as the other two together. The Abbé Sieyès asked in a famous pamphlet: ‘What is the Third Estate? Everything. What has it been until now? Nothing. What does it ask? To become something.’ All over France people wrote lists of grievances for their deputies.',w:'The fire had reached the powder: the Estates General would meet on 5 May 1789.',
+  p:'On Necker’s advice, the Third Estate was given as many deputies as the other two together. The Abbé Sieyès asked in a famous pamphlet: ‘What is the Third Estate? Everything. What has it been until now? Nothing. What does it ask? To become something.’ All over France people wrote lists of grievances for their deputies.',w:'The fire had reached the powder: the Estates General would meet on 5 May 1789.',
   d:()=>paper(1000,560)+trail(1,5)+bang+`<path d="M120,470H940" stroke="#b9ae98" stroke-width="3"/>`,
   l:vb=>lbx(vb,[760,290],'1789','big')}];
 chain(sl,S,i=>G.dia(1000,560,S[i].d(),S[i].l));
