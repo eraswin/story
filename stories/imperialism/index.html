@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imperialism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portrait">
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>Imperialism</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="landW"></g>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#2a2620" stroke-width="2.2" opacity=".45"/></pattern>
+    <pattern id="hatchW" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#fff" stroke-width="2.6" opacity=".75"/></pattern>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" id="s1" aria-label="Introduction">
+ <div class="in">
+  <div class="hd"><p class="kick">Introduction · 1482 to 1999</p><h2 class="say">Imperialism: how a few countries came to rule the world</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg nat">National pride</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Intro">What imperialism is</h3>
+   <p class="say">Imperialism is the process by which a country seeks to extend its authority over other countries either by conquest or by establishing economic and political dominance. In this process weaker countries come under the political, economic and social dominance of the stronger countries. Imperialism is found expressed in one of the four forms – colony, protectorate, sphere of influence and economic imperialism.</p>
+   <ul class="forms" data-src="§Intro: the four forms">
+    <li class="say"><b>Colony:</b> A territory under the control of another country.</li>
+    <li class="say"><b>Protectorate:</b> A territory with its own government but under the control of another country.</li>
+    <li class="say"><b>Sphere of Influence:</b> A territory over which another country holds exclusive investment or trading rights.</li>
+    <li class="say"><b>Economic Imperialism:</b> An independent territory whose policies are regulated by multinational corporates and to a lesser extent by foreign governments.</li>
+   </ul>
+   <div class="howto">
+    <h3>How this story is told</h3>
+    <p>The story is told in the order things happened: the trading empires of Portugal, Spain, the Dutch, France and Britain from the 1480s; a century of calm; the race for colonies after 1870, when Africa was carved up in twenty years and South-East Asia, China and the Pacific were divided; the first colonies of the United States; and what came after 1914: mandates, new conquests by dictators, and the indirect control called neo-colonialism. Each slide tells the story first, then gives a picture to explore.</p>
+    <p>The same causes and forces come back again and again, so each slide is tagged with the ones at work, and a short box recalls what they mean there:</p>
+    <p class="tags"><span class="tg eco">Economy</span><span class="tg nat">National pride</span><span class="tg str">Strategy</span><span class="tg sup">Superiority</span><span class="tg mis">Mission</span><span class="tg tec">Technology</span><span class="tg res">Resistance</span></p>
+    <p>How Europe’s sailors first reached Asia and the Americas is told in <a href="../the-age-of-discovery/index.html">The Age of Discovery</a>, how factories came to need markets and raw materials in <a href="../the-industrial-revolution/index.html">The Industrial Revolution</a>, and how the rivalry for colonies helped to bring war in <a href="../the-first-world-war/index.html">The First World War</a>.</p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Colonies meant markets, raw materials and places to invest.</p>
+    <p><span class="tg nat">National pride</span> An empire was the mark of a great nation.</p>
+    <p><span class="tg str">Strategy</span> Ports, canals and buffer states guarded the routes to the richest colonies.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track1"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m1"><svg role="img" aria-label="A world map of 1914, with the lands held by Britain, France, Germany, Belgium, Portugal, Italy, Spain, the Netherlands, Russia, the United States and Japan coloured"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d1" hidden><svg role="img" aria-label="Diagrams of the four forms of imperialism: a colony, India under the British Crown; a protectorate, Morocco under France; a sphere of influence, China about 1900; and economic imperialism, Honduras and the American fruit companies"></svg><div class="ov"></div></div>
+   <p class="key" id="key1"></p>
+  </div>
+  <div class="cap note" id="cap1" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" aria-label="Trading empires">
+ <div class="in">
+  <div class="hd"><p class="kick">1482 to 1600 · the first stage</p><h2 class="say">The first stage: trading empires</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg mis">Mission</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A a ¶1, part 1">Mercantilism and trading empires</h3>
+   <p class="say">This was the first of the stages in the evolution of Imperialism. It extended from the end of the 15th century to the middle of the 18th century.</p>
+   <p class="say" data-src="§A a ¶2">The Age of Sail with its discovery of so far unknown lands had promoted trade in leaps and bounds. Spectacular growth in trans-Atlantic trade which increased eightfold between 1500 and 1550 was one such instance. Geographical discoveries and trade were followed by conquest of territories in America, Asia and Africa.</p>
+   <p class="say" data-src="§A a ¶3, part 1">During the early stages, Portugal and Spain established settlements in different parts of the world. Spain established huge empire in the Americas especially in South America. The Portuguese explored and established settlements on the west coast of Africa.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Gold, silver, spices and sugar: trade, not industry, drove the first empires.</p>
+    <p><span class="tg mis">Mission</span> Priests sailed with the soldiers, to make Christians of the peoples they conquered.</p>
+    <p><span class="tg str">Strategy</span> Forts on the coasts guarded the sea routes. Outside the Americas, few Europeans went far inland.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track2"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m2"><svg role="img" aria-label="Maps of the Portuguese route round Africa to India from 1482 to 1498, the Spanish and Portuguese Americas by 1600, and the silver route from Potosí and Mexico to Seville"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d2" hidden><svg role="img" aria-label="A chart: the Atlantic trade grew eightfold between 1500 and 1550"></svg><div class="ov"></div></div>
+   <p class="key" id="key2"></p>
+  </div>
+  <div class="cap note" id="cap2" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" aria-label="New rivals">
+ <div class="in">
+  <div class="hd"><p class="kick">1600 to 1700 · new rivals</p><h2 class="say">The Dutch, the French and the English join in</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A a ¶3, part 2">New rivals</h3>
+   <p class="say">Soon the Dutch, French and English entered in the fray. Dutch colonised lands in the Pacific and Indian Ocean such as Indonesia. The French exploration of North America led to establishment of French colonies there. Establishment of colonies met the European hunger for land, stimulated trade, facilitated emigration; and bullion from the Americas increased money supply in Europe.</p>
+   <h3 class="sec" data-src="§E Dutch">In Asia</h3>
+   <p class="say"><b>Dutch:</b> It controlled the Spice Islands now known as Indonesia.</p>
+   <p class="say" data-src="§E Portuguese"><b>Portuguese:</b> By the 19th century, Portugal lost most of their territories to the Dutch and the British and had to content with Goa in India, Macau in China and the East Timor.</p>
+   <h3 class="sec" data-src="§A a ¶4, part 2">At sea</h3>
+   <p class="say">Dutch monopoly on shipping ended with the emergence of Britain as a strong contender for naval supremacy.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Trading companies, the English East India Company (1600) and the Dutch one (1602), sought profit first, and ruled wherever their trade needed it.</p>
+    <p><span class="tg str">Strategy</span> Sea power decided who kept colonies: the Dutch took Portugal’s ports in Asia, then lost the lead at sea to Britain.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track3"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m3"><svg role="img" aria-label="Maps of the Dutch in the East Indies from 1602, New France in North America from 1608, English colonies and trading posts in America and India, and the three ports Portugal kept in Asia"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d3" hidden><svg role="img" aria-label="A diagram of the Anglo-Dutch wars of 1652 to 1674, in which Britain ended the Dutch lead at sea"></svg><div class="ov"></div></div>
+   <p class="key" id="key3"></p>
+  </div>
+  <div class="cap note" id="cap3" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" aria-label="Britain against France">
+ <div class="in">
+  <div class="hd"><p class="kick">1746 to 1763 · Britain against France</p><h2 class="say">Britain against France: India and North America</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A a ¶4, part 3">Britain wins the contest</h3>
+   <p class="say">Britain and France fought against each other for colonial supremacy which ended in British success as by 1763 Britain had taken Canada and the French lands east of the Mississippi, and France was left with only a few trading posts in India.</p>
+   <h3 class="sec" data-src="§E Britain, part 1">India</h3>
+   <p class="say"><b>Britain:</b> The British had started their conquest of India in 1757 with the Battle of Plassey. They also pre-empted efforts by the French to dominate India in a series of wars known as the Carnatic Wars.</p>
+   <p class="say" data-src="§A a ¶4, part 4">At the end, the British could claim, as their empire stretched across the globe, that ‘the sun never set on the British Empire’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Every war between Britain and France in Europe spread to their colonies, and Britain’s navy cut France off from hers.</p>
+    <p><span class="tg eco">Economy</span> The revenues of Bengal, won after Plassey, paid for more British conquests in India.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track4"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m4"><svg role="img" aria-label="Maps of the Carnatic Wars in South India, the Battle of Plassey in Bengal, the fall of French Canada, and Britain's empire in 1763"></svg><div class="ov"></div></div>
+   <p class="key" id="key4"></p>
+  </div>
+  <div class="cap note" id="cap4" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="A century of calm">
+ <div class="in">
+  <div class="hd"><p class="kick">1763 to 1850 · a century of calm</p><h2 class="say">A century of calm, and the Americas break free</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A a ¶1, part 2">After the first stage</h3>
+   <p class="say">For almost a century thereafter, a relative calm existed in imperial activities.</p>
+   <p class="say" data-src="§A a ¶4, part 1">In the first quarter of the 19th century, Portugal and Spain lost most of their colonies in the Americas.</p>
+   <h3 class="sec" data-src="§F ¶2, part 1">The Monroe Doctrine</h3>
+   <p class="say">In 1823, the US President James Monroe had issued a doctrine, the Monroe Doctrine, stating that any effort by European nations to take control of any independent state in North or South America would be viewed as ‘the manifestation of an unfriendly disposition towards the US’. It also declared that the United States would recognise and not interfere with existing European colonies nor meddle in the internal concerns of European countries. The objective of the Monroe Doctrine was to free the newly independent colonies of Latin America from European intervention and avoid situations which could make the ‘New World’ a battleground for the ‘Old World’ powers.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> With the Americas free and Napoleon beaten, the powers turned to Europe’s own affairs.</p>
+    <p><span class="tg eco">Economy</span> Britain found that it could trade with the new republics without ruling them.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track5"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m5"><svg role="img" aria-label="Maps of the United States in 1783 beside British Canada, and of Latin America in 1825, after Spain and Portugal lost their mainland colonies"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d5" hidden><svg role="img" aria-label="Diagrams of the Monroe Doctrine of 1823 and of Britain's trade without rule"></svg><div class="ov"></div></div>
+   <p class="key" id="key5"></p>
+  </div>
+  <div class="cap note" id="cap5" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" aria-label="Ports and settlers">
+ <div class="in">
+  <div class="hd"><p class="kick">1788 to 1842 · Britain in Asia and the Pacific</p><h2 class="say">Ports on the road to China, and lands for settlers</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§E Britain, part 3">Britain in Asia and the Pacific</h3>
+   <p class="say">In 1819, Britain also acquired Singapore en route to China and in 1842 obtained Hong Kong from China after the First Opium War. Malaya was another British colony in the region. In the Pacific, Britain acquired large tract of lands including Australia and New Zealand.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Singapore and Hong Kong were harbours on the sea road to China.</p>
+    <p><span class="tg eco">Economy</span> The Opium War was fought to keep China open to a profitable British trade.</p>
+    <p><span class="tg res">Resistance</span> In Australia and New Zealand, the peoples who already lived there lost most of their land to settlers.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track6"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m6"><svg role="img" aria-label="Maps of the British settlement of Australia in 1788, Singapore in 1819, New Zealand in 1840 and Hong Kong and the five treaty ports in 1842"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap6" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" aria-label="The Great Trek">
+ <div class="in">
+  <div class="hd"><p class="kick">1652 to 1854 · South Africa</p><h2 class="say">The Cape, and the Great Trek of the Boers</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶8, part 1">South Africa</h3>
+   <p class="say">A key British prize in Africa was South Africa. Here, the original settlers were the Dutch and their descendants known as the Boers – farmers and cattlemen (also known as Afrikaners). From their settlement at Cape Town, at the southern tip of Africa, the British expanded and forced the Boers to the north, in a migration called the Great Trek (1835–37). Here the Boers established independent republics – the Transvaal and the Orange Free State.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Britain took the Cape for its harbour, a halfway house on the sea route to India.</p>
+    <p><span class="tg res">Resistance</span> The Boers moved into lands held by the Zulu, the Ndebele and the Sotho, and fought them for it.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track7"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m7"><svg role="img" aria-label="Maps of South Africa: the Dutch station at the Cape in 1652, British rule from 1806, the routes of the Great Trek, and the Boer republics of the Transvaal and the Orange Free State in 1854"></svg><div class="ov"></div></div>
+   <p class="key" id="key7"></p>
+  </div>
+  <div class="cap note" id="cap7" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" aria-label="Explorers and missionaries">
+ <div class="in">
+  <div class="hd"><p class="kick">1841 to 1873 · explorers and missionaries</p><h2 class="say">Explorers and missionaries open up Africa</h2>
+   <p class="tags"><span class="tg mis">Mission</span><span class="tg sup">Superiority</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶3, part 1">Africa revealed</h3>
+   <p class="say">At the middle of the 19th century, some European explorers had exposed to the world the beauty, resources and potentials of Africa. Henceforth, a vast continent rich in resources and inhabited by hundreds of mutually fighting primitive tribal groups whose archaic weapons were no match to that of the Europeans appeared to be the most attractive space for imperial expansion.</p>
+   <p class="say" data-src="§D ¶4, part 1">The best known of the European explorers of Africa was a Scottish missionary David Livingstone, who ventured deep into Africa.</p>
+   <h3 class="sec" data-src="§C e">Missionary spirit</h3>
+   <p class="say">Spread of Christianity was also one of the objectives that drove Europe’s desire for colonies. The Christian missionaries wanted to ‘Civilise’ the non-Europeans by which they hoped to ‘Westernise’ them. Westernisation, they believed, would end many of the evils and superstitions such as child marriage and cannibalism among them. This ‘mission of civilising the natives’, they also argued, would liberate people from tyrannical rule and would provide them with a superior way of life. Many also genuinely believed that imperialism would combat famine, filth, slave trade and illiteracy in the colonies.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg mis">Mission</span> Missionaries often went first, and then asked their governments to follow and protect them.</p>
+    <p><span class="tg sup">Superiority</span> They judged African ways by European ones. ‘Mutually fighting tribal groups’ is how Europeans saw Africa; it also had large states, such as Asante, the Zulu kingdom, Buganda and Ethiopia.</p>
+    <p><span class="tg eco">Economy</span> Explorers’ reports of ivory, rubber, fertile land and navigable rivers drew traders after them.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track8"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m8"><svg role="img" aria-label="Maps of Livingstone's journey across Africa from 1853 to 1856, the search for the source of the Nile from 1858 to 1862, and Stanley's meeting with Livingstone at Ujiji in 1871"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d8" hidden><svg role="img" aria-label="A diagram of the civilising mission: a mission station with a church, a school and a clinic"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap8" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" aria-label="France and Russia in Asia">
+ <div class="in">
+  <div class="hd"><p class="kick">1856 to 1868 · France and Russia in Asia</p><h2 class="say">France reaches Vietnam; Russia, the Pacific and Central Asia</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§E France, part 1">France</h3>
+   <p class="say"><b>France:</b> Though France had established their commercial settlements in Asian region by the 17th century, it was only in 1850s that France started colonizing South-East Asia. In the Second Opium War (1856–60), France joined Britain against China and occupied Vietnam as an entry point to China.</p>
+   <h3 class="sec" data-src="§E Russia">Russia</h3>
+   <p class="say"><b>Russia:</b> Access to an ice-free port was a long cherished dream of Russian rulers. In the 19th century, Russian colonial ventures were aimed at securing this objective. With this aim, Russia tried to expand into two directions – towards south and to east. In the south, she occupied Tashkent (1865) and Samarkand (1868). In the east, by making use of internal troubles and external hostilities China faced in the 1850s, Russia secured territory in China up to the Amur River (1858). She also acquired territory further east along the Pacific coast up to the Korean boundary. Here Russia built a port – Vladivostok (meaning ‘Dominator of the East’) – and aimed at penetrating further into Manchuria which aim clashed with that of Japan’s colonial designs and led to the Russo-Japanese War.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Russia wanted a port that did not freeze; France wanted a back door into China.</p>
+    <p><span class="tg eco">Economy</span> China, torn by the Taiping Rebellion (1850 to 1864) and beaten by Britain and France, could not stop either of them.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track9"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m9"><svg role="img" aria-label="Maps of the Second Opium War, France's conquest of southern Vietnam, Russia's gains on the Amur in 1858 and on the Pacific coast in 1860, and its advance to Tashkent and Samarkand"></svg><div class="ov"></div></div>
+   <p class="key" id="key9"></p>
+  </div>
+  <div class="cap note" id="cap9" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" aria-label="Diamonds, a canal and gold">
+ <div class="in">
+  <div class="hd"><p class="kick">1867 to 1886 · Africa draws Europe in</p><h2 class="say">Diamonds, a canal and gold</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶3, part 2">Why Africa drew Europe in</h3>
+   <p class="say">Discoveries of diamonds and gold in South Africa in 1860s and 1880s strengthened European interest in Africa. European interest in Africa was further intensified after the construction of the Suez Canal in 1869.</p>
+   <p class="say" data-src="§D ¶8, part 2">The discovery of diamonds and gold in the Boer lands in the 1860s and 1880s brought many British prospectors to the region which increased the conflict between the two.</p>
+   <h3 class="sec" data-src="§D ¶7, part 2">Britain and the canal</h3>
+   <p class="say">Opening of the Suez Canal in 1869, which cut shipping time to India drastically, had aroused the British interest in Egypt, as ships could travel from the Mediterranean to the Red Sea and to the Indian Ocean.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Diamonds and then gold made South Africa the richest prize on the continent.</p>
+    <p><span class="tg str">Strategy</span> The canal turned Egypt into the gateway to India.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track10"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m10"><svg role="img" aria-label="Maps of the diamond fields at Kimberley, the sea routes from Britain to India round the Cape and through the Suez Canal, and the gold fields of the Witwatersrand"></svg><div class="ov"></div></div>
+   <p class="key" id="key10"></p>
+  </div>
+  <div class="cap note" id="cap10" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" aria-label="The New Imperialism">
+ <div class="in">
+  <div class="hd"><p class="kick">1870 to 1914 · the second stage</p><h2 class="say">The New Imperialism</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg nat">National pride</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A b ¶1, part 1">Industrial capitalism and the imperialism of free trade</h3>
+   <p class="say">In the second-half of the 19th century, with the spread of Industrial Revolution new powers emerged seeking a place in the colonial sun, accelerating the race for colonies. During this stage Italy, Germany, the United States, Russia and Japan emerged as newcomers among the imperialistic states. The spread of industrial capitalism meant need for more colonies as markets, as suppliers of raw materials and also as fields of investment and these powers competed each other to claim as much territory as possible for themselves.</p>
+   <h3 class="sec" data-src="§B ¶1, part 1">The Age of New Imperialism</h3>
+   <p class="say">The last-quarter of the 19th century was known as the Age of Imperialism, as during this period the Western powers were engaged in a struggle to extend their hegemony around the world. Protection of domestic markets and hunt for more profitable investments, markets and sources of raw materials were characteristics of the period.</p>
+   <p class="say" data-src="§B ¶2">This phase of imperialism is called as the New Imperialism to differentiate it from colonialism or Imperialism of the 15th–18th centuries. The New Imperialism began in the last-quarter of the 19th century and lasted to the 20th century.</p>
+   <p class="say" data-src="§B ¶3">The Early Imperialism, as seen earlier, was characterised by trading empires such as that of Portugal and Spain, and was connected with merchant capitalism, while the New Imperialism was associated with industrial capitalism. Hence, the New Imperialism coincided with the Second Industrial Revolution and, in turn, was one of the factors that drove Europeans to add lands to their control. Moreover, in New Imperialism the Europeans exerted substantial influence on the socio, economic and political life of the colonial people. It was also more intensive and expensive as it entailed substantial capital investment in mines, plantations, banks and in infrastructures in colonies. During the New Imperialism, the Europeans added one-fifth of the total land area of the globe to their overseas colonial possessions.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Factories needed markets and raw materials, and banks needed places to invest.</p>
+    <p><span class="tg nat">National pride</span> Newly united Italy and Germany wanted empires of their own.</p>
+    <p><span class="tg str">Strategy</span> Each power raced to claim land before a rival could.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track11"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m11"><svg role="img" aria-label="World maps of the five newcomer powers of the late 1800s, and of the lands added to empires between 1870 and 1914"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d11" hidden><svg role="img" aria-label="Diagrams of the Second Industrial Revolution's need for raw materials, and of the early and the new imperialism compared"></svg><div class="ov"></div></div>
+   <p class="key" id="key11"></p>
+  </div>
+  <div class="cap note" id="cap11" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" aria-label="National pride">
+ <div class="in">
+  <div class="hd"><p class="kick">1871 · the first cause</p><h2 class="say">National pride: ‘places in the sun’</h2>
+   <p class="tags"><span class="tg nat">National pride</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§C a">Causes of the New Imperialism: national pride</h3>
+   <p class="say">The 19th century was the age of nationalism and the European nations valued colonies as a measure of national greatness. The newly unified Italy and Germany too entered in the colonial race to win glory for their nations by acquiring ‘places in the sun’ and to enter in the ‘imperial club’. Newly acquired national unity had instilled a patriotic pride in the people of these two countries who wanted to upgrade their status as world powers. It was as if patriotism now acquired a new definition ‘from love of country into love of more countries’! For the French politicians, imperialism was a means to restore their lost prestige after the humiliation of defeat in the Franco-Prussian War of 1870–71. To the British, accelerated pace of industrialisation and search for colonies by Germany and France appeared as a threat to its leadership in world markets. Moreover by 1871, the boundaries of the European nations had been set and any expansion within Europe meant war with others. Hence, overseas expansion was the only way out for these countries to increase wealth, power and influence.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg nat">National pride</span> Colonies were counted like medals: the more a nation held, the greater it seemed.</p>
+    <p><span class="tg str">Strategy</span> Inside Europe every border was guarded, so the powers competed where it seemed safer: overseas.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track12"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d12"><svg role="img" aria-label="Diagrams of national pride as a cause of imperialism: Italy and Germany unified, France defeated in 1871, Britain's falling share of the world's industry, and Europe's fixed borders"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap12" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" aria-label="Markets and raw materials">
+ <div class="in">
+  <div class="hd"><p class="kick">1873 · the second cause</p><h2 class="say">Markets, raw materials and capital</h2>
+   <p class="tags"><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§C b ¶1">Economic factors</h3>
+   <p class="say">Major economic incentives of imperialism were markets, raw materials, cheap labour and avenues for investment. High rate of industrial production necessitated new and wider markets, but erection of high protective tariff walls (taxes on imports) by the leading industrialised European nations except Great Britain, compelled other nations to search vigorously for colonies as ‘sheltered markets’, as safe and best kind of markets. Colonies were also seen as the best field for investment of surplus capital. Deep economic depression in Europe that began in 1873 too was a factor in intensifying the competition for colonies as overseas markets.</p>
+   <p class="say" data-src="§C b ¶2, part 1">Further, many colonies were rich in minerals and metals. For example, Africa was rich in mineral resources. The Belgian Congo had huge deposit of copper and tin, while South Africa was rich in gold and diamonds.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Falling prices, closed markets and idle capital all pointed the same way: overseas.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track13"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m13"><svg role="img" aria-label="A map of Africa's raw materials: copper and tin in the Congo, gold and diamonds in South Africa, rubber, palm oil, cocoa and cotton"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d13" hidden><svg role="img" aria-label="Charts of falling prices after 1873, of tariff walls round Germany, France and the United States, and of money invested abroad by 1914"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap13" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" aria-label="Superiority">
+ <div class="in">
+  <div class="hd"><p class="kick">1859 to 1899 · the third cause</p><h2 class="say">‘Survival of the fittest’: a belief in European superiority</h2>
+   <p class="tags"><span class="tg sup">Superiority</span><span class="tg mis">Mission</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§C d ¶1">Belief in European superiority</h3>
+   <p class="say">Imperialist drive was also fuelled by Europeans’ belief in their racial supremacy. For many Europeans, imperialism was an expression of the basic nature of human beings and a part of natural struggle for survival. They argued that it is natural for people endowed with superior qualities to rule inferiors. Under this notion, which was a reflection of Social Darwinism, many Europeans believed that it was their duty and right to extend their culture and achievements to other parts of the world.</p>
+   <p class="say" data-src="§C d ¶2">Cecil Rhodes (1853–1902), responsible for acquiring large territory for Britain in Africa, for example, declared that ‘I contend that we are the finest race in the world and that the more of the world we inhabit the better it is for the human race’. The Scottish missionary David Livingstone who believed that European colonisation would put an end to African slave trade and the English poet Rudyard Kipling who believed in Europeans’ mission to civilise the ‘barbaric’ Afro-Asians provided legitimacy to imperialism. In this context, imperialism could also be seen as something more than political aim or official policy.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sup">Superiority</span> A false science of race made conquest look natural, even right.</p>
+    <p><span class="tg mis">Mission</span> The same belief gave rulers a duty: to ‘civilise’ the peoples they ruled.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track14"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d14"><svg role="img" aria-label="Diagrams of Social Darwinism, Rhodes's Confession of Faith of 1877, Kipling's poem The White Man's Burden of 1899, and empire in newspapers, schools and shows"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap14" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" aria-label="Africa in 1880">
+ <div class="in">
+  <div class="hd"><p class="kick">1880 · the Scramble for Africa</p><h2 class="say">Africa in 1880: the last continent</h2>
+   <p class="tags"><span class="tg res">Resistance</span><span class="tg tec">Technology</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶1">The Scramble for Africa</h3>
+   <p class="say">Africa was the last continent to be carved up by the European powers. Though the Europeans had established contact with Africa as early as the 15th century, they had not been able to penetrate into Africa for long. Powerful African armies, wild diseases such as malaria and rivers that were difficult to navigate were some of the hurdles before the European expansion in Africa. Even as late as 1880 the Europeans could control only 10% of the African lands, mainly on the coast. Africa was the ‘Dark Continent’, a terra incognita to the Europeans even at that point of time.</p>
+   <p class="say" data-src="§D ¶2">Africa was the Dark Continent to the Europeans not because of the skin colour of its inhabitants but as a land of mystery and for its inhospitable terrain. It was also considered as the ‘White man’s grave’ for a variety of diseases such as malaria prevalent there.</p>
+   <p class="say" data-src="§D ¶3, part 3">By the end of the century the whole continent had been parcelled out by the Europeans. This rapid colonisation of Africa within a short period of the last twenty years of the 19th century is known as the ‘Scramble for Africa’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg res">Resistance</span> Strong African states kept Europeans on the coast for four hundred years.</p>
+    <p><span class="tg tec">Technology</span> What changed after 1880 was not Africa but Europe’s guns, steamboats and medicines.</p>
+    <p><span class="tg str">Strategy</span> Once one power moved inland, the others hurried to claim land before it was gone.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track15"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m15"><svg role="img" aria-label="Maps of Africa in 1880, with European footholds mainly on the coasts, and in 1914, when all of it but Liberia and Ethiopia was ruled by Europeans"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d15" hidden><svg role="img" aria-label="A diagram of the three barriers: African armies, malaria and rivers broken by rapids"></svg><div class="ov"></div></div>
+   <p class="key" id="key15"></p>
+  </div>
+  <div class="cap note" id="cap15" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" aria-label="Egypt and Afghanistan">
+ <div class="in">
+  <div class="hd"><p class="kick">1839 to 1882 · the fourth cause</p><h2 class="say">Bases and buffers: Afghanistan and Egypt</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§C c">Strategic competition</h3>
+   <p class="say">Side-by-side of nation-building, the European powers also were keen on preserving a balance of power in Europe. Britain and France had been long-time rivals in Europe and with the entry of united Italy and Germany into the struggle for power and influence, it became essential for these two countries to protect and enlarge their strategic possessions. Imperial powers were also keen to obtain bases, buffer states, natural frontiers and communication lines to ensure protection of their countries’ interests. Establishment of a protectorate over Afghanistan in the 1880s against Russian expansion into India and another protectorate over Egypt to protect the control of the Suez Canal were two examples of the steps taken by Britain with strategic aims.</p>
+   <h3 class="sec" data-src="§D Great Game, part 1">The Great Game in Asia</h3>
+   <p class="say">It refers to the intense rivalry between Britain and Russia from 1830 to 1907 for the control of Central and South Asia. Russia’s expansion into Central Asia was a threat to the British-India, which was the ‘jewel in the crown’ of the British Empire. To secure this ‘jewel’ Britain invaded Afghanistan twice in the 19th century, aiming to establish a friendly regime in Kabul.</p>
+   <h3 class="sec" data-src="§D ¶7, part 3">Egypt</h3>
+   <p class="say">By making use of bankruptcy of Egyptian ruler and rebellion as excuses the British purchased the Egyptian ruler’s shares in the canal (1875) and established a protectorate over Egypt in 1882.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Afghanistan was a buffer to keep Russia away from India; Egypt guarded the canal on the way there.</p>
+    <p><span class="tg eco">Economy</span> Egypt’s ruler had borrowed heavily from European banks. His debts gave Britain and France the excuse to step in.</p>
+    <p><span class="tg res">Resistance</span> The Afghans drove out a British army in 1842, and Egyptian officers rose against foreign control in 1881 and 1882.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track16"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m16"><svg role="img" aria-label="Maps of the two British invasions of Afghanistan, in 1839 and 1878, and of the British occupation of Egypt in 1882"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d16" hidden><svg role="img" aria-label="A diagram of Britain buying the Egyptian ruler's shares in the Suez Canal in 1875"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap16" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" aria-label="The Congo and Berlin">
+ <div class="in">
+  <div class="hd"><p class="kick">1874 to 1885 · the Congo and the Berlin Conference</p><h2 class="say">Leopold’s Congo, and the rules of the Berlin Conference</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span><span class="tg nat">National pride</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶4, part 2">The Congo</h3>
+   <p class="say">Next, Henry Stanley, a British-American journalist, traced the course of the River Congo, and was then commissioned by the Belgian king Leopold II. Between 1879 and 1882, Stanley signed treaties with some five hundred chieftains of the Congo basin, giving Leopold the control of these lands. This colony, the Congo Free State, later became known as Belgian Congo and was 80 times larger than Belgium.</p>
+   <h3 class="sec" data-src="§D ¶5">The Berlin Conference</h3>
+   <p class="say">Acquisition of a huge African territory by a European rival alarmed other countries of Europe. The French responded to Leopold’s action by establishing a protectorate on the north bank of the Congo. Now, no European power wanted to be left out of the race and the struggle for Africa became intense. To prevent a conflict between themselves, the European powers convened a conference in 1884–85, to lay down rules for partition of Africa. This conference, known as the Berlin Conference or the West African Conference, was held in Berlin. Attended by most European nations and the United States, the Conference laid down rules for division of Africa. The conference established the rule that, if any European country had to claim a territory, it first had to establish ‘effective control’ over that area and had to notify other nations of its claims. It also provided for free passage to all ships on the Niger and Congo rivers. The Conference also recognized the establishment of the Congo Free State under Leopold II.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Leopold wanted the Congo’s ivory and, later, its rubber: it was his own property, not Belgium’s.</p>
+    <p><span class="tg str">Strategy</span> The powers agreed on rules so that they would not fight each other over Africa.</p>
+    <p><span class="tg nat">National pride</span> No power wanted to be left out. No African was invited to the conference.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track17"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m17"><svg role="img" aria-label="Maps of Stanley's journey down the Congo from 1874 to 1877, Leopold's Congo, eighty times the size of Belgium, and the French protectorate on the north bank in 1880"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d17" hidden><svg role="img" aria-label="A diagram of the Berlin Conference of 1884 to 1885: fourteen states round a table and no African, and the three rules it laid down"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap17" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" aria-label="Germany and Italy join in">
+ <div class="in">
+  <div class="hd"><p class="kick">1884 to 1896 · the Scramble</p><h2 class="say">A mad scramble: Germany and Italy join in</h2>
+   <p class="tags"><span class="tg nat">National pride</span><span class="tg str">Strategy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶6, part 1">The Scramble</h3>
+   <p class="say">The conference set off a mad scramble for territory in Africa and in the rush, the Europeans ignored both natural and cultural boundaries while claiming territories. In the process, the Europeans rooted out native customs, suppressed rebellions and confiscated tribal lands.</p>
+   <h3 class="sec" data-src="§D ¶9, part 4">Germany</h3>
+   <p class="say">Germany was the last entrant in the African Scramble but within six years (1884–90) established colonies in German East Africa (Rwanda, Burundi and Tanzania), Togoland, Cameroon and German South West Africa (Namibia).</p>
+   <h3 class="sec" data-src="§D ¶9, part 2">Italy</h3>
+   <p class="say">Italy began its imperial designs in Africa by seizing Eritrea on the Red Sea between 1882 and 1885. Next it conquered Somaliland and to link these two possessions attacked Abyssinia, but met with defeat at Adowa in 1896.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg nat">National pride</span> Germany and Italy, united only in 1871 and 1870, wanted colonies to show they were great powers.</p>
+    <p><span class="tg str">Strategy</span> Borders were drawn in Europe, often with a ruler, across lands no European had seen.</p>
+    <p><span class="tg res">Resistance</span> Ethiopia, united under one emperor and armed with modern rifles, beat a European army.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track18"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m18"><svg role="img" aria-label="Maps of Germany's four African colonies of 1884 to 1890, of borders drawn as straight lines, of Italy on the Red Sea, and of the Battle of Adowa in 1896"></svg><div class="ov"></div></div>
+   <p class="key" id="key18"></p>
+  </div>
+  <div class="cap note" id="cap18" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" aria-label="Tools of empire">
+ <div class="in">
+  <div class="hd"><p class="kick">1850s to 1898 · why the Europeans won</p><h2 class="say">Guns, steamships, cables and quinine</h2>
+   <p class="tags"><span class="tg tec">Technology</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D a ¶1">Factors favourable to the Europeans</h3>
+   <p class="say">The achievements of Europeans, in the field of science and technology, were one of the significant factors that facilitated European imperialism in Africa. In this context, developments in military technology were crucial. Shift from muzzle-loading rifles to breechloaders and the invention of the world’s first fully automatic machine gun in 1884 were notable. This gun known as the Maxim gun could fire eleven bullets a second and placed the Europeans much ahead of the Africans who had to depend on primitive weapons. Metal-hulled steamships allowed faster and cheaper transportation of bulk cargos such as crops and heavy ores. Steamboats enabled Europeans to navigate African rivers for deep penetration, while railroads and cables speeded up transport and communication within the colony and also between the colony and the empire. Laying of submarine cables had brought Europe and Africa closer and by 1885 London and South Africa had been linked. Developments in medicine, such as the use of ‘quinine’, an effective prophylactic against malaria provided protection to the Europeans from dreaded diseases prevalent in the colonies.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg tec">Technology</span> In twenty years, Europe’s new tools broke all three barriers: armies, disease and distance.</p>
+    <p><span class="tg res">Resistance</span> Courage could not stand against the machine gun.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track19"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d19"><svg role="img" aria-label="Diagrams of the tools of empire: the breech-loading rifle and the Maxim gun, the steamship and the river steamboat, the railway and the telegraph cable, and quinine against malaria"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap19" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20" aria-label="Burma and Indochina">
+ <div class="in">
+  <div class="hd"><p class="kick">1824 to 1899 · India’s frontiers and Indochina</p><h2 class="say">Guarding India’s frontiers; France builds Indochina</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§E Britain, part 2">Guarding India</h3>
+   <p class="say">Securing this prized possession from other imperial powers had been of concern to Britain. To this end Britain secured India’s frontiers by acquiring Burma in the east and Baluchistan in the west.</p>
+   <h3 class="sec" data-src="§E France, part 2">French Indochina</h3>
+   <p class="say">After another war with China, France established a protectorate over Annam and Tonkin in 1885. In 1887, they established the Union of Indo-China comprising Vietnam and Cambodia to which was added Laos in 1899.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Each power’s move set off the other’s: France in Tonkin, then Britain in Upper Burma, with Siam left between them as a buffer.</p>
+    <p><span class="tg eco">Economy</span> Burma’s teak and rice, and the hope of a route into China’s south-west, made the frontier worth having.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track20"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m20"><svg role="img" aria-label="Maps of Baluchistan and the road to Kandahar, of Burma taken in three wars in 1826, 1852 and 1885, and of French Indochina from 1885 to 1899, with Siam left as a buffer"></svg><div class="ov"></div></div>
+   <p class="key" id="key20"></p>
+  </div>
+  <div class="cap note" id="cap20" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" id="s21" aria-label="From Cairo to the Cape">
+ <div class="in">
+  <div class="hd"><p class="kick">1881 to 1898 · Britain in Africa</p><h2 class="say">From Cairo to the Cape</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶7, part 1">Britain gains the most</h3>
+   <p class="say">In the ‘Scramble for Africa’, Britain gained the most.</p>
+   <p class="say" data-src="§D ¶7, part 4">From Egypt, the British expanded south into Sudan, supposedly to suppress a holy war against the British, by the Sudanese under Mahdi Mohammed Ahmed, leader of a sect of dervishes. British also acquired British East Africa (Kenya and Uganda) which extended her territory from the Mediterranean to the Indian Ocean.</p>
+   <div class="box" data-src="§C d box: Cecil Rhodes">
+    <h3>Cecil Rhodes</h3>
+    <p class="say">Cecil Rhodes was an Englishman settled in South Africa. He had made a fortune in diamond and gold mining in Africa and became one of the richest men on earth. He was responsible for founding Rhodesia, a vast territory in Africa for Britain, a factor behind the Boer war and Prime Minister of Cape Colony during 1890–96. Rhodes almost single-handedly acquired for Britain some 4,50,000 square miles territory in Africa. He also established Rhodes scholarship to enable students primarily from the former British colonies to study at Oxford University.</p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Rhodes dreamt of British land, and a railway, from Cairo to the Cape. France dreamt of a belt from Dakar to Djibouti. The two lines crossed at Fashoda.</p>
+    <p><span class="tg eco">Economy</span> Rhodes paid for his conquests with the profits of his mines, through a company with a royal charter.</p>
+    <p><span class="tg res">Resistance</span> The Mahdi’s state held the Sudan for thirteen years, until the Maxim guns of 1898.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track21"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m21"><svg role="img" aria-label="Maps of the Mahdi's rising in the Sudan from 1881 to 1885, British East Africa from 1888 to 1895, Rhodesia from 1889, and the battle of Omdurman and the meeting at Fashoda in 1898"></svg><div class="ov"></div></div>
+   <p class="key" id="key21"></p>
+  </div>
+  <div class="cap note" id="cap21" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" id="s22" aria-label="The United States looks outward">
+ <div class="in">
+  <div class="hd"><p class="kick">1881 to 1898 · the United States</p><h2 class="say">The United States looks outward</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg sup">Superiority</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§F ¶1">New Imperialism in Latin America</h3>
+   <p class="say">With the emergence of the United States as an industrial nation, it was imperative for the American businessmen to look for sources of raw materials and new markets. Many Americans also believed in the racial and cultural superiority of the Anglo-Saxon, and it was their duty to spread the light of civilisation to the ‘backward’ peoples of the world. The United States entered in the imperial race in the latter-half of the 19th century by abandoning its century long commitment to isolationism. Initially the American focus was in Latin America and the islands in the Pacific.</p>
+   <p class="say" data-src="§F ¶2, part 2">In the 1880s, the US Secretary of state James G. Blaine formulated the ‘Big Brother’ policy which was an extension of the Monroe Doctrine. The Big Brother policy aimed at rallying Latin American nations behind the US leadership and to open their markets to US business.</p>
+   <h3 class="sec" data-src="§F Hawaii">Hawaii</h3>
+   <p class="say">In 1893, the American settlers who controlled the Hawaii’s sugar-based economy overthrew the Hawaiian queen and, in 1894, established the Republic of Hawaii. In 1898, Hawaii was annexed as a territory of the United States. It was granted statehood as the 50th state of the United States in 1959.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> America’s farms and factories made more than Americans could buy.</p>
+    <p><span class="tg sup">Superiority</span> The same belief in race that drove Europe drove many Americans.</p>
+    <p><span class="tg str">Strategy</span> A navy needs coaling stations: Hawaii lay halfway across the Pacific.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track22"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m22"><svg role="img" aria-label="Maps of the Pan-American Conference of 1889 and of Hawaii, halfway across the Pacific, overthrown in 1893 and annexed in 1898"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d22" hidden><svg role="img" aria-label="A chart of steel made in the United States and Britain in 1870 and 1900"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap22" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" id="s23" aria-label="War with Spain">
+ <div class="in">
+  <div class="hd"><p class="kick">1895 to 1934 · Cuba and the Philippines</p><h2 class="say">1898: war with Spain</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg sup">Superiority</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§F ¶3">Cuba, Puerto Rico, Guam and the Philippines</h3>
+   <p class="say">Cuba in the Caribbean was a colony of Spain. By making use of Cubans’ rebellion against Spain – the Cuban War of Independence – the United States declared war against Spain in 1898 apparently to protect the Americans living in Cuba. Spain was defeated and by the Treaty of Paris (1898) Spain handed over the control over Cuba and ownership of Spanish colonies of Puerto Rico, Guam and the Philippine islands to the United States. Though American forces withdrew from Cuba in 1902, the Cuban government had to agree to incorporate eight conditions as laid out in the Platt Amendment in the Cuban Constitution.</p>
+   <div class="box" data-src="§F box: Platt Amendment">
+    <h3>Platt Amendment</h3>
+    <p class="say">These were conditions passed by the US Senate in 1901, for withdrawal of American troops from Cuba and to regulate its relations with Cuba. It permitted the United States to oversee Cuba’s international relations, economy and internal affairs apart from granting the United States the right to establish a naval base at Guantanamo Bay on Cuba’s southeastern coast. Cuba incorporated the Platt Amendments in its 1901 constitution and the United States withdrew from Cuba in 1902 leading to the establishment of the Republic of Cuba. In 1934, American President F.D. Roosevelt as part of his ‘Good Neighbour Policy’ abrogated these provisions except that of the naval base.</p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> In four months the United States gained bases across the Caribbean and the Pacific.</p>
+    <p><span class="tg sup">Superiority</span> Kipling wrote ‘The White Man’s Burden’ in 1899 to urge the Americans to keep the Philippines.</p>
+    <p><span class="tg res">Resistance</span> The Filipinos had fought Spain for their freedom. They fought the Americans next.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track23"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m23"><svg role="img" aria-label="Maps of the war of 1898 in Cuba and the Philippines, the lands Spain gave up by the Treaty of Paris, and the naval base at Guantanamo Bay"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d23" hidden><svg role="img" aria-label="A diagram of the Platt Amendment: Cuba's constitution of 1901 with American conditions, until 1934"></svg><div class="ov"></div></div>
+   <p class="key" id="key23"></p>
+  </div>
+  <div class="cap note" id="cap23" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" id="s24" aria-label="China and Japan">
+ <div class="in">
+  <div class="hd"><p class="kick">1894 to 1914 · Imperialism in Asia</p><h2 class="say">China is carved into spheres; Japan defeats Russia</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§E ¶1">Imperialism in Asia</h3>
+   <p class="say">The European countries colonised most of Asia except Japan and Thailand. China escaped being colonised but had been forced to grant ports and trading rights to European powers, Japan and to the United States.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> In its sphere each power claimed the right to build railways, open mines and lend money.</p>
+    <p><span class="tg str">Strategy</span> Russia and Japan both wanted Manchuria and Korea, and went to war over them.</p>
+    <p><span class="tg res">Resistance</span> The Boxers rose against the foreigners in 1900; Japan, by copying the West, became an imperial power itself.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track24"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m24"><svg role="img" aria-label="Maps of Japan's war with China in 1894 and 1895, the spheres of influence in China in 1898, the Boxer Rising, the Russo-Japanese War of 1904 and 1905, and Asia in 1914"></svg><div class="ov"></div></div>
+   <p class="key" id="key24"></p>
+  </div>
+  <div class="cap note" id="cap24" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" id="s25" aria-label="The Boer War">
+ <div class="in">
+  <div class="hd"><p class="kick">1895 to 1902 · South Africa</p><h2 class="say">The Anglo-Boer War</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶8, part 3">The Anglo-Boer War</h3>
+   <p class="say">A full-scale war, known as the Anglo-Boer War, broke out in 1899 and ended in 1902 with the defeat of the Boers. The brutalities resorted to by the British during the war such as the scorched earth policy of burning crops and assets and establishment of concentration camps for imprisoning wives and children of Boer fighters turned the British public opinion against imperialism and diminished the British stature internationally.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> The richest gold field in the world lay in the Transvaal, in Boer hands.</p>
+    <p><span class="tg str">Strategy</span> Britain wanted one South Africa under its flag, with no rival on the road to India.</p>
+    <p><span class="tg res">Resistance</span> Small bands of Boer horsemen held off the largest army Britain had ever sent overseas for two years.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track25"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m25"><svg role="img" aria-label="Maps of the Jameson Raid of 1895 and of the sieges of Kimberley, Mafeking and Ladysmith in 1899 and 1900"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d25" hidden><svg role="img" aria-label="Diagrams of the scorched earth policy and the concentration camps, and of the peace of 1902"></svg><div class="ov"></div></div>
+   <p class="key" id="key25"></p>
+  </div>
+  <div class="cap note" id="cap25" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" id="s26" aria-label="Finance capitalism">
+ <div class="in">
+  <div class="hd"><p class="kick">About 1880 to 1916 · the third stage</p><h2 class="say">Finance capitalism: the banks take the lead</h2>
+   <p class="tags"><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A c">Imperialism under finance capitalism</h3>
+   <p class="say">During this stage, the industrial capitalism was not replaced by financial capitalism but was superimposed on it. Accumulation of capital as a result of developments in trade and industry gave birth to trusts and cartels. Indirect control, especially, financial control was the hallmark of imperialism at this phase.</p>
+   <h3 class="sec" data-src="§C b ¶3">Its critics</h3>
+   <p class="say">This economic motive behind imperialism in which a small section of extremely rich and influential capitalist class in Europe were beneficiaries has forced some scholars to term imperialism as ‘a depraved choice of national life’.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Banks lent to weak governments, and then made them obey: control without conquest.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track26"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d26"><svg role="img" aria-label="Diagrams of trusts and cartels, of control through loans, and of the books of Hobson in 1902 and Lenin in 1916"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap26" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" id="s27" aria-label="The Panama Canal">
+ <div class="in">
+  <div class="hd"><p class="kick">1898 to 1999 · the Panama Canal</p><h2 class="say">A canal between the oceans</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span><span class="tg tec">Technology</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§F Panama">The Panama Canal</h3>
+   <p class="say">Another expression of American imperialism in Latin America was the construction of the Panama Canal. The war with Spain had demonstrated the need to move the naval forces quickly between the east and west coasts. As there was no air power at that time, supremacy in the world meant ability to control oceans and constructing this canal was a geopolitical strategy to make the United States a dominant power in the world. A passage from the Atlantic to the Pacific, doing away the need to travel around the South America, was also good for trade. Panama region was part of Colombia but Colombia was unwilling to yield to the US demand. Now the Americans instigated the Panamanians to rebel against Colombia leading to the creation of the Republic of Panama in 1903. With the new government the United States signed a treaty to construct the canal which was completed in 1914.</p>
+   <div class="box" data-src="§F box: Panama Canal">
+    <h3>Panama Canal</h3>
+    <p class="say">It is an 82-km artificial lock-type waterway connecting the Atlantic and the Pacific Oceans through the Isthmus of Panama. The United States started its construction in 1904 after signing an agreement in this regard with the newly declared Republic of Panama and completed it in 1914. The canal symbolised technological prowess and economic might of the United States and is considered as ‘one of the seven wonders of the modern world’. Though under the control of the United States till 1999, the canal is now administered by the Panama Canal Authority, under the government of Panama.</p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> One fleet could now guard both coasts of the United States.</p>
+    <p><span class="tg eco">Economy</span> The sea route from New York to San Francisco became less than half as long.</p>
+    <p><span class="tg tec">Technology</span> Locks, dams and the defeat of yellow fever made possible what France had failed to do in the 1880s.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track27"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m27"><svg role="img" aria-label="Maps of the voyage of the battleship Oregon round South America in 1898, Panama's break from Colombia in 1903, the canal and its zone, and the sea routes from New York to San Francisco before and after 1914"></svg><div class="ov"></div></div>
+   <p class="key" id="key27"></p>
+  </div>
+  <div class="cap note" id="cap27" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" id="s28" aria-label="Africa resists">
+ <div class="in">
+  <div class="hd"><p class="kick">1888 to 1908 · resistance</p><h2 class="say">A divided Africa resists</h2>
+   <p class="tags"><span class="tg res">Resistance</span><span class="tg tec">Technology</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D a ¶2">Africa divided</h3>
+   <p class="say">On the other end, Africa had been a divided continent with various groups fighting each other. This factor enabled Europeans to play-off various ethno-linguistic and religious groups against one another. It was also important to note that state organisation was virtually non-existent in most parts of Africa. Natural disasters too were significant factor in European success in colonisation of Africa. For example, a serious drought hit large parts of Africa in 1895 resulting in the death of huge number of people and animals. During such crises the indigenous people were unable to fight while it was easy for the Europeans to conquer. In spite of such drawbacks, the Europeans’ attempt to colonise their land had been tightly contested by the Africans. Herero Wars and Dervish resistance were some examples in this context. But being a fight between un-equals the Africans were bound to fail, and even in failures they wrote glorious chapters of resistance.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg res">Resistance</span> Almost everywhere Africans fought back: Africa was conquered, not simply occupied.</p>
+    <p><span class="tg tec">Technology</span> Machine guns and the telegraph decided the wars; famine and cattle plague weakened the defenders first.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track28"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m28"><svg role="img" aria-label="Maps of the cattle plague and drought of the 1890s, the dervish states of the Sudan and Somaliland, and the Herero and Nama wars in German South West Africa from 1904 to 1908"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d28" hidden><svg role="img" aria-label="A diagram of divide and rule: a European power allied with one African state against its rival"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap28" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" id="s29" aria-label="Two armed blocs">
+ <div class="in">
+  <div class="hd"><p class="kick">1904 to 1914 · rivalry and alliances</p><h2 class="say">The Great Game ends, and Europe splits into two camps</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D Great Game, part 2">The end of the Great Game</h3>
+   <p class="say">The Game ended with the Anglo-Russian Convention of 1907. The Convention provided for division of Persia into three zones – north controlled by Russia, south controlled by Britain and an independent central zone. It also declared Afghanistan as a protectorate of Britain and non-interference in internal affairs of Tibet by both the countries.</p>
+   <h3 class="sec" data-src="§A b ¶1, part 2">Two armed blocs</h3>
+   <p class="say">A natural corollary of this imperialistic rivalry was the division of Europe into two armed blocs leading to World War I.</p>
+   <p class="say" data-src="§B ¶1, part 2">Economic competition gave birth to economic rivalry and finally to the First World War.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Old colonial rivals, Britain, France and Russia, settled their quarrels in Africa and Asia to stand together against Germany.</p>
+    <p><span class="tg eco">Economy</span> Germany’s trade and navy were now Britain’s greatest worry.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track29"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m29"><svg role="img" aria-label="Maps of the Entente Cordiale of 1904, which traded Egypt for Morocco, and of Persia, Afghanistan and Tibet under the Anglo-Russian Convention of 1907"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d29" hidden><svg role="img" aria-label="A diagram of the two armed camps of 1914: the Triple Entente of Britain, France and Russia, and the Triple Alliance of Germany, Austria-Hungary and Italy"></svg><div class="ov"></div></div>
+   <p class="key" id="key29"></p>
+  </div>
+  <div class="cap note" id="cap29" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" id="s30" aria-label="The Union of South Africa">
+ <div class="in">
+  <div class="hd"><p class="kick">1910 to 1994 · South Africa</p><h2 class="say">The Union of South Africa: unity for the whites, separation for the rest</h2>
+   <p class="tags"><span class="tg sup">Superiority</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶8, part 4">The Union of South Africa</h3>
+   <p class="say">The British leaders, in order to secure the white solidarity and to restore peace in Africa, formed the Union of South Africa in 1910 by joining the Boer republics with the British territories. The government had representation of both the Boers and the British but to the natives, a policy of racial separation and inequality was initiated.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sup">Superiority</span> Boers and British made peace with each other at the expense of the Black majority. In 1948 this separation was made into the official policy of apartheid.</p>
+    <p><span class="tg res">Resistance</span> In 1912 Black South Africans founded the South African Native National Congress, later the African National Congress (ANC), to fight for their rights.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track30"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m30"><svg role="img" aria-label="A map of the four provinces of the Union of South Africa in 1910"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d30" hidden><svg role="img" aria-label="Diagrams of the Natives Land Act of 1913, and of apartheid, made law from 1948 until it ended in 1994"></svg><div class="ov"></div></div>
+   <p class="key" id="key30"></p>
+  </div>
+  <div class="cap note" id="cap30" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="slide xq" id="pyq-a89" aria-label="Previous year question" data-src="pyq/PHOTO-2026-12-06-18-16-50 2.jpg Q89">
+ <div class="in">
+  <div class="hd"><p class="kick">Previous year question</p><h2 class="say">When was the policy of Apartheid officially introduced in South Africa?</h2></div>
+  <div class="txt"><p class="pql">This question was set in a previous exam. The slides so far hold everything you need to answer it: choose an answer, then read why it is right or wrong.</p></div>
+  <div class="pic">
+   <p class="xp">Choose an answer</p>
+   <div class="pq" data-ans="C" data-back="s30">
+    <button class="pqo say" type="button" data-k="A"><b>A</b><span>1910</span></button>
+    <button class="pqo say" type="button" data-k="B"><b>B</b><span>1939</span></button>
+    <button class="pqo say" type="button" data-k="C"><b>C</b><span>1948</span></button>
+    <button class="pqo say" type="button" data-k="D"><b>D</b><span>1962</span></button>
+    <div class="pqx" data-k="A" hidden><h3>Not yet: 1910 is the Union</h3><p>In 1910 the Boer republics and the British colonies were joined in the Union of South Africa. A policy of racial separation and inequality began then, and the Natives Land Act of 1913 kept Black South Africans out of most of the land. But the system called apartheid was made official only in 1948.</p></div>
+    <div class="pqx" data-k="B" hidden><h3>No: 1939 is the Second World War</h3><p>In 1939 South Africa entered the Second World War on Britain’s side. Apartheid came after the war.</p></div>
+    <div class="pqx" data-k="C" hidden><h3>Right: 1948</h3><p>The National Party of D. F. Malan won the election of May 1948 and made apartheid, ‘apartness’, official policy. Laws soon followed: every person was registered by race, and each race was given its own areas to live in (1950). Apartheid lasted until 1994, when Nelson Mandela was elected president.</p></div>
+    <div class="pqx" data-k="D" hidden><h3>No: by 1962 apartheid was fourteen years old</h3><p>In 1962 Nelson Mandela was arrested, and the United Nations General Assembly called on its members to impose sanctions on South Africa because of apartheid. The policy itself had been official since 1948.</p></div>
+   </div>
+   <button class="pqshow" type="button">Show the answer</button>
+  </div>
+  <div class="cap note" aria-live="polite"><h3>Your answer</h3><p>Tap A, B, C or D. Each choice tells you whether it is right, and why.</p></div>
+ </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" id="s31" aria-label="Africa in 1914">
+ <div class="in">
+  <div class="hd"><p class="kick">1914 · Africa partitioned</p><h2 class="say">Africa in 1914</h2>
+   <p class="tags"><span class="tg str">Strategy</span><span class="tg eco">Economy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D ¶6, part 2">All but two</h3>
+   <p class="say">By 1914, the whole of Africa except Liberia and Ethiopia had been parcelled out by the European powers. Liberia founded in 1822, of freed slaves from the United States was a small territory on the western coast and was under the special protection of the United States and Ethiopia (Abyssinia) held off Italian invaders in 1896.</p>
+   <h3 class="sec" data-src="§D ¶7, part 5">Britain’s share</h3>
+   <p class="say">Other British colonies included Gambia, Sierra Leone, Nigeria, the Gold Coast, Malawi, Botswana and Somaliland. Thus, Britain took possession of large parts of Africa containing more than 30 per cent of African population.</p>
+   <h3 class="sec" data-src="§D ¶9, part 1">The other powers</h3>
+   <p class="say">Other important European colonies in Africa were as follows. Portuguese – Angola and Mozambique, French – Algeria, Tunis, Morocco, Senegal, French Guinea, the French Congo and the island of Madagascar.</p>
+   <p class="say" data-src="§D ¶9, part 3">Italy also conquered Libya.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">Strategy</span> Britain held the most people and the routes to India; France held the most land, much of it desert.</p>
+    <p><span class="tg eco">Economy</span> Each colony was run to send raw materials home and to buy goods from the ruling power.</p>
+    <p><span class="tg res">Resistance</span> Two African states kept their freedom: Ethiopia by war, Liberia with American protection.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain: one power at a time</p>
+   <div class="years top"><div class="track" id="track31"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m31"><svg role="img" aria-label="A map of Africa in 1914: territories held by Britain, France, Germany, Belgium, Portugal, Italy and Spain, and the independent states of Liberia and Ethiopia"></svg><div class="ov"></div></div>
+   <p class="key" id="key31"></p>
+  </div>
+  <div class="cap note" id="cap31" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" id="s32" aria-label="What colonial rule did">
+ <div class="in">
+  <div class="hd"><p class="kick">1880s to today · the consequences</p><h2 class="say">What colonial rule did to Africa</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg res">Resistance</span><span class="tg mis">Mission</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§D b ¶1">Consequences of imperialism in Africa</h3>
+   <p class="say">The European control over Africa had altered the African lives – negatively or positively – forever. There is no dispute that the primary motive behind colonialism was promotion of imperial interests, which were in contrast to the interests of the colonies, while the positive effects, if any, were by-products and accidental.</p>
+   <p class="say" data-src="§D b ¶2"><b>Political:</b> Colonisation essentially meant loss of independence of the indigenous people. It also caused division of the African continent on lines of artificial boundaries and unnatural groups. The unification of rival chiefdoms was a notable example. Many ethnic conflicts that exist even today are legacy of colonial superimposition of territorial boundaries on an essential tribal society.</p>
+   <p class="say" data-src="§D b ¶3"><b>Colonial economy:</b> One immediate impact of colonialism in Africa was the destruction, transformation and subordination of self-sufficient African economies. Raw materials were exploited for European industrial expansion and not for developing the industries of African nations. Further, penetration of financial capital reduced African economies to colonial dependencies. An example was Egypt, where loans for the Suez Canal had a debt trap effect on that country.</p>
+   <p class="say" data-src="§C b ¶2, part 2">In later stages, the Europeans also developed new business models in the colonies by introducing cash-crop plantations such as palm oil, cotton and rubber at the cost of food crops required to feed the indigenous population.</p>
+   <p class="say" data-src="§D b ¶4"><b>Socio-cultural:</b> Imperialism interrupted the flow of traditional culture and promoted admiration of European culture and lifestyles. European intrusion also spread diseases such as smallpox. Creation of artificial boundaries by the Europeans also caused division of ethnic groups as in the case of the Maasai who were now split between the new countries of Tanzania and Kenya.</p>
+   <p class="say" data-src="§D b ¶5">On positive side it can be said that colonialism greatly reduced tribal warfare in Africa. It also led to development of infrastructure facilities such as railroads, dams and telegraph. European interaction also improved literacy, health and sanitation facilities in Africa.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Railways ran from mines and plantations to the ports, not between African towns.</p>
+    <p><span class="tg res">Resistance</span> The schools of the missions and the colonial states educated the leaders who later won independence.</p>
+    <p><span class="tg mis">Mission</span> Missions brought schools and clinics, and taught that African ways were inferior.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track32"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m32"><svg role="img" aria-label="Maps of the Maasai lands split by the border between British and German East Africa, and of colonial railways running from the interior to the ports"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d32" hidden><svg role="img" aria-label="Diagrams of the colonial economy, with raw materials going out and goods coming in, and of cash crops in place of food"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap32" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" id="s33" aria-label="Between the wars">
+ <div class="in">
+  <div class="hd"><p class="kick">1919 to 1945 · mandates and dictators</p><h2 class="say">Between the wars: mandates and new conquests</h2>
+   <p class="tags"><span class="tg nat">National pride</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A b ¶2">After the First World War</h3>
+   <p class="say">Though, after the First World War, the League of Nations and its Mandate System put a respite on imperialist ambitions Japan renewed it by its invasion on Manchuria in 1931. In the 1930s and 1940s, the totalitarian regimes – Italy, Germany and the Soviet Union – gave a new vigour to imperialism by their policy of territorial aggrandisements.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg nat">National pride</span> The dictators promised their peoples a new empire, and living space.</p>
+    <p><span class="tg str">Strategy</span> The League could not stop a great power that was set on conquest.</p>
+   </div>
+   <p class="more-link">How the mandates worked, and how the League failed, is told in <a href="../the-league-of-nations/index.html">The League of Nations</a>; the conquests of the 1930s in <a href="../the-second-world-war/index.html">The Second World War</a>.</p>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track33"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m33"><svg role="img" aria-label="Maps of the mandates of 1919, Japan's seizure of Manchuria in 1931, and the conquests of Italy, Germany and the Soviet Union from 1935 to 1940"></svg><div class="ov"></div></div>
+   <p class="key" id="key33"></p>
+  </div>
+  <div class="cap note" id="cap33" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" id="s34" aria-label="Neo-colonialism">
+ <div class="in">
+  <div class="hd"><p class="kick">After 1945 · the fourth stage</p><h2 class="say">Neo-colonialism: control without colonies</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg str">Strategy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A d">Neo-colonialism</h3>
+   <p class="say">This stage emerged after the World War II, with the emergence of international donor agencies and with the rise of multinational companies. This stage in imperialism is characterised by the control of less-developed countries by the developed countries through indirect means, such as economic, financial and trade policies of donor agencies, multilateral institutions and transnational corporations and the perpetuation of colonial forms of exploitation. The US policy known as the Truman Doctrine was one such instrument with which the United States tried to extend its sphere of influence in the world. Another feature of Neo-colonialism is the exploitation of the subject nations, not only by the developed nations but even by the transnational corporations through the operations of international capitalism.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> Loans, trade rules and big companies did what governors and soldiers had done before.</p>
+    <p><span class="tg str">Strategy</span> In the Cold War, aid bought allies.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track34"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d34"><svg role="img" aria-label="Diagrams of the end of the empires after 1945, loans with conditions from the IMF and the World Bank, the Truman Doctrine of 1947, and transnational corporations"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap34" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" id="s35" aria-label="Effects of imperialism">
+ <div class="in">
+  <div class="hd"><p class="kick">1482 to 1999 · the legacy</p><h2 class="say">Effects of imperialism</h2>
+   <p class="tags"><span class="tg nat">National pride</span><span class="tg eco">Economy</span><span class="tg res">Resistance</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Effects">Effects of imperialism</h3>
+   <ol class="eff">
+    <li class="say">In political sense, it caused emergence of European dominance in the world.</li>
+    <li class="say">Economically, it fostered an interdependent world economy.</li>
+    <li class="say">In socio-cultural terms, imperialism caused dislocation of thousands of indigenous societies, uprooting of tribal cultures and imposition of western culture.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg nat">National pride</span> For a century, a handful of nations ruled most of the earth.</p>
+    <p><span class="tg eco">Economy</span> The world became one market, with the colonies at its bottom.</p>
+    <p><span class="tg res">Resistance</span> The nationalism Europe exported came back as the demand for independence.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain</p>
+   <div class="years top"><div class="track" id="track35"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m35"><svg role="img" aria-label="A world map of trade under imperialism: raw materials flowing to Europe, factory goods flowing out"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d35" hidden><svg role="img" aria-label="Charts of the share of the world's land under European rule in 1800, 1878 and 1914, and a diagram of uprooted societies"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap35" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" id="s36" aria-label="Quick recall">
+ <div class="in">
+  <div class="hd"><p class="kick">Quick recall</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+   <h3 class="sec">The four stages</h3>
+   <ul class="sum">
+    <li><b>1480s to 1750s</b> Mercantilism and trading empires: Portugal and Spain, then the Dutch, France and Britain.</li>
+    <li><b>1870s to 1914</b> Industrial capitalism: the New Imperialism; the newcomers Italy, Germany, the United States, Russia and Japan.</li>
+    <li><b>About 1900</b> Finance capitalism: trusts, cartels and control through loans.</li>
+    <li><b>After 1945</b> Neo-colonialism: control through donor agencies and transnational corporations.</li>
+   </ul>
+   <h3 class="sec">The causes and the conquests</h3>
+   <ul class="sum">
+    <li><b>Five causes</b> National pride, economic factors, strategic competition, belief in European superiority, missionary spirit.</li>
+    <li><b>1880 to 1914</b> Africa: from 10% to all but Liberia and Ethiopia; the Berlin Conference of 1884–85; Adowa 1896; the Boer War 1899–1902.</li>
+    <li><b>Asia</b> Britain: India, Burma, Baluchistan, Singapore, Hong Kong, Malaya. France: Indochina. Russia: the Amur, Vladivostok, Tashkent, Samarkand. The Great Game ended in 1907.</li>
+    <li><b>The United States</b> The Monroe Doctrine 1823; Hawaii 1898; Cuba, Puerto Rico, Guam and the Philippines 1898; the Panama Canal 1904–1914.</li>
+   </ul>
+   <details class="more"><summary>Questions from past Civil Services examinations</summary>
+   <ol class="pyq">
+    <li>‘The British Imperialism in South Africa from 1867 to 1902 was influenced to a large extent by the capitalist mining of diamonds’. Critically examine. <span>(2023)</span></li>
+    <li>To what extent did the expansion of European Powers in the late 19th century help in the modernization of Africa? <span>(2014)</span></li>
+    <li>Discuss the nature of American overseas expansion in Asia and explain the consequences. <span>(2014)</span></li>
+    <li>‘New Imperialism was a nationalistic, not an economic phenomena’. Critically examine. <span>(2013)</span></li>
+    <li>‘Africa was chopped into states artificially created by accidents of European competition’. Analyze. <span>(2013)</span></li>
+    <li>What do you understand by Imperialism? State briefly its unique features in case of Africa. <span>(2010)</span></li>
+    <li>‘In all the long annals of Imperialism the partition of Africa is a remarkable freak’. Discuss. <span>(2009)</span></li>
+    <li>Discuss the emergence of neo-imperialism in the late nineteenth century. <span>(2009)</span></li>
+    <li>Trace the various stages of European imperialism in Africa in the 19th century. <span>(2001)</span></li>
+    <li>‘The simultaneous expansion of European power overseas during the last quarter of the 19th century brought them into frequent collisions at remote points all over Africa and Asia’. Discuss. <span>(2000)</span></li>
+   </ol>
+   </details>
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 37</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
