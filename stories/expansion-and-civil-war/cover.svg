@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Covered wagons roll west across the prairie towards the mountains and a setting sun, under an indigo evening sky">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16112e"/><stop offset=".55" stop-color="#4f3f86"/><stop offset=".9" stop-color="#c98f8f"/><stop offset="1" stop-color="#f0c48a"/></linearGradient>
+<linearGradient id="plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f68"/><stop offset="1" stop-color="#140f28"/></linearGradient>
+<radialGradient id="sun"><stop offset=".42" stop-color="#fbe3a8"/><stop offset=".55" stop-color="#f6c98a" stop-opacity=".55"/><stop offset="1" stop-color="#f6c98a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<g fill="#f6efd6" opacity=".7"><circle cx="420" cy="40" r="1.6"/><circle cx="500" cy="70" r="1.3"/><circle cx="586" cy="34" r="1.8"/><circle cx="350" cy="86" r="1.2"/><circle cx="610" cy="118" r="1.3"/><circle cx="460" cy="120" r="1.1"/></g>
+<circle cx="150" cy="232" r="92" fill="url(#sun)"/>
+<!-- the mountains in the west -->
+<path d="M0 246l40-46 30 26 44-62 38 48 26-24 40 44 36-30 50 52H0z" fill="#2b2255"/>
+<path d="M114 164l14 18-10-4-8 8-8-6z" fill="#e9e2f4" opacity=".55"/>
+<path d="M0 262c120-14 250-22 640-6v144H0z" fill="url(#plain)"/>
+<!-- the trail -->
+<path d="M640 360c-120-26-250-44-360-66-70-14-130-22-200-26" fill="none" stroke="#7a6aa8" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+<!-- three covered wagons with oxen, heading west -->
+<g fill="#110d22">
+ <g transform="translate(470 318)"><path d="M-40 0h80v-14H-40z"/><path d="M-36-14c0-40 72-40 72 0z" fill="#efe6d2"/><path d="M-36-14c0-40 72-40 72 0" fill="none" stroke="#110d22" stroke-width="3"/><path d="M-24-14c4-26 44-26 48 0M-8-14c2-24 14-24 16 0" fill="none" stroke="#b9a98a" stroke-width="2"/><circle cx="-26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><circle cx="26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><path d="M-40-6h-26"/><path d="M-96-14h30v12h-30zM-100-14l-6-6M-92 -2v10M-74-2v10" stroke="#110d22" stroke-width="4"/></g>
+ <g transform="translate(310 288) scale(.78)"><path d="M-40 0h80v-14H-40z"/><path d="M-36-14c0-40 72-40 72 0z" fill="#e3d8c2"/><path d="M-36-14c0-40 72-40 72 0" fill="none" stroke="#110d22" stroke-width="3"/><circle cx="-26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><circle cx="26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><path d="M-96-14h30v12h-30zM-100-14l-6-6M-92 -2v10M-74-2v10" stroke="#110d22" stroke-width="4"/><path d="M-40-6h-26" stroke="#110d22" stroke-width="3"/></g>
+ <g transform="translate(190 272) scale(.56)"><path d="M-40 0h80v-14H-40z"/><path d="M-36-14c0-40 72-40 72 0z" fill="#d8ccb6"/><path d="M-36-14c0-40 72-40 72 0" fill="none" stroke="#110d22" stroke-width="3"/><circle cx="-26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><circle cx="26" cy="4" r="11" fill="none" stroke="#110d22" stroke-width="4"/><path d="M-96-14h30v12h-30zM-100-14l-6-6M-92 -2v10M-74-2v10" stroke="#110d22" stroke-width="4"/><path d="M-40-6h-26" stroke="#110d22" stroke-width="3"/></g>
+</g>
+<!-- grass -->
+<path d="M20 392l6-16 4 16M60 396l5-14 5 14M560 394l6-18 4 18M600 398l5-14 4 14M520 390l4-12 4 12" fill="none" stroke="#4f3f86" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

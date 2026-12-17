@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The United States: Expansion and Civil War</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portrait">
+<header class="top">
+  <div class="bar">
+    <a class="home" href="../../index.html" aria-label="All stories" title="All stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h4v14h-4zM15.5 6.2l4-1 3 13.6-4 1z"/></svg></a>
+    <h1>The United States: Expansion and Civil War</h1>
+    <button class="say-btn" id="say" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Listen</span></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Slides"></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="landU"/><clipPath id="clipU"><use href="#landU"/></clipPath>
+    <clipPath id="clipEast"><path id="eastU"/></clipPath>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#2a2620" stroke-width="2.2" opacity=".45"/></pattern>
+    <pattern id="hatchW" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#fff" stroke-width="2.6" opacity=".75"/></pattern>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" id="s1" aria-label="Introduction">
+ <div class="in">
+  <div class="hd"><p class="kick">Introduction · 1776 to 1877</p><h2 class="say">A nation grows, divides and is made whole again</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg sla">Slavery</span><span class="tg uni">The Union</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A intro">Expansion and consolidation</h3>
+   <p class="say">In 1776, the United States was consisted of just 13 colonies on the eastern seaboard of North America. In the 19th century, the United States expanded its territory with great speed by methods of negotiation, purchase and war.</p>
+   <h3 class="sec" data-src="§B ¶1">The Civil War</h3>
+   <p class="say">The Civil War was fought between the Northern and Southern states of the United States, after decades of simmering tensions. In spite of emerging as a nation, there were many points of tension and differences between different regions of the United States. Differences over the extent of state rights and federal rights, differences in industrialisation between North and South, cultural differences and attitude towards slavery were some of these. Finally, it was the westward expansion and the thorny issue of slavery that led to Civil War. The southern states wanted to secede, while the northerners wanted to remain as one country. The North consisted of 25 states (20 Free states and 5 Border States that were slave states but did not secede) and the South was made up of 11 states. The Civil War between the United States of America and 11 Southern states that formed the Confederate States of America extended from 1861 to 1865 and more than 6,00,000 died in the war.</p>
+   <div class="howto">
+    <h3>How this story is told</h3>
+    <p>The story is told in the order things happened: the land won from Britain in 1783; the purchases, treaties and wars that carried the United States to the Pacific; the quarrel over whether slavery could spread into the new lands; the Civil War of 1861 to 1865; and the rebuilding of the South until 1877. Each slide tells the story first, then gives a picture to explore.</p>
+    <p>The same forces come back again and again, so each slide is tagged with the ones at work, and a short box recalls what they mean there:</p>
+    <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg sla">Slavery</span><span class="tg str">State rights</span><span class="tg eco">Economy</span><span class="tg cul">Two societies</span><span class="tg uni">The Union</span><span class="tg war">War</span><span class="tg rig">Rights</span></p>
+    <p>How the thirteen colonies won their independence is told in <a href="../the-american-revolution/index.html">The American Revolution</a>, and how cotton and factories grew in <a href="../the-industrial-revolution/index.html">The Industrial Revolution</a>.</p>
+   </div>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> In less than a century the United States grew from the Atlantic coast to the Pacific, and to the Arctic.</p>
+    <p><span class="tg sla">Slavery</span> Every new piece of land raised the same question: would it be slave or free?</p>
+    <p><span class="tg uni">The Union</span> In 1861 eleven states left the Union. Four years of war brought them back.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Compare the three maps</p>
+   <p class="figt"></p>
+   <div class="fig map" id="m1"><svg role="img" aria-label="North America in 1783, 1861 and 1867. In 1783 the United States reaches from the Atlantic to the Mississippi. In 1861 it reaches the Pacific, but eleven Southern states have left it to form the Confederacy. In 1867 it also holds Alaska"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>The map in</b><span class="opts" role="group" aria-label="The map in" id="era1"><button aria-pressed="true" data-v="1783">1783</button><button aria-pressed="false" data-v="1861">1861</button><button aria-pressed="false" data-v="1867">1867</button></span></div></div>
+   <p class="key" id="key1"></p>
+  </div>
+  <div class="cap note say" id="cap1" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" aria-label="1783: to the Mississippi">
+ <div class="in">
+  <div class="hd"><p class="kick">1776 to 1787 · the land to the Mississippi</p><h2 class="say">1783: Britain gives up the land to the Mississippi</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 1">How the United States grew</h3>
+   <ol class="acq" start="1"><li class="say">In 1783, by the Treaty of Paris, Britain handed over the North West Territory to the US.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> The first great step west came by negotiation: the treaty that ended the War of Independence.</p>
+    <p><span class="tg sla">Slavery</span> In 1787 slavery was banned north of the Ohio river. The river became a line between free land and slave land.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track2"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m2"><svg role="img" aria-label="Maps of eastern North America: the thirteen states on the Atlantic coast in 1776; the United States reaching the Mississippi in 1783, between British Canada and Spanish Florida and Louisiana; and the North West Territory north of the Ohio river in 1787"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap2" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" aria-label="1803: Louisiana">
+ <div class="in">
+  <div class="hd"><p class="kick">1800 to 1806 · the Louisiana Purchase</p><h2 class="say">1803: the Louisiana Purchase doubles the United States</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 2">How the United States grew</h3>
+   <ol class="acq" start="2"><li class="say">In 1803, the US purchased the colony of Louisiana (the Louisiana Purchase), from France for a sum of 15 million dollar. By the Louisiana Purchase the size of the United States was more than doubled.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> Bought, not conquered: the country doubled in size without a war.</p>
+    <p><span class="tg eco">Economy</span> The farmers of the West sent their crops down the Mississippi. Whoever held New Orleans held their trade.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track3"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m3"><svg role="img" aria-label="Maps of the United States and Louisiana from 1800 to 1806: French Louisiana west of the Mississippi; the river trade through New Orleans; the purchase of 1803; and the route of Lewis and Clark to the Pacific"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap3" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" aria-label="1819: Florida">
+ <div class="in">
+  <div class="hd"><p class="kick">1565 to 1821 · Florida</p><h2 class="say">1819: Spain hands over Florida</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 3">How the United States grew</h3>
+   <ol class="acq" start="3"><li class="say">Florida was a Spanish settlement since 1565 (apart from twenty years of British rule, from 1763 to 1783). In 1819, Spain handed over Florida to the United States by the Florida Purchase Treaty.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> Florida came by negotiation with a weak Spain, after American settlers and soldiers had already moved in.</p>
+    <p><span class="tg sla">Slavery</span> Slaves escaping from Georgia found refuge in Spanish Florida, among the Seminole people. The planters wanted that door shut.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track4"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m4"><svg role="img" aria-label="Maps of Florida and the Gulf coast from 1565 to 1819: Spanish St Augustine; West Florida taken by the United States between 1810 and 1813; Jackson's march into Florida in 1818; and the treaty line of 1819 from the Gulf of Mexico to the Pacific"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap4" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" aria-label="Free and slave states">
+ <div class="in">
+  <div class="hd"><p class="kick">1619 to 1821 · slavery</p><h2 class="say">Free states and slave states</h2>
+   <p class="tags"><span class="tg sla">Slavery</span><span class="tg eco">Economy</span><span class="tg exp">Westward expansion</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§B ¶4">Slavery in the United States</h3>
+   <p class="say">Slavery was in existence in British colonies in America for more than 200 years. These slaves were transported from Africa. Slavery was legal in the original 13 colonies but by 1800 six states abolished it and by 1820 all Northern states had banned it.</p>
+   <p class="say" data-src="§B ¶2">The US constitution had allowed slavery but by 1820s the Northern states had abolished slavery while it continued in the South, where more than one-third of its population were slaves. The Northern states were known as Free states and the South as Slave states.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sla">Slavery</span> In 1776 slavery was legal in every state. By 1820 a line ran across the country: free to the north, slave to the south.</p>
+    <p><span class="tg eco">Economy</span> In the South, enslaved people grew the crops that paid: tobacco, rice and, more and more, cotton.</p>
+    <p><span class="tg exp">Westward expansion</span> The new land in the West raised a question that would not go away: would it be slave or free?</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track5"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m5"><svg role="img" aria-label="Maps of the free and slave states from 1776 to 1821, ending with the Missouri Compromise line at 36 degrees 30 minutes north"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d5" hidden><svg role="img" aria-label="A diagram of the three-fifths rule in the Constitution"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap5" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" aria-label="North and South">
+ <div class="in">
+  <div class="hd"><p class="kick">1820s to 1850s · North and South</p><h2 class="say">Two economies, two societies</h2>
+   <p class="tags"><span class="tg eco">Economy</span><span class="tg cul">Two societies</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§B ¶3">North and South</h3>
+   <p class="say">Rapid developments in infrastructure and industries had ensured a higher standard of living in the North, while the sub-tropical South remained largely agrarian. The agrarian economy of the South was heavily depended on the slaves for harvesting their major products-cotton, tobacco and rice. Apart from the above differences, cultural differences too existed between the regions. While the North had a more mobile society that valued wealth, business skills, liberty and free labour the social values of the South were based on honour and chivalry. The differences in economy reflected not only socio-cultural levels but also in economic policies of the two. The North wanted tariffs to protect its industries from competition, while the South wanted free trade to fetch best prices for its agrarian products.</p>
+   <h3 class="sec" data-src="§Ba cause 4">Causes of the Civil War: the economy</h3>
+   <ol class="six" start="4"><li class="say"><b>Economy:</b> There existed a conflict between industry and agriculture in the 19th century United States. The economies of northern states had transformed from agrarian to industrial and large cities like New York, Boston and Philadelphia had emerged. The southern economy was largely depended on agriculture-based slave labour. The North no longer needed slaves, while for the South slavery was essential.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> The North made goods and wanted tariffs to protect them. The South grew cotton for export and wanted free trade.</p>
+    <p><span class="tg cul">Two societies</span> A busy, mobile North that prized free labour; a South led by planters who prized honour and chivalry.</p>
+    <p><span class="tg sla">Slavery</span> The North no longer needed slaves. In the South, slavery was the base of everything.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Compare the North and the South</p>
+   <p class="figt"></p>
+   <div class="fig scene" id="d6"><svg role="img" aria-label="Side-by-side pictures of the North and the South: their work, their cities, their trade policy and their values"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Compare</b><span class="opts wrap" role="group" aria-label="Compare" id="ns6"><button aria-pressed="true" data-v="work">Work</button><button aria-pressed="false" data-v="towns">Cities</button><button aria-pressed="false" data-v="trade">Trade</button><button aria-pressed="false" data-v="values">Values</button></span></div></div>
+  </div>
+  <div class="cap note say" id="cap6" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" aria-label="State rights">
+ <div class="in">
+  <div class="hd"><p class="kick">1787 to 1833 · state rights</p><h2 class="say">State rights: who has the last word?</h2>
+   <p class="tags"><span class="tg str">State rights</span><span class="tg eco">Economy</span><span class="tg uni">The Union</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba cause 2">Causes of the Civil War: state rights</h3>
+   <ol class="six" start="2"><li class="say"><b>State Rights:</b> The Southern states were apprehensive of the Federal government's encroachment into states' powers and rights. They argued that federal government had no power to end slavery, impose certain taxes or to force infrastructure developments.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg str">State rights</span> Many Southerners held that the states had made the Union and could judge for themselves whether a federal law went too far.</p>
+    <p><span class="tg eco">Economy</span> The first great test came over a tariff that helped Northern factories and hurt cotton planters.</p>
+    <p><span class="tg uni">The Union</span> President Jackson answered that no state could cancel a federal law or leave the Union.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track7"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m7" hidden><svg role="img" aria-label="A map of South Carolina, which declared the federal tariffs void in 1832"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d7"><svg role="img" aria-label="Diagrams of the federal government and the states, the tariff of 1828, and the compromise of 1833"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap7" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" aria-label="Abolitionists">
+ <div class="in">
+  <div class="hd"><p class="kick">1831 to the 1850s · slavery</p><h2 class="say">The abolitionists, and the defenders of slavery</h2>
+   <p class="tags"><span class="tg sla">Slavery</span><span class="tg cul">Two societies</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§B ¶2">Slavery in the United States</h3>
+   <p class="say">While the Southerners justified slavery on economic, political and moral grounds, more and more Northerners opposed to it and came to be known as abolitionists.</p>
+   <h3 class="sec" data-src="§Ba cause 1">Causes of the Civil War: slavery</h3>
+   <ol class="six" start="1"><li class="say"><b>Slavery:</b> Growing anti-slavery campaigns of the Abolitionists after 1830s had been a great concern among the wealthy landowners of the South who feared end of their economic well-being.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sla">Slavery</span> From the 1830s the abolitionists called slavery a sin, to be ended at once. Slave owners feared for their wealth and their safety.</p>
+    <p><span class="tg cul">Two societies</span> Each side came to see the other as a threat to its whole way of life.</p>
+    <p><span class="tg eco">Economy</span> In 1860 the enslaved people of the South were valued at about $3.5 billion, more than all the railways and factories of the country together.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track8"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m8" hidden><svg role="img" aria-label="A map of the routes of the Underground Railroad from the slave states to the free states and Canada"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d8"><svg role="img" aria-label="Pictures of the abolitionist newspaper The Liberator, Frederick Douglass, and the South's three grounds for slavery"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap8" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" aria-label="1845: Texas">
+ <div class="in">
+  <div class="hd"><p class="kick">1821 to 1845 · Texas</p><h2 class="say">Texas: from Mexico to the Lone Star Republic, and into the Union</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 4">How the United States grew</h3>
+   <ol class="acq" start="4"><li class="say">In 1845, Texas was added to the United States as the 28th state, bringing another 3,90,000 square miles to the United States. Texas was a part of Mexico but had succeeded in breaking with Mexico and emerge as the Republic of Texas in the Texas Revolution.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> Texas came first by settlement, then by revolution, and only then by annexation.</p>
+    <p><span class="tg sla">Slavery</span> Texas would be a slave state, so Northerners held up its annexation for nine years.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track9"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m9"><svg role="img" aria-label="Maps of Texas from 1821 to 1845: Mexican Texas and its American settlers, the Texas Revolution of 1836, and the annexation of 1845 with the lands the Republic claimed"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap9" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" aria-label="1846: Oregon">
+ <div class="in">
+  <div class="hd"><p class="kick">1818 to 1846 · Oregon</p><h2 class="say">Oregon: the border is drawn at the 49th parallel</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 5">How the United States grew</h3>
+   <ol class="acq" start="5"><li class="say">In 1846, by the Oregon Treaty with Britain the United States settled its Pacific Northwest border with Britain and established the 49th parallel as the border between the two. By this, the present states of Washington, Oregon and Idaho were acquired by the United States.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> The settlers went first, along the Oregon Trail. A treaty then drew the border round them, by negotiation and without a war.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track10"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m10"><svg role="img" aria-label="Maps of the Oregon Country from 1818 to 1846: shared by Britain and the United States, the Oregon Trail, the American claim to 54 degrees 40 minutes, and the border along the 49th parallel"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap10" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" aria-label="1848: war with Mexico">
+ <div class="in">
+  <div class="hd"><p class="kick">1846 to 1848 · war with Mexico</p><h2 class="say">War with Mexico: half of Mexico becomes American</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg war">War</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 6">How the United States grew</h3>
+   <ol class="acq" start="6"><li class="say">The annexation of Texas by the United States led to Mexican-American War. In 1848, the war ended with the Treaty of Guadalupe-Hidalgo and the United States acquired 1.3 million square km territory from Mexico which included the present day states of California, Nevada and Utah and portions of Arizona, Colorado and New Mexico. Though Mexico received 15 million dollar in the deal, its territory had been reduced by half.</li></ol>
+   <h3 class="sec" data-src="§Ba cause 3">Causes of the Civil War: westward expansion</h3>
+   <ol class="six" start="3"><li class="say"><b>Westward Expansion of the United States:</b> This had worried the southern states of loss of their powers. They also were apprehensive that anti-slavery laws would be extended to the whole United States. The Mexican-American War in 1848 had brought 1.3 million square km territory to the United States and the Southerners feared that limiting the expansion of slavery would put an end to the practice.</li></ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> War brought in more land than any purchase: California and the whole South-west.</p>
+    <p><span class="tg war">War</span> A short war of conquest. Abraham Lincoln, then a young congressman, spoke against it.</p>
+    <p><span class="tg sla">Slavery</span> Before the war was over, Congress was quarrelling over whether slavery could go into the new land.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track11"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m11"><svg role="img" aria-label="Maps of the Mexican–American War: the disputed land between the Nueces and the Rio Grande, the American campaigns to Mexico City, and the land Mexico gave up in 1848"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d11" hidden><svg role="img" aria-label="A diagram of the votes on the Wilmot Proviso in the House of Representatives and the Senate"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap11" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" aria-label="Manifest Destiny">
+ <div class="in">
+  <div class="hd"><p class="kick">1845 to the 1850s · Manifest Destiny</p><h2 class="say">‘Manifest Destiny’: land, settlers and wealth</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span><span class="tg eco">Economy</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A after item 7">Expansion and consolidation</h3>
+   <p class="say">During the same period, population of the United States more than trebled as these lands attracted European settlers. In 1850s alone, 2 million people migrated to the United States from Europe. It was also the time of great prosperity in the United States and by 1850 its national wealth had increased by 12 times. The Westward expansion of the United States, many Americans believed it as Manifest Destiny, was one of the defining themes in the American history but it also ‘very nearly destroyed the republic’ in the form of Civil War.</p>
+   <aside class="box"><h3 data-src="§A Manifest Destiny box">Manifest Destiny</h3><p class="say">Manifest Destiny was the belief among the Americans that expansion of the United States across the North American continent was preordained by the will of the Providence for the development of liberty and self-government.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> Many Americans believed that God meant them to spread across the continent.</p>
+    <p><span class="tg eco">Economy</span> Cheap land, gold and new railways drew millions of settlers and made the country rich.</p>
+    <p><span class="tg sla">Slavery</span> But every new territory reopened the quarrel over slavery. The growth that made the country great nearly destroyed it.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track12"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m12"><svg role="img" aria-label="Maps of the westward movement: the United States from sea to sea in 1848, and the routes of the California Gold Rush"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d12" hidden><svg role="img" aria-label="A bar chart of the population of the United States at each census from 1790 to 1860"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap12" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" aria-label="The 1850s">
+ <div class="in">
+  <div class="hd"><p class="kick">1850 to 1859 · the crisis</p><h2 class="say">A decade without compromise</h2>
+   <p class="tags"><span class="tg sla">Slavery</span><span class="tg exp">Westward expansion</span><span class="tg uni">The Union</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba cause 3">Causes of the Civil War: westward expansion</h3>
+   <p class="say">During the next decade, while the two sides became increasingly polarised, the politicians failed to reach a compromise.</p>
+   <aside class="box"><h3 data-src="§B Uncle Tom’s Cabin box">Uncle Tom’s Cabin</h3><p class="say">Uncle Tom's Cabin was a novel by Harriet Beecher Stowe published in 1852. It exposed cruel realities of slavery and intensified the abolitionist cause. Harriet Beecher herself was an abolitionist and her book became the most successful novel of the 19th century.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sla">Slavery</span> Each event of the 1850s made both sides angrier: a law to catch runaways, a novel, a war in Kansas, a court ruling, a raid.</p>
+    <p><span class="tg exp">Westward expansion</span> The fight was over the new territories of the West: would they be slave or free?</p>
+    <p><span class="tg uni">The Union</span> Lincoln warned that ‘a house divided against itself cannot stand’.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track13"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m13"><svg role="img" aria-label="Maps of the free states, slave states and territories after the Compromise of 1850 and the Kansas–Nebraska Act of 1854, and of John Brown's raid on Harpers Ferry"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d13" hidden><svg role="img" aria-label="Pictures of Uncle Tom's Cabin, the Dred Scott decision and Lincoln's house divided"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap13" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" aria-label="1860: secession">
+ <div class="in">
+  <div class="hd"><p class="kick">1860 to February 1861 · secession</p><h2 class="say">1860: Lincoln is elected, and the Deep South secedes</h2>
+   <p class="tags"><span class="tg sla">Slavery</span><span class="tg uni">The Union</span><span class="tg str">State rights</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§B ¶4">Slavery in 1860</h3>
+   <p class="say">By 1860, of the more than 4.4 million black people in the United States, 3.9 million were slaves. All slaves were black but not all black were slaves and not all slave owners were white as free blacks could buy and own slaves themselves.</p>
+   <h3 class="sec" data-src="§B ¶5">Lincoln’s election and secession</h3>
+   <p class="say">In 1860, Abraham Lincoln, a member of Republican Party, was elected on an anti-slavery platform as the President of the United States. To which the southern states of the Deep South whose economy was based on cotton cultivated by slave labour reacted by seceding from the federation. South Carolina took the lead in December 1860 by severing its connection with all other states in the United States and six other states – Mississippi, Florida, Georgia, Louisiana, Alabama and Texas followed.</p>
+   <h3 class="sec" data-src="§Ba cause 5">Causes of the Civil War: Lincoln’s election</h3>
+   <ol class="six" start="5"><li class="say"><b>Election of Abraham Lincoln:</b> He was elected in November 1860 without even being on the ballot in 10 of the southern states. He supported a strong federal government, was opposed to slavery and wanted the country to remain united.</li></ol>
+   <p class="say" data-src="§Ba cause 2">The Southern states held the view that just as each state had decided to join the Union, they had the right to secede too.</p>
+   <aside class="box"><h3 data-src="§B Abraham Lincoln box">Abraham Lincoln</h3><p class="say">Abraham Lincoln was the 16th president of the United States (1861–65). He led the United States through the Civil War, succeeded in preserving the Union and abolishing slavery.</p></aside>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sla">Slavery</span> The states with the most slaves, the cotton states of the Deep South, were the first to leave.</p>
+    <p><span class="tg uni">The Union</span> Lincoln won without a single Southern state. The South felt it had lost its say in the Union.</p>
+    <p><span class="tg str">State rights</span> The seceding states claimed that, having joined the Union freely, they could leave it freely.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track14"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m14"><svg role="img" aria-label="Maps of 1860 and 1861: the share of slaves in each slave state, the results of the election of 1860, and the seven states that seceded between December 1860 and February 1861"></svg><div class="ov"></div></div>
+   <p class="key" id="key14"></p>
+  </div>
+  <div class="cap note" id="cap14" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" aria-label="Fort Sumter">
+ <div class="in">
+  <div class="hd"><p class="kick">February to May 1861 · the war begins</p><h2 class="say">The Confederacy, and the first shots at Fort Sumter</h2>
+   <p class="tags"><span class="tg uni">The Union</span><span class="tg str">State rights</span><span class="tg war">War</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba after cause 6, ¶1">The war begins</h3>
+   <p class="say">In February 1861, delegates of these rebel Southern states met in Montgomery and formed a new union, the Confederate States of America, drafted a constitution and adopted their own flag. The War started on 12 April 1861 at Fort Sumter in South Carolina.</p>
+   <h3 class="sec" data-src="§Ba cause 6">Causes of the Civil War: secession</h3>
+   <ol class="six" start="6"><li class="say"><b>Secession:</b> When the southern states starting with South Carolina seceded and formed a new country, the Confederate States of America, Lincoln sent troops to force these states back to the Union and the Civil War started. Lincoln was determined to preserve the United States of America. He declared a naval blockade of the Confederate States describing them as ‘states in rebellion’.</li></ol>
+   <p class="say" data-src="§B ¶5">Later on Arkansas, Tennessee, North Carolina and Virginia seceded.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg uni">The Union</span> Lincoln’s aim was to save the Union. To him the Confederacy was not a nation but a rebellion.</p>
+    <p><span class="tg str">State rights</span> The Confederate constitution stressed the rights of each state, and protected slavery in so many words.</p>
+    <p><span class="tg war">War</span> The South fired the first shots. The North answered with troops and a blockade.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track15"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m15"><svg role="img" aria-label="Maps of the spring of 1861: the Confederacy formed at Montgomery, Fort Sumter in Charleston harbour, the Union blockade, and the four states of the upper South that joined the Confederacy"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d15" hidden><svg role="img" aria-label="A card with words from Lincoln's first inaugural speech"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap15" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" aria-label="The two sides">
+ <div class="in">
+  <div class="hd"><p class="kick">1861 · the two sides</p><h2 class="say">The Union and the Confederacy</h2>
+   <p class="tags"><span class="tg war">War</span><span class="tg eco">Economy</span><span class="tg uni">The Union</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba after cause 6, ¶1">The two sides</h3>
+   <p class="say">Though the North had enormous advantages of population, resources and infrastructure like railway and manufacturing including arms production, the South had a strong military tradition and commanders, and some of the best ports in North America including New Orleans, Norfolk and Wilmington. They also hoped to receive foreign aid and intervention.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg eco">Economy</span> People, railways and factories: the North had far more of all three.</p>
+    <p><span class="tg war">War</span> The South had able commanders, and it only had to defend its own land.</p>
+    <p><span class="tg uni">The Union</span> Four slave states on the border stayed loyal. Lincoln took great care to keep them.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Compare the two sides</p>
+   <p class="figt"></p>
+   <div class="fig map" id="m16"><svg role="img" aria-label="A map of the United States at the outbreak of the Civil War: the free states, the territories, the Confederate states and the slave states that stayed in the Union, called the border states"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d16" hidden><svg role="img" aria-label="Bar charts comparing the North and the South in people, railways and factories"></svg><div class="ov"></div></div>
+   <div class="pick"><div><b>Show</b><span class="opts wrap" role="group" aria-label="Show" id="side16"><button aria-pressed="true" data-v="sides">Who was on which side</button><button aria-pressed="false" data-v="people">People</button><button aria-pressed="false" data-v="rail">Railways</button><button aria-pressed="false" data-v="fact">Factories</button><button aria-pressed="false" data-v="south">The South’s strengths</button></span></div></div>
+   <p class="key" id="key16"></p>
+  </div>
+  <div class="cap note say" id="cap16" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" aria-label="1861 to 1862">
+ <div class="in">
+  <div class="hd"><p class="kick">1861 to 1862 · the war</p><h2 class="say">A war fought mostly in the South</h2>
+   <p class="tags"><span class="tg war">War</span><span class="tg eco">Economy</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba after cause 6, ¶1">The course of the war</h3>
+   <p class="say">The war was fought mostly in the South for four years and became the deadliest military conflict in American history in which more than 6,00,000 men were killed.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">War</span> The Union had to conquer the South. The Confederacy only had to hold out until the North grew tired.</p>
+    <p><span class="tg eco">Economy</span> The blockade slowly strangled the South’s trade in cotton.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track17"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m17"><svg role="img" aria-label="Maps of the war in 1861 and 1862: Bull Run, the blockade and the Mississippi, the Union advance in the West and the capture of New Orleans, and Antietam"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap17" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" aria-label="Emancipation">
+ <div class="in">
+  <div class="hd"><p class="kick">September 1862 to 1865 · freedom</p><h2 class="say">The Emancipation Proclamation</h2>
+   <p class="tags"><span class="tg sla">Slavery</span><span class="tg war">War</span><span class="tg rig">Rights</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Bc Emancipation Proclamation box">The Emancipation Proclamation</h3>
+   <p class="say">Emancipation Proclamation: It was an executive order of the American President Abraham Lincoln issued on 1 January 1863. It declared freedom of all those persons held as slaves in the rebellious states. It laid the groundwork for the eventual freedom of slaves all over the United States. The Proclamation also allowed the Union forces to recruit Black soldiers during the Civil War.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg sla">Slavery</span> The war to save the Union became a war to end slavery.</p>
+    <p><span class="tg war">War</span> Freedom was a weapon: it took workers from the South and gave soldiers to the North.</p>
+    <p><span class="tg rig">Rights</span> The Proclamation freed slaves only in the rebel states. Ending slavery everywhere needed a change to the Constitution.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track18"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m18"><svg role="img" aria-label="A map of where the Emancipation Proclamation applied: the states in rebellion, and not the border states or Tennessee"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d18" hidden><svg role="img" aria-label="Pictures of the Proclamation, Black soldiers in the Union army, and Britain and France staying out of the war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap18" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19" aria-label="1863 to 1865">
+ <div class="in">
+  <div class="hd"><p class="kick">1863 to April 1865 · the war</p><h2 class="say">From Gettysburg to Appomattox</h2>
+   <p class="tags"><span class="tg war">War</span><span class="tg eco">Economy</span><span class="tg uni">The Union</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Ba after cause 6, ¶1">The course of the war</h3>
+   <p class="say">The Civil War was also one of the earliest industrial wars as railways, steamships, telegraph and mass-produced weapons came to be used extensively.</p>
+   <h3 class="sec" data-src="§Ba after cause 6, ¶2">The end of the war</h3>
+   <p class="say">It ended on 9 April 1865 with the surrender of the Confederate forces under Robert E. Lee before Ulysses S. Grant, General of the Union forces.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg war">War</span> Railways, the telegraph, ironclad ships and mass-produced rifles: one of the first industrial wars.</p>
+    <p><span class="tg eco">Economy</span> The North’s farms and factories kept its armies supplied. The South ran short of everything.</p>
+    <p><span class="tg uni">The Union</span> At Gettysburg Lincoln spoke of ‘a new birth of freedom’ for the nation.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track19"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m19"><svg role="img" aria-label="Maps of the war from 1863 to 1865: Gettysburg and Vicksburg, Grant in Virginia and Sherman's march to the sea, and the surrender at Appomattox"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d19" hidden><svg role="img" aria-label="Pictures of the Gettysburg Address and of the railways, telegraph, ironclads and rifles of an industrial war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap19" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20" aria-label="Lincoln">
+ <div class="in">
+  <div class="hd"><p class="kick">1809 to 14 April 1865 · Lincoln</p><h2 class="say">The life and death of Abraham Lincoln</h2>
+   <p class="tags"><span class="tg uni">The Union</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§B Abraham Lincoln box">Abraham Lincoln</h3>
+   <p class="say">Though reelected to the Presidency in 1864, he was assassinated at the end of the Civil War on 14 April 1865 by a well-known actor John Wilkes Booth while attending a play at Ford's Theatre in Washington D.C. By killing Lincoln, Booth intended to revive the Confederate cause. Lincoln was the first American President to be assassinated. Fondly remembered as a martyr for the cause of freedom and as the liberator of the slaves, Lincoln is ranked as one of the top three greatest presidents of the United States.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg uni">The Union</span> Lincoln saved the Union, but did not live to rebuild it.</p>
+    <p><span class="tg sla">Slavery</span> He is remembered as the liberator of the slaves.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow his life</p>
+   <div class="years top"><div class="track" id="track20"></div></div>
+   <p class="figt"></p>
+   <div class="fig scene" id="d20"><svg role="img" aria-label="Pictures of Lincoln's life: a log cabin in Kentucky, a lawyer in Illinois, the debates of 1858, the President in the war, and Ford's Theatre"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap20" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" id="s21" aria-label="Results">
+ <div class="in">
+  <div class="hd"><p class="kick">1865 · results</p><h2 class="say">What the Civil War settled</h2>
+   <p class="tags"><span class="tg uni">The Union</span><span class="tg str">State rights</span><span class="tg sla">Slavery</span><span class="tg rig">Rights</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Bb">Results of the Civil War</h3>
+   <ol class="six">
+    <li class="say">The Confederate states were dissolved and were readmitted to the United States.</li>
+    <li class="say">Territorial integrity of the United States could be preserved. Supremacy of the Federal government over the states was unequivocally established.</li>
+    <li class="say">Slavery was abolished nationwide and around four million enslaved blacks were freed.</li>
+    <li class="say">It caused the passage of three Reconstruction Amendments guaranteeing freedom of former slaves and certain civil rights to all citizens.</li>
+    <li class="say">Inaugurated the Reconstruction Era for healing the wounds of the war.</li>
+   </ol>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg uni">The Union</span> No state would ever again claim the right to leave the Union.</p>
+    <p><span class="tg str">State rights</span> The federal government was now clearly above the states.</p>
+    <p><span class="tg sla">Slavery</span> Four million people were freed.</p>
+    <p><span class="tg rig">Rights</span> Freedom, citizenship and the vote were written into the Constitution.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the results</p>
+   <div class="years top"><div class="track" id="track21"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m21" hidden><svg role="img" aria-label="A map of the reunited United States in 1865"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d21"><svg role="img" aria-label="Diagrams of the results of the Civil War: federal power above the states, four million freed, the cost in lives, and the laws passed in the North during the war"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap21" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" id="s22" aria-label="Reconstruction begins">
+ <div class="in">
+  <div class="hd"><p class="kick">1865 to 1866 · Reconstruction</p><h2 class="say">Reconstruction: how to bring the South back</h2>
+   <p class="tags"><span class="tg rig">Rights</span><span class="tg uni">The Union</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Bc">Reconstruction</h3>
+   <p class="say">The measures to rebuild the South after the Civil War is known as the Reconstruction and lasted from 1865 to 1877. The Civil War had caused extensive damages to the farms and properties in the South. End of the War had also posed a serious question of how the South would be rejoined with the Union. President Lincoln wanted a lenient treatment to the South, but he was assassinated at the end of the Civil War. The new President Andrew Johnson, who was from the South, too wanted a lenient stand towards the South. A significant step in the Reconstruction was three amendments made to the US Constitution. These were–</p>
+   <ol class="six"><li class="say">13th Amendment (1865) – Abolished slavery.</li></ol>
+   <p class="say" data-src="§Ba after cause 6, ¶2">On 20 August 1866 President Andrew Johnson issued a Presidential Proclamation officially ending the Civil War.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rig">Rights</span> Freedom first: the 13th Amendment ended slavery everywhere in the United States.</p>
+    <p><span class="tg uni">The Union</span> Lincoln and Johnson wanted the South back quickly and gently.</p>
+    <p><span class="tg sla">Slavery</span> But the new Southern governments soon passed ‘Black Codes’ to keep the freed people down.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track22"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m22"><svg role="img" aria-label="Maps of the South in 1865 and of the states where slavery was still legal until the 13th Amendment"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d22" hidden><svg role="img" aria-label="Diagrams of Lincoln's ten per cent plan, Johnson's pardons and the Black Codes, and the end of the war in law"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap22" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" id="s23" aria-label="1867: Alaska">
+ <div class="in">
+  <div class="hd"><p class="kick">1741 to 1867 · Alaska</p><h2 class="say">1867: Alaska is bought from Russia</h2>
+   <p class="tags"><span class="tg exp">Westward expansion</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§A item 7">How the United States grew</h3>
+   <ol class="acq" start="7"><li class="say">In 1867, Russian Czar Alexander II sold Alaska adding 1.7 million more square km to the United States.</li></ol>
+   <p class="say" data-src="§A after item 7">With all these acquisitions the United States increased its size by more than sixfold.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg exp">Westward expansion</span> The last great purchase. By negotiation, purchase and war, the United States now stretched from sea to sea, and to the Arctic.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track23"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m23"><svg role="img" aria-label="Maps of Russian America and its sale to the United States in 1867, and of all the lands the United States gained from 1783 to 1867"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap23" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" id="s24" aria-label="Reconstruction to 1877">
+ <div class="in">
+  <div class="hd"><p class="kick">1867 to 1877 · Reconstruction</p><h2 class="say">Citizens and voters, until the troops go home</h2>
+   <p class="tags"><span class="tg rig">Rights</span><span class="tg uni">The Union</span><span class="tg sla">Slavery</span></p></div>
+  <div class="txt">
+   <h3 class="sec" data-src="§Bc">Reconstruction</h3>
+   <ol class="six" start="2">
+    <li class="say">14th Amendment (1868) – Declared black people as the citizens of the United States and offered equal protection of the laws for all persons.</li>
+    <li class="say">15th Amendment (1870) – Granted voting right to all male citizens regardless of race.</li>
+   </ol>
+   <p class="say">Each rebel state had to be readmitted, on them repudiating secession and ratifying these new amendments to the Constitution. Federal troops had been positioned in the South during the Reconstruction to oversee reconstruction and to prevent another uprising. Federal government too was involved in the Reconstruction by building roads, schools for black children. In 1877, the Reconstruction officially ended and the Federal troops were withdrawn.</p>
+   <div class="themes"><h3>Themes at work</h3>
+    <p><span class="tg rig">Rights</span> Citizenship, equal protection and the vote were written into the Constitution.</p>
+    <p><span class="tg uni">The Union</span> One by one the Southern states were readmitted, and by 1870 the Union was whole again.</p>
+    <p><span class="tg sla">Slavery</span> After 1877 the South took back much of what the freed people had won.</p>
+   </div>
+  </div>
+  <div class="pic">
+   <p class="xp">Follow the chain of events</p>
+   <div class="years top"><div class="track" id="track24"></div></div>
+   <p class="figt"></p>
+   <div class="fig map" id="m24"><svg role="img" aria-label="Maps of the five military districts of 1867 and of the years in which the Southern states were readmitted to the Union"></svg><div class="ov"></div></div>
+   <div class="fig scene" id="d24" hidden><svg role="img" aria-label="Diagrams of the 14th Amendment, schools for the freed people, and the end of Reconstruction in 1877"></svg><div class="ov"></div></div>
+  </div>
+  <div class="cap note" id="cap24" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" id="s25" aria-label="Quick recall">
+ <div class="in">
+  <div class="hd"><p class="kick">Quick recall</p><h2 class="say">Quick recall</h2></div>
+  <div class="txt">
+   <h3 class="sec">How the United States grew</h3>
+   <ul class="sum">
+    <li><b>1783</b> The land to the Mississippi, from Britain, by the Treaty of Paris.</li>
+    <li><b>1803</b> Louisiana, bought from France for $15 million.</li>
+    <li><b>1819</b> Florida, handed over by Spain.</li>
+    <li><b>1845</b> Texas, annexed as the 28th state.</li>
+    <li><b>1846</b> Oregon, by a treaty with Britain at the 49th parallel.</li>
+    <li><b>1848</b> California and the South-west, from Mexico after the war.</li>
+    <li><b>1867</b> Alaska, bought from Russia.</li>
+   </ul>
+   <h3 class="sec">The road to war, and after</h3>
+   <ul class="sum">
+    <li><b>Six causes</b> Slavery, state rights, westward expansion, the economy, the election of Lincoln and secession.</li>
+    <li><b>1861 to 1865</b> Fort Sumter to Appomattox: eleven Confederate states against the Union; more than 6,00,000 dead.</li>
+    <li><b>1865 to 1877</b> Reconstruction: the 13th, 14th and 15th Amendments; troops withdrawn in 1877.</li>
+   </ul>
+   <details class="more"><summary>Questions from past Civil Services examinations</summary>
+   <ol class="pyq">
+    <li>In the American Civil War, the victory of the North had many consequences. Some of them were direct and obvious. However, its indirect effects on American development were perhaps even more important. Comment. <span>(2021)</span></li>
+    <li>‘Lincoln’s main thesis was that the Slavery issue had to be decided one way or the other and could no longer be evaded by compromise’. Comment in the light of his role in the American Civil War. <span>(2020)</span></li>
+    <li>‘A house divided against itself cannot stand. I believe this government cannot endure permanently, half slave and half free’. Explain Abraham Lincoln’s perspective. <span>(2016)</span></li>
+    <li>Examine the issues involved in the American Civil War. Was it a contest between two separate nations? <span>(1991)</span></li>
+   </ol>
+   </details>
+  </div>
+  <div class="pic">
+   <p class="xp">Recall cards: tap to check</p>
+   <div class="qa" id="qa"></div>
+   <div class="tools"><button class="ghost" id="revealAll">Show all answers</button><button class="ghost" id="restart">Start again</button></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation"><div class="in2">
+ <button class="btn" id="back"><svg viewBox="0 0 18 18"><path d="M15 9H4M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back</button>
+ <span class="count" id="count">1 / 25</span>
+ <button class="btn next" id="next">Next <span class="nm" id="nextName"></span><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></nav>
+<script src="../../assets/stories.js"></script>
+<script src="../../assets/deck.js"></script>
+<script src="map-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
