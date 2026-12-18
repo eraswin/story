@@ -1,4 +1,5 @@
 /* Imperialism: the pictures on each slide and what tapping them does.
+   The pictures are kept in groups (LIB), one group of steps for each theme; PLAN, at the end, deals them out to the slides in date order.
    Helpers ($, place, smooth, ...) and the slide navigation come from ../../assets/deck.js;
    map geometry comes from map-data.js: one world frame in the Miller projection, with today's countries (c), their borders (b),
    rivers (RV), lakes and regions (R2) built from admin-1 units or cut with hand-drawn lines. Every old border is approximate.
@@ -254,9 +255,10 @@ const bottle=(x,y,s=1,t='quinine')=>`<g transform="translate(${x},${y}) scale(${
 /* a mosquito */
 const mosq=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30,-10Q-10,-40 0,-6M30,-10Q10,-40 0,-6" fill="#d8e4ea" stroke="${INK}" stroke-width="1.5" opacity=".9"/><ellipse cx="0" cy="0" rx="22" ry="5" fill="#3a3530"/><circle cx="24" cy="-1" r="5" fill="#3a3530"/><path d="M28,0L48,6M-6,4L-18,22M2,4L-2,24M8,4L16,22" stroke="${INK}" stroke-width="2"/></g>`;
 
-/* ---------- slide 1: the world in 1914, and the four forms ---------- */
+const LIB={};
+/* ---------- pictures: the world in 1914, and the four forms ---------- */
 {
-const sl=$('#s1'),G=stage(1),P=paper(720,420);
+let G;const P=paper(720,420);
 const S=[
  {lab:'1914',ft:'1914: the empires at their height',h:'A world of empires',
   p:'By 1914 a handful of powers ruled most of the earth. Britain alone ruled about a fifth of the world’s land and nearly a quarter of its people. France held most of north and west Africa and Indochina; Russia reached from Europe to the Pacific.',
@@ -274,7 +276,7 @@ const S=[
   p:'Honduras was an independent republic. But American fruit companies owned much of its best land, its railways and its ports, and backed the presidents who served them. In 1904 the American writer O. Henry coined the name ‘banana republic’ for such a country.',
   w:'No flag changes, but the country’s policies are made to suit foreign companies.',wl:'The form:'}];
 const ruler=(x,y,c,t)=>card(x-110,y,220,140,c,'#8a7f6a');
-chain(sl,S,i=>{
+LIB[1]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=V.WORLD;G.map(vb,emp14(),'',M.lab(vb,[80,24],'British India','tag')+M.lab(vb,[100,58],'Russian','tag')+M.lab(vb,[3,15],'French','tag')+M.lab(vb,[-100,40],'United States','tag'),{},
     [[BR,'Britain'],[FR,'France'],[DE,'Germany'],[BE,'Belgium'],[PT,'Portugal'],[IT,'Italy'],[ES,'Spain'],[NL,'Netherlands'],[RU,'Russia'],[US,'United States'],[JP,'Japan']]);return}
   if(i===3){const vb=vLL(72,18,136,54);G.map(vb,cs({CHN:'#efe0bf'})+rg('cn_ru',RU)+rg('cn_de',DE)+rg('cn_br',BR)+rg('cn_fr',FR)+rg('cn_jp',JP),'',
@@ -286,12 +288,12 @@ chain(sl,S,i=>{
   else G.dia(720,420,P+card(60,80,260,260,'#e7f0dc','#9aae86')+flag(150,110,'us',70,44,false)+[0,1,2,3,4].map(j=>`<path d="M${100+j*44},300V230" stroke="#6b5a3a" stroke-width="6"/><path d="M${100+j*44},235Q${80+j*44},210 ${92+j*44},200M${100+j*44},235Q${120+j*44},210 ${108+j*44},200" fill="none" stroke="#3f7a3a" stroke-width="9" stroke-linecap="round"/><path d="M${96+j*44},260q4,10 8,0" stroke="#e2c23a" stroke-width="7" fill="none"/>`).join('')+
     arr('M330,210H430','#b3312c',7,'ahr')+card(450,80,230,260,'#f3dfc8','#b9ae98')+man(565,300,.95,{coat:'#2a2a30',hat:'top',hatc:'#2a2a30',sash:'#3a6ab0'}),
     labs([[190,60,'American fruit companies','hd'],[190,330,'plantations, railways, ports','sm'],[380,185,'money, orders','sm'],[565,60,'Honduras','hd'],[565,330,'its own president','sm']]));
-});
+}};
 }
 
-/* ---------- slide 2: trading empires ---------- */
+/* ---------- pictures: trading empires ---------- */
 {
-const sl=$('#s2'),G=stage(2);
+let G;
 const SPAM='MEX GTM BLZ HND SLV NIC CRI PAN CUB DOM HTI PRI JAM COL VEN ECU PER BOL CHL ARG PRY URY'.split(' ');
 const S=[
  {lab:'1482',yr:'1482–1498',ft:'1482 to 1498: the Portuguese go round Africa to India',h:'Forts on the coast, then the way to India',
@@ -306,7 +308,7 @@ const S=[
  {lab:'1545',yr:'1545–1600',ft:'From 1545: American silver flows to Europe and Asia',h:'A mountain of silver',
   p:'In 1545 the Spanish found a mountain of silver at Potosí, in today’s Bolivia, and soon after rich mines in Mexico. Treasure fleets carried the silver to Seville every year; from 1565 galleons also took it from Acapulco across the Pacific to Manila, to buy Chinese silk and porcelain.',
   w:'So much silver reached Europe that prices rose for a century. More money in circulation helped trade to grow.'}];
-chain(sl,S,i=>{
+LIB[2]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(-35,-40,85,45);G.map(vb,cs({PRT:PT}),rt(['lisbon',[-16,24],[-19,12],[-8,2],[4,-12],[11,-28],[19,-36.5],[32,-31],[40,-18],[42,-4],[55,6],'calicut'],'b'),
     M.mk('elmina','Elmina 1482','b')+M.mk('cape','Cape 1488','l')+M.mk('calicut','Calicut 1498','l')+M.mk('lisbon','Lisbon','l')+M.lab(vb,[-22,-12],'Atlantic','sea')+M.lab(vb,[70,-15],'Indian Ocean','sea'),{lines:false,riv:[]});return}
   if(i===1){const vb=vLL(-120,-56,-25,35);G.map(vb,cs(k=>SPAM.includes(k)?ES:k==='BRA'?PT:''),hl([[-46.6,8],[-46.6,-30]],'blk'),
@@ -317,12 +319,12 @@ chain(sl,S,i=>{
   const vb=vLL(-125,-35,0,45);
   G.map(vb,cs(k=>SPAM.includes(k)?ES:k==='BRA'?PT:k==='ESP'?ES:''),rt(['potosi',[-70,-18],[-79,-8],[-80,0],[-79.5,9],'veracruz'],'','thin',false)+rt(['zacatecas','veracruz','havana',[-60,30],[-30,38],'seville'],'')+rt(['acapulco',[-115,14],[-125,13]],'k','thin'),
     M.mk('potosi','Potosí','r')+M.mk('zacatecas','Mexico’s mines','r')+M.mk('havana','Havana','t')+M.mk('seville','Seville','l')+M.mk('acapulco','Acapulco: to Manila','b'),{lines:false,riv:[]});
-});
+}};
 }
 
-/* ---------- slide 3: new rivals ---------- */
+/* ---------- pictures: new rivals ---------- */
 {
-const sl=$('#s3'),G=stage(3);
+let G;
 const S=[
  {lab:'1602',yr:'1602–1658',ft:'1602 to 1658: the Dutch take the Spice Islands',h:'The Dutch East India Company',
   p:'The Dutch East India Company, founded in 1602, seized the Spice Islands, the only source of cloves and nutmeg, and made Batavia (today’s Jakarta) its capital in 1619. It took Malacca from Portugal in 1641 and drove the Portuguese out of Ceylon by 1658.',
@@ -342,7 +344,7 @@ const S=[
  {lab:'Portugal',yr:'1641–1800',ft:'What Portugal kept in Asia: Goa, Macau and East Timor',h:'A shrinking empire',
   p:'Portugal lost Malacca and Ceylon to the Dutch, and Bombay went to England. Of its great chain of ports in Asia, it kept only Goa in India, Macau in China and part of the island of Timor. In the Americas it kept Brazil until 1822.',
   w:'Small nations that had led the way at sea could not hold their empires against larger rivals.'}];
-chain(sl,S,i=>{
+LIB[3]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(76,-11,134,14);G.map(vb,cs({IDN:NL})+cs({LKA:pale(NL),MYS:''}),'',M.mk('batavia','Batavia 1619','b')+M.mk('ambon','Ambon 1605','t')+M.mk('malacca','Malacca 1641','t')+M.mk('colombo','Ceylon 1658','r')+M.lab(vb,[117,-2.8],'Dutch','tag up'),{lines:false,riv:[]});return}
   if(i===1){const vb=vLL(-112,22,-52,56);G.map(vb,rg('nf',FR)+rg('lou',FR),rt([[-87.5,41.8],[-89.5,38],'neworleans'],'b'),
     M.mk('quebec','Quebec 1608','r')+M.mk('montreal','Montreal','b')+M.lab(vb,[-98,39],'Louisiana','tag up')+M.lab(vb,[-77,50.5],'New France','tag up')+M.lab(vb,[-89,33],'La Salle, 1682','tag','#1f3f7a'),{lines:false,riv:['miss','stl'],hi:['miss']});return}
@@ -351,12 +353,12 @@ chain(sl,S,i=>{
   if(i===4){const P=paper(720,400);G.dia(720,400,P+`<path d="M0,300H720" stroke="#8fb0c4" stroke-width="40" opacity=".5"/>`+sail(170,300,.9,'#e8913a')+sail(540,300,.9,RED)+sheet(360,140,.9,5,RED)+cross(170,190,28,8),
     labs([[170,60,'Dutch ships','hd'],[540,60,'English ships','hd'],[360,215,'Navigation Act, 1651','sm'],[360,360,'New Amsterdam becomes New York, 1664','sm']]));return}
   const vb=vLL(62,-12,136,28);G.map(vb,'','',M.mk('goa','Goa','l')+M.mk('macau','Macau','r')+M.mk('dili','East Timor','t')+M.mk('malacca','<s>Malacca</s> 1641','b','lost')+M.mk('colombo','<s>Ceylon</s> 1658','b','lost')+M.mk('bombay','<s>Bombay</s> 1661','t','lost'),{lines:false,riv:[]});
-});
+}};
 }
 
-/* ---------- slide 4: Britain against France ---------- */
+/* ---------- pictures: Britain against France ---------- */
 {
-const sl=$('#s4'),G=stage(4);
+let G;
 const S=[
  {lab:'1746',yr:'1746–1763',ft:'1746 to 1763: the Carnatic Wars in South India',h:'Two companies, rival princes',
   p:'In three Carnatic Wars the British and French East India Companies backed rival Indian princes in the south. Dupleix, the French governor, at first had the upper hand, but Robert Clive’s defence of Arcot (1751) turned the tide, and Eyre Coote’s victory at Wandiwash (1760) decided it.',
@@ -370,7 +372,7 @@ const S=[
  {lab:'1763',ft:'1763: Britain’s empire round the globe',h:'‘The sun never set on the British Empire’',
   p:'By 1763 Britain held North America from Hudson Bay to Florida, islands in the Caribbean, forts in West Africa, and Bengal and other footholds in India.',
   w:'The saying about the sun was first made about Spain’s empire. It was said most often of Britain’s in the 1800s, when British lands lay all round the globe.',wl:'What to notice:'}];
-chain(sl,S,i=>{
+LIB[4]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(75,8.5,83,15.5);G.map(vb,rg('carn','#e6cf9a'),'',M.mk('madras','Madras','r','port')+M.mk('pondicherry','Pondicherry','r','port')+M.mk('arcot','Arcot 1751','l','war')+M.mk('wandiwash','Wandiwash 1760','l','war')+M.lab(vb,[78,11],'Carnatic','tag up'),{lines:false,riv:[]});return}
   if(i===1){const vb=vLL(84.5,20.5,92.5,27);G.map(vb,rg('bengal','#e6cf9a'),'',M.mk('calcutta','Calcutta','r','port')+M.mk('plassey','Plassey 1757','l','war')+M.mk('murshidabad','Murshidabad','r')+M.lab(vb,[86.5,25.6],'Bengal','tag up'),{lines:false,riv:['ganges','brahma']});return}
   if(i===2){const vb=vLL(-105,22,-52,57);G.map(vb,rg('can_e',BR)+rg('us_e',BR)+rg('fl_sp',BR)+rg('lou',ES),'',
@@ -378,12 +380,12 @@ chain(sl,S,i=>{
     [[BR,'British, 1763'],[ES,'Spanish, 1763']]);return}
   const vb=V.WORLD;G.map(vb,rg('can_e',BR)+rg('us_e',BR)+rg('fl_sp',BR)+rg('bengal',BR)+cs({JAM:BR,BHS:BR,GMB:BR,GBR:BR}),'',
     M.lab(vb,[-85,45],'North America','tag')+M.lab(vb,[-77,18.5],'Caribbean','tag')+M.lab(vb,[-14,10],'West Africa','tag')+M.lab(vb,[88,26],'Bengal','tag')+M.mk('madras','','r')+M.mk('bombay','','l'),{lines:false,riv:[]},[[BR,'British, 1763']]);
-});
+}};
 }
 
-/* ---------- slide 5: a century of calm ---------- */
+/* ---------- pictures: a century of calm ---------- */
 {
-const sl=$('#s5'),G=stage(5);
+let G;
 const S=[
  {lab:'1776',yr:'1776–1783',ft:'1783: Britain loses thirteen colonies',h:'The United States',
   p:'In 1776 thirteen of Britain’s American colonies declared their independence, and in 1783 Britain recognised the United States, with all the land to the Mississippi. Britain kept Canada; Spain got Florida back. The story is told in The American Revolution.',
@@ -397,7 +399,7 @@ const S=[
  {lab:'1815',yr:'1815–1870',ft:'1815 to 1870: trade without rule',h:'The imperialism of free trade',
   p:'For half a century after Napoleon’s fall, Britain, the workshop of the world, preferred to trade freely with independent states rather than conquer them; historians call this ‘the imperialism of free trade’. In 1852 Benjamin Disraeli even called colonies ‘a millstone round our necks’. The calm was relative: Britain went on conquering India, where the Punjab fell in 1849.',
   w:'The race for colonies paused, until new rivals and new needs revived it after 1870.'}];
-chain(sl,S,i=>{
+LIB[5]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(-105,22,-52,57);G.map(vb,rg('us_e',US)+rg('can_e',BR)+rg('lou',ES)+rg('fl_sp',ES),'',
     M.lab(vb,[-83,38],'United States','tag up')+M.lab(vb,[-95,53],'British','tag up')+M.lab(vb,[-98,40],'Spanish','tag up'),{lines:false,riv:['miss','stl']},[[US,'United States, 1783'],[BR,'British'],[ES,'Spanish']]);return}
   if(i===1){const vb=vLL(-118,-56,-32,32);G.map(vb,cs({CUB:ES,PRI:ES,GUY:BR,BLZ:BR,JAM:BR,BHS:BR,TTO:BR,SUR:NL,FRA:FR}),'',
@@ -408,12 +410,12 @@ chain(sl,S,i=>{
     labs([[155,45,'Europe’s monarchs','hd'],[565,45,'The Americas','hd'],[565,365,'President Monroe, 1823','sm'],[155,365,'no new colonies','sm']]));
   else G.dia(720,400,P+factory(130,280,.9)+steamer(330,250,.7)+arr('M420,165L520,110','#1f3f7a',5)+arr('M430,200H530','#1f3f7a',5)+arr('M420,235L520,290','#1f3f7a',5),
     labs([[140,335,'Britain<small>workshop of the world</small>','sm'],[625,95,'Latin America','sm'],[625,200,'the Ottoman Empire','sm'],[625,305,'China','sm'],[360,40,'trade without rule','hd']]));
-});
+}};
 }
 
-/* ---------- slide 6: ports and settlers ---------- */
+/* ---------- pictures: ports and settlers ---------- */
 {
-const sl=$('#s6'),G=stage(6);
+let G;
 const S=[
  {lab:'1788',ft:'1788: the First Fleet reaches Australia',h:'A colony of convicts',
   p:'Having lost America, Britain needed a new place to send convicts. In January 1788 the First Fleet landed about 750 convicts and their guards at Sydney Cove. Free settlers and sheep farmers followed, and colonies spread round the continent.',
@@ -427,17 +429,17 @@ const S=[
  {lab:'1842',yr:'1839–1842',ft:'1842: Hong Kong and five treaty ports',h:'The First Opium War',
   p:'British merchants sold opium from India in China, and the silver they earned paid for China’s tea. When China’s government seized and destroyed the opium at Canton in 1839, Britain went to war. The Treaty of Nanking (1842) gave Britain the island of Hong Kong and opened five ports to British trade.',
   w:'It was the first of the ‘unequal treaties’ that forced China open to foreign trade.'}];
-chain(sl,S,i=>{
+LIB[6]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(110,-44,157,-9);G.map(vb,cs({AUS:BR}),'',M.mk('sydney','Sydney 1788','l')+M.lab(vb,[134,-25],'Australia','tag up'),{lines:false,riv:[]});return}
   if(i===1){const vb=vLL(94,-6,110,9);G.map(vb,cs({MYS:pale(BR),SGP:BR}),'',M.mk('singapore','Singapore 1819','b')+M.mk('penang','Penang 1786','l')+M.mk('malacca','Malacca 1824','l')+M.lab(vb,[101.5,4.2],'Malaya','tag up')+M.lab(vb,[106,4],'South China Sea','sea')+M.lab(vb,[96.5,1.5],'Strait of Malacca','sea'),{riv:[]});return}
   if(i===2){const vb=vLL(164,-48,180,-33);G.map(vb,cs({NZL:BR}),'',M.mk('waitangi','Waitangi 1840','l')+M.lab(vb,[170.5,-43.5],'New Zealand','tag up'),{lines:false,riv:[]});return}
   const vb=vLL(106,19,126,34);G.map(vb,cs({HKG:BR}),'',M.mk('hongkong','Hong Kong','b','port')+M.mk('canton','Canton','l')+M.mk('amoy','Amoy','r')+M.mk('foochow','Foochow','r')+M.mk('ningpo','Ningpo','r')+M.mk('shanghai','Shanghai','r')+M.mk('nanking','Nanking','l')+M.lab(vb,[112,29],'China','tag up'),{riv:['yangtze','xi']});
-});
+}};
 }
 
-/* ---------- slide 7: the Cape and the Great Trek ---------- */
+/* ---------- pictures: the Cape and the Great Trek ---------- */
 {
-const sl=$('#s7'),G=stage(7),vb=vLL(14,-35.3,34.5,-21);
+let G;const vb=vLL(14,-35.3,34.5,-21);
 const S=[
  {lab:'1652',ft:'1652: a Dutch station at the Cape',h:'The Dutch at the Cape',
   p:'In 1652 the Dutch East India Company set up a station at the Cape, to supply its ships on the way to the East Indies with water, meat and vegetables. Its settlers, the Boers, spread inland as farmers, taking the land and cattle of the Khoikhoi and putting them to work; slaves were brought from Madagascar and the East Indies.',
@@ -452,19 +454,19 @@ const S=[
   p:'Britain annexed Natal in 1843, so many Trekkers moved on. Britain then recognised two Boer republics beyond its borders: the Transvaal, or South African Republic, in 1852 and the Orange Free State in 1854.',
   w:'Two independent republics now lay north of the British colonies. Their land would turn out to hold the world’s richest diamond and gold deposits.'}];
 const L=M.lab(vb,[22,-33.1],'Cape Colony','tag up')+M.mk('capetown','Cape Town','b','port');
-chain(sl,S,i=>{
+LIB[7]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(vb,'','',M.mk('capetown','Cape Town 1652','b','port')+M.lab(vb,[25,-25],'Khoikhoi, San, Xhosa, Zulu and Sotho lands','tag two'),{lines:false,riv:['orange','vaal','limp']});return}
   if(i===1){G.map(vb,rg('za_cape',BR),'',L,{lines:false,riv:['orange','vaal','limp']},[[BR,'British Cape Colony (approximate)']]);return}
   if(i===2){G.map(vb,rg('za_cape',BR),rt([[26.5,-33.2],[26.3,-31.5],[26.6,-30.2],[26.8,-29.2],[27.3,-27.6],[27.1,-26.7]],'b')+rt([[26.8,-29.2],[28.6,-28.6],[30.5,-28.1]],'b'),
     L+M.mk([30.5,-28.1],'Blood River 1838','b','war')+M.lab(vb,[24.6,-27.8],'the Trek','tag','#1f3f7a'),{lines:false,riv:['orange','vaal','limp']});return}
   G.map(vb,rg('za_cape',BR)+rg('za_natal',BR)+rg('ls80','#e8dcc0')+rg('za_ofs',BOER)+rg('za_tvl',BOER),'',
     L+M.lab(vb,[28.6,-24.6],'Transvaal','tag up')+M.lab(vb,[25.8,-28.8],'Orange Free State','tag')+M.lab(vb,[30.6,-29.3],'Natal','tag'),{lines:false,riv:['orange','vaal','limp']},[[BR,'British'],[BOER,'Boer republics']]);
-});
+}};
 }
 
-/* ---------- slide 8: explorers and missionaries ---------- */
+/* ---------- pictures: explorers and missionaries ---------- */
 {
-const sl=$('#s8'),G=stage(8);
+let G;
 const S=[
  {lab:'1853',yr:'1853–1856',ft:'1853 to 1856: Livingstone crosses Africa',h:'From coast to coast',
   p:'David Livingstone, a Scottish doctor and missionary, crossed Africa from coast to coast between 1853 and 1856, from Luanda on the Atlantic to Quelimane on the Indian Ocean. On the way he became the first European known to have seen the great falls on the Zambezi, which he named the Victoria Falls.',
@@ -478,19 +480,19 @@ const S=[
  {lab:'Missions',yr:'1800s',ft:'The civilising mission',h:'Schools, clinics and churches',
   p:'Missions of many churches spread across Africa and Asia in the 1800s. They opened schools and clinics, fought the slave trade and translated the Bible into African languages. They also taught that African beliefs and customs were wrong, and often called on their governments to take over the lands where they worked.',
   w:'The ‘civilising mission’ gave empire a moral excuse: conquest could be described as a duty.'}];
-chain(sl,S,i=>{
+LIB[8]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(8,-26,42,-4);G.map(vb,'',rt(['luanda',[16,-10.5],[20,-12.5],[23.8,-15.5],[24.2,-17.8],'vicfalls',[29.5,-16.2],[33.5,-16.2],'quelimane'],'b'),
     M.mk('luanda','Luanda 1854','b')+M.mk('vicfalls','Victoria Falls 1855','b')+M.mk('quelimane','Quelimane 1856','l'),{riv:['zamb','congo','kasai']});return}
   if(i===1||i===2){const vb=vLL(24,-10,42,5);G.map(vb,'',i===1?rt([[39.2,-6.4],[35,-5.6],[31,-5.2],'ujiji'],'b')+rt([[33,-5],[33,-2.8]],'b','thin'):rt([[39.2,-6.4],[35,-5.6],[31,-5.2],'ujiji'],'g'),
     (i===1?M.mk([33.2,0.43],'source of the Nile 1862','r')+M.lab(vb,[33,-1.2],'Lake Victoria','sea')+M.lab(vb,[30.7,-7.4],'Lake Tanganyika','sea'):M.mk('ujiji','Ujiji, November 1871','r')+M.lab(vb,[38.5,-3],'Stanley’s route','tag','#1f6f4a'))+M.mk('zanzibar','Zanzibar','b'),{riv:['nile','congo']});return}
   const P=paper(720,420);G.dia(720,420,P+church(180,330,1)+school(460,330,.75)+man(300,340,.85,{coat:'#2a2a30',hat:'',beard:'#8a7a6a'})+african(590,340,.65)+african(630,340,.55)+african(660,340,.6),
     labs([[180,365,'church','sm'],[460,365,'school','sm'],[300,395,'missionary','sm'],[625,395,'pupils','sm'],[360,40,'A mission station','hd']]));
-});
+}};
 }
 
-/* ---------- slide 9: France and Russia in Asia ---------- */
+/* ---------- pictures: France and Russia in Asia ---------- */
 {
-const sl=$('#s9'),G=stage(9);
+let G;
 const S=[
  {lab:'1856',yr:'1856–1860',ft:'1856 to 1860: the Second Opium War',h:'Britain and France against China',
   p:'Britain and France went to war with China again, over trade and the treatment of their subjects. Their troops took Canton (1857) and the forts near Tianjin, and in 1860 marched into Beijing, where they burned the emperor’s Summer Palace. China opened more ports, let foreign envoys live in Beijing and made the opium trade legal.',
@@ -504,7 +506,7 @@ const S=[
  {lab:'1865',yr:'1865–1868',ft:'1865 and 1868: Russia takes Tashkent and Samarkand',h:'Into Central Asia',
   p:'Russian armies advanced south from the Kazakh steppe into the Muslim khanates of Central Asia. They took Tashkent in 1865 and Samarkand in 1868, when the Emir of Bukhara became a Russian protectorate. Khiva followed in 1873, and by 1885 Russia had reached the border of Afghanistan.',
   w:'Each step south brought Russia closer to British India, and sharpened the Great Game.'}];
-chain(sl,S,i=>{
+LIB[9]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(106,20,126,42);G.map(vb,'',rt(['hongkong',[116,21.5],[122,27],[124,33],[122,38],'tianjin','beijing'],'b'),
     M.mk('canton','Canton 1857','l','war')+M.mk('tianjin','Tianjin 1858','r','war')+M.mk('beijing','Beijing 1860','l','war')+M.mk('shanghai','Shanghai','r')+M.lab(vb,[110,32],'China','tag up'),{riv:['yangtze','huang','xi']});return}
   if(i===1){const vb=vLL(98,8,112,24);G.map(vb,rg('cochin',FR)+cs({KHM:pale(FR)}),'',M.mk('danang','Da Nang 1858','r','war')+M.mk('saigon','Saigon 1859','r')+M.mk('hue','Hue','l')+M.lab(vb,[104.5,12.8],'Cambodia 1863','tag')+M.lab(vb,[106.3,9.4],'Cochinchina','tag'),{riv:['mekong','red']},[[FR,'French'],[pale(FR),'French protectorate']]);return}
@@ -514,12 +516,12 @@ chain(sl,S,i=>{
   const vb=vLL(48,34,82,51);G.map(vb,cs({KAZ:pale(RU),RUS:pale(RU)})+rg('uz_tash',RU)+rg('uz_sam','#a88a58'),'',
     M.mk('tashkent','Tashkent 1865','r','war')+M.mk('samarkand','Samarkand 1868','b','war')+M.mk('bukhara','Bukhara','l')+M.mk('khiva','Khiva 1873','l')+M.lab(vb,[66,47.5],'Russian Kazakh steppe','tag')+M.lab(vb,[66,35.4],'Afghanistan','tag'),{riv:['amu','syr']},
     [[pale(RU),'Russian before 1864'],[RU,'1865'],['#a88a58','1868']]);
-});
+}};
 }
 
-/* ---------- slide 10: diamonds, a canal and gold ---------- */
+/* ---------- pictures: diamonds, a canal and gold ---------- */
 {
-const sl=$('#s10'),G=stage(10),SA=vLL(14,-35.3,34.5,-21);
+let G;const SA=vLL(14,-35.3,34.5,-21);
 const SAB=rg('za_cape',BR)+rg('za_natal',BR)+rg('za_ofs',BOER)+rg('za_tvl',BOER);
 const S=[
  {lab:'1867',yr:'1867–1871',ft:'1867 to 1871: diamonds at Kimberley',h:'The diamond fields',
@@ -531,17 +533,17 @@ const S=[
  {lab:'1886',ft:'1886: gold on the Witwatersrand',h:'Johannesburg',
   p:'In 1886 gold was found on the Witwatersrand, in the Transvaal, and Johannesburg grew up almost overnight. Within ten years it had about 100,000 people, many of them foreign miners, the Uitlanders, most of them British.',
   w:'The Transvaal, a small Boer republic, now held the richest gold field in the world.'}];
-chain(sl,S,i=>{
+LIB[10]={S,show:(g,i)=>{G=g;
   if(i===1){const vb=vLL(-20,-40,80,56);G.map(vb,cs({GBR:BR,EGY:'#efe0bf',IND:BR,PAK:BR,BGD:BR}),rt(['london',[-12,45],[-18,20],[-10,0],[6,-20],[14,-36],[25,-38],[45,-25],[55,-5],[66,12],'bombay'],'','thin')+rt(['london',[-11,44],[-9,37],[0,37],[20,34],'portsaid','suez',[38,20],[44,12.5],[55,14],'bombay'],'b'),
     M.mk('london','London','l')+M.mk('bombay','Bombay','b')+M.mk('suez','Suez','l')+M.lab(vb,[0,-22],'round Africa: 19,800 km','tag two','#b3312c')+M.lab(vb,[52,25],'by Suez: 11,600 km','tag two','#1f3f7a'),{lines:false,riv:[]});return}
   G.map(SA,SAB,'',i===0?M.mk('kimberley','Kimberley','r')+M.lab(SA,[23,-27.4],'Griqualand West, British 1871','tag two')+M.lab(SA,[28.5,-24.3],'Transvaal','tag up')+M.lab(SA,[26.8,-30.3],'Orange Free State','tag'):
     M.mk('johannesburg','Johannesburg 1886','l')+M.mk('kimberley','Kimberley','l')+M.lab(SA,[28.5,-24.3],'Transvaal','tag up')+M.lab(SA,[22,-32.6],'Cape Colony','tag up'),{lines:false,riv:['orange','vaal','limp']},[[BR,'British'],[BOER,'Boer republics']]);
-});
+}};
 }
 
-/* ---------- slide 11: the New Imperialism ---------- */
+/* ---------- pictures: the New Imperialism ---------- */
 {
-const sl=$('#s11'),G=stage(11);
+let G;
 const AFR='DZA TUN MAR SAH MRT SEN GMB GNB GIN SLE LBR CIV GHA TGO BEN NGA NER MLI BFA TCD CMR CAF GNQ GAB COG COD AGO NAM ZAF BWA ZWE ZMB MWI MOZ TZA KEN UGA RWA BDI SOM SOL ETH ERI DJI SDN SDS EGY LBY MDG LSO SWZ'.split(' ');
 const NEWA='MMR LAO PNG UZB TKM KGZ TJK KOR TWN FJI SLB MYS'.split(' ');
 const OLD80=['dz_n','sn80','ga80','gh80','ng80','sl80','ao80','mz80','gw80','za_cape','za_natal','ls80','mm26','mm52','cochin'];
@@ -558,7 +560,7 @@ const S=[
  {lab:'One-fifth',yr:'1870–1914',ft:'1870 to 1914: one-fifth of the world’s land is added',h:'The great land grab',
   p:'Between 1870 and 1914 the European powers added about one-fifth of the world’s land to their empires: most of Africa, and large parts of South-East Asia, Central Asia and the Pacific. Japan and the United States took their share too.',
   w:'Most of it was taken in the twenty years after 1880.'}];
-chain(sl,S,i=>{
+LIB[11]={S,show:(g,i)=>{G=g;
   const vb=V.WORLD;
   if(i===0){G.map(vb,cs({ITA:IT,DEU:DE,USA:US,RUS:RU,JPN:JP}),'',M.lab(vb,[-100,40],'United States','tag')+M.lab(vb,[95,60],'Russia','tag up')+M.lab(vb,[139,44],'Japan 1868','tag')+M.lab(vb,[6,58],'Germany 1871','tag')+M.lab(vb,[14,36],'Italy 1870','tag'),{lines:false,riv:[]});return}
   if(i===3){const NEW='#c4452c',OLDC='#d9c8a6';G.map(vb,cs(k=>AFR.includes(k)&&k!=='LBR'&&k!=='ETH'?NEW:NEWA.includes(k)?NEW:['IND','PAK','BGD','LKA','AUS','NZL','CAN','IDN','PHL','KAZ','KHM','DZA'].includes(k)?OLDC:k==='VNM'?NEW:'')+OLD80.map(r=>rg(r,OLDC)).join(''),'',
@@ -570,12 +572,12 @@ chain(sl,S,i=>{
   const rows=[['Who','merchants, trading companies','governments, industry, banks'],['Where','ports and coasts','whole countries'],['For','spices, silver, sugar, slaves','raw materials, markets, investment'],['How','forts and trade','railways, mines, plantations']];
   G.dia(720,440,P+card(150,70,270,350,'#efe6d0')+card(430,70,270,350,'#f3dccf')+rows.map((r,j)=>`<path d="M30,${150+j*72}H700" stroke="#d6ccb4" stroke-width="2"/>`).join(''),
     labs([[285,45,'Early: 1480s–1750s','hd'],[565,45,'New: 1870s–1914','hd']].concat(rows.flatMap((r,j)=>[[90,115+j*72,r[0],'sm mute'],[285,115+j*72,r[1],'w30'],[565,115+j*72,r[2],'w30']]))));
-});
+}};
 }
 
-/* ---------- slide 12: national pride ---------- */
+/* ---------- pictures: national pride ---------- */
 {
-const sl=$('#s12'),G=stage(12);
+let G;
 const S=[
  {lab:'1871',yr:'1861–1897',ft:'Two new nations want ‘places in the sun’',h:'Italy and Germany',
   p:'Italy, united between 1861 and 1870, and Germany, united in 1871, were proud new nation states, and their leaders wanted the colonies that great powers had. ‘We demand our own place in the sun,’ said the German foreign minister Bernhard von Bülow in 1897.',
@@ -589,7 +591,7 @@ const S=[
  {lab:'Overseas',yr:'After 1871',ft:'Europe’s borders are fixed, so rivalry moves overseas',h:'No room in Europe',
   p:'After 1871 the borders of Western Europe were settled: any attempt to change them meant a great war. Rivalry was pushed overseas, where it seemed cheaper and safer.',
   w:'Expansion abroad let off the tensions of Europe, until the rivalry came home in 1914.'}];
-chain(sl,S,i=>{
+LIB[12]={S,show:(g,i)=>{G=g;
   const P=paper(720,420);
   if(i===0)G.dia(720,420,P+flag(150,90,'it')+flag(470,90,'de')+`<circle cx="360" cy="60" r="34" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>`+[0,1,2,3,4,5,6,7].map(j=>{const a=j*Math.PI/4;return `<path d="M${f1(360+Math.cos(a)*44)},${f1(60+Math.sin(a)*44)}L${f1(360+Math.cos(a)*58)},${f1(60+Math.sin(a)*58)}" stroke="${GOLD}" stroke-width="5" stroke-linecap="round"/>`}).join(''),
     labs([[200,260,'Italy, 1861–1870','hd'],[520,260,'Germany, 1871','hd'],[360,340,'‘our own place in the sun’','q'],[360,395,'Bülow, 1897','sm']]));
@@ -602,12 +604,12 @@ chain(sl,S,i=>{
   else G.dia(720,420,P+card(70,90,290,250,'#e6e0d0','#8a7f6a')+flag(110,130,'gb',54,34,false)+flag(185,130,'fr',54,34,false)+flag(260,130,'de',54,34,false)+flag(150,200,'it',54,34,false)+flag(225,200,'be',54,34,false)+`<rect x="70" y="90" width="290" height="250" rx="14" fill="none" stroke="${RED}" stroke-width="6" stroke-dasharray="14 8"/>`+
     arr('M370,160L560,100','#b3312c',6,'ahr')+arr('M370,215H580','#b3312c',6,'ahr')+arr('M370,270L560,330','#b3312c',6,'ahr'),
     labs([[215,60,'Europe after 1871','hd'],[215,300,'borders fixed','sm'],[630,95,'Africa','hd'],[640,215,'Asia','hd'],[625,335,'the Pacific','hd']]));
-});
+}};
 }
 
-/* ---------- slide 13: markets, raw materials and capital ---------- */
+/* ---------- pictures: markets, raw materials and capital ---------- */
 {
-const sl=$('#s13'),G=stage(13);
+let G;
 const S=[
  {lab:'1873',yr:'1873–1896',ft:'1873 to 1896: falling prices in a long depression',h:'The depression of 1873',
   p:'In 1873 crashes on the stock exchanges of Vienna and New York began a long depression. Wholesale prices in Britain fell by about two-fifths between 1873 and 1896; profits shrank, and workers lost their jobs across Europe and America.',
@@ -621,7 +623,7 @@ const S=[
  {lab:'Capital',yr:'By 1914',ft:'By 1914: money invested abroad',h:'Surplus capital',
   p:'Rich investors in Europe had more money than they could invest profitably at home. By 1914 Britain had about £4,000 million invested abroad, France about £1,800 million and Germany about £1,200 million, in railways, mines, plantations and loans to governments.',
   w:'Much of it went to independent countries such as the United States and Argentina. But where investors put money into Africa or Asia, they wanted their own flag to protect it.'}];
-chain(sl,S,i=>{
+LIB[13]={S,show:(g,i)=>{G=g;
   const P=paper(720,420);
   if(i===2){const vb=V.AFR;G.map(vb,'','',M.lab(vb,[26.5,-10.5],'copper, tin','tag two','#7a2a10')+M.lab(vb,[26.5,-27.6],'gold, diamonds','tag two','#6b4a10')+M.lab(vb,[21,0.5],'rubber','tag','#1f6f4a')+M.lab(vb,[6.5,8.3],'palm oil','tag','#6b4a10')+
     M.lab(vb,[-3,7.2],'cocoa','tag','#7a2a10')+M.lab(vb,[30.5,27],'cotton','tag','#1f3f7a')+M.lab(vb,[36,10],'coffee','tag','#7a2a10')+M.lab(vb,[37,-17],'sugar','tag','#1f6f4a'),{riv:['congo','niger','nile','zamb']});return}
@@ -632,12 +634,12 @@ chain(sl,S,i=>{
     labs([[120,345,'Germany 1879','sm'],[300,345,'United States 1890','sm'],[480,345,'France 1892','sm'],[615,215,'Britain<small>free trade</small>','sm'],[360,30,'Tariff walls','hd']]));
   else{const [s,L]=vbars(150,340,110,70,[['Britain',4000,BR,'£4,000m'],['France',1800,FR,'£1,800m'],['Germany',1200,DE,'£1,200m']],4000,250);
     G.dia(720,420,P+s+`<path d="M120,340H640" stroke="${INK}" stroke-width="2"/>`,labs(L.concat([[360,40,'Invested abroad by 1914','hd']])));}
-});
+}};
 }
 
-/* ---------- slide 14: a belief in superiority ---------- */
+/* ---------- pictures: a belief in superiority ---------- */
 {
-const sl=$('#s14'),G=stage(14);
+let G;
 const S=[
  {lab:'1859',yr:'1859–1864',ft:'From Darwin to ‘the survival of the fittest’',h:'Social Darwinism',
   p:'Charles Darwin’s On the Origin of Species (1859) explained how living things evolve by natural selection. The philosopher Herbert Spencer coined the phrase ‘survival of the fittest’ in 1864, and others applied it to nations and races, claiming that the stronger peoples had a natural right to rule the weaker.',
@@ -651,7 +653,7 @@ const S=[
  {lab:'Popular',yr:'1880–1914',ft:'Empire for the people: newspapers, schools and shows',h:'More than official policy',
   p:'Empire was celebrated in cheap newspapers, adventure stories, school maps with the empire coloured red, music halls and great exhibitions. Explorers and soldiers became heroes, and wars in distant colonies sold newspapers.',
   w:'Imperialism was not only a policy of governments: millions of ordinary people took pride in it.'}];
-chain(sl,S,i=>{
+LIB[14]={S,show:(g,i)=>{G=g;
   const P=paper(720,420);
   if(i===0)G.dia(720,420,P+book(150,200,1,'#2f5d3a')+arr('M260,200H330','#b3312c',6,'ahr')+card(350,130,150,140,'#f3e7cf')+arr('M510,200H560','#b3312c',6,'ahr')+man(610,300,.9,{coat:'#3b4a5c',hat:'top'})+man(670,300,.6,{skin:SKD,coat:'#c9a24a'}),
     labs([[150,300,'Darwin, 1859','sm'],[150,330,'plants and animals','sm mute'],[425,200,'‘survival of the fittest’','w30'],[425,300,'Spencer, 1864','sm'],[615,335,'misapplied<small>to peoples</small>','sm'],[360,40,'An idea stretched too far','hd']]));
@@ -660,12 +662,12 @@ chain(sl,S,i=>{
   else if(i===2)G.dia(720,420,P+book(360,200,1.5,'#7a2a18'),labs([[360,40,'‘Take up the White Man’s burden…’','hd'],[360,370,'Rudyard Kipling, 1899','sm']]));
   else G.dia(720,420,P+sheet(140,200,1.3,6)+`<rect x="280" y="110" width="170" height="130" fill="#d6e2ea" stroke="${INK}" stroke-width="2.5"/><path d="M300,140Q330,120 350,150T420,160L410,210Q370,200 340,220T296,200Z" fill="${BR}" stroke="${INK}" stroke-width="1.5"/>`+hall(590,320,.6,'#efe4c8'),
     labs([[140,320,'newspapers','sm'],[365,270,'school maps','sm'],[590,350,'exhibitions','sm'],[360,40,'Empire for everyone','hd']]));
-});
+}};
 }
 
-/* ---------- slide 15: Africa in 1880 ---------- */
+/* ---------- pictures: Africa in 1880 ---------- */
 {
-const sl=$('#s15'),G=stage(15),vb=V.AFR;
+let G;const vb=V.AFR;
 const A80=rg('dz_n',FR)+rg('sn80',FR)+rg('ga80',FR)+rg('gh80',BR)+rg('ng80',BR)+rg('sl80',BR)+cs({GMB:BR})+rg('za_cape',BR)+rg('za_natal',BR)+rg('ls80',BR)+rg('ao80',PT)+rg('mz80',PT)+rg('gw80',PT)+rg('za_ofs',BOER)+rg('za_tvl',BOER);
 const S=[
  {lab:'1880',ft:'1880: Europeans hold the coasts',h:'About a tenth of Africa',
@@ -673,25 +675,20 @@ const S=[
   w:'Only about a tenth of Africa was under European rule.'},
  {lab:'Barriers',yr:'Before 1880',ft:'Three barriers: armies, malaria and rivers',h:'Why Europe stayed on the coast',
   p:'African armies could defeat Europeans: in 1879 a Zulu army destroyed a British force at Isandlwana, killing about 1,300 men. Malaria killed so many Europeans that West Africa was called ‘the white man’s grave’. And Africa’s great rivers are broken by rapids and falls near the coast, so boats could not sail inland.',
-  w:'These barriers held Europe back for four hundred years. New weapons, steamboats and quinine would break them.'},
- {lab:'1914',ft:'1914: all but two',h:'The Scramble for Africa',
-  p:'By 1914 all of Africa except Liberia and Ethiopia was under European rule: seven powers had divided the continent in little more than thirty years.',
-  w:'How it happened is the story of the next slides.'}];
-chain(sl,S,i=>{
+  w:'These barriers held Europe back for four hundred years. New weapons, steamboats and quinine would break them.'}];
+LIB[15]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(vb,A80,'',M.lab(vb,[2,34.5],'French Algeria','tag')+M.lab(vb,[-12,17.5],'Senegal','tag')+M.lab(vb,[22,-33],'British Cape','tag')+M.lab(vb,[10,-12],'Angola','tag')+M.lab(vb,[41.5,-15],'Mozambique','tag')+M.lab(vb,[29,-23.5],'Boer','tag')+M.lab(vb,[19,8],'African states and peoples','tag two'),{lines:false},
     [[FR,'French'],[BR,'British'],[PT,'Portuguese'],[BOER,'Boer republics']]);return}
-  if(i===2){G.map(vb,emp14(['br','fr','de','be','pt','it','es'],false),'',M.lab(vb,[-9.4,6.6],'Liberia','tag')+M.lab(vb,[39.5,8.2],'Ethiopia','tag'),{},
-    [[BR,'British'],[FR,'French'],[DE,'German'],[BE,'Belgian'],[PT,'Portuguese'],[IT,'Italian'],[ES,'Spanish']]);return}
   const P=paper(720,400);
   G.dia(720,400,P+card(20,70,220,280)+card(250,70,220,280)+card(480,70,220,280)+man(130,300,1.05,{skin:SKD,coat:'#7a4a2a',legs:SKD})+`<ellipse cx="96" cy="240" rx="24" ry="44" fill="#efe4c8" stroke="${INK}" stroke-width="2.5"/><path d="M96,196V284" stroke="#5b3a26" stroke-width="3"/>`+mosq(360,210,2.2)+
     `<path d="M480,170Q540,180 560,220T640,250L700,250" fill="none" stroke="#7ba5bd" stroke-width="26"/><path d="M545,190l8,14M560,198l4,16M575,214l8,10M590,226l2,14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
     labs([[130,45,'Armies','hd'],[130,330,'Isandlwana, 1879','sm'],[360,45,'Malaria','hd'],[360,330,'‘white man’s grave’','sm'],[590,45,'Rapids','hd'],[590,330,'rapids near the sea','sm']]));
-});
+}};
 }
 
-/* ---------- slide 16: Afghanistan and Egypt ---------- */
+/* ---------- pictures: Afghanistan and Egypt ---------- */
 {
-const sl=$('#s16'),G=stage(16),AF=vLL(58,24,78,39);
+let G;const AF=vLL(58,24,78,39);
 PL.jalalabad=[70.45,34.43];PL.maiwand=[65.25,31.75];
 const S=[
  {lab:'1839',yr:'1839–1842',ft:'1839 to 1842: the first British invasion of Afghanistan',h:'The First Afghan War',
@@ -706,7 +703,7 @@ const S=[
  {lab:'1882',ft:'1882: Britain occupies Egypt',h:'Tel el-Kebir',
   p:'In 1881 Egyptian army officers led by Ahmed Urabi rose against foreign control. In 1882 a British fleet bombarded Alexandria, and a British army defeated Urabi at Tel el-Kebir and occupied Egypt. The Khedive stayed, under the Ottoman sultan in name, but the British agent and consul-general ruled in fact. Britain declared Egypt a protectorate formally in 1914.',
   w:'Britain held the canal, and from Egypt it would push south into the Sudan.'}];
-chain(sl,S,i=>{
+LIB[16]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(AF,cs({AFG:'#efe0bf'}),rt([[69.5,25.5],[68,28.5],'bolan','quetta','kandahar',[68.4,33.5],'kabul'],'b')+rt(['kabul','jalalabad'],'','thin'),
     M.mk('kabul','Kabul 1839','l')+M.mk('kandahar','Kandahar','b')+M.mk('jalalabad','Jalalabad','r')+M.lab(AF,[63,33.2],'Afghanistan','tag up')+M.lab(AF,[75.5,27],'British India','tag'),{riv:['indus']});return}
   if(i===1){G.map(AF,cs({AFG:'#e8cfa0'}),rt(['peshawar','jalalabad','kabul'],'b')+rt(['quetta','kandahar'],'b'),
@@ -715,12 +712,12 @@ chain(sl,S,i=>{
     labs([[160,355,'Disraeli','sm'],[330,300,'£4 million','sm'],[590,300,'44% of the canal shares','sm'],[360,40,'1875: a bargain for Britain','hd']]));return}
   const vb=vLL(25,22,38,33);G.map(vb,cs({EGY:BR}),hl(['portsaid','suez'],'blu solid'),
     M.mk('alexandria','Alexandria','t','war')+M.mk('telelkebir','Tel el-Kebir','t','war')+M.mk('cairo','Cairo','l')+M.mk('suez','Suez','r')+M.lab(vb,[30,26],'Egypt','tag up')+M.lab(vb,[34.5,30.6],'canal','tag','#1f3f7a'),{riv:['nile']});
-});
+}};
 }
 
-/* ---------- slide 17: the Congo and the Berlin Conference ---------- */
+/* ---------- pictures: the Congo and the Berlin Conference ---------- */
 {
-const sl=$('#s17'),G=stage(17);
+let G;
 const S=[
  {lab:'1874',yr:'1874–1877',ft:'1874 to 1877: Stanley follows the Congo to the sea',h:'Down the Congo',
   p:'Setting out from Zanzibar in 1874, paid by two newspapers, Stanley followed the Lualaba river from Nyangwe and found that it became the Congo. He reached the Atlantic at Boma in August 1877, 999 days after he had set out; many of his companions died on the way.',
@@ -734,7 +731,7 @@ const S=[
  {lab:'1884',yr:'1884–1885',ft:'1884 to 1885: the Berlin Conference',h:'Rules for a partition',
   p:'Bismarck invited fourteen states to Berlin, from November 1884 to February 1885: nearly every European country, the United States and the Ottoman Empire. No African ruler was invited. The conference agreed that a power claiming African coast had to occupy it effectively and tell the others; that ships of all nations could use the Niger and the Congo; and it recognised Leopold’s Congo Free State.',
   w:'The rules did not divide Africa, but they set off the race to occupy it.'}];
-chain(sl,S,i=>{
+LIB[17]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(8,-12,42,6);G.map(vb,'',rt(['zanzibar',[35,-5.5],[33,-2.6],[30.6,-4.4],'ujiji','nyangwe','kisangani',[22,2],[18,1],[16.2,-2.5],'leopoldville','boma'],'b'),
     M.mk('zanzibar','Zanzibar 1874','l')+M.mk('nyangwe','Nyangwe','r')+M.mk('boma','Boma 1877','b')+M.lab(vb,[21,-4],'Congo basin','tag up'),{riv:['congo','kasai','ubangi','nile']});return}
   if(i===1){const vb=vLL(0,-16,42,10),[bx,by]=llW(4.5,50.6),[tx,ty]=llW(6,-9);G.map(vb,cs({COD:BE}),`<path d="${C.BEL}" transform="translate(${f1(tx)},${f1(ty)}) scale(.66) translate(${-bx},${-by})" fill="${BE}" stroke="${INK}" stroke-width="3"/>`,
@@ -744,12 +741,12 @@ chain(sl,S,i=>{
   G.dia(720,420,P+`<ellipse cx="360" cy="190" rx="250" ry="70" fill="#6b4a2e" stroke="${INK}" stroke-width="3"/><ellipse cx="360" cy="182" rx="236" ry="60" fill="#2f5d3a"/>`+`<rect x="270" y="150" width="180" height="60" fill="#efe4c8" stroke="${INK}" stroke-width="2"/><path d="M300,160Q330,150 345,175T395,190L385,205Q350,200 330,210Z" fill="#c9b48a"/>`+
     fl.map((k,j)=>{const a=Math.PI+j*Math.PI/9,x=f1(360+Math.cos(a)*300),y=f1(190+Math.sin(a)*110);return flag(+x-25,+y-30,k,50,32,false)}).join(''),
     labs([[360,330,'1. occupy a coast effectively, and notify the others','sm'],[360,358,'2. free passage on the Niger and the Congo','sm'],[360,386,'3. the Congo Free State recognised','sm'],[360,288,'no African present','sm red']]));
-});
+}};
 }
 
-/* ---------- slide 18: Germany and Italy join in ---------- */
+/* ---------- pictures: Germany and Italy join in ---------- */
 {
-const sl=$('#s18'),G=stage(18),vb=V.AFR,HORN=vLL(30,-3,53,19);
+let G;const vb=V.AFR,HORN=vLL(30,-3,53,19);
 const S=[
  {lab:'1884',yr:'1884–1890',ft:'1884 to 1890: Germany’s four colonies',h:'Germany joins the Scramble',
   p:'Bismarck had doubted that colonies were worth their cost, but in 1884–85 he declared German protection over Togoland, Cameroon, South West Africa and East Africa, where German merchants and adventurers had signed treaties. Their borders were settled with Britain and Portugal by 1890.',
@@ -763,18 +760,18 @@ const S=[
  {lab:'1896',ft:'1896: Ethiopia defeats Italy at Adowa',h:'The Battle of Adowa',
   p:'Emperor Menelik II, who had built up a modern army, rejected Italy’s claim. On 1 March 1896 his army of about 100,000 crushed an Italian army of about 17,000 at Adowa (Adwa); thousands of Italians were killed. In October Italy recognised Ethiopia’s independence.',
   w:'It was the greatest defeat of a European army in Africa, and it kept Ethiopia free.'}];
-chain(sl,S,i=>{
+LIB[18]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(vb,cs({TGO:DE,CMR:DE,NAM:DE,TZA:DE,RWA:DE,BDI:DE})+rg('volta',DE)+rg('zan',LANDF),'',M.lab(vb,[-1,11.5],'Togoland','tag')+M.lab(vb,[12.5,6],'Cameroon','tag')+M.lab(vb,[17,-21],'South West Africa','tag two')+M.lab(vb,[35,-6.5],'East Africa','tag'),{},[[DE,'German, 1884–1890']]);return}
   if(i===1){G.map(vb,'',hl([[25,22],[36.9,22]],'blk solid')+hl([[25,22],[25,31.6]],'blk solid')+hl([[20,-22],[20,-18]],'blk solid'),
     M.lab(vb,[31,23.3],'22° N','tag')+M.lab(vb,[23.2,27],'25° E','tag')+M.lab(vb,[17.7,-20],'20° E','tag'),{});return}
   if(i===2){G.map(HORN,cs({ERI:IT,SOM:IT,ETH:'#e7efd8'})+rg('jub',LANDF),'',M.mk('assab','Assab 1882','r')+M.mk('massawa','Massawa 1885','l')+M.lab(HORN,[39,10],'Ethiopia','tag up')+M.lab(HORN,[46.5,4],'Italian Somaliland','tag two'),{riv:['nile','bnile']},[[IT,'Italian']]);return}
   G.map(HORN,cs({ERI:IT,SOM:IT,ETH:'#a8c890'})+rg('jub',LANDF),'',M.mk('adwa','Adowa, 1 March 1896','r','war')+M.mk('addis','Addis Ababa','r')+M.lab(HORN,[39.5,7.5],'Ethiopia: free','tag')+M.lab(HORN,[36.6,15.8],'Eritrea','tag'),{riv:['nile','bnile']},[[IT,'Italian'],['#a8c890','Ethiopia']]);
-});
+}};
 }
 
-/* ---------- slide 19: tools of empire ---------- */
+/* ---------- pictures: tools of empire ---------- */
 {
-const sl=$('#s19'),G=stage(19);
+let G;
 const S=[
  {lab:'Guns',yr:'1866–1898',ft:'From muskets to the Maxim gun',h:'Firepower',
   p:'A muzzle-loading musket fired two or three shots a minute. Breech-loading rifles, loaded from behind, fired ten or more, even from a man lying down. Hiram Maxim’s gun of 1884 used the force of each shot to load the next: it fired about eleven bullets a second.',
@@ -788,7 +785,7 @@ const S=[
  {lab:'Quinine',yr:'1820–1854',ft:'Quinine against malaria',h:'Medicine',
   p:'Quinine, made from the bark of the South American cinchona tree, was isolated by French chemists in 1820. From the 1850s Europeans took it every day to ward off malaria. In 1854 a British steamboat expedition up the Niger, whose men took quinine daily, came back without losing a single European.',
   w:'Africa was no longer ‘the white man’s grave’, and the interior lay open.'}];
-chain(sl,S,i=>{
+LIB[19]={S,show:(g,i)=>{G=g;
   const P=paper(720,400);
   if(i===0)G.dia(720,400,P+rifle(150,140,.75)+rifle(150,260,.75)+maxim(520,330,1.2)+dots(430,120,11,'#c9a24a',11,18,6),
     labs([[150,95,'musket: 2–3 a minute','sm'],[150,215,'breech-loader: 10 a minute','sm'],[520,85,'Maxim gun, 1884<small>11 bullets a second</small>','hd']]));
@@ -798,12 +795,12 @@ chain(sl,S,i=>{
     labs([[190,330,'railways inland','sm'],[520,100,'telegraph','hd'],[560,370,'undersea cable','sm']]));
   else G.dia(720,400,P+`<path d="M100,300V140M100,200L60,160M100,230L150,190" stroke="#6b4a2e" stroke-width="10" stroke-linecap="round"/>`+[[60,150],[150,180],[100,130]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="26" ry="14" fill="#5f9a4a" stroke="${INK}" stroke-width="1.5"/>`).join('')+arr('M190,220H280','#1f3f7a',6)+bottle(360,300,1.4)+mosq(570,200,2)+cross(570,200,50,10),
     labs([[100,340,'cinchona bark','sm'],[360,340,'quinine','sm'],[570,300,'malaria held off','sm']]));
-});
+}};
 }
 
-/* ---------- slide 20: Burma, Baluchistan and Indochina ---------- */
+/* ---------- pictures: Burma, Baluchistan and Indochina ---------- */
 {
-const sl=$('#s20'),G=stage(20),IC=vLL(97,7,112,24.5),BU=vLL(88,9,102,29);
+let G;const IC=vLL(97,7,112,24.5),BU=vLL(88,9,102,29);
 const S=[
  {lab:'1876',yr:'1876–1887',ft:'1876 to 1887: Baluchistan and Quetta',h:'The western frontier',
   p:'In 1876 the British signed a treaty with the Khan of Kalat, the ruler of Baluchistan, and stationed troops at Quetta, which guards the Bolan Pass on the road to Kandahar. In 1887 part of Baluchistan became a province of British India.',
@@ -817,7 +814,7 @@ const S=[
  {lab:'1887',yr:'1887–1899',ft:'1887 to 1899: the Union of Indochina, and Siam between',h:'French Indochina',
   p:'In 1887 France joined Cochinchina, Annam, Tonkin and Cambodia in the Union of Indochina. It took Laos from Siam in 1893 and added it to the Union in 1899. In 1896 Britain and France agreed to leave the heart of Siam independent, as a buffer between British Burma and French Indochina.',
   w:'Siam, today’s Thailand, stayed free, though it gave up its outer lands to both neighbours.'}];
-chain(sl,S,i=>{
+LIB[20]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(58,23,76,36);G.map(vb,cs({AFG:'#efe0bf'})+rg('baluch',BR),'',M.mk('quetta','Quetta 1876','r')+M.mk('kandahar','Kandahar','l')+M.mk('bolan','Bolan Pass','l')+M.lab(vb,[64.5,27.2],'Baluchistan','tag up')+M.lab(vb,[64,33.6],'Afghanistan','tag'),{riv:['indus']},[[BR,'British Baluchistan (approximate)']]);return}
   if(i===1){G.map(BU,rg('mm26',BR)+rg('mm52','#c4566a')+cs({MMR:''})+(''),'',M.mk('rangoon','Rangoon','r')+M.mk('mandalay','Mandalay 1885','r')+M.lab(BU,[92.6,19.6],'1826','yrl')+M.lab(BU,[95.3,17.2],'1852','yrl')+M.lab(BU,[96.6,23.5],'1885','yrl'),{riv:['irra','brahma','mekong']},
     [[BR,'1826'],['#c4566a','1852'],['#f2e9d6','1885–86']]);return}
@@ -825,12 +822,12 @@ chain(sl,S,i=>{
     [[FR,'Cochinchina, 1862–67'],['#8d9ad8','Annam, 1883'],['#4f63b8','Tonkin, 1883–85']]);return}
   const vb=vLL(88,5,112,28.5);G.map(vb,cs({VNM:FR,KHM:FR,LAO:'#8d9ad8',MMR:BR,MYS:BR,THA:'#eadcb8'}),'',M.lab(vb,[101,15.5],'Siam: a buffer','tag two')+M.lab(vb,[96,21],'British Burma','tag two')+M.lab(vb,[106.5,13.5],'French Indochina','tag two')+M.lab(vb,[103.3,19.6],'Laos 1893','tag'),{riv:['mekong','irra']},
     [[BR,'British'],[FR,'French'],['#8d9ad8','Laos, French 1893']]);
-});
+}};
 }
 
-/* ---------- slide 21: from Cairo to the Cape ---------- */
+/* ---------- pictures: from Cairo to the Cape ---------- */
 {
-const sl=$('#s21'),G=stage(21);
+let G;
 PL.kisumu=[34.76,-0.09];
 const S=[
  {lab:'1881',yr:'1881–1885',ft:'1881 to 1885: the Mahdi’s holy war',h:'The Mahdi',
@@ -845,7 +842,7 @@ const S=[
  {lab:'1898',ft:'1898: Omdurman and Fashoda',h:'The Nile is British',
   p:'In 1898 a British and Egyptian army under Herbert Kitchener destroyed the Mahdist army at Omdurman. Days later Kitchener met a small French force under Jean-Baptiste Marchand at Fashoda, on the upper Nile, where France hoped to link its lands from west to east. After weeks of tension France backed down.',
   w:'Britain kept the whole Nile valley, and in 1904 the two old rivals settled their quarrels.'}];
-chain(sl,S,i=>{
+LIB[21]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(20,3,42,24);G.map(vb,cs({EGY:BR,SDN:'#eadcb8',SDS:'#eadcb8'}),'',M.mk('elobeid','El Obeid 1883','l','war')+M.mk('khartoum','Khartoum 1885','r','war')+M.lab(vb,[30,18.8],'the Mahdi’s Sudan','tag two')+M.lab(vb,[29,23],'Egypt','tag'),{riv:['nile','bnile']},[[BR,'British-held Egypt'],['#eadcb8','the Sudan']]);return}
   if(i===1){const vb=vLL(27,-7,46,7);G.map(vb,cs({KEN:BR,UGA:BR,TZA:pale(DE),RWA:pale(DE),BDI:pale(DE)})+rg('zan',BR)+rg('jub',BR),rt(['mombasa',[37.5,-2.5],[36.8,-1.3],[36.1,-0.3],'kisumu'],'k','',false),
     M.mk('mombasa','Mombasa','b')+M.mk('kampala','Kampala','l')+M.lab(vb,[37.2,1.6],'Kenya 1895','tag')+M.lab(vb,[32.5,2.6],'Uganda 1894','tag')+M.lab(vb,[37,-1.75],'railway','tag','#3a3530')+M.lab(vb,[34,-5.6],'German East Africa','tag'),{riv:['nile']},[[BR,'British'],[pale(DE),'German']]);return}
@@ -853,12 +850,12 @@ chain(sl,S,i=>{
     M.mk('salisbury','Salisbury 1890','r')+M.mk('bulawayo','Bulawayo','l')+M.mk('kimberley','Kimberley','l')+M.lab(vb,[27,-13.6],'Rhodesia','tag up')+M.lab(vb,[23.5,-32.3],'Cape Colony','tag')+M.lab(vb,[28.8,-24.3],'Transvaal','tag'),{riv:['zamb','limp','orange']},[[BR,'British'],[BOER,'Boer republics']]);return}
   const vb=V.AFR;G.map(vb,emp14(['br','fr'],false),hl([[31.24,30.04],[32.5,15.6],[32.1,9.9],[32.6,0.3],[30,-10],[28.6,-20],[24.8,-28.7],[18.5,-33.9]],'blu solid')+hl([[-17.4,14.7],[-5,13],[8,12.5],[15,12],[22,11],[32.1,9.9],[43.1,11.6]],'solid'),
     M.mk('omdurman','Omdurman','r','war')+M.mk('fashoda','Fashoda','l','war')+M.lab(vb,[24,-6],'Cape to Cairo','tag','#1f3f7a')+M.lab(vb,[2,15.6],'Dakar to Djibouti','tag','#b3312c'),{riv:['nile']},[[BR,'British'],[FR,'French']]);
-});
+}};
 }
 
-/* ---------- slide 22: the United States looks outward ---------- */
+/* ---------- pictures: the United States looks outward ---------- */
 {
-const sl=$('#s22'),G=stage(22);
+let G;
 const LAT='MEX GTM HND SLV NIC CRI PAN CUB DOM HTI COL VEN ECU PER BOL CHL ARG PRY URY BRA'.split(' ');
 const PAC=vLL(115,-2,262,52),HI=[-157.86+360,21.31],SF=[-122.42+360,37.77];
 const S=[
@@ -874,19 +871,19 @@ const S=[
  {lab:'1898',ft:'1898: Hawaii is annexed',h:'Halfway across the Pacific',
   p:'In 1898, during the war with Spain, Congress annexed Hawaii: its harbour at Pearl Harbor made a coaling and naval station halfway across the Pacific. Hawaii became the 50th state in 1959.',
   w:'From Hawaii, American ships could reach Guam and the Philippines.'}];
-chain(sl,S,i=>{
+LIB[22]={S,show:(g,i)=>{G=g;
   if(i===0){const P=paper(720,400),rows=[['Britain 1890',3.6,BR,'3.6'],['US 1890',4.3,US,'4.3'],['Britain 1900',4.9,BR,'4.9'],['US 1900',10.2,US,'10.2']];const [s,L]=vbars(110,330,100,46,rows,10.2,230);
     G.dia(720,400,P+s+`<path d="M90,330H660" stroke="${INK}" stroke-width="2"/>`,labs(L.concat([[360,40,'Steel made, million tons a year','hd']])));return}
   if(i===1){const vb=vLL(-120,-50,-30,48);G.map(vb,cs(k=>k==='USA'?US:LAT.includes(k)?'#e6d9b4':''),rt(['mexico','washington'],'b','thin')+rt(['bogota',[-76,20],'washington'],'b','thin')+rt([[-60,-20],[-60,15],'washington'],'b','thin'),
     M.mk('washington','Washington 1889','r')+M.lab(vb,[-62,-30],'Latin America','tag up'),{lines:false,riv:[]});return}
   G.map(PAC,cs({USA:US})+(i===3?cs({GUM:'#c9a978',PHL:'#c9a978'}):''),i===3?rt([SF,HI],'b')+rt([HI,'guam'],'b','thin')+rt(['guam','manila'],'b','thin'):'',
     M.mk(HI,i===2?'Hawaii 1893':'Hawaii 1898','b')+M.lab(PAC,[-113+360,42],'United States','tag')+(i===3?M.mk('guam','Guam','b')+M.mk('manila','Manila','r'):'')+M.lab(PAC,[-175+360,30],'Pacific Ocean','sea'),{lines:false,riv:[],wrap:true});
-});
+}};
 }
 
-/* ---------- slide 23: war with Spain ---------- */
+/* ---------- pictures: war with Spain ---------- */
 {
-const sl=$('#s23'),G=stage(23),CB=vLL(-88,16,-64,27.5);
+let G;const CB=vLL(-88,16,-64,27.5);
 const S=[
  {lab:'1895',yr:'1895–1898',ft:'1895 to 1898: Cuba rebels, and the Maine explodes',h:'The road to war',
   p:'Cubans rose against Spain in 1895, and Spanish troops herded country people into camps, where many thousands died. American newspapers made the most of the horrors. In February 1898 the American battleship Maine blew up in Havana harbour, killing 266 men. The cause was never proved, but in April the United States declared war on Spain.',
@@ -903,19 +900,19 @@ const S=[
  {lab:'1901',yr:'1901–1934',ft:'1901 to 1934: the Platt Amendment and Guantanamo',h:'Cuba under watch',
   p:'Under the Platt Amendment the United States could intervene in Cuba to keep order, and it sent troops back in 1906–09 and again later. It also leased Guantanamo Bay as a naval base. In 1934 the amendment was dropped, but the base is still American.',
   w:'Cuba was independent in name, a protectorate in fact.'}];
-chain(sl,S,i=>{
+LIB[23]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(CB,cs({CUB:ES,PRI:ES,USA:US}),'',M.mk('havana','Havana: the Maine','t','war')+M.lab(CB,[-78.5,21.3],'Spanish Cuba','tag'),{riv:[]});return}
   if(i===1||i===2){const vb=V.WORLD;G.map(vb,i===1?cs({USA:US,ESP:ES,CUB:ES,PRI:ES,PHL:ES,GUM:ES}):cs({USA:US,PHL:US,PRI:US,GUM:US,CUB:pale(US)}),'',
     i===1?M.mk('manila','Manila Bay, 1 May','b','war')+M.mk('santiago','Santiago, July','b','war'):M.lab(vb,[110,20],'Philippines','tag')+M.lab(vb,[-58,13],'Puerto Rico','tag')+M.lab(vb,[150,18],'Guam','tag')+M.lab(vb,[-88,27],'Cuba','tag'),{lines:false,riv:[]},
     i===1?[[US,'United States'],[ES,'Spain and its colonies']]:[[US,'United States, 1898'],[pale(US),'Cuba: under American control']]);return}
   if(i===3){const vb=vLL(114,4,129,21);G.map(vb,cs({PHL:US}),'',M.mk('manila','Manila','l')+M.lab(vb,[121.3,12.4],'Philippines','tag up'),{riv:[]});return}
   G.map(CB,cs({CUB:pale(US),PRI:US,USA:US}),'',M.mk('guantanamo','Guantanamo Bay','b','port')+M.mk('havana','Havana','t')+M.lab(CB,[-78.5,21.3],'Cuba','tag up')+M.lab(CB,[-66.5,17.5],'Puerto Rico','tag'),{riv:[]},[[US,'American'],[pale(US),'Cuba, under the Platt Amendment']]);
-});
+}};
 }
 
-/* ---------- slide 24: China and Japan ---------- */
+/* ---------- pictures: China and Japan ---------- */
 {
-const sl=$('#s24'),G=stage(24),NE=vLL(103,18,146,48);
+let G;const NE=vLL(103,18,146,48);
 const S=[
  {lab:'1894',yr:'1894–1895',ft:'1894 to 1895: Japan defeats China',h:'The Sino-Japanese War',
   p:'Japan, modernised after 1868, went to war with China over Korea in 1894, and won easily. By the Treaty of Shimonoseki (1895) China gave Japan Taiwan, recognised Korea’s independence and gave up the Liaodong peninsula; but Russia, France and Germany forced Japan to hand Liaodong back.',
@@ -932,7 +929,7 @@ const S=[
  {lab:'1914',ft:'1914: Asia divided',h:'Asia in 1914',
   p:'By 1914 Britain ruled India, Burma, Ceylon and Malaya; France held Indochina, the Netherlands the East Indies, and the United States the Philippines; Russia ruled Central Asia and Siberia, and Japan Korea and Taiwan. Japan and Thailand were independent, and so were China, Persia, Afghanistan and the Ottoman lands, though all of them under foreign pressure.',
   w:'Asia had been divided almost as completely as Africa.',wl:'What to notice:'}];
-chain(sl,S,i=>{
+LIB[24]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(NE,cs({JPN:JP,TWN:JP,KOR:'#efd6c8',PRK:'#efd6c8'})+hx(R.kwantung),'',M.lab(NE,[127.8,38.3],'Korea','tag')+M.lab(NE,[121,24.3],'Taiwan 1895','tag')+M.lab(NE,[122.5,40.8],'Liaodong','tag')+M.lab(NE,[138,37.5],'Japan','tag up')+M.lab(NE,[113,33],'China','tag up'),{riv:['yangtze','huang']},[[JP,'Japanese']]);return}
   if(i===1){G.map(NE,rg('cn_ru',RU)+rg('cn_de',DE)+rg('cn_br',BR)+rg('cn_fr',FR)+rg('cn_jp',JP)+cs({JPN:JP,TWN:JP}),'',M.mk('qingdao','Qingdao','r')+M.mk('portarthur','Port Arthur','l')+M.mk('weihaiwei','Weihaiwei','r')+M.mk('hongkong','Hong Kong','b')+M.mk('gzw','Guangzhouwan','t'),{riv:['yangtze','huang']},
     [[RU,'Russian'],[DE,'German'],[BR,'British'],[FR,'French'],[JP,'Japanese']]);return}
@@ -941,12 +938,12 @@ chain(sl,S,i=>{
     [[JP,'Japanese, 1905'],['#e8b8a0','Korea, Japanese 1910']]);return}
   G.map(V.ASIA,emp14()+cs({THA:'',CHN:'',JPN:JP}),'',M.lab(V.ASIA,[101,15],'Thailand','tag')+M.lab(V.ASIA,[104,33],'China','tag up')+M.lab(V.ASIA,[53,29.5],'Persia','tag')+M.lab(V.ASIA,[65.5,37],'Afghanistan','tag'),{riv:[]},
     [[BR,'British'],[FR,'French'],[NL,'Dutch'],[RU,'Russian'],[US,'American'],[JP,'Japanese'],[PT,'Portuguese']]);
-});
+}};
 }
 
-/* ---------- slide 25: the Boer War ---------- */
+/* ---------- pictures: the Boer War ---------- */
 {
-const sl=$('#s25'),G=stage(25),SA=vLL(14,-35.3,34.5,-19);
+let G;const SA=vLL(14,-35.3,34.5,-19);
 PL.pitsani=[25.4,-25.55];PL.doornkop=[27.75,-26.2];
 const BASE=rg('za_cape',BR)+rg('za_natal',BR)+rg('za_ofs',BOER)+rg('za_tvl',BOER)+cs({BWA:pale(BR),ZWE:pale(BR),LSO:pale(BR)});
 const S=[
@@ -962,7 +959,7 @@ const S=[
  {lab:'1902',ft:'1902: the Peace of Vereeniging',h:'Victory at a price',
   p:'By the Peace of Vereeniging (May 1902) the Boers accepted British rule: the two republics became British colonies, and Britain gave £3 million to rebuild the farms. The war had cost Britain about 22,000 soldiers’ lives and more than £200 million.',
   w:'Britain won the war, but the price made many British people question imperialism.'}];
-chain(sl,S,i=>{
+LIB[25]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(SA,BASE,rt(['pitsani','doornkop'],'b'),M.mk('johannesburg','Johannesburg','r')+M.mk('pitsani','Pitsani','l')+M.lab(SA,[28.8,-23.8],'Transvaal','tag up')+M.lab(SA,[22.5,-22.5],'Bechuanaland','tag'),{lines:false,riv:['orange','vaal','limp']},[[BR,'British'],[BOER,'Boer republics']]);return}
   if(i===1){G.map(SA,BASE,'',M.mk('kimberley','Kimberley','l','war')+M.mk('mafeking','Mafeking','l','war')+M.mk('ladysmith','Ladysmith','r','war')+M.mk('pretoria','Pretoria 1900','r'),{lines:false,riv:['orange','vaal','limp']},[[BR,'British'],[BOER,'Boer republics']]);return}
   const P=paper(720,400);
@@ -970,12 +967,12 @@ chain(sl,S,i=>{
     [0,1,2,3,4].map(j=>`<path d="M${330+j*70},320L${360+j*70},250L${390+j*70},320Z" fill="#efe8d8" stroke="${INK}" stroke-width="2"/>`).join('')+`<path d="M310,330H700" stroke="#8a7f6a" stroke-width="3"/>`,
     labs([[130,350,'30,000 farms burned','sm'],[505,215,'concentration camps','hd'],[505,355,'about 28,000 Boers and at least 14,000 Black Africans died','w30']]));
   else G.dia(720,400,P+flag(90,90,'gb')+sheet(360,180,1.1,6,'#2f5d3a')+bag(560,250,1.2),labs([[360,290,'Vereeniging, May 1902','sm'],[560,300,'£3 million to rebuild','sm'],[360,40,'Two republics become British colonies','hd']]));
-});
+}};
 }
 
-/* ---------- slide 26: finance capitalism ---------- */
+/* ---------- pictures: finance capitalism ---------- */
 {
-const sl=$('#s26'),G=stage(26);
+let G;
 const S=[
  {lab:'Trusts',yr:'1882–1901',ft:'Trusts and cartels',h:'Big business',
   p:'Big firms joined together in trusts and cartels to control prices and markets: John D. Rockefeller’s Standard Oil Trust (1882), the United States Steel Corporation (1901), the first company worth a billion dollars, and in Germany cartels for coal, iron and chemicals. Great banks grew with them, and financed them.',
@@ -989,19 +986,19 @@ const S=[
  {lab:'1916',ft:'1916: Lenin’s ‘highest stage’',h:'Lenin on imperialism',
   p:'In 1916 the Russian revolutionary Lenin wrote Imperialism, the Highest Stage of Capitalism. Building on Hobson, he argued that banks and monopolies had taken over capitalism, and that their struggle to divide the world had caused the First World War.',
   w:'The idea that empire served finance shaped the thinking of many who later fought for independence.'}];
-chain(sl,S,i=>{
+LIB[26]={S,show:(g,i)=>{G=g;
   const P=paper(720,400);
   if(i===0)G.dia(720,400,P+[0,1,2,3,4,5].map(j=>factory(70+(j%3)*95,j<3?190:330,.42)).join('')+arr('M330,220H420','#b3312c',7,'ahr')+factory(560,320,1.3),labs([[165,40,'many small firms','hd'],[565,40,'one trust','hd'],[565,360,'controls prices and markets','sm']]));
   else if(i===1)G.dia(720,400,P+hall(150,300,.7,'#e6dcc4')+bag(340,230,1.1)+arr('M390,200H500','#b3312c',6,'ahr')+arr('M500,270H390','#1f3f7a',6)+man(590,320,1.05,{hat:'turban',coat:'#3a5a7a'}),
     labs([[150,330,'European banks','sm'],[445,175,'loans','sm'],[445,300,'control of finances','sm'],[590,355,'Egypt, the Ottomans, China','sm']]));
   else if(i===2)G.dia(720,400,P+book(360,200,1.5,'#2f3f6b'),labs([[360,48,'J. A. Hobson, 1902<small>Imperialism: A Study</small>','hd'],[360,350,'‘a depraved choice of national life’','q']]));
   else G.dia(720,400,P+book(360,200,1.5,RED),labs([[360,48,'Lenin, 1916<small>Imperialism, the Highest Stage of Capitalism</small>','hd'],[360,350,'banks and monopolies divide the world','sm']]));
-});
+}};
 }
 
-/* ---------- slide 27: the Panama Canal ---------- */
+/* ---------- pictures: the Panama Canal ---------- */
 {
-const sl=$('#s27'),G=stage(27),AM=vLL(-130,-58,-30,48),PA=vLL(-84,6.5,-73,12.5);
+let G;const AM=vLL(-130,-58,-30,48),PA=vLL(-84,6.5,-73,12.5);
 PL.gatun=[-79.92,9.27];PL.horn=[-67.3,-56.5];
 const S=[
  {lab:'1898',ft:'1898: the battleship Oregon goes round South America',h:'Sixty-six days at sea',
@@ -1019,7 +1016,7 @@ const S=[
  {lab:'1999',yr:'1977–1999',ft:'1999: the canal is Panama’s',h:'The zone is given back',
   p:'Panamanians long resented the American zone that cut their country in two. By treaties signed in 1977, the United States handed the canal to Panama on 31 December 1999.',
   w:'The canal is now run by the Panama Canal Authority, under Panama’s government.'}];
-chain(sl,S,i=>{
+LIB[27]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(AM,cs({USA:US}),rt(['sanfrancisco',[-112,15],[-85,-8],[-78,-35],[-77,-52],'horn',[-62,-50],[-48,-30],[-34,-8],[-48,5],[-70,16],'santiago'],'b'),
     M.mk('sanfrancisco','San Francisco','r')+M.mk('santiago','Cuba','r')+M.lab(AM,[-96,-30],'26,000 km, 66 days','tag two','#1f3f7a'),{lines:false,riv:[]});return}
   if(i===1){G.map(PA,cs({PAN:'#efd6b0',COL:'#e2e2cc'})+rg('canal',US),'',M.mk('colon','Colón','t')+M.mk('panama','Panama City','r')+M.lab(PA,[-82.3,8.7],'Panama 1903','tag')+M.lab(PA,[-74.8,8],'Colombia','tag up')+M.lab(PA,[-79.6,10.9],'Caribbean Sea','sea')+M.lab(PA,[-80,7.1],'Pacific Ocean','sea'),{riv:[]},[[US,'Canal Zone']]);return}
@@ -1028,12 +1025,12 @@ chain(sl,S,i=>{
   if(i===3){G.map(AM,cs({USA:US}),rt(['newyork',[-65,25],[-45,5],[-38,-12],[-48,-35],[-62,-50],'horn',[-77,-50],[-78,-30],[-85,-5],[-110,15],'sanfrancisco'],'','thin')+rt(['newyork',[-72,26],'colon','panama',[-100,15],'sanfrancisco'],'b'),
     M.mk('newyork','New York','r')+M.mk('sanfrancisco','San Francisco','r')+M.lab(AM,[-50,-22],'round the Horn: 21,000 km','tag two','#b3312c')+M.lab(AM,[-104,22],'by Panama: 8,400 km','tag two','#1f3f7a'),{lines:false,riv:[]});return}
   G.map(PA,cs({PAN:'#d8c08a',COL:'#e2e2cc'}),hl(['colon','gatun',[-79.75,9.1],[-79.6,9.0],'panama'],'blu solid'),M.mk('colon','Colón','t')+M.mk('panama','Panama City','b')+M.lab(PA,[-81.5,8.4],'Panama','tag up'),{riv:[]});
-});
+}};
 }
 
-/* ---------- slide 28: Africa resists ---------- */
+/* ---------- pictures: Africa resists ---------- */
 {
-const sl=$('#s28'),G=stage(28);
+let G;
 PL.waterberg=[17.24,-20.5];PL.taleh=[48.42,9.15];
 const S=[
  {lab:'Divided',yr:'1880s–1900s',ft:'Divide and rule',h:'Rivals used against each other',
@@ -1048,18 +1045,18 @@ const S=[
  {lab:'1904',yr:'1904–1908',ft:'1904 to 1908: the Herero and Nama wars',h:'A war of extermination',
   p:'In German South West Africa the Herero rose in 1904 against the loss of their land and cattle, and the Nama joined them. After the battle of Waterberg the German commander Lothar von Trotha ordered the Herero driven into the desert to die: about 80 per cent of the Herero and half the Nama perished. In 2021 Germany recognised this as genocide. In German East Africa the Maji Maji rising (1905–07) was crushed with famine.',
   w:'The Africans lost, but their resistance was never forgotten.'}];
-chain(sl,S,i=>{
+LIB[28]={S,show:(g,i)=>{G=g;
   if(i===0){const P=paper(720,400);G.dia(720,400,P+african(130,320,1)+african(190,320,.9)+officer(360,320,1)+arr('M300,200H240','#b3312c',6,'ahr')+cross(540,200,40,8)+man(560,320,1,{skin:SKD,coat:'#7a4a2a',legs:SKD})+man(620,320,.9,{skin:SKD,coat:'#7a4a2a',legs:SKD}),
     labs([[160,360,'an ally, armed','sm'],[360,360,'the colonial officer','sm'],[590,360,'its rival, conquered','sm'],[360,40,'Divide and rule','hd']]));return}
   if(i===1){const vb=V.AFR;G.map(vb,'',rt([[39,12],[37,4],[34,-4],[31,-12],[28,-20],[25,-28],[20,-33]],'k'),M.lab(vb,[43,13],'1887','yrl')+M.lab(vb,[20,-30.5],'1897','yrl')+M.lab(vb,[37,-2],'Maasai','tag'),{riv:[]});return}
   if(i===2){const vb=vLL(22,0,52,24);G.map(vb,cs({SOL:BR,SDN:BR,SDS:BR,EGY:BR,ERI:IT,SOM:IT}),'',M.mk('omdurman','Omdurman 1898','r','war')+M.mk('taleh','Taleh, bombed 1920','l','war')+M.lab(vb,[45.5,10.8],'Somaliland','tag'),{riv:['nile','bnile']},[[BR,'British'],[IT,'Italian']]);return}
   const vb=vLL(10,-30,27,-16);G.map(vb,cs({NAM:DE}),rt(['waterberg',[19.5,-21],[20.5,-22]],'k'),M.mk('waterberg','Waterberg 1904','l','war')+M.mk('windhoek','Windhoek','l')+M.lab(vb,[20.2,-22.8],'Omaheke desert','tag')+M.lab(vb,[17,-26],'Nama','tag'),{riv:['orange']},[[DE,'German South West Africa']]);
-});
+}};
 }
 
-/* ---------- slide 29: the end of the Great Game, two armed camps ---------- */
+/* ---------- pictures: the end of the Great Game, two armed camps ---------- */
 {
-const sl=$('#s29'),G=stage(29);
+let G;
 const S=[
  {lab:'1904',ft:'1904: the Entente Cordiale',h:'Egypt for Morocco',
   p:'In 1904 Britain and France, old rivals in Africa, signed the Entente Cordiale: France accepted British control of Egypt, and Britain accepted that Morocco would be France’s. Germany protested, and two crises over Morocco, in 1905 and 1911, drew Britain and France closer.',
@@ -1073,19 +1070,19 @@ const S=[
  {lab:'1914',yr:'1907–1914',ft:'1914: two armed camps',h:'The Triple Alliance and the Triple Entente',
   p:'By 1907 Europe was split in two: the Triple Alliance of Germany, Austria-Hungary and Italy (1882), and the Triple Entente of Britain, France and Russia. Each side armed against the other, and rivalry for colonies, trade and sea power fed their fears.',
   w:'In 1914 the rivalries of empire helped to bring on the First World War, told in The First World War.'}];
-chain(sl,S,i=>{
+LIB[29]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(-18,17,40,40);G.map(vb,cs({EGY:BR,MAR:FR,DZA:pale(FR),TUN:pale(FR),LBY:pale(IT)})+rg('ma_es',ES),'',M.lab(vb,[29.5,26],'Egypt: Britain’s','tag two')+M.lab(vb,[-7,31.5],'Morocco: France’s','tag two'),{riv:['nile']},[[BR,'British'],[FR,'French']]);return}
   if(i===1){const vb=vLL(42,24,66,41);G.map(vb,cs({IRN:'#efe3c6',AFG:pale(BR)})+rg('per_ru',RU)+rg('per_br',BR),'',M.mk('tehran','Tehran','r')+M.mk('isfahan','Isfahan','b')+M.lab(vb,[49.5,36.8],'Russian zone','tag')+M.lab(vb,[59,28],'British zone','tag two')+M.lab(vb,[54.5,31],'neutral','tag'),{riv:[]},[[RU,'Russian zone'],[BR,'British zone']]);return}
   if(i===2){const vb=vLL(56,22,100,42);G.map(vb,cs({AFG:pale(BR),IND:BR,PAK:BR,BGD:BR})+rg('akc',BR),'',M.mk('kabul','Kabul','r')+M.mk('lhasa','Lhasa','b')+M.lab(vb,[65,34.5],'Afghanistan','tag')+M.lab(vb,[88,32.5],'Tibet','tag up')+M.lab(vb,[78,24],'British India','tag'),{riv:['indus','ganges','brahma']},[[BR,'British India'],[pale(BR),'Afghanistan: British protectorate']]);return}
   const P=paper(720,400);G.dia(720,400,P+card(30,60,310,290,'#f3e2dc')+card(380,60,310,290,'#e6e6dc')+flag(70,110,'gb',70,44,false)+flag(150,110,'fr',70,44,false)+flag(230,110,'ru',70,44,false)+flag(420,110,'de',70,44,false)+
     `<g transform="translate(500,110)"><rect width="70" height="22" fill="#1d1d22"/><rect y="22" width="70" height="22" fill="#f0c419"/><rect width="70" height="44" fill="none" stroke="${INK}" stroke-width="2"/></g>`+flag(580,110,'it',70,44,false),
     labs([[185,75,'Triple Entente','hd'],[535,75,'Triple Alliance','hd'],[185,190,'Britain, France, Russia','sm'],[535,190,'Germany, Austria-Hungary, Italy','sm'],[185,260,'1904, 1907','sm'],[535,260,'1882','sm']]));
-});
+}};
 }
 
-/* ---------- slide 30: the Union of South Africa ---------- */
+/* ---------- pictures: the Union of South Africa ---------- */
 {
-const sl=$('#s30'),G=stage(30),SA=vLL(14,-35.3,34.5,-21);
+let G;const SA=vLL(14,-35.3,34.5,-21);
 const S=[
  {lab:'1910',ft:'1910: four colonies become one Union',h:'The Union of South Africa',
   p:'On 31 May 1910, eight years to the day after the Peace of Vereeniging, the Cape, Natal, the Transvaal and the Orange River Colony became the four provinces of the Union of South Africa, a self-governing dominion of the British Empire. Its first prime minister was Louis Botha, a Boer general.',
@@ -1096,19 +1093,19 @@ const S=[
  {lab:'1948',yr:'1948–1994',ft:'1948: apartheid becomes the law',h:'Apartheid',
   p:'In 1948 the National Party of D. F. Malan won the election and made apartheid, ‘apartness’, the official policy: every person was registered by race, each race was given its own areas, and marriage between races was forbidden. Apartheid lasted until the first free elections of 1994, when Nelson Mandela became president.',
   w:'The separation begun in 1910 became one of the most complete systems of racial rule the world has known.'}];
-chain(sl,S,i=>{
+LIB[30]={S,show:(g,i)=>{G=g;
   if(i===0){G.map(SA,rg('za_cape',BR)+rg('za_natal','#d0687a')+rg('za_ofs','#e8a0aa')+rg('za_tvl','#c05068')+cs({LSO:pale(BR),SWZ:pale(BR),BWA:pale(BR)}),'',
     M.lab(SA,[22,-32.4],'Cape','tag up')+M.lab(SA,[30.6,-29.3],'Natal','tag')+M.lab(SA,[26,-28.9],'Orange River','tag')+M.lab(SA,[28.8,-24.3],'Transvaal','tag up'),{riv:['orange','vaal','limp']},[[BR,'the Union’s four provinces'],[pale(BR),'British protectorates']]);return}
   const P=paper(720,400);
   if(i===1){G.dia(720,400,P+`<rect x="150" y="110" width="500" height="54" fill="#d8cfb8" stroke="${INK}" stroke-width="2"/><rect x="150" y="110" width="335" height="54" fill="#7a5236"/><rect x="150" y="230" width="500" height="54" fill="#d8cfb8" stroke="${INK}" stroke-width="2"/><rect x="150" y="230" width="35" height="54" fill="#7a5236"/>`,
     labs([[80,137,'people','r'],[80,257,'land','r'],[320,137,'Black South Africans: about two-thirds','dk sm'],[240,320,'reserves: about 7 per cent','sm'],[360,50,'The Natives Land Act, 1913','hd']]));return}
   G.dia(720,400,P+card(160,90,400,110,'#fbf6e8','#8a7f6a')+card(160,230,400,110,'#fbf6e8','#8a7f6a'),labs([[360,145,'1948: apartheid made law<small>by the National Party</small>','hd'],[360,285,'1994: the first free elections<small>Nelson Mandela becomes president</small>','hd']]));
-});
+}};
 }
 
-/* ---------- slide 31: Africa in 1914 ---------- */
+/* ---------- pictures: Africa in 1914 ---------- */
 {
-const sl=$('#s31'),G=stage(31),vb=V.AFR;
+let G;const vb=V.AFR;
 const ALL=['br','fr','de','be','pt','it','es'];
 const S=[
  {lab:'Britain',yr:'1914',ft:'1914: British Africa',h:'Britain',
@@ -1134,16 +1131,16 @@ const LB={br:[[30,26,'Egypt'],[30,15,'Sudan'],[8,9.5,'Nigeria'],[37.8,0.5,'Kenya
  de:[[0.9,8.7,'Togo'],[12.5,5.5,'Cameroon'],[17,-22,'South West Africa'],[35,-6.5,'East Africa']],
  be:[[23,-3,'Belgian Congo'],[17.5,-12.5,'Angola'],[37,-16,'Mozambique']],
  it:[[17,27,'Libya'],[38.5,16,'Eritrea'],[45.5,3,'Somaliland']],es:[[-10,25,'Western Sahara'],[-5,35.5,'']]};
-chain(sl,S,i=>{
+LIB[31]={S,show:(g,i)=>{G=g;
   const show=i===5?ALL:i===3?['be','pt']:i===4?['it','es']:[ALL[i]];
   const L=i===5?M.lab(vb,[-9.4,6.6],'Liberia','tag')+M.lab(vb,[39.5,8.2],'Ethiopia','tag'):(i===3?LB.be:i===4?LB.it.concat(LB.es):LB[ALL[i]]).filter(x=>x[2]).map(([a,b,t])=>M.lab(vb,[a,b],t,'tag')).join('');
   G.map(vb,emp14(show,false),'',L,{},[[BR,'British'],[FR,'French'],[DE,'German'],[BE,'Belgian'],[PT,'Portuguese'],[IT,'Italian'],[ES,'Spanish']]);
-});
+}};
 }
 
-/* ---------- slide 32: what colonial rule did ---------- */
+/* ---------- pictures: what colonial rule did ---------- */
 {
-const sl=$('#s32'),G=stage(32);
+let G;
 const RAIL=[[['dakar','saintlouis']],[['mombasa',[37.5,-2.5],[36.8,-1.3],[36.1,-0.3],[34.76,-0.09]]],[['lagos',[3.9,7.4],[4.5,8.5],[6.5,9.6],[7.4,10.5],[8.52,12.0]]],[[[13.45,-5.82],[14.3,-5.2],'leopoldville']],
  [['capetown',[22,-31],'kimberley','mafeking','bulawayo','vicfalls']],[[[34.84,-19.84],[33.2,-19.0],'salisbury']],[['daressalaam',[35.7,-6.2],[33,-5.1],[29.63,-4.88]]]];
 const S=[
@@ -1159,19 +1156,19 @@ const S=[
  {lab:'Society',yr:'1880s–1950s',ft:'Socio-cultural: new schools, new ways',h:'Culture and health',
   p:'Mission and government schools taught European languages, religion and ways of life, and many Africans came to admire them. New diseases spread along the new roads and railways. The same schools produced the teachers, lawyers and journalists who would lead the struggle for independence.',
   w:'Literacy, health care and sanitation improved in places, but slowly, and mostly in the towns.'}];
-chain(sl,S,i=>{
+LIB[32]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(28,-9,44,4);G.map(vb,cs({KEN:BR,TZA:DE,UGA:pale(BR)})+rg('zan',BR)+hx(R.maasai),'',M.lab(vb,[36.1,-2.4],'Maasai','tag')+M.lab(vb,[38.5,1.2],'British Kenya','tag two')+M.lab(vb,[34,-6.8],'German East Africa','tag two'),{riv:['nile']},[[BR,'British'],[DE,'German'],['#c9b48a','Maasai lands (approximate)',true]]);return}
   if(i===2){const vb=V.AFR;G.map(vb,emp14(null,false),RAIL.map(([r])=>`<path class="rail" d="${lineLL(r)}"/>`).join(''),M.lab(vb,[2,8.2],'Lagos–Kano','tag')+M.lab(vb,[40,-0.7],'Uganda Railway','tag')+M.lab(vb,[19,-20],'Cape to the Falls','tag'),{});return}
   const P=paper(720,400);
   if(i===1)G.dia(720,400,P+african(130,320,1)+`<rect x="70" y="330" width="130" height="20" fill="#5f9a4a"/>`+arr('M230,150H480','#b3312c',7,'ahr')+arr('M480,260H230','#1f3f7a',7)+factory(590,320,1),
     labs([[355,120,'cotton, cocoa, rubber, copper','sm'],[355,290,'cloth, tools, machines','sm'],[130,370,'cash crops, not food','sm'],[590,350,'European industry','sm']]));
   else G.dia(720,400,P+school(200,320,.8)+hut(480,320,1.1)+african(560,330,.7)+african(600,330,.6),labs([[200,360,'European schools and churches','sm'],[520,360,'older ways of life','sm']]));
-});
+}};
 }
 
-/* ---------- slide 33: between the wars ---------- */
+/* ---------- pictures: between the wars ---------- */
 {
-const sl=$('#s33'),G=stage(33);
+let G;
 const S=[
  {lab:'1919',ft:'1919: the mandates',h:'Colonies under the League',
   p:'After the First World War, Germany’s colonies and the Arab lands of the Ottoman Empire were handed to the victors as ‘mandates’, to be run under the supervision of the League of Nations until they could stand alone: Syria and Lebanon to France; Iraq, Palestine and Transjordan to Britain; Germany’s African colonies to Britain, France, Belgium and South Africa; its Pacific islands to Japan, Australia and New Zealand.',
@@ -1182,19 +1179,19 @@ const S=[
  {lab:'1935',yr:'1935–1940',ft:'1935 to 1940: Italy, Germany and the Soviet Union',h:'New empires in Europe and Africa',
   p:'Italy conquered Ethiopia in 1935–36. Germany took Austria (1938), Czechoslovakia (1938–39) and, with the Soviet Union, Poland (1939); the Soviet Union also took the Baltic states in 1940. The Second World War followed.',
   w:'The war ended these new empires, and it also weakened the old ones beyond repair.'}];
-chain(sl,S,i=>{
+LIB[33]={S,show:(g,i)=>{G=g;
   if(i===0){const vb=vLL(-20,-36,62,40);G.map(vb,cs({TZA:BR,NAM:BR,IRQ:BR,JOR:BR,ISR:BR,PSE:BR,SYR:FR,LBN:FR,CMR:FR,TGO:FR,RWA:BE,BDI:BE})+rg('volta',BR)+rg('zan',LANDF),'',M.lab(vb,[44,33.5],'Iraq','tag')+M.lab(vb,[38.5,35.4],'Syria','tag')+M.lab(vb,[34.5,-6.5],'Tanganyika','tag')+M.lab(vb,[17,-22],'South West Africa','tag two')+M.lab(vb,[12.5,5],'Cameroon','tag'),{},
     [[BR,'British and South African mandates'],[FR,'French mandates'],[BE,'Belgian mandate']]);return}
   if(i===1){const vb=vLL(110,30,146,54);G.map(vb,cs({JPN:JP,KOR:JP,PRK:JP,TWN:JP})+rg('cn_ru','#d88a6a')+rg('sakh_s',JP),'',M.mk('mukden','Mukden 1931','l','war')+M.lab(vb,[126.5,46.5],'Manchukuo 1932','tag')+M.lab(vb,[114,36],'China','tag up'),{riv:['amur','huang']},[[JP,'Japan'],['#d88a6a','Manchukuo']]);return}
   const vb=vLL(-10,2,48,62);G.map(vb,cs({ITA:IT,ETH:'#9bc88e',LBY:IT,ERI:IT,SOM:IT,DEU:DE,AUT:'#a89c8c',CZE:'#a89c8c',POL:'#c8b4d4',EST:'#d8b98a',LVA:'#d8b98a',LTU:'#d8b98a'}),'',
     M.lab(vb,[39.5,8.5],'Ethiopia 1935–36','tag two')+M.lab(vb,[14.2,47.4],'Austria 1938','tag')+M.lab(vb,[15.4,50.2],'Czechoslovakia','tag')+M.lab(vb,[20,52.3],'Poland 1939','tag')+M.lab(vb,[25.5,57.3],'Baltic states 1940','tag'),{riv:[]},
     [[IT,'Italy'],[DE,'Germany'],['#c8b4d4','divided by Germany and the USSR'],['#d8b98a','taken by the USSR']]);
-});
+}};
 }
 
-/* ---------- slide 34: neo-colonialism ---------- */
+/* ---------- pictures: neo-colonialism ---------- */
 {
-const sl=$('#s34'),G=stage(34);
+let G;
 const S=[
  {lab:'1945',yr:'1945–1975',ft:'1945 to 1975: the empires end',h:'Decolonisation',
   p:'In 1945 about 750 million people, nearly a third of the world’s population, lived in colonies. India and Pakistan became independent in 1947, Indonesia in 1949, Ghana in 1957, and seventeen African countries in 1960 alone. By 1975 almost all the empires were gone.',
@@ -1208,18 +1205,18 @@ const S=[
  {lab:'Companies',yr:'1950s onwards',ft:'Transnational corporations',h:'Profits that flow out',
   p:'Transnational corporations, with headquarters in rich countries, came to own mines, plantations and factories across Asia, Africa and Latin America, and to send most of their profits home. In 1965 Kwame Nkrumah, Ghana’s first president, called this ‘neo-colonialism, the last stage of imperialism’.',
   w:'Independence did not always bring control over a nation’s own wealth.'}];
-chain(sl,S,i=>{
+LIB[34]={S,show:(g,i)=>{G=g;
   const P=paper(720,400);
   if(i===0){const [s,L]=vbars(170,320,140,120,[['1945',750,BR,'750 million'],['today',2,BR,'under 2 million']],750,220);G.dia(720,400,P+s+`<path d="M130,320H600" stroke="${INK}" stroke-width="2"/>`,labs(L.concat([[360,40,'People living in colonies','hd']])));return}
   if(i===1)G.dia(720,400,P+hall(170,300,.7,'#e6dcc4')+bag(360,230,1.1,'$')+arr('M410,200H520','#1f3f7a',6)+sheet(600,200,1,5,'#b3243b'),labs([[170,330,'IMF and World Bank','sm'],[600,290,'conditions','sm'],[360,40,'Loans with strings','hd']]));
   else if(i===2)G.dia(720,400,P+flag(90,100,'us')+bag(330,260,1.2,'$')+arr('M400,230H520','#1f3f7a',6)+man(600,320,1,{coat:'#3a5a7a'}),labs([[330,310,'$400 million','sm'],[600,355,'Greece and Turkey','sm'],[360,40,'The Truman Doctrine, 1947','hd']]));
   else G.dia(720,400,P+hall(160,300,.7,'#dfe6ee')+factory(560,320,.9)+arr('M480,160Q360,80 250,150','#b3312c',6,'ahr')+arr('M250,250Q360,320 470,260','#1f3f7a',6),labs([[160,330,'headquarters, rich country','sm'],[560,350,'mines, plantations, factories','sm'],[360,70,'profits','sm red'],[360,330,'investment','sm blu']]));
-});
+}};
 }
 
-/* ---------- slide 35: effects ---------- */
+/* ---------- pictures: effects ---------- */
 {
-const sl=$('#s35'),G=stage(35);
+let G;
 const S=[
  {lab:'Dominance',yr:'1800–1914',ft:'European rule over the world’s land',h:'European dominance',
   p:'In 1800 Europeans and their descendants ruled about 35 per cent of the world’s land; by 1878, 67 per cent; by 1914, more than 84 per cent.',
@@ -1230,40 +1227,83 @@ const S=[
  {lab:'Uprooted',yr:'1830s–1950s',ft:'Uprooted societies',h:'Dislocation',
   p:'Peoples were moved off their land, families split as men went to work in distant mines and plantations, and European languages, laws and religions pushed aside older ones. More than a million Indians, and many Chinese, were carried across the world as contract labourers.',
   w:'Yet the colonised also took what they needed from the West, its ideas of nationalism and freedom among them, and used them to win their independence.'}];
-chain(sl,S,i=>{
+LIB[35]={S,show:(g,i)=>{G=g;
   if(i===1){const vb=V.WORLD;G.map(vb,emp14(),rt([[25,-10],[5,25],[0,45]],'')+rt([[78,20],[45,15],[20,35],[5,47]],'')+rt([[105,5],[75,5],[45,15],[20,36],[6,48]],'','thin')+rt([[-60,-25],[-30,10],[-5,45]],'')+rt([[-2,50],[-25,20],[-45,-10]],'b','thin')+rt([[2,49],[30,30],[70,15]],'b','thin'),
     M.lab(vb,[-28,5],'raw materials and food','tag two','#b3312c')+M.lab(vb,[45,40],'factory goods','tag','#1f3f7a'),{riv:[]});return}
   const P=paper(720,400);
   if(i===0){const [s,L]=vbars(150,320,110,80,[['1800',35,'#c9a978','35%'],['1878',67,'#c08a5a','67%'],['1914',84,RED,'84%']],100,240);G.dia(720,400,P+s+`<path d="M120,320H620" stroke="${INK}" stroke-width="2"/>`,labs(L.concat([[360,40,'Share of the world’s land under European rule','hd']])));return}
   G.dia(720,400,P+hut(150,300,1)+arr('M230,240H330','#b3312c',6,'ahr')+`<rect x="360" y="180" width="140" height="120" fill="#b8a07a" stroke="${INK}" stroke-width="2.5"/><path d="M380,180V140H420V180" fill="#8a7a6a" stroke="${INK}" stroke-width="2"/>`+man(560,320,.8,{skin:SKD,coat:'#5a6470'})+steamer(620,250,.35),
     labs([[150,340,'village','sm'],[430,330,'mine or plantation','sm'],[600,360,'labour across the seas','sm']]));
-});
+}};
 }
+
+/* ---------- the slides ----------
+   The story is told in date order. Each slide takes its steps, in that order, from the pictures above:
+   [slide, [[picture group, step, changes to the step's label], ...]] */
+const PLAN=[
+ [1,[[1,0],[1,1],[1,2],[1,3],[1,4]]],
+ [2,[[2,0],[2,1],[2,2],[2,3]]],
+ [3,[[3,0],[3,2],[3,1],[3,3],[3,5,{'lab': '1641'}],[7,0],[3,4,{'lab': 'Wars', 'aria': '1652 to 1674, the Anglo-Dutch Wars'}]]],
+ [4,[[4,0],[4,1],[4,2],[4,3]]],
+ [5,[[5,0],[6,0],[5,1],[7,1],[5,2]]],
+ [6,[[5,3],[6,1],[7,2],[16,0],[6,2],[6,3],[7,3]]],
+ [7,[[8,0],[8,1],[8,3]]],
+ [8,[[9,0],[9,1],[9,2],[9,3]]],
+ [9,[[10,0],[10,1],[8,2]]],
+ [10,[[11,0,{'lab': 'Powers'}],[12,0],[12,1],[12,2],[12,3]]],
+ [11,[[13,0],[13,1],[11,1],[13,2],[13,3],[11,2]]],
+ [12,[[14,0],[14,1]]],
+ [13,[[15,0],[15,1]]],
+ [14,[[16,2],[20,0],[16,1],[16,3]]],
+ [15,[[17,0],[17,1],[17,2],[17,3]]],
+ [16,[[19,0],[19,1],[19,2],[19,3]]],
+ [17,[[18,2],[18,0],[18,1],[18,3]]],
+ [18,[[20,2],[20,1],[20,3]]],
+ [19,[[21,0],[10,2],[21,1],[21,2],[21,3]]],
+ [20,[[22,0,{'lab': 'Industry'}],[22,1],[22,2],[22,3]]],
+ [21,[[24,0],[24,1],[24,2]]],
+ [22,[[23,0],[23,1],[23,2],[14,2,{'lab': 'Kipling', 'yr': '1899'}],[23,3],[23,4]]],
+ [23,[[25,0],[25,1],[25,2],[25,3]]],
+ [24,[[26,0],[26,1],[14,3],[26,2]]],
+ [25,[[27,0],[27,1],[27,2],[27,3]]],
+ [26,[[28,0],[28,1],[28,2],[28,3]]],
+ [27,[[29,0],[24,3,{'lab': '1905'}],[29,1],[29,2]]],
+ [28,[[30,0],[30,1],[30,2]]],
+ [29,[[31,0],[31,1],[31,2],[31,3],[31,4],[31,5]]],
+ [30,[[11,3],[24,4,{'lab': 'Asia', 'yr': '1914'}],[29,3],[26,3]]],
+ [31,[[32,0],[32,1],[32,2],[32,3]]],
+ [32,[[33,0],[33,1],[33,2]]],
+ [33,[[34,0],[34,1],[34,2],[34,3],[27,4]]],
+ [34,[[35,0],[35,1],[35,2]]]];
+PLAN.forEach(([n,refs])=>{
+  const G=stage(n),steps=refs.map(([k,j,o])=>({...LIB[k].S[j],...(o||{})}));
+  chain($('#s'+n),steps,i=>{const [k,j]=refs[i];LIB[k].show(G,j)});
+});
 
 /* ---------- recall ---------- */
 Story.start({slug:'imperialism',
-  names:['Introduction','Trading empires','New rivals','Britain against France','A century of calm','Ports and settlers','The Great Trek','Explorers and missions','France and Russia in Asia','Diamonds, canal, gold','The New Imperialism','National pride','Economic causes','Superiority','Africa in 1880','Afghanistan and Egypt','The Congo and Berlin','Germany and Italy','Tools of empire','Burma and Indochina','Cairo to the Cape','The US looks outward','War with Spain','China and Japan','The Boer War','Finance capitalism','The Panama Canal','Africa resists','Two armed camps','Union of South Africa','Africa in 1914','Colonial rule','Between the wars','Neo-colonialism','Effects','Quick recall'],
+  names:['Introduction', 'Portugal and Spain', 'New rivals', 'Britain against France', 'The Americas break free', 'A relative calm', 'Explorers and missionaries', 'France and Russia in Asia', 'Diamonds and a canal', 'New nations, new rivals', 'The depression of 1873', 'The finest race', 'Africa in 1880', 'Roads to India', 'The Congo and Berlin', 'Tools of conquest', 'Italy and Germany', 'Burma and Indochina', 'Cairo to the Cape', 'The US looks outward', 'China', 'War with Spain', 'The Boer War', 'Who gains?', 'The Panama Canal', 'Africa fights back', 'Rivals settle', 'Union of South Africa', 'Africa in 1914', 'Two armed camps', 'Colonial rule', 'Between the wars', 'Neo-colonialism', 'Effects', 'Quick recall'],
   recall:[
    ['What are the four forms of imperialism?','Colony, protectorate, sphere of influence and economic imperialism.'],
-   ['What are the four stages of imperialism?','Mercantilism and trading empires (late 1400s to mid-1700s); industrial capitalism (second half of the 1800s); finance capitalism; neo-colonialism (after 1945).'],
+   ['What are the four stages of imperialism?','Mercantilism and trading empires (late 1400s to mid-1700s); industrial capitalism, the New Imperialism (from the 1870s); finance capitalism (about 1900); neo-colonialism (after 1945).'],
    ['When and with which battle did the British start their conquest of India?','In 1757, with the Battle of Plassey.'],
    ['What did the Monroe Doctrine (1823) declare?','That any European effort to control an independent state in the Americas would be seen as unfriendly to the US; the US would not interfere with existing colonies or in Europe’s affairs.'],
    ['When did Britain acquire Singapore and Hong Kong?','Singapore in 1819; Hong Kong in 1842, after the First Opium War.'],
-   ['What was the Great Trek?','The migration of the Boers north from the Cape (1835–37), forced by British expansion; they set up the Transvaal and the Orange Free State.'],
+   ['What was the Great Trek?','The migration of the Boers north from the Cape (1835–37), away from British rule; they set up the Transvaal and the Orange Free State.'],
    ['When did Russia take Tashkent and Samarkand, and what port did it build on the Pacific?','Tashkent in 1865 and Samarkand in 1868; Vladivostok.'],
-   ['Name the five causes of the New Imperialism.','National pride, economic factors, strategic competition, belief in European superiority, and the missionary spirit.'],
-   ['Which economic crisis sharpened the race for colonies, and when did it begin?','The deep depression in Europe that began in 1873.'],
+   ['What happened in 1870–71 to speed up the race for colonies?','Italy and Germany were united and wanted colonies for national glory; France, defeated by Germany, sought prestige overseas; Britain felt its lead threatened; and Europe’s borders were fixed, so expansion moved overseas.'],
+   ['Which economic crisis sharpened the race for colonies, and when did it begin?','The deep depression in Europe that began in 1873; tariff walls followed, and colonies became ‘sheltered markets’.'],
    ['How much of Africa did Europeans control in 1880?','Only about 10 per cent, mainly on the coast.'],
+   ['When did Britain occupy Egypt, and why?','In 1882, to protect its control of the Suez Canal.'],
    ['What rules did the Berlin Conference (1884–85) lay down?','A power claiming territory had to establish effective control and notify the others; free passage on the Niger and the Congo; it recognised Leopold’s Congo Free State.'],
-   ['When did Britain establish its protectorate over Egypt, and why?','In 1882, to protect its control of the Suez Canal.'],
-   ['Where and when did Ethiopia defeat Italy?','At Adowa, in 1896.'],
-   ['Which two African states were independent in 1914?','Liberia and Ethiopia.'],
    ['What made European conquest of Africa possible?','Breech-loaders and the Maxim gun (1884), steamships and steamboats, railways and cables, and quinine against malaria; and an Africa divided and hit by drought in 1895.'],
-   ['When was the Anglo-Boer War, and what followed in 1910?','1899–1902; the Union of South Africa was formed in 1910.'],
-   ['What did the Anglo-Russian Convention of 1907 decide?','Persia in three zones (Russian north, British south, neutral centre); Afghanistan a British protectorate; neither to interfere in Tibet.'],
+   ['Where and when did Ethiopia defeat Italy?','At Adowa, in 1896.'],
    ['When was the Union of Indo-China formed?','In 1887, of Vietnam and Cambodia; Laos was added in 1899.'],
    ['What did the United States gain by the Treaty of Paris (1898)?','Control over Cuba, and Puerto Rico, Guam and the Philippines.'],
    ['What was the Platt Amendment?','Conditions of 1901 that let the US oversee Cuba’s foreign relations, economy and internal affairs, and gave it Guantanamo Bay; abrogated in 1934 except for the base.'],
+   ['When was the Anglo-Boer War, and what followed in 1910?','1899–1902; the Union of South Africa was formed in 1910.'],
    ['When was the Panama Canal built, and when did it pass to Panama?','1904–1914; Panama took it over in 1999.'],
+   ['What did the Anglo-Russian Convention of 1907 decide?','Persia in three zones (Russian north, British south, neutral centre); Afghanistan a British protectorate; neither to interfere in Tibet.'],
+   ['Which two African states were independent in 1914?','Liberia and Ethiopia.'],
    ['What is neo-colonialism?','The control of less-developed countries by developed ones through indirect means: donor agencies, multilateral institutions and transnational corporations.']]});
 }
