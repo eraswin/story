@@ -244,6 +244,27 @@ const loop=[];Story.onLeave(()=>loop.forEach(f=>f()));
 const EU=vE(15,49.5,1500,1060),WEST=vE(6,49.3,720,560),BALK=vE(22.2,42.2,560,440),ADR=vE(13.3,45.9,420,300),AHV=vE(18.6,47.0,640,450),MOR=vE(-5.2,33.2,800,560);
 const capitals=(ks,a='r')=>ks.map(k=>M.mk(k[0],k[1],k[2]||a,'cap')).join('');
 
+/* atoms of some groups but not of others: a region made by subtraction */
+const rgx=(inc,exc,fill,cls='')=>{const ex=new Set([].concat(exc).flatMap(k=>E.G[k]));const as=[...new Set([].concat(inc).flatMap(k=>E.G[k]))].filter(a=>!ex.has(a));return `<path class="rgn ${cls}" d="${as.map(a=>E.A[a]).join('')}" style="fill:${fill}"/>`};
+/* the Balkans in 1908-1912, before the Balkan Wars */
+const S12=['rs12','me12','bg12','gr12','crete','ot12','ro12','ah','it','ru','dod'];
+const C12={rs12:SR,me12:MN,bg12:BG,gr12:GR,crete:'#bcd8ec',ot12:OT,ro12:RO,ah:AH,it:IT,ru:RU,dod:ITC};
+const BAL12=(o={})=>M.rg('tur',OT)+S12.map(k=>M.rg(k,o[k]||C12[k])).join('');
+const BSEA=vb=>M.lab(vb,[16.6,42.6],'Adriatic Sea','sea')+M.lab(vb,[25.0,39.2],'Aegean Sea','sea')+M.lab(vb,[30.0,42.9],'Black Sea','sea');
+
+/* ---------- the Western Front: views and lines (approximate) ---------- */
+const WFV=vE(4.2,49.5,300,250),WFULL=vE(4.6,49.3,330,265),SOM=vE(2.79,50.0,21,17),VER=vE(5.42,49.2,24,19),VER2=vE(5.28,48.98,40,30);
+const AISNE=[[4.85,49.08],[4.72,49.35],[4.37,49.51],[4.10,49.46],[3.90,49.40],[3.55,49.40],[3.32,49.38],[3.05,49.42],[2.83,49.42]];
+/* the line of trenches, 1915 to 1917, from the North Sea to the Swiss border */
+const FRONT15=[[2.75,51.13],[2.86,50.98],[2.97,50.88],[2.90,50.75],[2.88,50.68],[2.80,50.53],[2.79,50.37],[2.82,50.29],[2.70,50.12],[2.74,49.98],[2.80,49.82],[2.78,49.68],[2.95,49.53],[3.15,49.43],[3.45,49.44],[3.79,49.45],[4.00,49.32],[4.25,49.24],[4.55,49.20],[4.85,49.20],[5.10,49.25],[5.33,49.28],[5.55,49.18],[5.62,49.05],[5.54,48.91],[5.75,48.91],[6.05,48.90],[6.35,48.80],[6.65,48.62],[6.95,48.45],[7.08,48.20],[7.12,48.00],[7.17,47.86],[7.15,47.62],[7.13,47.50]];
+const FRONT_N=FRONT15.slice(0,12);
+const MARNE14=[[2.45,49.25],[2.85,49.02],[3.30,48.86],[3.72,48.73],[4.20,48.70],[4.60,48.73],[4.95,48.85],[5.20,49.02],[5.30,49.18],[5.55,49.20],[5.70,49.05],[5.95,48.95]];
+const SPRING18=[[2.75,51.13],[2.86,50.98],[2.90,50.84],[2.70,50.76],[2.60,50.68],[2.68,50.55],[2.80,50.40],[2.75,50.25],[2.62,50.05],[2.50,49.88],[2.50,49.75],[2.60,49.62],[2.85,49.50],[3.05,49.40],[3.10,49.25],[3.25,49.10],[3.45,49.04],[3.70,49.08],[3.95,49.18],[4.08,49.27],[4.30,49.22],[4.55,49.20],[4.85,49.20],[5.10,49.25],[5.33,49.28],[5.55,49.18],[5.62,49.05],[5.54,48.91],[5.75,48.91],[6.05,48.90]];
+const ARMIST=[[3.72,51.05],[3.85,50.70],[3.95,50.45],[4.20,50.20],[4.60,49.90],[4.85,49.73],[5.10,49.55],[5.30,49.40],[5.55,49.20],[5.80,49.05],[6.05,48.90]];
+const HIND=[[2.82,50.29],[2.98,50.18],[3.10,50.10],[3.20,49.95],[3.29,49.85],[3.36,49.66],[3.45,49.48]];
+const riv=(pts,w=2)=>`<path d="${route(M.P(...pts))}" fill="none" stroke="var(--riv)" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
+const WFBASE=(o={})=>EU14({fr:FR,de:DE,be:BE,nl:NEU,lu:NEU,gb:GB,ch:NEU,...o})+riv(AISNE);
+
 /* ---------- slide 1: the war at a glance ---------- */
 {
 const fig=$('#d1'),cap=$('#cap1'),W=720;
@@ -284,11 +305,11 @@ opts($('#v1'),show);show('sides');
 {
 const sl=$('#s2'),G=stage(2);
 const steps=[
- {lab:'1871',ft:'By 1871: two new nation states, Italy and Germany',h:'Two unifications',p:'Italy was united between 1859 and 1870, and Germany in 1871, both through war. Two new great powers now stood in the middle of Europe.',w:'Nationalism had shown it could remake the map.'},
- {lab:'Two edges',ft:'A double-edged weapon',h:'Unity within, rivalry without',p:'Inside each country nationalism bound people together, across regions and classes. Between countries it bred rivalry: each nation measured itself against the others.',w:'The force that made nations also set them against each other.'},
+ {lab:'1871',ft:'By 1871: two new nation states, Italy and Germany',h:'Two unifications',p:'Italy was united between 1859 and 1870, and Germany in January 1871, both through war. Two new great powers now stood in the middle of Europe.',w:'Nationalism had shown it could remake the map.'},
+ {lab:'Two edges',ft:'A double-edged weapon',h:'One feeling, two edges',p:'Inside a nation state such as Germany or Italy, nationalism bound people together across regions and classes. Between nations it bred rivalry, as each measured itself against the others. And in an empire of many nations, such as Russia, it pulled the peoples apart.',w:'The force that made nations also set them against each other.'},
  {lab:'Darwin',ft:'Social Darwinism: ‘the survival of the fittest’, applied to nations',h:'Social Darwinism',p:'Some writers took Darwin’s idea of the survival of the fittest, set out in 1859, and applied it to nations and races. Strong nations, they said, had a right to rule weaker ones, and war showed which were fittest.',w:'Such ideas made war look natural, even healthy.'},
  {lab:'1871',sm:'France',ft:'1871: Alsace-Lorraine taken from France',h:'The lost provinces',p:'By the Treaty of Frankfurt in May 1871, France gave Alsace and part of Lorraine, with Strasbourg and Metz, to the new German Empire, and paid it five billion francs.',w:'France had a grievance that no French government could forget.'},
- {lab:'Revenge',ft:'The spirit of revenge',h:'Revanche',p:'In Paris the statue that stands for Strasbourg, on the Place de la Concorde, was hung with black crepe. The hope of revanche, revenge, and of winning back the lost provinces lived on.',w:'Bismarck knew France would not forgive him, so he set out to keep it without allies (next slide).',wl:'What came next:'}];
+ {lab:'Revenge',ft:'The spirit of revenge',h:'Revanche',p:'In Paris the statue that stands for Strasbourg, on the Place de la Concorde, was hung with black crepe. The hope of revanche, revenge, and of winning back the lost provinces lived on.',w:'France would look for allies against Germany, and Germany would try to stop it finding any.',wl:'What came next:'}];
 chain(sl,steps,i=>{
  const W=720;
  if(i===0){G.map(EU,EU14({all:PALE,it:IT,de:DE}),B14,SEA(EU)+M.lab(EU,[15.6,40.7],'Kingdom<br>of Italy','tag two')+M.lab(EU,[10.6,51.6],'German<br>Empire','tag two')+capitals([['rome','Rome','l'],['berlin','Berlin','t']]))}
@@ -309,121 +330,93 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 3: Bismarck's web ---------- */
+/* ---------- slide 3: the other edge, empires of many nations ---------- */
 {
 const sl=$('#s3'),G=stage(3);
+const PEO=[['pGer','#e2c25c','Germans',[14.2,47.75]],['pCze','#d98080','Czechs',[15.3,49.75]],['pSlk','#8fb3e0','Slovaks',[19.4,48.75]],['pPol','#e8a0b0','Poles',[20.6,50.0]],['pUkr','#9cd0e8','Ukrainians',[24.7,49.2]],
+ ['pRom','#c9a0d9','Romanians',[23.9,46.3]],['pHun','#a6d38a','Hungarians',[19.2,46.9]],['pCro','#e8b070','Croats',[16.7,45.15]],['pSlo','#b9e0b0','Slovenes',[14.6,46.35]],['pMix','#c8c0b0','Serbs, Croats<br>and Muslims',[18.0,44.05]],['pIta','#86c79a','Italians',[11.0,46.05]]];
+const steps=[
+ {lab:'Russia',ft:'The Russian Empire: many nations under the Tsar',h:'Russification',p:'Poles, Finns, Lithuanians, Latvians, Estonians and Ukrainians lived on Russia’s western edge, and many other peoples further east. From the 1880s the Tsars forced the Russian language and Russian ways on them, and they resented it.',w:'These peoples were a threat to the Tsar’s empire. In 1917 and 1918 most of those in the west broke away.'},
+ {lab:'Austria',ft:'The peoples of Austria-Hungary about 1910',h:'An empire of many peoples',p:'Germans and Hungarians ruled Austria-Hungary, but together they were fewer than half of its people. Czechs, Slovaks, Poles, Ukrainians, Romanians, Croats, Serbs, Slovenes and Italians made up the rest.',w:'If every people won its own state, the empire would fall apart; so Austria fought every national movement.'},
+ {lab:'Italians',ft:'‘Unredeemed Italy’: Trentino and Trieste, still Austrian',h:'Italia irredenta',p:'After 1870 Italians still lived under Austrian rule in the Trentino and around Trieste. Nationalists called these lands Italia irredenta, unredeemed Italy, and wanted a Greater Italy that included them.',w:'Italy would soon be Austria’s ally on paper, but it wanted Austrian land. In 1915 it would join the other side.'},
+ {lab:'Balkans',ft:'Bosnians and Macedonians: peoples without states',h:'The Balkans',p:'In the Balkans many peoples lived mixed together, and some, like the Bosnians and Macedonians, had no state of their own. Every neighbouring state claimed them.',w:'The Balkans would decide the outbreak of the war.'},
+ {lab:'Serbia',ft:'Serbia, and the South Slavs of Austria-Hungary',h:'Pan-Serbism',p:'Serbia, independent since 1878, dreamed of a Greater Serbia, joining to it the South Slavs, about seven million of them, who lived in Austria-Hungary: Serbs, Croats and Slovenes.',w:'For Austria, a Greater Serbia meant the loss of its southern lands, and perhaps the end of the empire. Russia, the great Slav power, stood behind the Slavs, so the Balkans set Russia and Austria against each other.'}];
+chain(sl,steps,i=>{
+ if(i===0){const v=vE(25,56,1150,950);G.map(v,EU14({all:PALE,ru:RU,de:DE,ah:AH})+M.rg('bl','#c0503c'),B14,M.lab(v,[26,62.8],'Finns','tag')+M.lab(v,[25.5,57.6],'Latvians, Estonians','tag')+M.lab(v,[24.1,55.3],'Lithuanians','tag')+M.lab(v,[20.4,52.3],'Poles','tag')+M.lab(v,[31,49.4],'Ukrainians','tag')+M.lab(v,[37.5,56],'Russia','tag')+capitals([['petrograd','St Petersburg','r']]))}
+ else if(i===1)G.map(AHV,EU14({all:PALE})+PEO.map(([k,c])=>M.rg(k,c)).join(''),B14,PEO.map(([k,c,t,p])=>M.lab(AHV,p,t,'tag sm two')).join(''));
+ else if(i===2)G.map(ADR,EU14({all:PALE,it:IT,ah:AH})+M.rg('tyr','#4f9a68'),B14,M.lab(ADR,[11.2,46.25],'Trentino','tag')+M.lab(ADR,[13.95,45.82],'Trieste','tag')+M.lab(ADR,[11.8,44.95],'Italy','tag')+M.lab(ADR,[15.2,46.7],'Austria-Hungary','tag'));
+ else if(i===3)G.map(BALK,EU14({all:PALE,ah:AH,ot:OT,rs:SR,bg:BG,gr:GR})+M.rg('bos','#c0503c')+M.rg('mac','#c0503c'),B12,M.lab(BALK,[17.8,44.1],'Bosnians','tag')+M.lab(BALK,[22.0,41.35],'Macedonians','tag'));
+ else{const v=vE(18,45,760,620);G.map(v,EU14({all:PALE,ah:AH,rs:'#e8d8c8',me:'#e8d8c8',ot:'#efe2cc'})+M.rg('rs12','#c0503c')+M.rg('ssl','#e8a090'),B12,M.lab(v,[21.0,43.35],'Serbia','tag')+M.lab(v,[15.6,45.6],'South Slavs<br>in Austria-Hungary','tag two')+capitals([['belgrade','Belgrade','r'],['vienna','Vienna','r']]))}
+});
+}
+
+/* ---------- slide 4: Bismarck's web ---------- */
+{
+const sl=$('#s4'),G=stage(4);
 const steps=[
  {lab:'1871',ft:'1871: France, beaten and alone',h:'Keep France alone',p:'Bismarck expected France to seek revenge, but France could not fight Germany without allies. ‘As long as it is without allies,’ he said, ‘France poses no danger to us.’',w:'Every treaty Bismarck made after 1871 had this aim.'},
  {lab:'1873',ft:'1873: the Three Emperors’ League',h:'Three emperors',p:'The emperors of Germany, Austria-Hungary and Russia agreed to work together for monarchy and the status quo, and against socialism. Austria and Russia were to keep to their own halves of the Balkans.',w:'France’s two possible allies in the east were both tied to Germany.'},
  {lab:'1879',ft:'1878–79: Russia leaves, and the Dual Alliance',h:'The Dual Alliance',p:'At the Congress of Berlin in 1878, Russia felt that Germany had sided with Austria, and the League broke up. In 1879 Germany and Austria-Hungary promised to help each other if Russia attacked either of them.',w:'The Dual Alliance with Austria became the fixed point of German policy until 1914.'},
  {lab:'1882',ft:'1881–82: Tunis, and the Triple Alliance',h:'The Triple Alliance',p:'In 1881 France made Tunis a protectorate, the land across the sea that Italy had wanted. An angry Italy joined Germany and Austria-Hungary in the Triple Alliance of 1882.',w:'France was still alone, and now had an enemy to its south-east as well.'},
- {lab:'1887',ft:'1887: the secret Reinsurance Treaty with Russia',h:'Reinsurance',p:'Bismarck also signed a secret treaty with Russia: each would stay neutral if the other went to war with a third power (unless Germany attacked France or Russia attacked Austria). Austria was not told.',w:'Germany was linked to everyone who mattered except Britain, and Britain kept apart. France was isolated.'}];
+ {lab:'1887',ft:'1887: the secret Reinsurance Treaty with Russia',h:'Reinsurance',p:'The Three Emperors’ League, revived in 1881, broke down again in 1887, when Russia and Austria quarrelled over Bulgaria. So Bismarck signed a secret treaty with Russia alone: each would stay neutral if the other went to war with a third power (unless Germany attacked France or Russia attacked Austria). Austria was not told.',w:'Germany was linked to everyone who mattered except Britain, and Britain kept apart. France was isolated.'},
+ {lab:'1890',ft:'1890: Bismarck goes, and the treaty with Russia lapses',h:'The pilot leaves',p:'William II became Kaiser in 1888, aged twenty-nine, and soon disagreed with the old Chancellor. In March 1890 he forced Bismarck to resign, and that June the new government let the Reinsurance Treaty with Russia lapse.',w:'Russia was free to look for another friend, and France was waiting.',wl:'What came next:'}];
 const caps=[['paris','Paris','l'],['berlin','Berlin','t'],['vienna','Vienna','b'],['petrograd','St Petersburg','r'],['rome','Rome','b'],['london','London','t']];
 chain(sl,steps,i=>{
- const fr=FR,o={all:PALE,fr};
+ const o={all:PALE,fr:FR},tri=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2);
  let l='',u;
  if(i===0)u=EU14({...o,de:DE});
  if(i===1){u=EU14({...o,de:DE,ah:AH,ru:RU});l=ally('berlin','vienna','c')+ally('vienna','petrograd','c',-.15)+ally('berlin','petrograd','c')}
  if(i===2){u=EU14({...o,de:DE,ah:AH,ru:'#e8e0cc'});l=ally('berlin','vienna','c')+ally('berlin','petrograd','gone')+ally('vienna','petrograd','gone',-.15)}
- if(i===3){u=EU14({...o,de:DE,ah:AH,it:IT,naf:'#9fb4dc'});l=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2)}
- if(i===4){u=EU14({...o,de:DE,ah:AH,it:IT,ru:RU});l=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2)+ally('berlin','petrograd','c dash')}
- G.map(EU,u,B14+l,SEA(EU)+capitals(caps)+(i===3?M.mk('tunis','Tunis, 1881','l','war'):'')+M.lab(EU,[1.2,45.6],'France','tag')+(i===4?M.lab(EU,[28.0,54.2],'secret','tag sm'):''));
+ if(i===3){u=EU14({...o,de:DE,ah:AH,it:IT,naf:'#9fb4dc'});l=tri}
+ if(i===4){u=EU14({...o,de:DE,ah:AH,it:IT,ru:RU});l=tri+ally('berlin','petrograd','c dash')}
+ if(i===5){u=EU14({...o,de:DE,ah:AH,it:IT,ru:'#e8e0cc'});l=tri+ally('berlin','petrograd','gone')}
+ G.map(EU,u,B14+l,SEA(EU)+capitals(caps)+(i===3?M.mk('tunis','Tunis, 1881','l','war'):'')+M.lab(EU,[1.2,45.6],'France','tag')+(i===4?M.lab(EU,[28.0,54.2],'secret','tag sm'):'')+(i===5?M.lab(EU,[28.0,54.2],'lapsed','tag sm'):''));
 });
 }
 
-/* ---------- slide 4: empires, markets and a place in the sun ---------- */
+/* ---------- slide 5: France finds friends, and Britain takes fright ---------- */
 {
-const sl=$('#s4'),G=stage(4);
+const sl=$('#s5'),G=stage(5);
+const ENT='#d0705e',TRI='#69768a';
 const AFR=vW(-20,53,38,-36);
 const RUL={GB:'#e09a9a',FR:'#7f9fd6',DE:'#69768a',IT:'#86c79a',PT:'#d9b38a',BE:'#ead46e',ES:'#e6d3a3',FREE:'#fffaf0'};
 const R14={Egypt:'GB',Sudan:'GB','S. Sudan':'GB',Libya:'IT',Tunisia:'FR',Algeria:'FR',Morocco:'FR','W. Sahara':'ES',Mauritania:'FR',Senegal:'FR',Mali:'FR',Guinea:'FR',"Côte d'Ivoire":'FR','Burkina Faso':'FR',Niger:'FR',Benin:'FR',Chad:'FR','Central African Rep.':'FR',Congo:'FR',Gabon:'FR',
  Gambia:'GB','Sierra Leone':'GB',Ghana:'GB',Nigeria:'GB',Togo:'DE',Cameroon:'DE','Eq. Guinea':'ES','Guinea-Bissau':'PT',Liberia:'FREE',Ethiopia:'FREE',Eritrea:'IT',Djibouti:'FR',Somalia:'IT',Somaliland:'GB',Kenya:'GB',Uganda:'GB',Tanzania:'DE',Rwanda:'DE',Burundi:'DE',
  'Dem. Rep. Congo':'BE',Angola:'PT',Mozambique:'PT',Zambia:'GB',Zimbabwe:'GB',Malawi:'GB',Botswana:'GB',Namibia:'DE','South Africa':'GB',Lesotho:'GB',eSwatini:'GB',Madagascar:'FR',Comoros:'FR','São Tomé and Principe':'PT','Cabo Verde':'PT',Mauritius:'GB',Seychelles:'GB'};
 const africa=k=>k in R14;
+const caps=[['paris','Paris','b'],['berlin','Berlin','t'],['vienna','Vienna','b'],['petrograd','St Petersburg','r'],['rome','Rome','b'],['london','London','t']];
+const tri=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2);
 const steps=[
- {lab:'1876',ft:'1876: about one tenth of Africa ruled by Europeans',h:'Footholds on the coast',p:'In 1876 Europeans held only parts of Africa: French Algeria, the British Cape Colony, and trading posts and forts along the coasts.',w:'Most of Africa was still ruled by Africans.'},
- {lab:'1900',ft:'By 1900: more than nine tenths, shared among seven European states',h:'The scramble for Africa',p:'In a generation, Britain, France, Germany, Belgium, Italy, Portugal and Spain divided the continent between them. By 1914 only Ethiopia and Liberia were free.',w:'Colonies were the ‘barometer’ of a nation’s status. To gain more, one power had to take from another.'},
- {lab:'Germany',ft:'Germany’s colonies: late, few and scattered',h:'A place in the sun',p:'Germany took its first colonies only in 1884 and 1885: Togo, Kamerun, South-West Africa and East Africa, and islands in the Pacific. In 1897 its foreign minister, Bernhard von Bülow, said that Germany too demanded ‘a place in the sun’.',w:'Germany looked for outlets in every direction, and each attempt caused a crisis.'},
+ {lab:'1894',ft:'1894: France and Russia allied',h:'The Franco-Russian Alliance',p:'With the Reinsurance Treaty gone, Russia needed a friend. France offered friendship and loans, and in 1894 the two signed a military alliance.',w:'France’s isolation was over, and Germany now faced a possible war on two fronts.'},
+ {lab:'Africa',ft:'By 1900: Africa shared out among seven European states',h:'The scramble for Africa',p:'In 1876 Europeans ruled only about a tenth of Africa: French Algeria, the British Cape Colony, and forts and trading posts on the coasts. By 1900 Britain, France, Germany, Belgium, Italy, Portugal and Spain had divided more than nine tenths of it between them, and by 1914 only Ethiopia and Liberia were free.',w:'Colonies were the ‘barometer’ of a nation’s status. To gain more, one power now had to take from another.'},
+ {lab:'1897',ft:'Germany’s colonies: late, few and scattered',h:'A place in the sun',p:'Germany took its first colonies only in 1884 and 1885: Togo, Kamerun, South-West Africa and East Africa, and islands in the Pacific. In 1897 its foreign minister, Bernhard von Bülow, said that Germany too demanded ‘a place in the sun’.',w:'Germany looked for outlets in every direction, and each attempt caused a crisis.'},
  {lab:'Industry',ft:'Germany overtakes Britain in steel',h:'‘Made in Germany’',p:'From 1887 British law made German goods carry the label ‘Made in Germany’, as a warning to buyers. It became a mark of quality instead. By 1914 Germany made more than twice as much steel as Britain.',w:'Every German success in trade alarmed Britain.'},
- {lab:'Ships',ft:'Britain owned nearly half the world’s merchant ships',h:'Mistress of the seas',p:'Britain owned nearly half of the world’s merchant shipping. Some German industrialists believed Germany could not be master of world trade while that lasted.',w:'Trade rivalry and the naval race (slide 8) went hand in hand.'}];
+ {lab:'Ships',ft:'Britain owned nearly half the world’s merchant ships',h:'Mistress of the seas',p:'Britain owned nearly half of the world’s merchant shipping, and its navy guarded the sea lanes of its empire. From 1898 Germany began to build a great battle fleet, and some German industrialists believed that Germany could master world trade only after a war with Britain.',w:'Britain began to look for friends in Europe.'},
+ {lab:'1904',ft:'1904: the Entente Cordiale between Britain and France',h:'The Entente Cordiale',p:'Britain, alarmed by Germany’s navy, trade and colonies, settled its quarrels with France: France accepted Britain’s position in Egypt, Britain accepted France’s special place in Morocco, and they agreed on Nigeria and Siam.',w:'An agreement, not an alliance, but it ended Britain’s ‘splendid isolation’ in Europe.'}];
 chain(sl,steps,i=>{
  const W=720;
- if(i<=2){const fill=k=>!africa(k)?'':i===0?RUL.FREE:i===1?RUL[R14[k]]:(R14[k]==='DE'?'#4b5566':'#f3ece0');
-  G.world(AFR,fill,'',i===0?['algiers','capetown','dakar','luanda','maputo'].map(c=>WM.mk(c,'','r','cap')).join('')+WM.lab(AFR,[2,28],'Algeria (French)')+WM.lab(AFR,[21,-30.5],'Cape Colony (British)')+WM.lab(AFR,[20,5],'ruled by Africans','tag'):
-   i===1?WM.lab(AFR,[8,19],'French')+WM.lab(AFR,[29,13],'British')+WM.lab(AFR,[23,-2.5],'Belgian')+WM.lab(AFR,[17,-13],'Portuguese')+WM.lab(AFR,[39,9],'Ethiopia,<br>free','tag two')+WM.lab(AFR,[-9.5,7.5],'Liberia','tag')+WM.lab(AFR,[17,27],'Italian'):
+ if(i===0)G.map(EU,EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT}),B14+tri+ally('paris','petrograd','a',-.12),SEA(EU)+capitals(caps));
+ else if(i<=2){const fill=k=>!africa(k)?'':i===1?RUL[R14[k]]:(R14[k]==='DE'?'#4b5566':'#f3ece0');
+  G.world(AFR,fill,'',i===1?WM.lab(AFR,[8,19],'French')+WM.lab(AFR,[29,13],'British')+WM.lab(AFR,[23,-2.5],'Belgian')+WM.lab(AFR,[17,-13],'Portuguese')+WM.lab(AFR,[39,9],'Ethiopia,<br>free','tag two ink')+WM.lab(AFR,[-9.5,7.5],'Liberia','tag ink')+WM.lab(AFR,[17,27],'Italian'):
    WM.lab(AFR,[1,8],'Togo')+WM.lab(AFR,[12.5,5.5],'Kamerun')+WM.lab(AFR,[17,-22],'South-West Africa')+WM.lab(AFR,[35,-6],'East Africa'));
  }else if(i===3){const H=500;
   G.dia(W,H,paper(W,H)+card(20,20,680,460,'#f6f1e4')+`<rect x="230" y="${320-f1(7.7*12.5)}" width="120" height="${f1(7.7*12.5)}" fill="#e09a9a" stroke="${INK}" stroke-width="2"/><rect x="400" y="${320-f1(17.6*12.5)}" width="120" height="${f1(17.6*12.5)}" fill="#69768a" stroke="${INK}" stroke-width="2"/><path d="M180,320H580" stroke="${INK}" stroke-width="3"/>`+
    `<rect x="270" y="380" width="180" height="56" rx="6" fill="#fbf6e8" stroke="${INK}" stroke-width="2.5"/>`,vb=>lbx(vb,[290,345],'Britain')+lbx(vb,[460,345],'Germany')+lbx(vb,[360,52],'Steel made in 1913','yr')+lbx(vb,[360,408],'MADE IN GERMANY','yr red'));
- }else{const H=480;
+ }else if(i===4){const H=480;
   G.dia(W,H,paper(W,H)+waves(330,W)+[0,1,2,3].map(j=>ship(110+j*170,330,.75,'cargo',j<2?'#9a4a3a':'#5b616b')).join('')+`<path d="M360,180V440" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>`,vb=>
    lbx(vb,[190,140],'British ships:<br>half the world’s','yr red')+lbx(vb,[530,140],'everyone else','yr'));
- }
+ }else G.map(EU,EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT,gb:ENT,eg:'#eecaca',naf:'#c3d0ea'}),B14+tri+ally('paris','petrograd','a',-.12)+ally('paris','london','a',.3),SEA(EU)+capitals(caps));
 });
 }
 
-/* ---------- slide 5: peoples who wanted nations of their own ---------- */
-{
-const sl=$('#s5'),G=stage(5);
-const PEO=[['pGer','#e2c25c','Germans',[14.2,47.75]],['pCze','#d98080','Czechs',[15.3,49.75]],['pSlk','#8fb3e0','Slovaks',[19.4,48.75]],['pPol','#e8a0b0','Poles',[20.6,50.0]],['pUkr','#9cd0e8','Ukrainians',[24.7,49.2]],
- ['pRom','#c9a0d9','Romanians',[23.9,46.3]],['pHun','#a6d38a','Hungarians',[19.2,46.9]],['pCro','#e8b070','Croats',[16.7,45.15]],['pSlo','#b9e0b0','Slovenes',[14.6,46.35]],['pMix','#c8c0b0','Serbs, Croats<br>and Muslims',[18.0,44.05]],['pIta','#86c79a','Italians',[11.0,46.05]]];
-const steps=[
- {lab:'Italians',ft:'‘Unredeemed Italy’: Trentino and Trieste, still Austrian',h:'Italia irredenta',p:'After 1870 Italians still lived under Austrian rule in the Trentino and around Trieste. Nationalists called these lands Italia irredenta, unredeemed Italy, and wanted a Greater Italy that included them.',w:'Italy was Austria’s ally on paper, but wanted Austrian land. In 1915 it would join the other side.'},
- {lab:'Russia',ft:'The western peoples of the Russian Empire',h:'Russification',p:'Poles, Finns, Lithuanians, Latvians, Estonians and Ukrainians lived on Russia’s western edge. The Tsars forced Russian language and ways on them, and they resented it.',w:'These peoples were a threat to the Tsar’s empire, and in 1917 and 1918 most of them broke away.'},
- {lab:'Balkans',ft:'Bosnians and Macedonians: peoples without states',h:'The Balkans',p:'In the Balkans many peoples lived mixed together, and some, like the Bosnians and Macedonians, had no state of their own. Every neighbouring state claimed them.',w:'The Balkans would decide the outbreak of the war.'},
- {lab:'Serbia',ft:'Serbia, and the South Slavs of Austria-Hungary',h:'Pan-Serbism',p:'Serbia, independent since 1878, dreamed of a Greater Serbia, joining to it the South Slavs, about seven million of them, who lived in Austria-Hungary: Serbs, Croats and Slovenes.',w:'For Austria, a Greater Serbia meant the loss of its southern lands, and perhaps the end of the empire.'},
- {lab:'Austria',ft:'The peoples of Austria-Hungary about 1910',h:'An empire of many peoples',p:'Germans and Hungarians ruled Austria-Hungary, but together they were fewer than half of its people. Czechs, Slovaks, Poles, Ukrainians, Romanians, Croats, Serbs, Slovenes and Italians made up the rest.',w:'If every people wanted its own state, the empire would fall apart; so Austria fought every national movement.'}];
-chain(sl,steps,i=>{
- if(i===0)G.map(ADR,EU14({all:PALE,it:IT,ah:AH})+M.rg('tyr','#4f9a68'),B14,M.lab(ADR,[11.2,46.25],'Trentino','tag')+M.lab(ADR,[13.95,45.82],'Trieste','tag')+M.lab(ADR,[11.8,44.95],'Italy','tag')+M.lab(ADR,[15.2,46.7],'Austria-Hungary','tag'));
- else if(i===1){const v=vE(25,56,1150,950);G.map(v,EU14({all:PALE,ru:RU,de:DE,ah:AH})+M.rg('bl','#c0503c'),B14,M.lab(v,[26,62.8],'Finns','tag')+M.lab(v,[25.5,57.6],'Latvians, Estonians','tag')+M.lab(v,[24.1,55.3],'Lithuanians','tag')+M.lab(v,[20.4,52.3],'Poles','tag')+M.lab(v,[31,49.4],'Ukrainians','tag')+M.lab(v,[37.5,56],'Russia','tag')+capitals([['petrograd','St Petersburg','r']]))}
- else if(i===2)G.map(BALK,EU14({all:PALE,ah:AH,ot:OT,rs:SR,bg:BG,gr:GR})+M.rg('bos','#c0503c')+M.rg('mac','#c0503c'),B12,M.lab(BALK,[17.8,44.1],'Bosnians','tag')+M.lab(BALK,[22.0,41.35],'Macedonians','tag'));
- else if(i===3){const v=vE(18,45,760,620);G.map(v,EU14({all:PALE,ah:AH,rs:'#e8d8c8',me:'#e8d8c8',ot:'#efe2cc'})+M.rg('rs12','#c0503c')+M.rg('ssl','#e8a090'),B12,M.lab(v,[21.0,43.35],'Serbia','tag')+M.lab(v,[15.6,45.6],'South Slavs<br>in Austria-Hungary','tag two')+capitals([['belgrade','Belgrade','r'],['vienna','Vienna','r']]))}
- else G.map(AHV,EU14({all:PALE})+PEO.map(([k,c])=>M.rg(k,c)).join(''),B14,PEO.map(([k,c,t,p])=>M.lab(AHV,p,t,'tag sm two')).join(''));
-});
-}
-
-/* ---------- slide 6: two armed camps ---------- */
+/* ---------- slide 6: Morocco, 1905-06 ---------- */
 {
 const sl=$('#s6'),G=stage(6);
-const ENT='#d0705e',TRI='#69768a';
-const steps=[
- {lab:'1890',ft:'1890: Bismarck goes, and the treaty with Russia lapses',h:'A new course',p:'The young Kaiser William II forced Bismarck to resign in March 1890, and that June let the Reinsurance Treaty with Russia lapse.',w:'Russia was free to look for another friend.'},
- {lab:'1894',ft:'1894: France and Russia allied',h:'The Franco-Russian Alliance',p:'France quickly offered Russia friendship and loans, and in 1894 the two signed a military alliance.',w:'France’s isolation was over, and Germany now faced a possible war on two fronts.'},
- {lab:'1904',ft:'1904: the Entente Cordiale between Britain and France',h:'The Entente Cordiale',p:'Britain, alarmed by Germany’s navy, trade and colonies, settled its quarrels with France: France accepted Britain’s position in Egypt, Britain accepted France’s special place in Morocco, and they agreed on Nigeria and Siam.',w:'An agreement, not an alliance, but it ended Britain’s ‘splendid isolation’ in Europe.'},
- {lab:'1907',sm:'Asia',ft:'1907: Britain and Russia settle their quarrels in Asia',h:'The Anglo-Russian Convention',p:'Russia, beaten by Japan and shaken by the revolution of 1905, made a deal with Britain. Persia was split into a Russian north and a British south-east with a neutral middle; Afghanistan was left to Britain; both kept out of Tibet.',w:'The last link was in place: Britain, France and Russia were now friends.'},
- {lab:'1907',sm:'Europe',ft:'By 1907: two armed camps',h:'Triple Entente and Triple Alliance',p:'Europe was divided between the Triple Alliance of Germany, Austria-Hungary and Italy, and the Triple Entente of Britain, France and Russia.',w:'A quarrel between any two members could now drag in all the others.'},
- {lab:'Encircled',ft:'How Germany saw it: encirclement',h:'Encirclement',p:'Germans saw the Entente as a ring of enemies built to deny Germany its place as a world power. In truth it was a defensive grouping, held together by fear of Germany.',w:'Germany decided that Austria-Hungary was its only sure ally, and that it must back Austria whatever happened.'}];
-chain(sl,steps,i=>{
- const W=720,caps=[['paris','Paris','b'],['berlin','Berlin','t'],['vienna','Vienna','b'],['petrograd','St Petersburg','r'],['rome','Rome','b'],['london','London','t']];
- const tri=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2);
- if(i===3){const H=520;
-  G.dia(W,H,paper(W,H)+card(16,16,220,488,'#f6f1e4')+card(250,16,220,488,'#f6f1e4')+card(484,16,220,488,'#f6f1e4')+
-   `<g transform="translate(126,250)"><rect x="-80" y="-140" width="160" height="80" fill="${ENT}" opacity=".55"/><rect x="-80" y="-60" width="160" height="70" fill="#efe8d8"/><rect x="-80" y="10" width="160" height="80" fill="#e09a9a" opacity=".9"/><rect x="-80" y="-140" width="160" height="230" fill="none" stroke="${INK}" stroke-width="2.5"/></g>`+
-   `<g transform="translate(360,250)"><rect x="-80" y="-120" width="160" height="200" fill="#e09a9a" stroke="${INK}" stroke-width="2.5"/></g><g transform="translate(594,250)"><rect x="-80" y="-120" width="160" height="200" fill="#efe8d8" stroke="${INK}" stroke-width="2.5"/>${cross(594-594,0,40,6)}</g>`,vb=>
-   lbx(vb,[126,56],'Persia','yr')+lbx(vb,[126,150],'Russian','sm')+lbx(vb,[126,225],'neutral','sm')+lbx(vb,[126,300],'British','sm')+lbx(vb,[360,56],'Afghanistan','yr')+lbx(vb,[360,250],'British sphere','sm')+lbx(vb,[594,56],'Tibet','yr')+lbx(vb,[594,410],'both to<br>keep out','sm'));
- }else if(i===5){const H=560;
-  G.dia(W,H,paper(W,H)+`<circle cx="360" cy="280" r="96" fill="#69768a" stroke="${INK}" stroke-width="3"/><circle cx="360" cy="280" r="210" fill="none" stroke="#b3243b" stroke-width="5" stroke-dasharray="14 10"/>`+
-   [[130,140],[600,170],[360,500]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="62" fill="${ENT}" stroke="${INK}" stroke-width="3"/>`).join('')+arr('M200,170L270,215','#b3243b',5,'ahr')+arr('M535,195L455,235','#b3243b',5,'ahr')+arr('M360,435V385','#b3243b',5,'ahr'),vb=>
-   lbx(vb,[360,280],'Germany','dk')+lbx(vb,[130,140],'Britain','dk')+lbx(vb,[600,170],'Russia','dk')+lbx(vb,[360,500],'France','dk')+lbx(vb,[360,40],'a ring of enemies?','yr red'));
- }else{
-  let u,l='';
-  if(i===0){u=EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:RU,fr:FR});l=tri+ally('berlin','petrograd','gone')}
-  if(i===1){u=EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT});l=tri+ally('paris','petrograd','a',-.12)}
-  if(i===2){u=EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT,gb:ENT,eg:'#eecaca',naf:'#c3d0ea'});l=tri+ally('paris','petrograd','a',-.12)+ally('paris','london','a',.3)}
-  if(i===4){u=EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT,gb:ENT});l=tri+ally('paris','petrograd','a',-.12)+ally('paris','london','a',.3)+ally('london','petrograd','a',-.1)}
-  G.map(EU,u,B14+l,SEA(EU)+capitals(caps)+(i===4?M.lab(EU,[33,52],'Triple Entente','tag')+M.lab(EU,[9.0,50.4],'Triple Alliance','tag'):''));
- }
-});
-}
-
-/* ---------- slide 7: Morocco, 1905-06 ---------- */
-{
-const sl=$('#s7'),G=stage(7);
 const steps=[
  {lab:'1904',ft:'Morocco in 1904: free, but promised to France',h:'The last free land of North Africa',p:'Morocco was an independent sultanate beside French Algeria. In the Entente Cordiale of 1904 Britain had recognised it as France’s sphere of influence.',w:'France expected to take Morocco over step by step.'},
  {lab:'1905',ft:'31 March 1905: the Kaiser at Tangier',h:'The Kaiser lands at Tangier',p:'Kaiser William II landed at Tangier and declared his support for the Sultan’s independence. Germany demanded an international conference on Morocco.',w:'Germany hoped to show France that Britain would not stand by it, and so break the new Entente.'},
  {lab:'1906',ft:'1906: the Algeciras Conference',h:'The powers decide',p:'At Algeciras in Spain, Britain, Russia, Italy and Spain backed France’s special rights in Morocco, with an ‘Open Door’ for everyone’s trade. Only Austria-Hungary stood with Germany.',w:'Germany suffered a diplomatic defeat in front of all the powers.'},
- {lab:'Result',ft:'The result: a stronger Entente',h:'The opposite of what Germany wanted',p:'Instead of splitting Britain and France, the crisis pushed them closer: their soldiers and sailors began to talk about how they would fight together.',w:'The first of the crises that tested the two camps (and a second Moroccan crisis came in 1911).',wl:'What came next:'}];
+ {lab:'Result',ft:'The result: a stronger Entente',h:'The opposite of what Germany wanted',p:'Instead of splitting Britain and France, the crisis pushed them closer: their soldiers and sailors began to talk about how they would fight together.',w:'Britain, now firmly at France’s side, turned next to settling its quarrels with Russia.',wl:'What came next:'}];
 chain(sl,steps,i=>{
  const W=720;
  if(i===2){const H=500,side=[['Britain','#e09a9a'],['Russia','#c9bb8f'],['Italy','#86c79a'],['Spain','#e6d3a3']];
@@ -436,6 +429,30 @@ chain(sl,steps,i=>{
    lbx(vb,[185,60],'Germany: humiliated','yr')+lbx(vb,[535,60],'Britain and France: closer','yr red'));
  }else G.map(MOR,EU14({all:PALE,naf:FRC,es:NEU,gb:GB})+M.rg('mar',i===3?'#7f9fd6':'#f0d9a0'),B14,M.lab(MOR,[-6.2,31.8],'Morocco','tag')+M.lab(MOR,[0.6,32.9],'Algeria (French)','tag')+M.lab(MOR,[-3.8,38.3],'Spain','tag')+
    M.mk('fez','Fez','r')+(i>=1?M.mk('tangier','Tangier','l','war'):'')+(i>=2?M.mk('algeciras','Algeciras','r'):''));
+});
+}
+
+/* ---------- slide 7: the Triple Entente, two armed camps ---------- */
+{
+const sl=$('#s7'),G=stage(7);
+const ENT='#d0705e',TRI='#69768a';
+const steps=[
+ {lab:'1907',sm:'Asia',ft:'1907: Britain and Russia settle their quarrels in Asia',h:'The Anglo-Russian Convention',p:'Russia, beaten by Japan and shaken by the revolution of 1905, made a deal with Britain. Persia was split into a Russian north and a British south-east with a neutral middle; Afghanistan was left to Britain; both kept out of Tibet.',w:'The last link was in place: Britain, France and Russia were now friends.'},
+ {lab:'1907',sm:'Europe',ft:'By 1907: two armed camps',h:'Triple Entente and Triple Alliance',p:'Europe was divided between the Triple Alliance of Germany, Austria-Hungary and Italy, and the Triple Entente of Britain, France and Russia.',w:'A quarrel between any two members could now drag in all the others.'},
+ {lab:'Encircled',ft:'How Germany saw it: encirclement',h:'Encirclement',p:'Germans saw the Entente as a ring of enemies built to deny Germany its place as a world power. In truth it was a defensive grouping, held together by fear of Germany.',w:'Germany decided that Austria-Hungary was its only sure ally, and that it must back Austria whatever happened.'}];
+chain(sl,steps,i=>{
+ const W=720,caps=[['paris','Paris','b'],['berlin','Berlin','t'],['vienna','Vienna','b'],['petrograd','St Petersburg','r'],['rome','Rome','b'],['london','London','t']];
+ const tri=ally('berlin','vienna','c')+ally('vienna','rome','c',.2)+ally('berlin','rome','c',-.2);
+ if(i===0){const H=520;
+  G.dia(W,H,paper(W,H)+card(16,16,220,488,'#f6f1e4')+card(250,16,220,488,'#f6f1e4')+card(484,16,220,488,'#f6f1e4')+
+   `<g transform="translate(126,250)"><rect x="-80" y="-140" width="160" height="80" fill="${ENT}" opacity=".55"/><rect x="-80" y="-60" width="160" height="70" fill="#efe8d8"/><rect x="-80" y="10" width="160" height="80" fill="#e09a9a" opacity=".9"/><rect x="-80" y="-140" width="160" height="230" fill="none" stroke="${INK}" stroke-width="2.5"/></g>`+
+   `<g transform="translate(360,250)"><rect x="-80" y="-120" width="160" height="200" fill="#e09a9a" stroke="${INK}" stroke-width="2.5"/></g><g transform="translate(594,250)"><rect x="-80" y="-120" width="160" height="200" fill="#efe8d8" stroke="${INK}" stroke-width="2.5"/>${cross(0,0,40,6)}</g>`,vb=>
+   lbx(vb,[126,56],'Persia','yr')+lbx(vb,[126,150],'Russian','sm')+lbx(vb,[126,225],'neutral','sm')+lbx(vb,[126,300],'British','sm')+lbx(vb,[360,56],'Afghanistan','yr')+lbx(vb,[360,250],'British sphere','sm')+lbx(vb,[594,56],'Tibet','yr')+lbx(vb,[594,410],'both to<br>keep out','sm'));
+ }else if(i===2){const H=560;
+  G.dia(W,H,paper(W,H)+`<circle cx="360" cy="280" r="96" fill="#69768a" stroke="${INK}" stroke-width="3"/><circle cx="360" cy="280" r="210" fill="none" stroke="#b3243b" stroke-width="5" stroke-dasharray="14 10"/>`+
+   [[130,140],[600,170],[360,500]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="62" fill="${ENT}" stroke="${INK}" stroke-width="3"/>`).join('')+arr('M200,170L270,215','#b3243b',5,'ahr')+arr('M535,195L455,235','#b3243b',5,'ahr')+arr('M360,435V385','#b3243b',5,'ahr'),vb=>
+   lbx(vb,[360,280],'Germany','dk')+lbx(vb,[130,140],'Britain','dk')+lbx(vb,[600,170],'Russia','dk')+lbx(vb,[360,500],'France','dk')+lbx(vb,[360,40],'a ring of enemies?','yr red'));
+ }else G.map(EU,EU14({all:PALE,de:TRI,ah:TRI,it:TRI,ru:ENT,fr:ENT,gb:ENT}),B14+tri+ally('paris','petrograd','a',-.12)+ally('paris','london','a',.3)+ally('london','petrograd','a',-.1),SEA(EU)+capitals(caps)+M.lab(EU,[33,52],'Triple Entente','tag')+M.lab(EU,[9.0,50.4],'Triple Alliance','tag'));
 });
 }
 
@@ -466,14 +483,6 @@ chain(sl,steps,i=>{
  }
 });
 }
-
-/* atoms of some groups but not of others: a region made by subtraction */
-const rgx=(inc,exc,fill,cls='')=>{const ex=new Set([].concat(exc).flatMap(k=>E.G[k]));const as=[...new Set([].concat(inc).flatMap(k=>E.G[k]))].filter(a=>!ex.has(a));return `<path class="rgn ${cls}" d="${as.map(a=>E.A[a]).join('')}" style="fill:${fill}"/>`};
-/* the Balkans in 1908-1912, before the Balkan Wars */
-const S12=['rs12','me12','bg12','gr12','crete','ot12','ro12','ah','it','ru','dod'];
-const C12={rs12:SR,me12:MN,bg12:BG,gr12:GR,crete:'#bcd8ec',ot12:OT,ro12:RO,ah:AH,it:IT,ru:RU,dod:ITC};
-const BAL12=(o={})=>M.rg('tur',OT)+S12.map(k=>M.rg(k,o[k]||C12[k])).join('');
-const BSEA=vb=>M.lab(vb,[16.6,42.6],'Adriatic Sea','sea')+M.lab(vb,[25.0,39.2],'Aegean Sea','sea')+M.lab(vb,[30.0,42.9],'Black Sea','sea');
 
 /* ---------- slide 9: the Bosnian Crisis ---------- */
 {
@@ -662,19 +671,6 @@ function show(v){
 opts($('#v16'),show);show('hope');
 }
 
-/* ---------- the Western Front: views and lines (approximate) ---------- */
-const WFV=vE(4.2,49.5,300,250),WFULL=vE(4.6,49.3,330,265),SOM=vE(2.79,50.0,21,17),VER=vE(5.42,49.2,24,19),VER2=vE(5.28,48.98,40,30);
-const AISNE=[[4.85,49.08],[4.72,49.35],[4.37,49.51],[4.10,49.46],[3.90,49.40],[3.55,49.40],[3.32,49.38],[3.05,49.42],[2.83,49.42]];
-/* the line of trenches, 1915 to 1917, from the North Sea to the Swiss border */
-const FRONT15=[[2.75,51.13],[2.86,50.98],[2.97,50.88],[2.90,50.75],[2.88,50.68],[2.80,50.53],[2.79,50.37],[2.82,50.29],[2.70,50.12],[2.74,49.98],[2.80,49.82],[2.78,49.68],[2.95,49.53],[3.15,49.43],[3.45,49.44],[3.79,49.45],[4.00,49.32],[4.25,49.24],[4.55,49.20],[4.85,49.20],[5.10,49.25],[5.33,49.28],[5.55,49.18],[5.62,49.05],[5.54,48.91],[5.75,48.91],[6.05,48.90],[6.35,48.80],[6.65,48.62],[6.95,48.45],[7.08,48.20],[7.12,48.00],[7.17,47.86],[7.15,47.62],[7.13,47.50]];
-const FRONT_N=FRONT15.slice(0,12);
-const MARNE14=[[2.45,49.25],[2.85,49.02],[3.30,48.86],[3.72,48.73],[4.20,48.70],[4.60,48.73],[4.95,48.85],[5.20,49.02],[5.30,49.18],[5.55,49.20],[5.70,49.05],[5.95,48.95]];
-const SPRING18=[[2.75,51.13],[2.86,50.98],[2.90,50.84],[2.70,50.76],[2.60,50.68],[2.68,50.55],[2.80,50.40],[2.75,50.25],[2.62,50.05],[2.50,49.88],[2.50,49.75],[2.60,49.62],[2.85,49.50],[3.05,49.40],[3.10,49.25],[3.25,49.10],[3.45,49.04],[3.70,49.08],[3.95,49.18],[4.08,49.27],[4.30,49.22],[4.55,49.20],[4.85,49.20],[5.10,49.25],[5.33,49.28],[5.55,49.18],[5.62,49.05],[5.54,48.91],[5.75,48.91],[6.05,48.90]];
-const ARMIST=[[3.72,51.05],[3.85,50.70],[3.95,50.45],[4.20,50.20],[4.60,49.90],[4.85,49.73],[5.10,49.55],[5.30,49.40],[5.55,49.20],[5.80,49.05],[6.05,48.90]];
-const HIND=[[2.82,50.29],[2.98,50.18],[3.10,50.10],[3.20,49.95],[3.29,49.85],[3.36,49.66],[3.45,49.48]];
-const riv=(pts,w=2)=>`<path d="${route(M.P(...pts))}" fill="none" stroke="var(--riv)" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
-const WFBASE=(o={})=>EU14({fr:FR,de:DE,be:BE,nl:NEU,lu:NEU,gb:GB,ch:NEU,...o})+riv(AISNE);
-
 /* ---------- slide 17: the Schlieffen Plan and the Marne ---------- */
 {
 const sl=$('#s17'),G=stage(17);
@@ -725,9 +721,48 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 19: the Eastern Front and Serbia ---------- */
+/* ---------- slide 19: the blockade ---------- */
 {
 const sl=$('#s19'),G=stage(19);
+const NS=vE(3,56,640,560);
+const steps=[
+ {lab:'Aug 1914',ft:'From August 1914: Britain closes the North Sea',h:'The blockade',p:'The Royal Navy closed the Strait of Dover with mines and patrols, and patrolled the waters between Scotland and Norway. Ships bound for Germany were stopped and their cargoes seized.',w:'Germany was cut off from food and raw materials from overseas.'},
+ {lab:'Raiders',ft:'1914: German cruisers hunted down on the oceans',h:'The raiders sunk',p:'German cruisers abroad sank merchant ships and won a battle off Coronel in Chile in November 1914, but in December a British squadron destroyed them off the Falkland Islands. Raiders such as the Emden were hunted down.',w:'By the end of 1914 Britain’s sea routes were nearly safe from German surface ships.'},
+ {lab:'U-boats',ft:'Germany hits back: mines and submarines',h:'Mines and U-boats',p:'Germany answered with mines and submarines. In September 1914 one U-boat sank three British cruisers in a single morning.',w:'The submarine was Germany’s best weapon at sea, and would bring America into the war.'},
+ {lab:'Effect',ft:'What the blockade cut off',h:'A slow strangling',p:'Germany could no longer import food, fertiliser, cotton, rubber or copper from overseas. Shortages grew year by year, and the winter of 1916–17 became known as the turnip winter.',w:'Hunger at home helped to break Germany in 1918.'}];
+chain(sl,steps,i=>{
+ const W=720;
+ if(i===0){const v=NS;G.map(v,EU14({de:DE,gb:GB,fr:FR,be:BE,nl:NEU,dk:NEU,no:NEU,se:NEU}),B14+`<path class="front" style="stroke:#c0503c;stroke-dasharray:6 4" d="${line(M.P([1.4,51.25],[1.9,50.95]))}"/><path class="front" style="stroke:#c0503c;stroke-dasharray:6 4" d="${line(M.P([-2.9,58.7],[-1.3,60.3],[4.8,61.6]))}"/>`,
+   M.lab(v,[3.0,56.2],'North Sea','sea')+M.lab(v,[1.0,61.2],'British patrols','tag sm')+M.lab(v,[-1.2,50.6],'mines','tag sm')+M.mk('scapa','Scapa Flow','l')+M.mk('wilhelmshaven','Wilhelmshaven','b')+M.lab(v,[11.0,52.0],'Germany','tag'))}
+ else if(i===1){const H=500,R=[['Coronel','Nov 1914','a German victory'],['the Falklands','Dec 1914','the German squadron sunk'],['the Emden','Nov 1914','a raider destroyed']];
+  G.dia(W,H,paper(W,H)+waves(330,W)+R.map((r,j)=>ship(120+j*240,330,.8,'cruiser',j===0?'#5b616b':'#7a5a50')).join('')+cross(360,300,40,8)+cross(600,300,40,8),vb=>R.map((r,j)=>lbx(vb,[120+j*240,120],r[0],'yr')+lbx(vb,[120+j*240,160],r[1],'sm')+lbx(vb,[120+j*240,420],r[2],'sm dk')).join(''));}
+ else if(i===2){const H=480;
+  G.dia(W,H,paper(W,H)+waves(200,W)+ship(200,200,1,'cruiser','#7a5a50')+ship(460,200,1,'cruiser','#7a5a50')+ship(360,360,1.1,'sub','#4b5566')+`<circle cx="620" cy="300" r="22" fill="#2b2b30"/>${[0,1,2,3].map(a=>`<path transform="rotate(${a*45} 620 300)" d="M620,272V328" stroke="#2b2b30" stroke-width="4"/>`).join('')}`,vb=>lbx(vb,[360,120],'U-boats and mines','yr')+lbx(vb,[360,440],'a U-boat','sm dk')+lbx(vb,[620,350],'a mine','sm dk'));}
+ else{const H=500,R=['food','fertiliser','cotton','rubber','copper'];
+  G.dia(W,H,paper(W,H)+card(20,20,680,460,'#f6f1e4')+R.map((r,j)=>card(60,50+j*84,300,66,'#efe6d2')+cross(420,83+j*84,18,6)).join('')+`<rect x="470" y="60" width="200" height="380" rx="10" fill="#69768a" stroke="${INK}" stroke-width="3"/>`,vb=>R.map((r,j)=>lbx(vb,[210,83+j*84],r)).join('')+lbx(vb,[570,250],'Germany','yr wh')+lbx(vb,[570,300],'cut off','sm wh'));}
+});
+}
+
+/* ---------- slide 20: colonies at war ---------- */
+{
+const sl=$('#s20'),G=stage(20);
+const AFR=vW(-20,53,38,-36),PAC=vW(95,200,46,-22);
+const DEC=new Set(['Togo','Cameroon','Namibia','Tanzania','Rwanda','Burundi']);
+const steps=[
+ {lab:'Africa',ft:'Germany’s colonies in Africa, and when they fell',h:'Africa',p:'British, French and South African forces took Togo in August 1914, South-West Africa in July 1915 and Kamerun early in 1916. In German East Africa, General von Lettow-Vorbeck fought on until after the armistice in November 1918.',w:'Germany’s empire in Africa was gone long before the war ended.'},
+ {lab:'Asia',ft:'Germany’s possessions in China and the Pacific',h:'China and the Pacific',p:'Japan, Britain’s ally, took Germany’s islands north of the equator and, with British help, its port of Tsingtao in China in November 1914. New Zealand took Samoa and Australia took German New Guinea.',w:'Japan gained a foothold in China that would cause trouble after the war.'},
+ {lab:'Soldiers',ft:'Soldiers and labourers from the colonies',h:'The empires’ armies',p:'More than a million men from India served overseas, in France, East Africa, Gallipoli and Mesopotamia. Soldiers from Senegal and the rest of French Africa, and from Algeria, fought in France; labourers came from Indochina, Egypt and South Africa to build roads and move supplies.',w:'The colonies gave men and goods to the war, and expected something in return.'}];
+chain(sl,steps,i=>{
+ if(i===0)G.world(AFR,k=>DEC.has(k)?'#69768a':(k in W.side&&W.side[k][0]==='a'?'#f2d6cf':''),'',WM.lab(AFR,[-3,12.5],'Togo: Aug 1914','tag sm')+WM.lab(AFR,[14,3.5],'Kamerun: 1916','tag sm')+WM.lab(AFR,[17,-21],'South-West Africa:<br>July 1915','tag sm two')+WM.lab(AFR,[35,-6],'East Africa:<br>held out<br>to Nov 1918','tag sm two'));
+ else if(i===1)G.world(PAC,k=>['Micronesia','Marshall Is.','Palau','N. Mariana Is.','Samoa'].includes(k)?'#69768a':k==='Papua New Guinea'?'#b9c0ca':k==='Japan'||k==='South Korea'||k==='North Korea'||k==='Taiwan'?'#d0705e':'','',WM.mk('tsingtao','Tsingtao: Nov 1914','b','war')+WM.mk('saipan','German islands:<br>Japan, Oct 1914','r')+WM.mk('rabaul','German New Guinea:<br>Australia, Sept 1914','b')+WM.lab(PAC,[141,42.5],'Japan','tag'));
+ else{const H=520,R=[['India','more than a million'],['French Africa','Senegal and beyond'],['Algeria','soldiers'],['Indochina','labourers'],['Egypt','labourers'],['South Africa','soldiers, labourers']];
+  G.dia(720,H,paper(720,H)+R.map((r,j)=>card(20+(j%2)*350,20+Math.floor(j/2)*165,330,150,'#f6f1e4')+man(80+(j%2)*350,150+Math.floor(j/2)*165,.9,{coat:['#8a7d4f','#2f4f93','#2f4f93','#4a5a3a','#8a7d4f','#8a7d4f'][j],hat:['turban','fez','fez','cap','fez','brodie'][j],hatc:j===0?'#c9a24a':''})).join(''),vb=>R.map((r,j)=>lbx(vb,[220+(j%2)*350,80+Math.floor(j/2)*165],r[0],'yr')+lbx(vb,[220+(j%2)*350,120+Math.floor(j/2)*165],r[1],'sm')).join(''));}
+});
+}
+
+/* ---------- slide 21: the Eastern Front and Serbia ---------- */
+{
+const sl=$('#s21'),G=stage(21);
 const EV=vE(23.5,51.6,560,470);
 const EAST15=[[23.0,57.1],[24.3,56.8],[25.5,56.45],[26.5,55.95],[26.6,55.5],[26.8,54.9],[26.2,54.0],[25.9,53.3],[25.8,52.6],[26.0,52.0],[25.5,51.4],[25.6,50.7],[25.5,50.0],[25.5,49.4],[25.7,48.8],[25.9,48.35],[26.6,48.25]];
 const steps=[
@@ -750,45 +785,6 @@ chain(sl,steps,i=>{
   if(i===5)o=go(G.m,[[20.4,45.1],'belgrade',[20.8,44.2]],'',true,'c')+go(G.m,['sofia',[22.4,43.0],'nis'],'',true,'c')+go(G.m,[[21.0,43.0],[20.3,42.4],[19.7,41.9],[19.5,41.4]],'',true,'a');
   G.map(bv,EU14({ah:AH,bg:i===5?CENT:BG}),B14+o,M.mk('belgrade','Belgrade','r','cap')+M.lab(bv,[20.9,43.6],'Serbia','tag')+(i===5?M.lab(bv,[23.6,42.9],'Bulgaria','tag')+M.lab(bv,[19.8,40.9],'to the coast','tag sm'):''));
  }
-});
-}
-
-/* ---------- slide 20: the blockade ---------- */
-{
-const sl=$('#s20'),G=stage(20);
-const NS=vE(3,56,640,560);
-const steps=[
- {lab:'Aug 1914',ft:'From August 1914: Britain closes the North Sea',h:'The blockade',p:'The Royal Navy closed the Strait of Dover with mines and patrols, and patrolled the waters between Scotland and Norway. Ships bound for Germany were stopped and their cargoes seized.',w:'Germany was cut off from food and raw materials from overseas.'},
- {lab:'Raiders',ft:'1914: German cruisers hunted down on the oceans',h:'The raiders sunk',p:'German cruisers abroad sank merchant ships and won a battle off Coronel in Chile in November 1914, but in December a British squadron destroyed them off the Falkland Islands. Raiders such as the Emden were hunted down.',w:'By the end of 1914 Britain’s sea routes were nearly safe from German surface ships.'},
- {lab:'U-boats',ft:'Germany hits back: mines and submarines',h:'Mines and U-boats',p:'Germany answered with mines and submarines. In September 1914 one U-boat sank three British cruisers in a single morning.',w:'The submarine was Germany’s best weapon at sea, and would bring America into the war.'},
- {lab:'Effect',ft:'What the blockade cut off',h:'A slow strangling',p:'Germany could no longer import food, fertiliser, cotton, rubber or copper from overseas. Shortages grew year by year, and the winter of 1916–17 became known as the turnip winter.',w:'Hunger at home helped to break Germany in 1918.'}];
-chain(sl,steps,i=>{
- const W=720;
- if(i===0){const v=NS;G.map(v,EU14({de:DE,gb:GB,fr:FR,be:BE,nl:NEU,dk:NEU,no:NEU,se:NEU}),B14+`<path class="front" style="stroke:#c0503c;stroke-dasharray:6 4" d="${line(M.P([1.4,51.25],[1.9,50.95]))}"/><path class="front" style="stroke:#c0503c;stroke-dasharray:6 4" d="${line(M.P([-2.9,58.7],[-1.3,60.3],[4.8,61.6]))}"/>`,
-   M.lab(v,[3.0,56.2],'North Sea','sea')+M.lab(v,[1.0,61.2],'British patrols','tag sm')+M.lab(v,[-1.2,50.6],'mines','tag sm')+M.mk('scapa','Scapa Flow','l')+M.mk('wilhelmshaven','Wilhelmshaven','b')+M.lab(v,[11.0,52.0],'Germany','tag'))}
- else if(i===1){const H=500,R=[['Coronel','Nov 1914','a German victory'],['the Falklands','Dec 1914','the German squadron sunk'],['the Emden','Nov 1914','a raider destroyed']];
-  G.dia(W,H,paper(W,H)+waves(330,W)+R.map((r,j)=>ship(120+j*240,330,.8,'cruiser',j===0?'#5b616b':'#7a5a50')).join('')+cross(360,300,40,8)+cross(600,300,40,8),vb=>R.map((r,j)=>lbx(vb,[120+j*240,120],r[0],'yr')+lbx(vb,[120+j*240,160],r[1],'sm')+lbx(vb,[120+j*240,420],r[2],'sm dk')).join(''));}
- else if(i===2){const H=480;
-  G.dia(W,H,paper(W,H)+waves(200,W)+ship(200,200,1,'cruiser','#7a5a50')+ship(460,200,1,'cruiser','#7a5a50')+ship(360,360,1.1,'sub','#4b5566')+`<circle cx="620" cy="300" r="22" fill="#2b2b30"/>${[0,1,2,3].map(a=>`<path transform="rotate(${a*45} 620 300)" d="M620,272V328" stroke="#2b2b30" stroke-width="4"/>`).join('')}`,vb=>lbx(vb,[360,120],'U-boats and mines','yr')+lbx(vb,[360,440],'a U-boat','sm dk')+lbx(vb,[620,350],'a mine','sm dk'));}
- else{const H=500,R=['food','fertiliser','cotton','rubber','copper'];
-  G.dia(W,H,paper(W,H)+card(20,20,680,460,'#f6f1e4')+R.map((r,j)=>card(60,50+j*84,300,66,'#efe6d2')+cross(420,83+j*84,18,6)).join('')+`<rect x="470" y="60" width="200" height="380" rx="10" fill="#69768a" stroke="${INK}" stroke-width="3"/>`,vb=>R.map((r,j)=>lbx(vb,[210,83+j*84],r)).join('')+lbx(vb,[570,250],'Germany','yr wh')+lbx(vb,[570,300],'cut off','sm wh'));}
-});
-}
-
-/* ---------- slide 21: colonies at war ---------- */
-{
-const sl=$('#s21'),G=stage(21);
-const AFR=vW(-20,53,38,-36),PAC=vW(95,200,46,-22);
-const DEC=new Set(['Togo','Cameroon','Namibia','Tanzania','Rwanda','Burundi']);
-const steps=[
- {lab:'Africa',ft:'Germany’s colonies in Africa, and when they fell',h:'Africa',p:'British, French and South African forces took Togo in August 1914, South-West Africa in July 1915 and Kamerun early in 1916. In German East Africa, General von Lettow-Vorbeck fought on until after the armistice in November 1918.',w:'Germany’s empire in Africa was gone long before the war ended.'},
- {lab:'Asia',ft:'Germany’s possessions in China and the Pacific',h:'China and the Pacific',p:'Japan, Britain’s ally, took Germany’s islands north of the equator and, with British help, its port of Tsingtao in China in November 1914. New Zealand took Samoa and Australia took German New Guinea.',w:'Japan gained a foothold in China that would cause trouble after the war.'},
- {lab:'Soldiers',ft:'Soldiers and labourers from the colonies',h:'The empires’ armies',p:'More than a million men from India served overseas, in France, East Africa, Gallipoli and Mesopotamia. Soldiers from Senegal and the rest of French Africa, and from Algeria, fought in France; labourers came from Indochina, Egypt and South Africa to build roads and move supplies.',w:'The colonies gave men and goods to the war, and expected something in return.'}];
-chain(sl,steps,i=>{
- if(i===0)G.world(AFR,k=>DEC.has(k)?'#69768a':(k in W.side&&W.side[k][0]==='a'?'#f2d6cf':''),'',WM.lab(AFR,[-3,12.5],'Togo: Aug 1914','tag sm')+WM.lab(AFR,[14,3.5],'Kamerun: 1916','tag sm')+WM.lab(AFR,[17,-21],'South-West Africa:<br>July 1915','tag sm two')+WM.lab(AFR,[35,-6],'East Africa:<br>held out<br>to Nov 1918','tag sm two'));
- else if(i===1)G.world(PAC,k=>['Micronesia','Marshall Is.','Palau','N. Mariana Is.','Samoa'].includes(k)?'#69768a':k==='Papua New Guinea'?'#b9c0ca':k==='Japan'||k==='South Korea'||k==='North Korea'||k==='Taiwan'?'#d0705e':'','',WM.mk('tsingtao','Tsingtao: Nov 1914','b','war')+WM.mk('saipan','German islands:<br>Japan, Oct 1914','r')+WM.mk('rabaul','German New Guinea:<br>Australia, Sept 1914','b')+WM.lab(PAC,[141,42.5],'Japan','tag'));
- else{const H=520,R=[['India','more than a million'],['French Africa','Senegal and beyond'],['Algeria','soldiers'],['Indochina','labourers'],['Egypt','labourers'],['South Africa','soldiers, labourers']];
-  G.dia(720,H,paper(720,H)+R.map((r,j)=>card(20+(j%2)*350,20+Math.floor(j/2)*165,330,150,'#f6f1e4')+man(80+(j%2)*350,150+Math.floor(j/2)*165,.9,{coat:['#8a7d4f','#2f4f93','#2f4f93','#4a5a3a','#8a7d4f','#8a7d4f'][j],hat:['turban','fez','fez','cap','fez','brodie'][j],hatc:j===0?'#c9a24a':''})).join(''),vb=>R.map((r,j)=>lbx(vb,[220+(j%2)*350,80+Math.floor(j/2)*165],r[0],'yr')+lbx(vb,[220+(j%2)*350,120+Math.floor(j/2)*165],r[1],'sm')).join(''));}
 });
 }
 
@@ -931,9 +927,27 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 28: Russia, 1914 to March 1917 ---------- */
+/* ---------- slide 28: a total war ---------- */
 {
-const sl=$('#s28'),G=stage(28);
+const fig=$('#d28'),cap=$('#cap28'),W=720,H=640,cx=360,cy=330,r=220;
+const P=[
+ {lab:'No limits',h:'War without limits',p:'Total war has no limits on the weapons used, the lands fought over, who takes part or what it aims at. It seeks the total destruction of the enemy, its economy and its government, not just the defeat of its army.',w:'It can end only in the surrender of one side.'},
+ {lab:'Civilians',h:'Civilians as targets',p:'Factories, cities and whole populations became targets, to break the enemy’s morale. German submarines sank merchant ships without warning, and from 1915 the Turkish government massacred up to 1.5 million Armenians.',w:'The line between soldier and civilian faded.'},
+ {lab:'A people’s war',h:'A people’s war',p:'Earlier wars were fought mostly by professional armies. Now whole populations were mobilised: millions of men were called up, and thousands of women took their places in factories and shops, or nursed near the front.',w:'Every citizen was part of the war effort.'},
+ {lab:'The economy',h:'The whole economy',p:'Governments printed money, borrowed abroad, raised taxes, rationed food, moved machines into vital industries and turned factories over to making munitions. Russia’s failure to produce enough helped to bring its defeat.',w:'Victory depended on what a nation could produce.'},
+ {lab:'Science',h:'Science mobilised',p:'Scientists and engineers worked constantly to improve communications, aircraft and weapons: tanks, fighter aircraft, gas and more.',w:'Technology made killing faster and more impersonal.'},
+ {lab:'Staying power',h:'Staying power',p:'In the end, a total war was decided not by military strength alone but by the staying power of the whole nation: its people, its economy and its morale.',w:'Germany and its allies broke at home as well as at the front.'}];
+let svg=paper(W,H)+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#efe6d2" stroke="#b9ae98" stroke-width="3"/>`+P.map((p,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<path d="M${cx},${cy}L${f1(cx+r*Math.cos(a))},${f1(cy+r*Math.sin(a))}" stroke="#b9ae98" stroke-width="3"/>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="86" fill="#56652f" stroke="${INK}" stroke-width="3"/>`;
+const vb=scene(fig,W,H,svg);fig.classList.add('dg');
+$('.ov',fig).innerHTML=lbx(vb,[cx,cy],'TOTAL<br>WAR','yr wh');
+taps(fig,P.map((p,i)=>{const a=-Math.PI/2+i*Math.PI/3;return {...p,x:f1(cx+r*.98*Math.cos(a)),y:f1(cy+r*.98*Math.sin(a))}}),vb,p=>say(cap,p));
+$('#s28 .figt').textContent='Six sides of a total war';
+say(cap,{h:'Six sides of a total war',p:'Tap each side of the wheel to see how the First World War involved the whole of each nation.'});
+}
+
+/* ---------- slide 29: Russia, 1914 to March 1917 ---------- */
+{
+const sl=$('#s29'),G=stage(29);
 const steps=[
  {lab:'1915',ft:'An army without enough rifles or shells',h:'Unready for a long war',p:'Russia had millions of men but too few factories. In 1915 there were not enough rifles, and some soldiers went to the front unarmed and had to pick up the rifles of the fallen. Shells ran short too.',w:'Russia had entered the war for its royal family’s imperial interests, without being ready for a long war.'},
  {lab:'Losses',ft:'By 1917: more than 5 million soldiers killed, wounded or captured',h:'Defeat after defeat',p:'Tannenberg, the retreat of 1915 and the costly offensive of 1916 cost Russia more than five million men.',w:'Morale sank in the army and at home.'},
@@ -952,9 +966,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 29: unrestricted submarine warfare ---------- */
+/* ---------- slide 30: unrestricted submarine warfare ---------- */
 {
-const sl=$('#s29'),G=stage(29);
+const sl=$('#s30'),G=stage(30);
 const ZV=vE(-2,53,900,700),ZONE=[[-14,61.5],[4.5,62.2],[8.2,57.6],[8.6,55.2],[4.3,52.2],[1.6,50.4],[-1.5,48.7],[-4.5,47.0],[-3.0,44.5],[-14,44.5]];
 const steps=[
  {lab:'Feb 1917',ft:'1 February 1917: the war zone round Britain and Ireland',h:'Sink on sight',p:'Germany declared the seas around Britain, Ireland and France a war zone: any ship entering it, enemy or neutral, could be sunk without warning. Its U-boats had been built up since Jutland.',w:'Germany knew this would bring America in, but expected to starve Britain first.'},
@@ -975,9 +989,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 30: America enters the war ---------- */
+/* ---------- slide 31: America enters the war ---------- */
 {
-const sl=$('#s30'),G=stage(30);
+const sl=$('#s31'),G=stage(31);
 const ZM=vW(-122,-72,42,12),ATL=vW(-82,10,58,31);
 const steps=[
  {lab:'Why',ft:'The balance of power, and a bond with Britain',h:'America’s interest',p:'Americans believed their safety depended on a balance of power in Europe, kept by Britain’s navy. A German victory could upset it. Americans and the British also shared a language, an ancestry and democratic institutions.',w:'Wilson called it a war to make the world safe for democracy.'},
@@ -999,9 +1013,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 31: 1917 on the Western Front ---------- */
+/* ---------- slide 32: 1917 on the Western Front ---------- */
 {
-const sl=$('#s31'),G=stage(31);
+const sl=$('#s32'),G=stage(32);
 const F17=[...FRONT15.slice(0,8),...HIND,...FRONT15.slice(15)];
 const steps=[
  {lab:'March',ft:'March 1917: the Germans fall back to the Hindenburg Line',h:'A new line',p:'Early in 1917 the Germans pulled back to a shorter, stronger line of defences, the Hindenburg Line, laying waste the land they gave up.',w:'The Allies’ plans for 1917 had to attack even stronger defences.'},
@@ -1020,9 +1034,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 32: the Bolsheviks and Brest-Litovsk ---------- */
+/* ---------- slide 33: the Bolsheviks and Brest-Litovsk ---------- */
 {
-const sl=$('#s32'),G=stage(32);
+const sl=$('#s33'),G=stage(33);
 const BLV=vE(31,53.2,1250,1080);
 const steps=[
  {lab:'Nov 1917',ft:'7 November 1917 (October in Russia): the Bolsheviks seize power',h:'Lenin’s revolution',p:'Lenin’s Bolshevik Party, promising ‘peace, land and bread’, overthrew the Provisional Government in Petrograd.',w:'The new government wanted peace at almost any price.'},
@@ -1041,9 +1055,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 33: the Spring Offensive ---------- */
+/* ---------- slide 34: the Spring Offensive ---------- */
 {
-const sl=$('#s33'),G=stage(33);
+const sl=$('#s34'),G=stage(34);
 const F18=[...FRONT15.slice(0,8),...HIND,...FRONT15.slice(15)];
 const MICHAEL=[...FRONT15.slice(0,7),[2.80,50.27],[2.65,50.05],[2.52,49.88],[2.50,49.72],[2.62,49.60],[2.92,49.52],[3.20,49.47],...FRONT15.slice(15)];
 const LYS=[...FRONT15.slice(0,2),[2.90,50.84],[2.70,50.76],[2.60,50.68],[2.68,50.55],[2.80,50.40],...MICHAEL.slice(7)];
@@ -1067,9 +1081,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 34: the Hundred Days and the armistices ---------- */
+/* ---------- slide 35: the Hundred Days and the armistices ---------- */
 {
-const sl=$('#s34'),G=stage(34);
+const sl=$('#s35'),G=stage(35);
 const steps=[
  {lab:'Foch',ft:'1918: one commander for all the Allied armies',h:'Unity of command',p:'In the crisis of March 1918 the French general Ferdinand Foch was given command of all the Allied armies in France.',w:'British, French and American attacks could now be planned as one.'},
  {lab:'8 Aug',ft:'8 August 1918: the Battle of Amiens',h:'The black day',p:'British, Australian, Canadian and French troops, with hundreds of tanks, broke through near Amiens. Ludendorff called it ‘the black day of the German army’. The Hundred Days Offensive had begun.',w:'German soldiers began to surrender in large numbers.'},
@@ -1091,9 +1105,9 @@ chain(sl,steps,i=>{
 });
 }
 
-/* ---------- slide 35: why the Central Powers lost: the scales ---------- */
+/* ---------- slide 36: why the Central Powers lost: the scales ---------- */
 {
-const fig=$('#d35'),cap=$('#cap35'),chips=$('#chips35'),W=720,H=520;
+const fig=$('#d36'),cap=$('#cap36'),chips=$('#chips36'),W=720,H=520;
 const R=[
  {k:'a',lab:'The Schlieffen Plan fails',side:'c',h:'The Schlieffen Plan fails',p:'Germany planned to beat France in six weeks and then turn on Russia. When the plan failed at the Marne, Germany had to fight on two fronts for four years.',w:'Germany lost the quick victory it needed.'},
  {k:'b',lab:'Allied sea power',side:'a',h:'Allied sea power',p:'The Royal Navy’s blockade brought food shortages and crippled Germany’s economy, while the Allies’ armies were kept fully supplied by sea.',w:'Germany was slowly strangled.'},
@@ -1120,26 +1134,8 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
  upd();const r=R[i];say(cap,{h:r.h,p:r.p,w:r.w,wl:r.side==='a'?'Weight for the Allies:':'Weight off Germany’s side:'});
  if(on.size===6)say(cap,{h:'All six reasons',p:'A failed plan, sea power, a blunder that brought in America, American resources, better leadership and weak allies: together they tipped the scales against the Central Powers.',w:'No single reason explains the defeat.',wl:'In the end:'});});
 upd();
-$('#s35 .figt').textContent='Weighing the two sides';
+$('#s36 .figt').textContent='Weighing the two sides';
 say(cap,{h:'Weighing the two sides',p:'In 1914 Germany’s army made the Central Powers look the stronger side. Tap each reason to add it to the scales: green ones add strength to the Allies, red ones take it from Germany’s side.'});
-}
-
-/* ---------- slide 36: a total war ---------- */
-{
-const fig=$('#d36'),cap=$('#cap36'),W=720,H=640,cx=360,cy=330,r=220;
-const P=[
- {lab:'No limits',h:'War without limits',p:'Total war has no limits on the weapons used, the lands fought over, who takes part or what it aims at. It seeks the total destruction of the enemy, its economy and its government, not just the defeat of its army.',w:'It can end only in the surrender of one side.'},
- {lab:'Civilians',h:'Civilians as targets',p:'Factories, cities and whole populations became targets, to break the enemy’s morale. German submarines sank merchant ships without warning, and from 1915 the Turkish government massacred up to 1.5 million Armenians.',w:'The line between soldier and civilian faded.'},
- {lab:'A people’s war',h:'A people’s war',p:'Earlier wars were fought mostly by professional armies. Now whole populations were mobilised: millions of men were called up, and thousands of women took their places in factories and shops, or nursed near the front.',w:'Every citizen was part of the war effort.'},
- {lab:'The economy',h:'The whole economy',p:'Governments printed money, borrowed abroad, raised taxes, rationed food, moved machines into vital industries and turned factories over to making munitions. Russia’s failure to produce enough helped to bring its defeat.',w:'Victory depended on what a nation could produce.'},
- {lab:'Science',h:'Science mobilised',p:'Scientists and engineers worked constantly to improve communications, aircraft and weapons: tanks, fighter aircraft, gas and more.',w:'Technology made killing faster and more impersonal.'},
- {lab:'Staying power',h:'Staying power',p:'In the end, a total war was decided not by military strength alone but by the staying power of the whole nation: its people, its economy and its morale.',w:'Germany and its allies broke at home as well as at the front.'}];
-let svg=paper(W,H)+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#efe6d2" stroke="#b9ae98" stroke-width="3"/>`+P.map((p,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<path d="M${cx},${cy}L${f1(cx+r*Math.cos(a))},${f1(cy+r*Math.sin(a))}" stroke="#b9ae98" stroke-width="3"/>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="86" fill="#56652f" stroke="${INK}" stroke-width="3"/>`;
-const vb=scene(fig,W,H,svg);fig.classList.add('dg');
-$('.ov',fig).innerHTML=lbx(vb,[cx,cy],'TOTAL<br>WAR','yr wh');
-taps(fig,P.map((p,i)=>{const a=-Math.PI/2+i*Math.PI/3;return {...p,x:f1(cx+r*.98*Math.cos(a)),y:f1(cy+r*.98*Math.sin(a))}}),vb,p=>say(cap,p));
-$('#s36 .figt').textContent='Six sides of a total war';
-say(cap,{h:'Six sides of a total war',p:'Tap each side of the wheel to see how the First World War involved the whole of each nation.'});
 }
 
 /* ---------- slide 37: new nations and fallen empires ---------- */
@@ -1166,52 +1162,9 @@ draw();$('#s37 .figt').textContent='1914: four empires ruled eastern and central
 say(cap,{h:'Europe in 1914',p:'Four great empires ruled most of eastern and central Europe. Tap each one to see what became of it, then switch to 1923.'});
 }
 
-/* ---------- slide 38: democracy, revolution and dictatorship ---------- */
+/* ---------- slide 38: five treaties and the League ---------- */
 {
-const sl=$('#s38'),G=stage(38);
-const v=vE(15,50,1500,1060);
-const DEM='#7fb38f',DIC='#5a5560',SOV='#c0503c';
-const DIC38=['su','it2','de2','pt','es','pl','lt2','lv','ee','at','hu','yu','ro2','bg2','gr2','alb','tur'];
-const steps=[
- {lab:'1919',ft:'1919: revolutions inspired by Russia',h:'The Russian example',p:'The Bolshevik revolution inspired risings elsewhere: the Spartacists in Berlin in January 1919, a soviet republic in Munich in April, and a communist government in Hungary from March to August 1919. All were put down.',w:'Fear of communism pushed many people towards the Right: Europe was split between Left and Right.'},
- {lab:'1921',ft:'About 1921: parliaments across Europe',h:'The hope of democracy',p:'With the emperors gone, Germany, Austria, Poland, Czechoslovakia, the Baltic states and others set up parliamentary governments. Liberal democracy seemed to have won.',w:'In the colonies too, people such as the Indians demanded the democracy the war had been fought for.'},
- {lab:'1930s',ft:'By the late 1930s: dictatorships across much of Europe',h:'Democracy in retreat',p:'Governments of one man or one party took power in Italy (1922), Poland, Portugal and Lithuania (1926), Yugoslavia (1929), Germany (1933), Austria, Estonia, Latvia and Bulgaria (1933 to 1934), Greece (1936) and Romania (1938), and in Spain after a civil war that ended in 1939. Russia was a one-party state from the start.',w:'Of the new states of central and eastern Europe, only Czechoslovakia and Finland were still democracies in 1938.'},
- {lab:'Why',ft:'Why the new democracies failed',h:'From despair to dictators',p:'Many new democratic governments could not solve the problems of the post-war years: debts, inflation, unemployment and quarrels between nationalities. In despair, people turned to strong men. Fascism, Nazism and Bolshevism had different names but shared authoritarian rule, extreme nationalism and hatred of democracy.',w:'The war’s hopes for democracy proved fragile.'}];
-chain(sl,steps,i=>{
- const W=720;
- if(i===3){const H=480;G.dia(W,H,paper(W,H)+[['debts and inflation',90],['unemployment',190],['quarrels of nationalities',290]].map(([t,y])=>card(20,y-40,300,80,'#f6f1e4')).join('')+arr('M330,190H420','#b3243b',8,'ahr')+card(440,60,260,360,'#e3e1e6')+man(570,370,2.2,{coat:'#2b2b30',hat:'cap',hatc:'#2b2b30',arms:'one'}),vb=>
-  [['debts and inflation',90],['unemployment',190],['quarrels of nationalities',290]].map(([t,y])=>lbx(vb,[170,y],t)).join('')+lbx(vb,[170,390],'weak new democracies','sm red')+lbx(vb,[570,100],'the strong man','yr'));return}
- const u=S23.map(k=>M.rg(k,i===0?(k==='su'?SOV:'#efe8d8'):i===1?(k==='su'?SOV:['eg','lby','naf','sah','irn','kw','arab','hejaz','frm','pal','jor','irq','cy','mt'].includes(k)?'#efe8d8':DEM):(k==='su'?SOV:DIC38.includes(k)?DIC:['eg','lby','naf','sah','irn','kw','arab','hejaz','frm','pal','jor','irq','cy','mt'].includes(k)?'#efe8d8':DEM))).join('');
- G.map(v,u,B23,(i===0?M.mk('berlin','Berlin, Jan 1919','r','war')+M.mk('munich','Munich, Apr 1919','l','war')+M.mk('budapest','Budapest, Mar 1919','r','war'):'')+M.lab(v,[38,56],'Soviet Russia','tag')+(i===2?M.lab(v,[2.3,46.7],'France','tag sm')+M.lab(v,[-2,53.2],'Britain','tag sm')+M.lab(v,[15.6,49.6],'Czecho-<br>slovakia','tag sm two'):''));
-});
-}
-
-/* ---------- slide 39: women, money and society ---------- */
-{
-const sl=$('#s39'),G=stage(39);
-const steps=[
- {lab:'War work',ft:'Women at work in the war',h:'Women replace men',p:'With millions of men at the front, women worked in munitions factories, offices, transport and farms, and nursed the wounded.',w:'Their work strengthened their claim to equal rights.'},
- {lab:'The vote',ft:'Votes for women after the war',h:'The vote',p:'Russia gave women the vote in 1917; Britain gave it to women over 30 in 1918 and to all women in 1928; Germany and Poland in 1918; the United States and Czechoslovakia in 1920. Hungary followed too.',w:'The war speeded up the political emancipation of women.'},
- {lab:'Debts',ft:'Europe in debt to the United States',h:'The debtors',p:'To pay for the war, the Allies borrowed heavily, above all from the United States. By the end of the war Europe was in debt to America, and America had become the world’s great industrial power.',w:'Europe’s long lead in industry was over.'},
- {lab:'‘Re-’',ft:'The words of the post-war years',h:'Rebuilding',p:'The war broke up a world economy that had taken decades to build. The words of the post-war years began with ‘re-’: reconstruction, recovery, the restoration of the gold standard.',w:'Rebuilding would take years, and would not last.'},
- {lab:'New industry',ft:'Factories outside Europe',h:'New industries',p:'Wartime demand, and the end of imports from Europe, encouraged businessmen in India, Japan and Latin America to build their own industries.',w:'Industry began to spread beyond Europe and North America.'},
- {lab:'Society',ft:'A society shaken',h:'Social change',p:'The war changed families and workplaces. It left severe economic hardship, millions of people displaced from their homes, and a mood of disillusion and demoralisation.',w:'The shock would be felt for a generation.'}];
-chain(sl,steps,i=>{
- const W=720,H=480;let s=paper(W,H),lab;
- if(i===0){s+=card(20,20,680,440,'#f6f1e4')+[0,1,2].map(j=>man(140+j*220,380,1.6,{coat:['#8a7d4f','#3b4a5c','#f6f1e4'][j],robe:true,hat:'scarf',hatc:['#c9a24a','#7a3a2a','#fff'][j]})).join('')+`<rect x="70" y="390" width="140" height="40" fill="#5b616b"/>`+`<path d="M560,200H600M580,180V220" stroke="#b3243b" stroke-width="10"/>`;lab=vb=>lbx(vb,[140,70],'munitions','yr')+lbx(vb,[360,70],'offices and transport','yr')+lbx(vb,[580,70],'nursing','yr')}
- if(i===1){const T=[['1917','Russia'],['1918','Britain (over 30),<br>Germany, Poland'],['1920','United States,<br>Czechoslovakia'],['1928','Britain (all women)']];
-  s+=`<path d="M60,240H660" stroke="${INK}" stroke-width="5"/>`+T.map((t,j)=>`<circle cx="${100+j*175}" cy="240" r="14" fill="#b3243b"/>`).join('');lab=vb=>T.map((t,j)=>lbx(vb,[100+j*175,190],t[0],'yr')+lbx(vb,[100+j*175,310],t[1],'sm')).join('')+lbx(vb,[360,80],'women win the vote','yr red')}
- if(i===2){s+=[['Britain',130],['France',250],['Italy',370]].map(([t,y])=>card(20,y-45,220,90,'#f6f1e4')).join('')+card(480,150,220,200,'#e3eedd')+[130,250,370].map(y=>arr(`M250,${y}Q380,${y} 470,250`,'#b3243b',4,'ahr')).join('');lab=vb=>[['Britain',130],['France',250],['Italy',370]].map(([t,y])=>lbx(vb,[130,y],t)).join('')+lbx(vb,[590,250],'the United<br>States','yr grn')+lbx(vb,[360,40],'war debts','yr red')}
- if(i===3){s+=card(20,20,680,440,'#f6f1e4');lab=vb=>lbx(vb,[360,90],'RE-CONSTRUCTION','yr red')+lbx(vb,[360,190],'RE-COVERY','yr red')+lbx(vb,[360,290],'RE-STORATION of the gold standard','yr red')+lbx(vb,[360,400],'the words of the post-war years','sm')}
- if(i===4){s+=[0,1,2].map(j=>card(20+j*230,60,220,360,'#f6f1e4')+`<g transform="translate(${130+j*230},330)"><rect x="-60" y="-80" width="120" height="80" fill="#a8743f" stroke="${INK}" stroke-width="3"/><path d="M-60,-80L-30,-110V-80L0,-110V-80L30,-110V-80" fill="#a8743f" stroke="${INK}" stroke-width="3"/><rect x="30" y="-150" width="18" height="70" fill="#5b616b"/></g>`).join('');lab=vb=>lbx(vb,[130,110],'India','yr')+lbx(vb,[360,110],'Japan','yr')+lbx(vb,[590,110],'Latin America','yr')}
- if(i===5){s+=card(20,20,680,440,'#f6f1e4')+[0,1,2,3].map(j=>man(150+j*140,380,1.3,{coat:['#6b4a2e','#3b4a5c','#4a5a3a','#7a3a2a'][j],hat:j%2?'cap':'scarf',hatc:'#5b4a3a',flip:j%2===1})).join('');lab=vb=>lbx(vb,[360,80],'hardship, displacement, disillusion','yr')}
- G.dia(W,H,s,lab);
-});
-}
-
-/* ---------- slide 40: five treaties and the League ---------- */
-{
-const fig=$('#d40'),cap=$('#cap40'),W=720,H=600;
+const fig=$('#d38'),cap=$('#cap38'),W=720,H=600;
 const T=[
  {lab:'Versailles',x:150,y:105,h:'The Treaty of Versailles, with Germany',p:'Signed on 28 June 1919 in the Hall of Mirrors, where the German Empire had been proclaimed in 1871. Germany lost land and its colonies, had to disarm, accept the blame for the war and pay reparations.',w:'The harshest treaty, and the one most resented.'},
  {lab:'Saint-Germain',x:570,y:105,h:'The Treaty of Saint-Germain, with Austria',p:'Signed in September 1919. Austria became a small republic and was forbidden to unite with Germany.',w:'The Habsburg empire was dissolved into nation states.'},
@@ -1222,36 +1175,85 @@ const T=[
 let svg=paper(W,H)+T.slice(0,5).map(t=>`<path d="M360,300L${t.x},${t.y}" stroke="#b9ae98" stroke-width="4"/>`).join('')+`<circle cx="360" cy="300" r="100" fill="#dfe6f4" stroke="${INK}" stroke-width="3"/>`+T.slice(0,5).map(t=>sheet(t.x,t.y,1,true)).join('');
 const vb=scene(fig,W,H,svg);fig.classList.add('dg');
 taps(fig,T.map(t=>({...t,y:t.lab==='The League'?t.y:t.y+64})),vb,p=>say(cap,p));
-$('#s40 .figt').textContent='Five peace treaties, each with the League of Nations written in';
+$('#s38 .figt').textContent='Five peace treaties, each with the League of Nations written in';
 say(cap,{h:'The peace treaties',p:'The defeated powers each signed a separate treaty near Paris in 1919 and 1920. Tap a treaty, or the League in the middle.'});
+}
+
+/* ---------- slide 39: women, money and society ---------- */
+{
+const sl=$('#s39'),G=stage(39);
+const steps=[
+ {lab:'War work',ft:'Women at work in the war',h:'Women replace men',p:'With millions of men at the front, women worked in munitions factories, offices, transport and farms, and nursed the wounded.',w:'Their work strengthened their claim to equal rights.'},
+ {lab:'The vote',ft:'Votes for women after the war',h:'The vote',p:'Russia gave women the vote in 1917; Britain gave it to women over 30 in 1918 and to all women in 1928; Germany and Poland in 1918; the United States and Czechoslovakia in 1920. Hungary followed too.',w:'The war speeded up the political emancipation of women.'},
+ {lab:'The cost',ft:'$338 billion',h:'The money',p:'The war is estimated to have cost $338 billion, draining the treasuries of the warring nations, while homes, factories, farms and whole towns lay in ruins.',w:'Europe’s economy was devastated.'},
+ {lab:'Debts',ft:'Europe in debt to the United States',h:'The debtors',p:'To pay for the war, the Allies borrowed heavily, above all from the United States. By the end of the war Europe was in debt to America, and America had become the world’s great industrial power.',w:'Europe’s long lead in industry was over.'},
+ {lab:'‘Re-’',ft:'The words of the post-war years',h:'Rebuilding',p:'The war broke up a world economy that had taken decades to build. The words of the post-war years began with ‘re-’: reconstruction, recovery, the restoration of the gold standard.',w:'Rebuilding would take years, and would not last.'},
+ {lab:'New industry',ft:'Factories outside Europe',h:'New industries',p:'Wartime demand, and the end of imports from Europe, encouraged businessmen in India, Japan and Latin America to build their own industries.',w:'Industry began to spread beyond Europe and North America.'},
+ {lab:'Society',ft:'A society shaken',h:'Social change',p:'The war changed families and workplaces. It left severe economic hardship, millions of people displaced from their homes, and a mood of disillusion and demoralisation.',w:'The shock would be felt for a generation.'},
+ {lab:'Despair',ft:'Art and literature of despair',h:'Faith in progress shaken',p:'Old beliefs in the blessings of science and the perfectibility of humanity gave way to insecurity and despair. Franz Kafka’s novels The Trial (1925) and The Castle (1926) show people trapped in threats they can neither understand nor escape, and the Dada artists saw life as absurd.',w:'The war made people ask how barbarous humans could become.'}];
+chain(sl,steps,i=>{
+ const W=720,H=480;let s=paper(W,H),lab;
+ if(i===0){s+=card(20,20,680,440,'#f6f1e4')+[0,1,2].map(j=>man(140+j*220,380,1.6,{coat:['#8a7d4f','#3b4a5c','#f6f1e4'][j],robe:true,hat:'scarf',hatc:['#c9a24a','#7a3a2a','#fff'][j]})).join('')+`<rect x="70" y="390" width="140" height="40" fill="#5b616b"/>`+`<path d="M560,200H600M580,180V220" stroke="#b3243b" stroke-width="10"/>`;lab=vb=>lbx(vb,[140,70],'munitions','yr')+lbx(vb,[360,70],'offices and transport','yr')+lbx(vb,[580,70],'nursing','yr')}
+ if(i===1){const T=[['1917','Russia'],['1918','Britain (over 30),<br>Germany, Poland'],['1920','United States,<br>Czechoslovakia'],['1928','Britain (all women)']];
+  s+=`<path d="M60,240H660" stroke="${INK}" stroke-width="5"/>`+T.map((t,j)=>`<circle cx="${100+j*175}" cy="240" r="14" fill="#b3243b"/>`).join('');lab=vb=>T.map((t,j)=>lbx(vb,[100+j*175,190],t[0],'yr')+lbx(vb,[100+j*175,310],t[1],'sm')).join('')+lbx(vb,[360,80],'women win the vote','yr red')}
+ if(i===2){s+=card(20,20,680,440,'#f6f1e4')+Array.from({length:9},(_,j)=>`<ellipse cx="360" cy="${380-j*22}" rx="90" ry="18" fill="${GOLD}" stroke="#8a6512" stroke-width="3"/>`).join('');lab=vb=>lbx(vb,[360,90],'$338 billion','big')}
+ if(i===3){s+=[['Britain',130],['France',250],['Italy',370]].map(([t,y])=>card(20,y-45,220,90,'#f6f1e4')).join('')+card(480,150,220,200,'#e3eedd')+[130,250,370].map(y=>arr(`M250,${y}Q380,${y} 470,250`,'#b3243b',4,'ahr')).join('');lab=vb=>[['Britain',130],['France',250],['Italy',370]].map(([t,y])=>lbx(vb,[130,y],t)).join('')+lbx(vb,[590,250],'the United<br>States','yr grn')+lbx(vb,[360,40],'war debts','yr red')}
+ if(i===4){s+=card(20,20,680,440,'#f6f1e4');lab=vb=>lbx(vb,[360,90],'RE-CONSTRUCTION','yr red')+lbx(vb,[360,190],'RE-COVERY','yr red')+lbx(vb,[360,290],'RE-STORATION of the gold standard','yr red')+lbx(vb,[360,400],'the words of the post-war years','sm')}
+ if(i===5){s+=[0,1,2].map(j=>card(20+j*230,60,220,360,'#f6f1e4')+`<g transform="translate(${130+j*230},330)"><rect x="-60" y="-80" width="120" height="80" fill="#a8743f" stroke="${INK}" stroke-width="3"/><path d="M-60,-80L-30,-110V-80L0,-110V-80L30,-110V-80" fill="#a8743f" stroke="${INK}" stroke-width="3"/><rect x="30" y="-150" width="18" height="70" fill="#5b616b"/></g>`).join('');lab=vb=>lbx(vb,[130,110],'India','yr')+lbx(vb,[360,110],'Japan','yr')+lbx(vb,[590,110],'Latin America','yr')}
+ if(i===6){s+=card(20,20,680,440,'#f6f1e4')+[0,1,2,3].map(j=>man(150+j*140,380,1.3,{coat:['#6b4a2e','#3b4a5c','#4a5a3a','#7a3a2a'][j],hat:j%2?'cap':'scarf',hatc:'#5b4a3a',flip:j%2===1})).join('');lab=vb=>lbx(vb,[360,80],'hardship, displacement, disillusion','yr')}
+ if(i===7){s+=card(20,20,330,440,'#f6f1e4')+card(370,20,330,440,'#f6f1e4')+`<rect x="110" y="110" width="150" height="210" fill="#e7dfcc" stroke="${INK}" stroke-width="3"/><rect x="130" y="130" width="110" height="170" fill="none" stroke="#8a7f6a" stroke-width="2"/>`+
+   `<g transform="translate(535,230)"><rect x="-80" y="-90" width="70" height="70" fill="#b3243b" transform="rotate(12)"/><circle cx="30" cy="-30" r="44" fill="#2f4f93"/><path d="M-90,60L80,10" stroke="${INK}" stroke-width="8"/><rect x="-20" y="40" width="60" height="60" fill="${GOLD}" transform="rotate(-20)"/></g>`;lab=vb=>lbx(vb,[185,215],'The Trial<br>The Castle','yr')+lbx(vb,[185,400],'Franz Kafka','sm')+lbx(vb,[535,400],'Dada: life as absurd','sm')}
+ G.dia(W,H,s,lab);
+});
+}
+
+/* ---------- slide 40: democracy, revolution and dictatorship ---------- */
+{
+const sl=$('#s40'),G=stage(40);
+const v=vE(15,50,1500,1060);
+const DEM='#7fb38f',DIC='#5a5560',SOV='#c0503c';
+const DIC38=['su','it2','de2','pt','es','pl','lt2','lv','ee','at','hu','yu','ro2','bg2','gr2','alb','tur'];
+const OUT=['eg','lby','naf','sah','irn','kw','arab','hejaz','frm','pal','jor','irq','cy','mt'];
+const steps=[
+ {lab:'1919',ft:'1919: revolutions inspired by Russia',h:'The Russian example',p:'The Bolshevik revolution inspired risings elsewhere: the Spartacists in Berlin in January 1919, a soviet republic in Munich in April, and a communist government in Hungary from March to August 1919. All were put down.',w:'Fear of communism pushed many people towards the Right: Europe was split between Left and Right.'},
+ {lab:'1921',ft:'About 1921: parliaments across Europe',h:'The hope of democracy',p:'With the emperors gone, Germany, Austria, Poland, Czechoslovakia, the Baltic states and others set up parliamentary governments. Liberal democracy seemed to have won.',w:'In the colonies too, people such as the Indians demanded the democracy the war had been fought for.'},
+ {lab:'Why',ft:'Why the new democracies failed',h:'From despair to dictators',p:'Many new democratic governments could not solve the problems of the post-war years: debts, inflation, unemployment and quarrels between nationalities. In despair, people turned to strong men. Fascism, Nazism and Bolshevism had different names but shared authoritarian rule, extreme nationalism and hatred of democracy.',w:'The war’s hopes for democracy proved fragile.'},
+ {lab:'Fascism',ft:'Ex-soldiers and fascism',h:'Out of the trenches',p:'The war had weakened faith in liberal democracy and in parliaments. Young men who had grown up in combat, drawn to violence and longing for the excitement of battle, became ready followers of fascism. Mussolini and Hitler had both been soldiers in the war.',w:'Mussolini took power in Italy in 1922, and Hitler in Germany in 1933.'},
+ {lab:'1930s',ft:'By the late 1930s: dictatorships across much of Europe',h:'Democracy in retreat',p:'Governments of one man or one party took power in Italy (1922), Poland, Portugal and Lithuania (1926), Yugoslavia (1929), Germany (1933), Austria, Estonia, Latvia and Bulgaria (1933 to 1934), Greece (1936) and Romania (1938), and in Spain after a civil war that ended in 1939. Russia was a one-party state from the start.',w:'Of the new states of central and eastern Europe, only Czechoslovakia and Finland were still democracies in 1938.'}];
+chain(sl,steps,i=>{
+ const W=720;
+ if(i===2){const H=480;G.dia(W,H,paper(W,H)+[['debts and inflation',90],['unemployment',190],['quarrels of nationalities',290]].map(([t,y])=>card(20,y-40,300,80,'#f6f1e4')).join('')+arr('M330,190H420','#b3243b',8,'ahr')+card(440,60,260,360,'#e3e1e6')+man(570,370,2.2,{coat:'#2b2b30',hat:'cap',hatc:'#2b2b30',arms:'one'}),vb=>
+  [['debts and inflation',90],['unemployment',190],['quarrels of nationalities',290]].map(([t,y])=>lbx(vb,[170,y],t)).join('')+lbx(vb,[170,390],'weak new democracies','sm red')+lbx(vb,[570,100],'the strong man','yr'));return}
+ if(i===3){const H=480;G.dia(W,H,paper(W,H)+card(20,20,330,440,'#f6f1e4')+card(370,20,330,440,'#f6f1e4')+man(185,400,2.4,{coat:'#1d1d22',hat:''})+man(535,400,2.4,{coat:'#6b5a3a',mo:'#2a2a2a',hair:'#3a2a1a'}),vb=>
+  lbx(vb,[185,60],'Mussolini','yr')+lbx(vb,[535,60],'Hitler','yr')+lbx(vb,[360,440],'both soldiers in the First World War','sm'));return}
+ const k=i===4?2:i;
+ const u=S23.map(c=>M.rg(c,k===0?(c==='su'?SOV:'#efe8d8'):k===1?(c==='su'?SOV:OUT.includes(c)?'#efe8d8':DEM):(c==='su'?SOV:DIC38.includes(c)?DIC:OUT.includes(c)?'#efe8d8':DEM))).join('');
+ G.map(v,u,B23,(k===0?M.mk('berlin','Berlin, Jan 1919','r','war')+M.mk('munich','Munich, Apr 1919','l','war')+M.mk('budapest','Budapest, Mar 1919','r','war'):'')+M.lab(v,[38,56],'Soviet Russia','tag')+(k===2?M.lab(v,[2.3,46.7],'France','tag sm')+M.lab(v,[-2,53.2],'Britain','tag sm')+M.lab(v,[15.6,49.6],'Czecho-<br>slovakia','tag sm two'):''));
+});
 }
 
 /* ---------- slide 41: the legacy ---------- */
 {
 const sl=$('#s41'),G=stage(41);
 const steps=[
- {lab:'The dead',ft:'The human cost',h:'Death on a new scale',p:'More than 10 million soldiers were killed and another 20 million wounded. Countless civilians died of violence, hunger and disease.',w:'Every town and village had its memorial and its missing.'},
- {lab:'The cost',ft:'$338 billion',h:'The money',p:'The war is estimated to have cost $338 billion, draining the treasuries of the warring nations, while homes, factories, farms and whole towns lay in ruins.',w:'Europe’s economy was devastated.'},
- {lab:'Despair',ft:'Art and literature of despair',h:'Faith in progress shaken',p:'Old beliefs in the blessings of science and the perfectibility of humanity gave way to insecurity and despair. Franz Kafka’s novels The Trial (1925) and The Castle (1926) show people trapped in threats they can neither understand nor escape, and the Dada artists saw life as absurd.',w:'The war made people ask how barbarous humans could become.'},
- {lab:'Fascism',ft:'Ex-soldiers and fascism',h:'The rise of fascism',p:'Many lost faith in liberal democracy and parliaments. Young men who had grown up in combat, with a taste for violence, became ready followers of fascism. Mussolini and Hitler had both been soldiers in the war.',w:'Fascism came out of the trenches.'},
+ {lab:'The dead',ft:'The human cost',h:'Death on a new scale',p:'About 10 million soldiers were killed and another 20 million wounded. Because it was a total war, countless civilians died too, of violence, hunger and disease.',w:'Every town and village had its memorial and its missing.'},
  {lab:'Another war',ft:'The road to the Second World War',h:'Another world war',p:'The war did not end militarism or nationalism; it made national hatreds worse. Germany wanted revenge, Italy felt cheated, and the peace treaties bred the anger and resentment that led to the Second World War in 1939.',w:'‘The war to end all wars’ did not.'}];
 chain(sl,steps,i=>{
  const W=720,H=480;let s=paper(W,H),lab;
- if(i===0){s+=card(20,20,680,440,'#f6f1e4')+dots(80,120,10,'#7a2a18',10,62,22)+dots(80,260,20,'#d98c6a',10,62,22);lab=vb=>lbx(vb,[360,70],'soldiers killed: more than 10 million','yr red')+lbx(vb,[360,220],'wounded: 20 million','yr')+lbx(vb,[360,420],'one dot = 1 million','sm mute')}
- if(i===1){s+=card(20,20,680,440,'#f6f1e4')+Array.from({length:9},(_,j)=>`<ellipse cx="360" cy="${380-j*22}" rx="90" ry="18" fill="${GOLD}" stroke="#8a6512" stroke-width="3"/>`).join('');lab=vb=>lbx(vb,[360,90],'$338 billion','big')}
- if(i===2){s+=card(20,20,330,440,'#f6f1e4')+card(370,20,330,440,'#f6f1e4')+`<rect x="110" y="110" width="150" height="210" fill="#e7dfcc" stroke="${INK}" stroke-width="3"/><rect x="130" y="130" width="110" height="170" fill="none" stroke="#8a7f6a" stroke-width="2"/>`+
-   `<g transform="translate(535,230)"><rect x="-80" y="-90" width="70" height="70" fill="#b3243b" transform="rotate(12)"/><circle cx="30" cy="-30" r="44" fill="#2f4f93"/><path d="M-90,60L80,10" stroke="${INK}" stroke-width="8"/><rect x="-20" y="40" width="60" height="60" fill="${GOLD}" transform="rotate(-20)"/></g>`;lab=vb=>lbx(vb,[185,215],'The Trial<br>The Castle','yr')+lbx(vb,[185,400],'Franz Kafka','sm')+lbx(vb,[535,400],'Dada: life as absurd','sm')}
- if(i===3){s+=card(20,20,330,440,'#f6f1e4')+card(370,20,330,440,'#f6f1e4')+man(185,400,2.4,{coat:'#1d1d22',hat:''})+man(535,400,2.4,{coat:'#6b5a3a',mo:'#2a2a2a',hair:'#3a2a1a'});lab=vb=>lbx(vb,[185,60],'Mussolini','yr')+lbx(vb,[535,60],'Hitler','yr')+lbx(vb,[360,440],'both soldiers in the First World War','sm')}
- if(i===4){s+=[['1914–18',100],['1919: the treaties',260],['resentment',420],['1939',580]].map(([t,x],j)=>`<circle cx="${x}" cy="240" r="68" fill="${j===3?'#7a2a18':'#e7dfcc'}" stroke="${INK}" stroke-width="3"/>`).join('')+[160,320,480].map(x=>arr(`M${x+4},240H${x+30}`,'#b3243b',6,'ahr')).join('');lab=vb=>[['1914–18',100],['the treaties',260],['resentment',420],['1939',580]].map(([t,x],j)=>lbx(vb,[x,240],t,j===3?'wh':'sm')).join('')+lbx(vb,[360,400],'another world war','yr red')}
+ if(i===0){s+=card(20,20,680,440,'#f6f1e4')+dots(80,120,10,'#7a2a18',10,62,22)+dots(80,260,20,'#d98c6a',10,62,22);lab=vb=>lbx(vb,[360,70],'soldiers killed: about 10 million','yr red')+lbx(vb,[360,220],'wounded: 20 million','yr')+lbx(vb,[360,420],'one dot = 1 million','sm mute')}
+ else{s+=[['1914–18',100],['1919: the treaties',260],['resentment',420],['1939',580]].map(([t,x],j)=>`<circle cx="${x}" cy="240" r="68" fill="${j===3?'#7a2a18':'#e7dfcc'}" stroke="${INK}" stroke-width="3"/>`).join('')+[160,320,480].map(x=>arr(`M${x+4},240H${x+30}`,'#b3243b',6,'ahr')).join('');lab=vb=>[['1914–18',100],['the treaties',260],['resentment',420],['1939',580]].map(([t,x],j)=>lbx(vb,[x,240],t,j===3?'wh':'sm')).join('')+lbx(vb,[360,400],'another world war','yr red')}
  G.dia(W,H,s,lab);
 });
 }
 
 /* ---------- the recall cards and the deck ---------- */
 Story.start({slug:'the-first-world-war',names:[...document.querySelectorAll('#deck > .slide')].map(s=>s.getAttribute('aria-label')),recall:[
- ['Which two armed camps divided Europe by 1907?','The Triple Alliance of Germany, Austria-Hungary and Italy, and the Triple Entente of Britain, France and Russia.'],
- ['Why did Bismarck build a system of alliances after 1871?','To keep France isolated and friendless, so that it could not take revenge for the loss of Alsace-Lorraine.'],
+ ['Why is nationalism called a double-edged weapon?','It united peoples into nation states such as Germany and Italy, but it set nations against each other, as France against Germany, and threatened to tear apart empires of many nations such as Russia and Austria-Hungary.'],
+ ['Name some of the nations inside the Russian Empire, and what they resented.','Poles, Finns, Lithuanians, Latvians, Estonians and Ukrainians, among others. They resented Russification, the forcing of the Russian language and ways on them.'],
+ ['Why did Bismarck build a system of alliances after 1871?','To keep France isolated and friendless, so that it could not take revenge for the loss of Alsace-Lorraine, and to stop a war between Russia and Austria-Hungary.'],
+ ['How did France break out of its isolation?','When the Reinsurance Treaty lapsed in 1890, France allied with Russia (1894); then it settled its colonial quarrels with Britain in the Entente Cordiale (1904).'],
  ['What did Britain and France agree in the Entente Cordiale of 1904?','They settled their colonial quarrels: France accepted Britain’s position in Egypt, and Britain France’s special place in Morocco.'],
+ ['Which two armed camps divided Europe by 1907?','The Triple Alliance of Germany, Austria-Hungary and Italy, and the Triple Entente of Britain, France and Russia.'],
  ['What did Austria-Hungary do in 1908, and why did it matter?','It annexed Bosnia and Herzegovina. Serbia became bitterly hostile, and Russia, forced to back down, began to rearm.'],
  ['What happened in the Agadir Crisis of 1911?','Germany sent the gunboat Panther to Agadir; Britain backed France; Germany accepted a French protectorate over Morocco for a strip of the French Congo.'],
  ['Why did the First Balkan War leave Serbia angry with Austria?','Austria had Albania made independent, so Serbia could not reach the sea.'],
@@ -1262,11 +1264,11 @@ Story.start({slug:'the-first-world-war',names:[...document.querySelectorAll('#de
  ['What was the Gallipoli Campaign of 1915?','An Allied attempt to open the Dardanelles to Russia; the troops could not get off the beaches and were withdrawn by January 1916.'],
  ['Why did Germany attack Verdun in 1916?','To ‘bleed France white’ by attacking a place the French would never give up.'],
  ['What was the result of the Battle of Jutland (1916)?','Britain lost more ships and men, but kept control of the North Sea, and the blockade went on.'],
+ ['What is meant by ‘total war’?','A war that mobilises a whole nation’s people, economy and science, with no limits on weapons, places or targets, so that civilians are drawn in.'],
  ['Give two reasons why the United States entered the war in April 1917.','Germany’s unrestricted submarine warfare and the Zimmermann Telegram; also the balance of power and its ties with Britain.'],
  ['What did Russia lose by the Treaty of Brest-Litovsk (1918)?','Poland, the Baltic provinces, Finland and Ukraine: about a third of its people and farmland, half its industry and nine tenths of its coal mines.'],
  ['When and where was the armistice signed?','On 11 November 1918, in a railway carriage in the forest of Compiègne.'],
  ['Which four empires fell as a result of the war?','The Russian (Romanov), German (Hohenzollern), Austro-Hungarian (Habsburg) and Ottoman empires.'],
- ['What is meant by ‘total war’?','A war that mobilises a whole nation’s people, economy and science, with no limits on weapons, places or targets, so that civilians are drawn in.'],
  ['Name the five peace treaties of 1919 and 1920.','Versailles (Germany), Saint-Germain (Austria), Neuilly (Bulgaria), Trianon (Hungary) and Sèvres (Turkey); each contained the Covenant of the League of Nations.'],
- ['Give two legacies of the war.','For example: more than 10 million soldiers dead; a cost of $338 billion; art of despair such as Kafka’s and Dada; the rise of fascism; the resentment that led to the Second World War.']]});
+ ['Give two legacies of the war.','For example: about 10 million soldiers dead; a cost of $338 billion; art of despair such as Kafka’s and Dada; the rise of fascism; the resentment that led to the Second World War.']]});
 }

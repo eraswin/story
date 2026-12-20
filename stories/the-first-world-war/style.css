@@ -225,6 +225,8 @@ h2{font-size:clamp(30px,4.6vw,42px);letter-spacing:0}
 .mk.pope i{background:#8a63a8}
 .mk.war em{color:var(--crimT)}
 .lb.tag.wh{color:#fff;text-shadow:0 0 3px #0008,0 0 7px #0006}
+/* a label on a pale fill keeps dark ink in dark mode too */
+.lb.tag.ink{color:#2a2620;text-shadow:0 0 3px #fffc,0 0 7px #fffc}
 /* diagrams */
 .lbx.yr{font-family:var(--display);font-size:15px;font-weight:700}
 .lbx.big{font-family:var(--display);font-size:34px;font-weight:800;color:#7a2a18}
